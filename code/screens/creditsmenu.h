@@ -3,24 +3,21 @@
 
 #include <QWidget>
 
-// Forward declaration
-class MainDisplay;
-
+QT_BEGIN_NAMESPACE
 namespace Ui {
-class CreditsMenu;
+    class CreditsMenu;
 }
+QT_END_NAMESPACE
 
-class CreditsMenu : public QWidget
-{
+class CreditsMenu: public QWidget {
     Q_OBJECT
 
-public:
-    explicit CreditsMenu(MainDisplay* parent = nullptr);
-    ~CreditsMenu();
+    private:
+        Ui::CreditsMenu *ui;
 
-
-private:
-    Ui::CreditsMenu *ui;
+    public:
+        explicit CreditsMenu(QWidget* parent = nullptr);
+        ~CreditsMenu();
 };
 
 #endif // CREDITSMENU_H
