@@ -19,6 +19,7 @@ public:
 
 private:
     Ui::GameDisplay *ui;
+
 };
 
 #endif // GAMEDISPLAY_H

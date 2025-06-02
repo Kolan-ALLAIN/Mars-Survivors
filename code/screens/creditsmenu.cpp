@@ -5,7 +5,6 @@
 CreditsMenu::CreditsMenu(MainDisplay *parent)
     : QWidget(parent)
     , ui(new Ui::CreditsMenu)
-    , display(parent)  // Initialisation du pointeur display
 {
     ui->setupUi(this);
     ui->label->setText("<b><span style='font-size:20pt;'>Mars Survivors</b>");
@@ -18,8 +17,8 @@ CreditsMenu::CreditsMenu(MainDisplay *parent)
     ui->pushButton_2->setText("Quitter");
 
     // Connexion des signaux et slots
-    connect(ui->pushButton, &QPushButton::clicked, this, &CreditsMenu::onScoreboardClicked);
-    connect(ui->pushButton_2, &QPushButton::clicked, this, &CreditsMenu::onQuitClicked);
+    connect(ui->pushButton, SIGNAL(clicked), parent, SLOT(goToLeaderboard()));
+    connect(ui->pushButton_2, SIGNAL(clicked), parent, SLOT(goToPrevious()));
 }
 
 CreditsMenu::~CreditsMenu()
@@ -27,15 +26,3 @@ CreditsMenu::~CreditsMenu()
     delete ui;
 }
 
-void CreditsMenu::onScoreboardClicked()
-{
-    if (display) {
-    }
-}
-
-void CreditsMenu::onQuitClicked()
-{
-    if (display) {
-        display->goToPrevious();
-    }
-}
