@@ -1,9 +1,11 @@
 #include "creditsmenu.h"
+#include "maindisplay.h"
 #include "ui_creditsmenu.h"
 
 CreditsMenu::CreditsMenu(MainDisplay *parent)
     : QWidget(parent)
     , ui(new Ui::CreditsMenu)
+    , display(parent)  // Initialisation du pointeur display
 {
     ui->setupUi(this);
     ui->label->setText("<b><span style='font-size:20pt;'>Mars Survivors</b>");
@@ -15,9 +17,25 @@ CreditsMenu::CreditsMenu(MainDisplay *parent)
     ui->pushButton->setText("Tableau des scores");
     ui->pushButton_2->setText("Quitter");
 
+    // Connexion des signaux et slots
+    connect(ui->pushButton, &QPushButton::clicked, this, &CreditsMenu::onScoreboardClicked);
+    connect(ui->pushButton_2, &QPushButton::clicked, this, &CreditsMenu::onQuitClicked);
 }
 
 CreditsMenu::~CreditsMenu()
 {
     delete ui;
+}
+
+void CreditsMenu::onScoreboardClicked()
+{
+    if (display) {
+    }
+}
+
+void CreditsMenu::onQuitClicked()
+{
+    if (display) {
+        display->goToPrevious();
+    }
 }
