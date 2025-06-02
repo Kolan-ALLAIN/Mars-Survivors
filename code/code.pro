@@ -40,4 +40,7 @@ FORMS += \
     screens/optionsmenu.ui \
     screens/victoryscreen.ui
 
-RESOURCES +=
+RESOURCES += \
+    ressources.qrc
+
+DISTFILES +=
