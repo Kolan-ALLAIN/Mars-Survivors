@@ -2,11 +2,14 @@
 
 MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     setWindowTitle("Mars Survivor");
+    previous = 0;
 
     screens = new QStackedWidget(this);
     screens->addWidget(new HomeMenu(this));
+    screens->setCurrentIndex(0);
 
-    previous = 0;
+    layout = new QVBoxLayout(this);
+    layout->addWidget(screens);
 }
 
 MainDisplay::~MainDisplay() {

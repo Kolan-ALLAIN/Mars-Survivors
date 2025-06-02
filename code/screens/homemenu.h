@@ -2,6 +2,8 @@
 #define HOMEMENU_H
 
 #include <QWidget>
+#include <QDebug>
+#include "screens/maindisplay.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -18,6 +20,7 @@ class HomeMenu: public QWidget {
 
     public:
         HomeMenu(QWidget *parent = nullptr);
+        ~HomeMenu();
 };
 
 #endif // HOMEMENU_H
