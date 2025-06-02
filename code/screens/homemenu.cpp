@@ -5,6 +5,8 @@ HomeMenu::HomeMenu(QWidget *parent): QWidget(parent), ui(new Ui::HomeMenu) {
     ui->setupUi(this);
 
     connect(ui->btnCredits, SIGNAL(clicked(bool)), parent, SLOT(goToCredits()));
+    connect(ui->btnOptions, SIGNAL(clicked(bool)), parent, SLOT(goToOptions()));
+    connect(ui->btnLeaderboard, SIGNAL(clicked(bool)), parent, SLOT(goToLeaderboard()));
 }
 
 HomeMenu::~HomeMenu() {
