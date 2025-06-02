@@ -1,5 +1,7 @@
 #include "maindisplay.h"
 
+class OptionsMenu;
+
 MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     setWindowTitle("Mars Survivor");
     previous = 0;
@@ -7,6 +9,7 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     screens = new QStackedWidget(this);
     screens->addWidget(new HomeMenu(this));
     screens->addWidget(new CreditsMenu(this));
+    screens->addWidget(new OptionsMenu(this));
     screens->setCurrentIndex(0);
 
     layout = new QVBoxLayout(this);
@@ -14,12 +17,12 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
 }
 
 MainDisplay::~MainDisplay() {
-    while (screens->count() > 0) {
-        QWidget *w = screens->widget(0);
-        screens->removeWidget(w);
-        delete w;
-    }
-    delete screens;
+     while (screens->count() > 0) {
+         QWidget *w = screens->widget(0);
+         screens->removeWidget(w);
+         delete w;
+     }
+     delete screens;
 }
 
 void MainDisplay::goToPrevious() {
@@ -34,4 +37,14 @@ void MainDisplay::goToHome() {
 void MainDisplay::goToCredits() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(1);
+}
+
+void MainDisplay::goToOptions() {
+    previous = screens->currentIndex();
+    screens->setCurrentIndex(2);
+}
+
+void MainDisplay::goToLeaderboard ()
+{
+
 }

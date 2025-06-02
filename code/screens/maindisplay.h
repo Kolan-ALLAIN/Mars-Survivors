@@ -7,6 +7,7 @@
 #include <QObjectList>
 #include "screens/homemenu.h"
 #include "screens/creditsmenu.h"
+#include "screens/optionsmenu.h"
 
 class MainDisplay: public QWidget {
     Q_OBJECT
@@ -24,6 +25,8 @@ class MainDisplay: public QWidget {
         void goToPrevious();
         void goToHome();
         void goToCredits();
+        void goToOptions();
+        void goToLeaderboard();
 };
 
 #endif // MAINDISPLAY_H

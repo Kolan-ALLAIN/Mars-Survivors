@@ -13,13 +13,15 @@ SOURCES += \
     screens/creditsmenu.cpp \
     screens/gamedisplay.cpp \
     screens/maindisplay.cpp \
-    screens/homemenu.cpp
+    screens/homemenu.cpp \
+    screens/optionsmenu.cpp
 
 HEADERS += \
     screens/creditsmenu.h \
     screens/gamedisplay.h \
     screens/maindisplay.h \
-    screens/homemenu.h
+    screens/homemenu.h \
+    screens/optionsmenu.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -29,4 +31,5 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 FORMS += \
     screens/homemenu.ui \
     screens/creditsmenu.ui \
-    screens/gamedisplay.ui
+    screens/gamedisplay.ui \
+    screens/optionsmenu.ui
