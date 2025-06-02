@@ -10,10 +10,12 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
+    screens/creditsmenu.cpp \
     screens/maindisplay.cpp \
     screens/homemenu.cpp
 
 HEADERS += \
+    screens/creditsmenu.h \
     screens/maindisplay.h \
     screens/homemenu.h
 
@@ -21,3 +23,6 @@ HEADERS += \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+FORMS += \
+    screens/creditsmenu.ui
