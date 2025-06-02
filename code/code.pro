@@ -26,3 +26,4 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 FORMS += \
     screens/optionmenu.ui
+    screens/homemenu.ui
