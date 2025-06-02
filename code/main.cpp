@@ -1,4 +1,4 @@
-#include "maindisplay.h"
+#include "screens/maindisplay.h"
 
 #include <QApplication>
 

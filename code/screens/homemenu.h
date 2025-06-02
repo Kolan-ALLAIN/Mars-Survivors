@@ -3,8 +3,18 @@
 
 #include <QWidget>
 
+QT_BEGIN_NAMESPACE
+namespace Ui {
+    class HomeMenu;
+}
+QT_END_NAMESPACE
+
+
 class HomeMenu: public QWidget {
     Q_OBJECT
+
+    private:
+        Ui::HomeMenu *ui;
 
     public:
         HomeMenu(QWidget *parent = nullptr);
