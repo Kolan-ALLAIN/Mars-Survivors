@@ -10,14 +10,27 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
+    screens/defaitescreen.cpp \
+    screens/leaderboard.cpp \
     screens/maindisplay.cpp \
-    screens/homemenu.cpp
+    screens/homemenu.cpp \
+    screens/victorysceen.cpp
 
 HEADERS += \
+    screens/defaitescreen.h \
+    screens/leaderboard.h \
     screens/maindisplay.h \
-    screens/homemenu.h
+    screens/homemenu.h \
+    screens/victorysceen.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+FORMS += \
+    screens/defaitescreen.ui \
+    screens/leaderboard.ui \
+    screens/victorysceen.ui
+
+RESOURCES +=
