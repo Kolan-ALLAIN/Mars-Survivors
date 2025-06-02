@@ -7,7 +7,7 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     screens = new QStackedWidget(this);
     screens->addWidget(new HomeMenu(this));
     screens->addWidget(new CreditsMenu(this));
-    screens->setCurrentIndex(1);
+    screens->setCurrentIndex(0);
 
     layout = new QVBoxLayout(this);
     layout->addWidget(screens);
