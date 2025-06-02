@@ -29,9 +29,6 @@ HomeMenu::HomeMenu(QWidget *parent): QWidget(parent), ui(new Ui::HomeMenu) {
         button->setStyleSheet(buttonStyle);
     }
 
-
-
-
     // Appliquer une image de fond à tout le widget
     this->setStyleSheet("background-image: url(:/images/PlaneteMars.png);"
                         "background-position: center;"
