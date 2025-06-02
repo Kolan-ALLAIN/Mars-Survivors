@@ -10,10 +10,12 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    maindisplay.cpp
+    screens/maindisplay.cpp \
+    screens/homemenu.cpp
 
 HEADERS += \
-    maindisplay.h
+    screens/maindisplay.h \
+    screens/homemenu.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
