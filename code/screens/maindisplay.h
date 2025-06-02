@@ -6,6 +6,7 @@
 #include <QStackedWidget>
 #include <QObjectList>
 #include "screens/homemenu.h"
+#include "screens/creditsmenu.h"
 
 class MainDisplay: public QWidget {
     Q_OBJECT
@@ -22,6 +23,7 @@ class MainDisplay: public QWidget {
     public slots:
         void goToPrevious();
         void goToHome();
+        void goToCredits();
 };
 
 #endif // MAINDISPLAY_H

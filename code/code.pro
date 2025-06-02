@@ -27,6 +27,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 FORMS += \
-    screens/homemenu.ui
+    screens/homemenu.ui \
     screens/creditsmenu.ui \
     screens/gamedisplay.ui

@@ -6,7 +6,8 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
 
     screens = new QStackedWidget(this);
     screens->addWidget(new HomeMenu(this));
-    screens->setCurrentIndex(0);
+    screens->addWidget(new CreditsMenu(this));
+    screens->setCurrentIndex(1);
 
     layout = new QVBoxLayout(this);
     layout->addWidget(screens);
@@ -25,8 +26,12 @@ void MainDisplay::goToPrevious() {
     screens->setCurrentIndex(previous);
 }
 
-
 void MainDisplay::goToHome() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(0);
+}
+
+void MainDisplay::goToCredits() {
+    previous = screens->currentIndex();
+    screens->setCurrentIndex(1);
 }
