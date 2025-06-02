@@ -43,4 +43,7 @@ FORMS += \
     screens/defaitescreen.ui \
     screens/victorysceen.ui
 
-RESOURCES +=
+RESOURCES += \
+    ressources.qrc
+
+DISTFILES +=
