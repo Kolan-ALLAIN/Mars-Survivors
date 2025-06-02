@@ -11,6 +11,8 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     screens->addWidget(new CreditsMenu(this));
     screens->addWidget(new OptionsMenu(this));
     screens->addWidget(new Leaderboard(this));
+    screens->addWidget(new GameDisplay(this));
+    screens->addWidget(new VictoryScreen(this));
     screens->setCurrentIndex(0);
 
     layout = new QVBoxLayout(this);
@@ -48,4 +50,17 @@ void MainDisplay::goToOptions() {
 void MainDisplay::goToLeaderboard () {
     previous = screens->currentIndex();
     screens->setCurrentIndex(3);
+}
+
+void MainDisplay::goToGame() {
+    previous = screens->currentIndex();
+    screens->setCurrentIndex(4);
+    // + Lancer le jeu quand il sera implémenté
+}
+
+void MainDisplay::goToVictory() { // (int score, double time) {
+    previous = screens->currentIndex();
+    screens->setCurrentIndex(5);
+    // VictoryScreen vs = screens->widget(5);
+    // vs.setValues(score, time);
 }

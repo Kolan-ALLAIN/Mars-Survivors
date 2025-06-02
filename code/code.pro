@@ -15,9 +15,8 @@ SOURCES += \
     screens/maindisplay.cpp \
     screens/homemenu.cpp \
     screens/optionsmenu.cpp \
-    screens/defaitescreen.cpp \
     screens/leaderboard.cpp \
-    screens/victorysceen.cpp
+    screens/victoryscreen.cpp
 
 HEADERS += \
     screens/creditsmenu.h \
@@ -25,9 +24,8 @@ HEADERS += \
     screens/maindisplay.h \
     screens/homemenu.h \
     screens/optionsmenu.h \
-    screens/defaitescreen.h \
     screens/leaderboard.h \
-    screens/victorysceen.h
+    screens/victoryscreen.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -40,7 +38,6 @@ FORMS += \
     screens/gamedisplay.ui \
     screens/leaderboard.ui \
     screens/optionsmenu.ui \
-    screens/defaitescreen.ui \
-    screens/victorysceen.ui
+    screens/victoryscreen.ui
 
 RESOURCES +=
