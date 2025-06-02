@@ -14,11 +14,11 @@ CreditsMenu::CreditsMenu(MainDisplay *parent)
     ui->label_5->setText("<span style='font-size:14pt;'>Implementation du jeu : COUDRIN Thibauld + 3 autres");
     ui->label_6->setText("<span style='font-size:14pt;'>Diagrammes : LAINE Martin+ 3 autres");
     ui->pushButton->setText("Tableau des scores");
-    ui->pushButton_2->setText("Quitter");
+    ui->pushButton_2->setText("Retour");
 
     // Connexion des signaux et slots
-    connect(ui->pushButton, SIGNAL(clicked), parent, SLOT(goToLeaderboard()));
-    connect(ui->pushButton_2, SIGNAL(clicked), parent, SLOT(goToPrevious()));
+    connect(ui->pushButton, SIGNAL(clicked(bool)), parent, SLOT(goToLeaderboard()));
+    connect(ui->pushButton_2, SIGNAL(clicked(bool)), parent, SLOT(goToPrevious()));
 }
 
 CreditsMenu::~CreditsMenu()

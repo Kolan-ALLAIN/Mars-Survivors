@@ -38,9 +38,9 @@ FORMS += \
     screens/homemenu.ui \
     screens/creditsmenu.ui \
     screens/gamedisplay.ui \
+    screens/leaderboard.ui \
     screens/optionsmenu.ui \
     screens/defaitescreen.ui \
-    screens/leaderboard.ui \
     screens/victorysceen.ui
 
 RESOURCES +=

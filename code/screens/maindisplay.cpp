@@ -10,6 +10,7 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     screens->addWidget(new HomeMenu(this));
     screens->addWidget(new CreditsMenu(this));
     screens->addWidget(new OptionsMenu(this));
+    screens->addWidget(new Leaderboard(this));
     screens->setCurrentIndex(0);
 
     layout = new QVBoxLayout(this);
@@ -17,12 +18,12 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
 }
 
 MainDisplay::~MainDisplay() {
-     while (screens->count() > 0) {
-         QWidget *w = screens->widget(0);
-         screens->removeWidget(w);
-         delete w;
-     }
-     delete screens;
+    while (screens->count() > 0) {
+        QWidget *w = screens->widget(0);
+        screens->removeWidget(w);
+        delete w;
+    }
+    delete screens;
 }
 
 void MainDisplay::goToPrevious() {
@@ -44,7 +45,7 @@ void MainDisplay::goToOptions() {
     screens->setCurrentIndex(2);
 }
 
-void MainDisplay::goToLeaderboard ()
-{
-
+void MainDisplay::goToLeaderboard () {
+    previous = screens->currentIndex();
+    screens->setCurrentIndex(3);
 }

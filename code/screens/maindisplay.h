@@ -8,6 +8,7 @@
 #include "screens/homemenu.h"
 #include "screens/creditsmenu.h"
 #include "screens/optionsmenu.h"
+#include "screens/leaderboard.h"
 
 class MainDisplay: public QWidget {
     Q_OBJECT

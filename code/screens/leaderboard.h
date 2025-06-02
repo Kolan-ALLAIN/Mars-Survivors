@@ -3,20 +3,21 @@
 
 #include <QDialog>
 
+QT_BEGIN_NAMESPACE
 namespace Ui {
-class Leaderboard;
+    class Leaderboard;
 }
+QT_END_NAMESPACE
 
-class Leaderboard : public QDialog
-{
+class Leaderboard: public QDialog {
     Q_OBJECT
 
-public:
-    explicit Leaderboard(QWidget *parent = nullptr);
-    ~Leaderboard();
+    private:
+        Ui::Leaderboard *ui;
 
-private:
-    Ui::Leaderboard *ui;
+    public:
+        Leaderboard(QWidget *parent = nullptr);
+        ~Leaderboard();
 };
 
 #endif // LEADERBOARD_H
