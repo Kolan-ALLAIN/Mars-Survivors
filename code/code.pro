@@ -11,13 +11,18 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     screens/maindisplay.cpp \
-    screens/homemenu.cpp
+    screens/homemenu.cpp \
+    screens/optionsmenu.cpp
 
 HEADERS += \
     screens/maindisplay.h \
-    screens/homemenu.h
+    screens/homemenu.h \
+    screens/optionsmenu.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+FORMS += \
+    screens/optionmenu.ui

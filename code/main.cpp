@@ -1,8 +1,9 @@
-#include "maindisplay.h"
+#include "screens/maindisplay.h"
 
 #include <QApplication>
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[])
+{
     QApplication a(argc, argv);
     MainDisplay w;
     w.show();
