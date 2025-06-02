@@ -10,10 +10,14 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
+    screens/creditsmenu.cpp \
+    screens/gamedisplay.cpp \
     screens/maindisplay.cpp \
     screens/homemenu.cpp
 
 HEADERS += \
+    screens/creditsmenu.h \
+    screens/gamedisplay.h \
     screens/maindisplay.h \
     screens/homemenu.h
 
@@ -24,3 +28,5 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 FORMS += \
     screens/homemenu.ui
+    screens/creditsmenu.ui \
+    screens/gamedisplay.ui
