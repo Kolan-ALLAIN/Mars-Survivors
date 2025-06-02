@@ -5,24 +5,18 @@
 OptionsMenu::OptionsMenu(MainDisplay *parent)
     : QWidget(parent)
     , ui(new Ui::OptionsMenu)
-    ,display(parent)
+    //,display(parent)
 {
     ui->setupUi(this);
     setWindowTitle("Mars Survivor - Option");
 
 
-    //connect(ui->pushButtonScore, &QPushButton::clicked, display, &MainDisplay::goToLeaderboard);
-    //connect(ui->pushButtonQuitte, &QPushButton::clicked, display, &MainDisplay::goToHome);
-
-    connect(ui->pushButtonScore, SIGNAL(clicked()), display, SLOT(display->goToLeaderboard()));
-    connect(ui->pushButtonQuitte, SIGNAL(clicked()), display, SLOT(display->goToHome()));
-
-
+    // Connexion des signaux et slots
+    connect(ui->pushButtonQuitte, SIGNAL(clicked(bool)), parent, SLOT(goToHome()));
+    connect(ui->pushButtonScore, SIGNAL(clicked(bool)), parent, SLOT(goToLeaderboard()));
 }
 
 OptionsMenu::~OptionsMenu()
 {
     delete ui;
 }
-
-

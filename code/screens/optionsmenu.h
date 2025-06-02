@@ -34,6 +34,7 @@ private:
     Ui::OptionsMenu *ui;
     MainDisplay * display;
 
+
 };
 
 #endif // OPTIONSMENU_H
