@@ -1,28 +1,28 @@
 #include "optionsmenu.h"
+#include "ui_optionsmenu.h"
+#include "maindisplay.h"
 
-OptionsMenu::OptionsMenu(QWidget *parent)
-    : QWidget{parent}
+OptionsMenu::OptionsMenu(MainDisplay *parent)
+    : QWidget(parent)
+    , ui(new Ui::OptionsMenu)
+    ,display(parent)
 {
     ui->setupUi(this);
-    QLabel *titre = new QLabel("Options du Jeu", this);
-    titre->setAlignment(Qt::AlignCenter);
-    QFont font;
-    font.setPointSize(18);
-    font.setBold(true);
-    titre->setFont(font);
+    setWindowTitle("Mars Survivor - Option");
+
+
+    //connect(ui->pushButtonScore, &QPushButton::clicked, display, &MainDisplay::goToLeaderboard);
+    //connect(ui->pushButtonQuitte, &QPushButton::clicked, display, &MainDisplay::goToHome);
+
+    connect(ui->pushButtonScore, SIGNAL(clicked()), display, SLOT(display->goToLeaderboard()));
+    connect(ui->pushButtonQuitte, SIGNAL(clicked()), display, SLOT(display->goToHome()));
+
 
 }
 
-
-
-
-void OptionsMenu::ButtonExit()
+OptionsMenu::~OptionsMenu()
 {
-
+    delete ui;
 }
 
 
-void OptionsMenu::ButtonScores()
-{
-
-}

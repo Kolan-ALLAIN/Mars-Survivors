@@ -1,8 +1,7 @@
 #ifndef OPTIONSMENU_H
 #define OPTIONSMENU_H
 
-#include "ui_optionmenu.h"
-
+#include "ui_optionsmenu.h"
 #include <QWidget>
 #include <QLabel>
 #include <QPushButton>
@@ -11,18 +10,30 @@
 #include <QGridLayout>
 #include <QSpacerItem>
 
+class MainDisplay;
+
+namespace Ui {
+class OptionsMenu;
+}
+
+QT_BEGIN_NAMESPACE
+namespace Ui {
+    class OptionsMenu;
+}
+QT_END_NAMESPACE
+
+
 class OptionsMenu : public QWidget
 {
     Q_OBJECT
 public:
-    explicit OptionsMenu(QWidget *parent = nullptr);
+    OptionsMenu(MainDisplay *parent = nullptr);
+    ~OptionsMenu();
 
 private:
-    Ui::optionmenu  *ui;
+    Ui::OptionsMenu *ui;
+    MainDisplay * display;
 
-private slots:
-    void ButtonExit();
-    void ButtonScores();
 };
 
 #endif // OPTIONSMENU_H

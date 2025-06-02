@@ -5,6 +5,7 @@
 #include <QStackedWidget>
 #include <QObjectList>
 #include "screens/homemenu.h"
+#include "screens/optionsmenu.h"
 
 class MainDisplay: public QWidget {
     Q_OBJECT
@@ -18,6 +19,8 @@ class MainDisplay: public QWidget {
         ~MainDisplay();
         void goToPrevious();
         void goToHome();
+        void goToOptions();
+        void goToLeaderboard();
 };
 
 #endif // MAINDISPLAY_H
