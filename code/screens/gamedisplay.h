@@ -2,6 +2,7 @@
 #define GAMEDISPLAY_H
 
 #include <QWidget>
+#include "game.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,12 +15,16 @@ class GameDisplay: public QWidget {
 
     private:
         Ui::GameDisplay *ui;
+        Game *game;
 
     public:
         GameDisplay(QWidget *parent = nullptr);
         ~GameDisplay();
+        Game *getGame();
         int getScore();
-        double getTime();
+
+    public slots:
+        void draw();
 };
 
 #endif // GAMEDISPLAY_H
