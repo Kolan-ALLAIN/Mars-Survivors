@@ -76,11 +76,10 @@ std::vector<Enemy *> Game::getEnemies(double x, double y, int radius) {
 }
 
 bool Game::build(BuildingType type, int buildX, int buildY, int width, int height) {
-    Building* newBuilding = nullptr;
-
+    Building *newBuilding;
     switch (type) {
-    case Cannon:
-        newBuilding = new class Cannon(this, buildX, buildY, width, height );
+    case CANNON:
+        newBuilding = new Cannon(this, buildX, buildY, width, height );
         break; /*
     case SpadeFloor:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
@@ -118,4 +117,21 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     default:
         return false; // Type inconnu
     }
+
+    if (isLocationAvailable(newBuilding->getX(), newBuilding->getY(), newBuilding->getWidth(), newBuilding->getHeight())) {
+        obstacles.push_back(newBuilding);
+        return true;
+    }
+    return false;
+}
+
+bool Game::isLocationAvailable(int x, int y, int width, int height) {
+    for (int i = x; i < x+width; i++) {
+        for (int j = y; j < y+height; j++) {
+            if (cases.count({i, j})) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
