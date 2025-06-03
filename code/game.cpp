@@ -28,7 +28,7 @@ void Game::gameLoop() {
 
 void Game::startGame() {
     gameFinished = false;
-    waveCountdown = 60.0;
+    waveCountdown = 5.0;
     dtChrono.start();
     gameChrono.start();
     gameLoop();
