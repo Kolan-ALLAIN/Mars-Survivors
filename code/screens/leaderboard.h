@@ -2,6 +2,8 @@
 #define LEADERBOARD_H
 
 #include <QDialog>
+#include "database/database.h"
+#include "qtableview.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,8 +16,15 @@ class Leaderboard: public QDialog {
 
     private:
         Ui::Leaderboard *ui;
+        Database* d;
+        void adjustTableColumns(QTableView* table);
+
+    protected:
+        void resizeEvent(QResizeEvent *event) override;
+
 
     public:
+        void extracted(QSqlQueryModel *&test);
         Leaderboard(QWidget *parent = nullptr);
         ~Leaderboard();
 };
