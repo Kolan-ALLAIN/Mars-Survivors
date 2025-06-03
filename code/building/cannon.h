@@ -22,8 +22,13 @@ public:
     void update(double dt);
     int upgrade(int matter);
 
+
 protected:
     std::vector<Bullet*> itsBullet;
+
+private:
+    void shoot();
+    bool isEnemyInDirection(double enemyCenterX, double enemyCenterY, double cannonCenterX, double cannonCenterY);
 
 signals:
 };

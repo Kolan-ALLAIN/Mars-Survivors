@@ -34,3 +34,11 @@ double Enemy::getX() const {
 double Enemy::getY() const {
     return y;
 }
+
+int Enemy::getW() const {
+    return width;
+}
+
+int Enemy::getH() const {
+    return height;
+}
