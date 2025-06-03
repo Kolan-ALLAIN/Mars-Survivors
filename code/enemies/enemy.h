@@ -34,6 +34,8 @@ public:
     int getMaxHp() const;
     double getX() const;
     double getY() const;
+    int getW() const;
+    int getH() const;
 };
 
 #endif // ENEMY_H
