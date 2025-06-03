@@ -19,8 +19,6 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
 
     layout = new QVBoxLayout(this);
     layout->addWidget(screens);
-
-    GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
 }
 
 MainDisplay::~MainDisplay() {
