@@ -4,6 +4,7 @@ class OptionsMenu;
 
 MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     setWindowTitle("Mars Survivor");
+    setMaximumSize(1080, 720);
     previous = 0;
 
     screens = new QStackedWidget(this);
