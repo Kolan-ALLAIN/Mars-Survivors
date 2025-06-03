@@ -1,14 +1,10 @@
-QT       += core gui
-
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
-
+QT += core gui widgets
 CONFIG += c++17
+QT += core gui sql
 
-# You can make your code fail to compile if it uses deprecated APIs.
-# In order to do so, uncomment the following line.
-#DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    database/database.cpp \
     main.cpp \
     screens/creditsmenu.cpp \
     screens/gamedisplay.cpp \
@@ -20,6 +16,7 @@ SOURCES += \
     screens/victorysceen.cpp
 
 HEADERS += \
+    database/database.h \
     screens/creditsmenu.h \
     screens/gamedisplay.h \
     screens/maindisplay.h \
@@ -28,11 +25,6 @@ HEADERS += \
     screens/defaitescreen.h \
     screens/leaderboard.h \
     screens/victorysceen.h
-
-# Default rules for deployment.
-qnx: target.path = /tmp/$${TARGET}/bin
-else: unix:!android: target.path = /opt/$${TARGET}/bin
-!isEmpty(target.path): INSTALLS += target
 
 FORMS += \
     screens/homemenu.ui \
