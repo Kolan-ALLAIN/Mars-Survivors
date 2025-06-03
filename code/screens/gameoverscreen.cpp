@@ -3,13 +3,14 @@
 
 GameOverScreen::GameOverScreen(QWidget *parent): QWidget(parent), ui(new Ui::GameOverScreen) {
     ui->setupUi(this);
-    score = 0;
-    time = 0.0;
+    int score = 0;
+    double time = 0.0;
     alreadyAdded = false;
 
     // connect(ui->btnAddLeaderboard, SIGNAL(clicked(bool)), this, SLOT(addToLeaderboard()));
     connect(ui->btnSeeLeaderboard, SIGNAL(clicked(bool)), parent, SLOT(goToLeaderboard()));
     connect(ui->btnHome, SIGNAL(clicked(bool)), parent, SLOT(goToHome()));
+    connect(ui->btnAddLeaderboard, &QPushButton::clicked, this, &GameOverScreen::addToLeaderboard);
 }
 
 GameOverScreen::~GameOverScreen() {
@@ -18,8 +19,14 @@ GameOverScreen::~GameOverScreen() {
 
 void GameOverScreen::setValues(int newScore, double newTime) {
     score = newScore;
-    ui->lcdScore->display(score);
+    ui->lcdScore->display(newScore);
     time = newTime;
-    ui->lcdTime->display(time);
+    ui->lcdTime->display(newTime);
     alreadyAdded = false;
+}
+
+void GameOverScreen::addToLeaderboard()
+{
+    d = new Database();
+    d->insertScoreandTime(ui->inputName->text(),score,time);
 }

@@ -51,8 +51,10 @@ double Game::getGameTime() {
     return gameChrono.elapsed() / 1000.0;
 }
 
-
-int Game::getGameScore()
-{
+int Game::getGameScore() {
     return score;
+}
+
+void Game::endTimers() {
+    timer->stop();
 }

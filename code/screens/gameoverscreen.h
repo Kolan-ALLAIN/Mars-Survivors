@@ -2,6 +2,8 @@
 #define GAMEOVERSCREEN_H
 
 #include <QWidget>
+#include "database/database.h"
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -17,14 +19,14 @@ class GameOverScreen: public QWidget {
         int score;
         double time;
         bool alreadyAdded;
+        Database* d;
+
 
     public:
         GameOverScreen(QWidget *parent = nullptr);
         ~GameOverScreen();
         void setValues(int newScore, double newTime);
-
-    // public slots:
-    //    void addToLeaderboard();
+        void addToLeaderboard();
 };
 
 #endif // GAMEOVERSCREEN_H

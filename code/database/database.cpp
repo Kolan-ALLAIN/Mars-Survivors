@@ -10,7 +10,6 @@ Database::Database() {
     db = QSqlDatabase::addDatabase("QSQLITE");
     modelScore = nullptr;
     modelTime = nullptr;
-
     QString path = QCoreApplication::applicationDirPath() + "/../../../database/database_of_all.db";
     db.setDatabaseName(path);
 }
@@ -105,3 +104,38 @@ QSqlQueryModel* Database::getQueryModelTime()
     return modelTime;
 }
 
+
+
+
+void Database::insertScoreandTime(QString player, int score, float time)
+{
+    db.open();
+    if (!db.isOpen()) {
+        qDebug() << "La base de données n'est pas ouverte.";
+        return;
+    }
+
+    QSqlQuery query;
+
+    // Insertion dans LeaderBoardScore
+    query.prepare("INSERT INTO LeaderBoardScore (Player, Score) VALUES (:player, :score)");
+    query.bindValue(":player", player);
+    query.bindValue(":score", score);
+    if (!query.exec()) {
+        qDebug() << "Erreur d'insertion dans LeaderBoardScore:" << query.lastError().text();
+    } else {
+        qDebug() << "Score inséré pour:" << player;
+    }
+
+    // Insertion dans LeaderBoardTime
+    query.prepare("INSERT INTO LeaderBoardTime (Player, Time) VALUES (:player, :time)");
+    query.bindValue(":player", player);
+    query.bindValue(":time", time);
+    if (!query.exec()) {
+        qDebug() << "Erreur d'insertion dans LeaderBoardTime:" << query.lastError().text();
+    } else {
+        qDebug() << "Temps inséré pour:" << player;
+    }
+
+    db.close();
+}

@@ -31,6 +31,7 @@ class Game: public QObject {
         int getAvailableEnergy();
         double getGameTime();
         int getGameScore();
+        void endTimers();
 
     signals:
         void playerWon();

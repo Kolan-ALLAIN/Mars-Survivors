@@ -4,6 +4,8 @@
 #include <QDialog>
 #include "database/database.h"
 #include "qtableview.h"
+#include <QShowEvent>
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -24,9 +26,9 @@ class Leaderboard: public QDialog {
 
 
     public:
-        void extracted(QSqlQueryModel *&test);
         Leaderboard(QWidget *parent = nullptr);
         ~Leaderboard();
+
 };
 
 #endif // LEADERBOARD_H

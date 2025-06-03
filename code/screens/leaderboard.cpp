@@ -29,15 +29,13 @@ Leaderboard::Leaderboard(QWidget *parent): QDialog(parent), ui(new Ui::Leaderboa
     d = new Database();
     if (d->open())
     {
-        QSqlQueryModel *ModelScore = d->getQueryModelScore();
-        QSqlQueryModel *ModelTime = d->getQueryModelTime();
 
-        ui->tableScore->setModel(ModelScore);
-        ui->tableTime->setModel(ModelTime);
+         QSqlQueryModel *ModelScore = d->getQueryModelScore();
+         QSqlQueryModel *ModelTime = d->getQueryModelTime();
 
-        // Appel immédiat pour ajuster une première fois
-        adjustTableColumns(ui->tableScore);
-        adjustTableColumns(ui->tableTime);
+
+         ui->tableScore->setModel(ModelScore);
+         ui->tableTime->setModel(ModelTime);
 
     }
 
@@ -65,10 +63,6 @@ void Leaderboard::adjustTableColumns(QTableView* table)
     vHeader->setSectionResizeMode(QHeaderView::Fixed);
     vHeader->setDefaultSectionSize(30);
 }
-
-
-
-
 
 
 
