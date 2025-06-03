@@ -5,13 +5,14 @@
 #include <QVBoxLayout>
 #include <QStackedWidget>
 #include <QObjectList>
-#include "screens/homemenu.h"
-#include "screens/creditsmenu.h"
-#include "screens/optionsmenu.h"
-#include "screens/leaderboard.h"
-#include "screens/gamedisplay.h"
-#include "screens/victoryscreen.h"
-#include "screens/gameoverscreen.h"
+#include "homemenu.h"
+#include "creditsmenu.h"
+#include "optionsmenu.h"
+#include "leaderboard.h"
+#include "gamedisplay.h"
+#include "victoryscreen.h"
+#include "gameoverscreen.h"
+
 
 class MainDisplay: public QWidget {
     Q_OBJECT

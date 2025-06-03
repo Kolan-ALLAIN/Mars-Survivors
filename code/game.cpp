@@ -74,3 +74,48 @@ std::vector<Enemy *> Game::getEnemies(double x, double y, int radius) {
     }
     return res;
 }
+
+bool Game::build(BuildingType type, int buildX, int buildY, int width, int height) {
+    Building* newBuilding = nullptr;
+
+    switch (type) {
+    case Cannon:
+        newBuilding = new class Cannon(this, buildX, buildY, width, height );
+        break; /*
+    case SpadeFloor:
+        newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
+        break;
+    case ShockwaveGrenadeLauncher:
+        newBuilding = new ShockwaveGrenadeLauncher(nullptr, x, y, width, height, this);
+        break;
+    case Flamethrower:
+        newBuilding = new Flamethrower(nullptr, x, y, width, height, this);
+        break;
+    case RocketLauncher:
+        newBuilding = new RocketLauncher(nullptr, x, y, width, height, this);
+        break;
+    case GigaLaser:
+        newBuilding = new GigaLaser(nullptr, x, y, width, height, this);
+        break;
+    case Tesla:
+        newBuilding = new Tesla(nullptr, x, y, width, height, this);
+        break;
+    case Minigun:
+        newBuilding = new Minigun(nullptr, x, y, width, height, this);
+        break;
+    case Rocket:
+        newBuilding = new Rocket(nullptr, x, y, width, height, this);
+        break;
+    case Wall:
+        newBuilding = new Wall(nullptr, x, y, width, height, this);
+        break;
+    case SolarPanel:
+        newBuilding = new SolarPanel(nullptr, x, y, width, height, this);
+        break;
+    case Extractor:
+        newBuilding = new Extractor(nullptr, x, y, width, height, this);
+        break; */
+    default:
+        return false; // Type inconnu
+    }
+}

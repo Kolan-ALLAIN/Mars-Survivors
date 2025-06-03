@@ -5,6 +5,10 @@ QT += core gui sql
 
 SOURCES += \
     enemies/enemy.cpp \
+    building/building.cpp \
+    building/cannon.cpp \
+    building/obstacle.cpp \
+    building/weapon.cpp \
     game.cpp \
     enemies/soldier.cpp \
     database/database.cpp \
@@ -20,6 +24,10 @@ SOURCES += \
 
 HEADERS += \
     enemies/enemy.h \
+    building/building.h \
+    building/cannon.h \
+    building/obstacle.h \
+    building/weapon.h \
     game.h \
     enemies/soldier.h \
     database/database.h \

@@ -8,6 +8,27 @@
 #include <cmath>
 #include "enemies/enemy.h"
 
+#include "building/cannon.h"
+#include "enemies/soldier.h"
+
+#include <vector>
+
+enum BuildingType
+{
+    Cannon,
+    SpadeFloor,
+    ShockwaveGrenadeLauncher,
+    Flamethrower,
+    RocketLauncher,
+    GigaLaser,
+    Tesla,
+    Minigun,
+    Rocket,
+    Wall,
+    SolarPanel,
+    Extractor
+};
+
 class Game: public QObject {
     Q_OBJECT
 
@@ -21,6 +42,7 @@ class Game: public QObject {
         QTimer *timer;
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
+        std::vector<Obstacle*> AllObstacles;
 
     private slots:
         void gameLoop();
@@ -35,6 +57,8 @@ class Game: public QObject {
         double getGameTime();
         std::vector<Enemy *> getEnemies();
         std::vector<Enemy *> getEnemies(double x, double y, int radius);
+        bool build(BuildingType type, int buildX, int buildY, int width, int height);
+        bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
 
     signals:
         void playerWon();
