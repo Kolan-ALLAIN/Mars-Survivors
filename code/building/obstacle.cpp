@@ -14,7 +14,7 @@ void Obstacle::setGame(Game* g)
     gameRef = g;
 }
 
-Game* Obstacle::getGame() const
+Game* Obstacle::getGame()
 {
     return gameRef;
 }

@@ -1,9 +1,13 @@
 #ifndef OBSTACLE_H
 #define OBSTACLE_H
 
-#include <QWidget>
+#pragma once
 
-class Game; // déclaration anticipée
+#include <QWidget>
+#include <vector>
+
+//#include "game.h"
+class Game;
 
 class Obstacle
 {
@@ -15,7 +19,7 @@ public:
     int getWidth();
     int getHeight();
     void setGame(Game* g);
-    Game* getGame() const;
+    Game* getGame() ;
 
 private:
 

@@ -4,29 +4,31 @@
 #include <QDialog>
 #include "database/database.h"
 #include "qtableview.h"
+#include <QShowEvent>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
-    class Leaderboard;
+class Leaderboard;
 }
 QT_END_NAMESPACE
 
 class Leaderboard: public QDialog {
     Q_OBJECT
 
-    private:
-        Ui::Leaderboard *ui;
-        Database* d;
-        void adjustTableColumns(QTableView* table);
+private:
+    Ui::Leaderboard *ui;
+    Database* d;
+    void adjustTableColumns(QTableView* table);
 
-    protected:
-        void resizeEvent(QResizeEvent *event) override;
+protected:
+    void resizeEvent(QResizeEvent *event) override;
+    void showEvent(QShowEvent *event) override;  // Ajouté
 
+public:
+    Leaderboard(QWidget *parent = nullptr);
+    ~Leaderboard();
+    void refreshData();  // Ajouté
 
-    public:
-        void extracted(QSqlQueryModel *&test);
-        Leaderboard(QWidget *parent = nullptr);
-        ~Leaderboard();
 };
 
 #endif // LEADERBOARD_H
