@@ -11,6 +11,7 @@
 #include "screens/leaderboard.h"
 #include "screens/gamedisplay.h"
 #include "screens/victoryscreen.h"
+#include "screens/gameoverscreen.h"
 
 class MainDisplay: public QWidget {
     Q_OBJECT
@@ -31,7 +32,8 @@ class MainDisplay: public QWidget {
         void goToOptions();
         void goToLeaderboard();
         void goToGame();
-        void goToVictory(); //(int score, double time);
+        void goToVictory();
+        void goToGameOver();
 };
 
 #endif // MAINDISPLAY_H

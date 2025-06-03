@@ -4,6 +4,7 @@ class OptionsMenu;
 
 MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     setWindowTitle("Mars Survivor");
+    setMaximumSize(1080, 720);
     previous = 0;
 
     screens = new QStackedWidget(this);
@@ -13,6 +14,7 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     screens->addWidget(new Leaderboard(this));
     screens->addWidget(new GameDisplay(this));
     screens->addWidget(new VictoryScreen(this));
+    screens->addWidget(new GameOverScreen(this));
     screens->setCurrentIndex(0);
 
     layout = new QVBoxLayout(this);
@@ -55,12 +57,22 @@ void MainDisplay::goToLeaderboard () {
 void MainDisplay::goToGame() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(4);
-    // + Lancer le jeu quand il sera implémenté
+    GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
+    gd->getGame()->startGame();
 }
 
-void MainDisplay::goToVictory() { // (int score, double time) {
+void MainDisplay::goToVictory() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(5);
-    // VictoryScreen vs = screens->widget(5);
-    // vs.setValues(score, time);
+    GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
+    VictoryScreen *vs = dynamic_cast<VictoryScreen *>(screens->widget(5));
+    vs->setValues(gd->getScore(), gd->getGame()->getGameTime());
+}
+
+void MainDisplay::goToGameOver() {
+    previous = screens->currentIndex();
+    screens->setCurrentIndex(6);
+    GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
+    GameOverScreen *gos = dynamic_cast<GameOverScreen *>(screens->widget(6));
+    gos->setValues(gd->getScore(), gd->getGame()->getGameTime());
 }

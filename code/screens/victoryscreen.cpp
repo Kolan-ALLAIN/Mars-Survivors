@@ -15,11 +15,9 @@ VictoryScreen::VictoryScreen(QWidget *parent): QWidget(parent), ui(new Ui::Victo
         padding: 6px 12px;
         font-size: 14px;
     }
-
     QPushButton:hover {
         background-color: rgba(255, 165, 0, 30);
     }
-
     QPushButton:pressed {
         background-color: rgba(255, 165, 0, 80);
     }
@@ -31,17 +29,13 @@ VictoryScreen::VictoryScreen(QWidget *parent): QWidget(parent), ui(new Ui::Victo
     for (QPushButton* button : buttons) {
         button->setStyleSheet(buttonStyle);
     }
-
-
-
-
     // Appliquer une image de fond à tout le widget
     this->setStyleSheet("background-image: url(:/images/backgroundVictoire.png);"
                         "background-position: center;"
                         "background-repeat: no-repeat;"
                         "background-attachment: fixed;");
 
-    // connect(ui->btnAddLeaderboard, SIGNAL(clicked(bool)), this, SLOT(addLeaderboard()));
+    // connect(ui->btnAddLeaderboard, SIGNAL(clicked(bool)), this, SLOT(addToLeaderboard()));
     connect(ui->btnSeeLeaderboard, SIGNAL(clicked(bool)), parent, SLOT(goToLeaderboard()));
     connect(ui->btnHome, SIGNAL(clicked(bool)), parent, SLOT(goToHome()));
 }
@@ -52,6 +46,8 @@ VictoryScreen::~VictoryScreen() {
 
 void VictoryScreen::setValues(int newScore, double newTime) {
     score = newScore;
+    ui->lcdScore->display(score);
     time = newTime;
+    ui->lcdTime->display(time);
     alreadyAdded = false;
 }

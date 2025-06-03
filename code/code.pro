@@ -13,9 +13,13 @@ SOURCES += \
     building/cannon.cpp \
     building/obstacle.cpp \
     building/weapon.cpp \
+    game.cpp \
+    enemies/enemies.cpp \
+    enemies/soldier.cpp \
     main.cpp \
     screens/creditsmenu.cpp \
     screens/gamedisplay.cpp \
+    screens/gameoverscreen.cpp \
     screens/maindisplay.cpp \
     screens/homemenu.cpp \
     screens/optionsmenu.cpp \
@@ -27,8 +31,12 @@ HEADERS += \
     building/cannon.h \
     building/obstacle.h \
     building/weapon.h \
+    game.h \
+    enemies/enemies.h \
+    enemies/soldier.h \
     screens/creditsmenu.h \
     screens/gamedisplay.h \
+    screens/gameoverscreen.h \
     screens/maindisplay.h \
     screens/homemenu.h \
     screens/optionsmenu.h \
@@ -46,7 +54,8 @@ FORMS += \
     screens/gamedisplay.ui \
     screens/leaderboard.ui \
     screens/optionsmenu.ui \
-    screens/victoryscreen.ui
+    screens/victoryscreen.ui \
+    screens/gameoverscreen.ui
 
 RESOURCES += \
     ressources.qrc
