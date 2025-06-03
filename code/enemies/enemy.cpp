@@ -1,4 +1,4 @@
-#include "enemies/enemies.h"
+#include "enemies/enemy.h"
 #include <iostream> // Pour l'affichage des messages de débogage
 
 // Implémentation du constructeur de la classe Enemy.
@@ -33,4 +33,12 @@ double Enemy::getX() const {
 
 double Enemy::getY() const {
     return y;
+}
+
+int Enemy::getW() const {
+    return width;
+}
+
+int Enemy::getH() const {
+    return height;
 }

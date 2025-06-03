@@ -1,9 +1,17 @@
 #ifndef GAME_H
 #define GAME_H
 
+#pragma once
+
 #include <QObject>
 #include <QTimer>
 #include <QElapsedTimer>
+#include <vector>
+#include <map>
+#include <cmath>
+#include "enemies/enemy.h"
+#include "enemies/soldier.h"
+#include "building/cannon.h"
 
 class Game: public QObject {
     Q_OBJECT
@@ -14,6 +22,10 @@ class Game: public QObject {
         int maxEnergy;
         int availableEnergy;
         double waveCountdown = 5.0;
+        std::vector<Enemy *> enemies;
+        int score = 0 ;
+        std::vector<Obstacle *> obstacles;
+        std::map<std::pair<int, int>, Obstacle *> cases;
         QTimer *timer;
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
@@ -29,6 +41,12 @@ class Game: public QObject {
         int getMaxEnergy();
         int getAvailableEnergy();
         double getGameTime();
+        std::vector<Enemy *> getEnemies();
+        std::vector<Enemy *> getEnemies(double x, double y, int radius);
+        bool build(BuildingType type, int buildX, int buildY, int width, int height);
+        bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
+        int getGameScore();
+        void endTimers();
 
     signals:
         void playerWon();
