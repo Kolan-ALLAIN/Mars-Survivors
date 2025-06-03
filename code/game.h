@@ -4,6 +4,9 @@
 #include <QObject>
 #include <QTimer>
 #include <QElapsedTimer>
+#include <vector>
+#include <cmath>
+#include "enemies/enemy.h"
 
 class Game: public QObject {
     Q_OBJECT
@@ -14,6 +17,7 @@ class Game: public QObject {
         int maxEnergy;
         int availableEnergy;
         double waveCountdown = 5.0;
+        std::vector<Enemy *> enemies;
         QTimer *timer;
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
@@ -29,6 +33,8 @@ class Game: public QObject {
         int getMaxEnergy();
         int getAvailableEnergy();
         double getGameTime();
+        std::vector<Enemy *> getEnemies();
+        std::vector<Enemy *> getEnemies(double x, double y, int radius);
 
     signals:
         void playerWon();

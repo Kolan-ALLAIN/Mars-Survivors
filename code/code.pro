@@ -4,8 +4,8 @@ QT += core gui sql
 
 
 SOURCES += \
+    enemies/enemy.cpp \
     game.cpp \
-    enemies/enemies.cpp \
     enemies/soldier.cpp \
     database/database.cpp \
     main.cpp \
@@ -19,8 +19,8 @@ SOURCES += \
     screens/victoryscreen.cpp
 
 HEADERS += \
+    enemies/enemy.h \
     game.h \
-    enemies/enemies.h \
     enemies/soldier.h \
     database/database.h \
     screens/creditsmenu.h \
