@@ -4,8 +4,6 @@
 HomeMenu::HomeMenu(QWidget *parent): QWidget(parent), ui(new Ui::HomeMenu) {
     ui->setupUi(this);
 
-
-
     QString buttonStyle = R"(
     QPushButton {
         border: 2px solid orange;
@@ -42,6 +40,7 @@ HomeMenu::HomeMenu(QWidget *parent): QWidget(parent), ui(new Ui::HomeMenu) {
         label->setStyleSheet("background: transparent;");
     }
 
+    connect(ui->btnPlay, SIGNAL(clicked(bool)), parent, SLOT(goToGame()));
     connect(ui->btnCredits, SIGNAL(clicked(bool)), parent, SLOT(goToCredits()));
     connect(ui->btnOptions, SIGNAL(clicked(bool)), parent, SLOT(goToOptions()));
     connect(ui->btnLeaderboard, SIGNAL(clicked(bool)), parent, SLOT(goToLeaderboard()));

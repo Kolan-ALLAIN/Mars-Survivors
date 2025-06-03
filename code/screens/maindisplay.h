@@ -9,6 +9,8 @@
 #include "screens/creditsmenu.h"
 #include "screens/optionsmenu.h"
 #include "screens/leaderboard.h"
+#include "screens/gamedisplay.h"
+#include "screens/victoryscreen.h"
 
 class MainDisplay: public QWidget {
     Q_OBJECT
@@ -28,6 +30,8 @@ class MainDisplay: public QWidget {
         void goToCredits();
         void goToOptions();
         void goToLeaderboard();
+        void goToGame();
+        void goToVictory(); //(int score, double time);
 };
 
 #endif // MAINDISPLAY_H
