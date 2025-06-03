@@ -50,3 +50,9 @@ int Game::getAvailableEnergy() {
 double Game::getGameTime() {
     return gameChrono.elapsed() / 1000.0;
 }
+
+
+int Game::getGameScore()
+{
+    return score;
+}

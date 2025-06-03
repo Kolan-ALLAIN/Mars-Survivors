@@ -14,6 +14,7 @@ class Game: public QObject {
         int maxEnergy;
         int availableEnergy;
         double waveCountdown = 5.0;
+        int score = 0 ;
         QTimer *timer;
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
@@ -29,6 +30,7 @@ class Game: public QObject {
         int getMaxEnergy();
         int getAvailableEnergy();
         double getGameTime();
+        int getGameScore();
 
     signals:
         void playerWon();
