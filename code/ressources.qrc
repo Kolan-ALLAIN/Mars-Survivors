@@ -1,5 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file>images/PlaneteMars.png</file>
+        <file>images/backgroundDefaite.png</file>
+        <file>images/backgroundVictoire.png</file>
     </qresource>
 </RCC>
