@@ -17,18 +17,23 @@ VictoryScreen::VictoryScreen(QWidget *parent): QWidget(parent), ui(new Ui::Victo
     }
 
     QPushButton:hover {
-        background-color: rgba(255, 165, 0, 30);  /* orange clair */
+        background-color: rgba(255, 165, 0, 30);
     }
 
     QPushButton:pressed {
-        background-color: rgba(255, 165, 0, 80);  /* orange un peu plus vif */
+        background-color: rgba(255, 165, 0, 80);
     }
     )";
+
+
 
     QList<QPushButton*> buttons = this->findChildren<QPushButton*>();
     for (QPushButton* button : buttons) {
         button->setStyleSheet(buttonStyle);
     }
+
+
+
 
     // Appliquer une image de fond à tout le widget
     this->setStyleSheet("background-image: url(:/images/backgroundVictoire.png);"

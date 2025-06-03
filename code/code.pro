@@ -9,6 +9,10 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    building/building.cpp \
+    building/cannon.cpp \
+    building/obstacle.cpp \
+    building/weapon.cpp \
     main.cpp \
     screens/creditsmenu.cpp \
     screens/gamedisplay.cpp \
@@ -19,6 +23,10 @@ SOURCES += \
     screens/victoryscreen.cpp
 
 HEADERS += \
+    building/building.h \
+    building/cannon.h \
+    building/obstacle.h \
+    building/weapon.h \
     screens/creditsmenu.h \
     screens/gamedisplay.h \
     screens/maindisplay.h \
