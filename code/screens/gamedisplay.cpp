@@ -13,3 +13,10 @@ GameDisplay::~GameDisplay() {
     delete ui;
 }
 
+int GameDisplay::getScore() {
+    return 69;
+}
+
+double GameDisplay::getTime() {
+    return 420.0;
+}

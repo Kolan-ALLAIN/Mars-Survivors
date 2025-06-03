@@ -12,6 +12,7 @@ SOURCES += \
     main.cpp \
     screens/creditsmenu.cpp \
     screens/gamedisplay.cpp \
+    screens/gameoverscreen.cpp \
     screens/maindisplay.cpp \
     screens/homemenu.cpp \
     screens/optionsmenu.cpp \
@@ -21,6 +22,7 @@ SOURCES += \
 HEADERS += \
     screens/creditsmenu.h \
     screens/gamedisplay.h \
+    screens/gameoverscreen.h \
     screens/maindisplay.h \
     screens/homemenu.h \
     screens/optionsmenu.h \
@@ -38,7 +40,8 @@ FORMS += \
     screens/gamedisplay.ui \
     screens/leaderboard.ui \
     screens/optionsmenu.ui \
-    screens/victoryscreen.ui
+    screens/victoryscreen.ui \
+    screens/gameoverscreen.ui
 
 RESOURCES += \
     ressources.qrc

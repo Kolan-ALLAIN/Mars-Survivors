@@ -13,6 +13,7 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     screens->addWidget(new Leaderboard(this));
     screens->addWidget(new GameDisplay(this));
     screens->addWidget(new VictoryScreen(this));
+    screens->addWidget(new GameOverScreen(this));
     screens->setCurrentIndex(0);
 
     layout = new QVBoxLayout(this);
@@ -58,9 +59,18 @@ void MainDisplay::goToGame() {
     // + Lancer le jeu quand il sera implémenté
 }
 
-void MainDisplay::goToVictory() { // (int score, double time) {
+void MainDisplay::goToVictory() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(5);
-    // VictoryScreen vs = screens->widget(5);
-    // vs.setValues(score, time);
+    GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
+    VictoryScreen *vs = dynamic_cast<VictoryScreen *>(screens->widget(5));
+    vs->setValues(gd->getScore(), gd->getTime());
+}
+
+void MainDisplay::goToGameOver() {
+    previous = screens->currentIndex();
+    screens->setCurrentIndex(6);
+    GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
+    GameOverScreen *gos = dynamic_cast<GameOverScreen *>(screens->widget(6));
+    gos->setValues(gd->getScore(), gd->getTime());
 }

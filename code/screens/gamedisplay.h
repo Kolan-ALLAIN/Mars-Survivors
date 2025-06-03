@@ -18,6 +18,8 @@ class GameDisplay: public QWidget {
     public:
         GameDisplay(QWidget *parent = nullptr);
         ~GameDisplay();
+        int getScore();
+        double getTime();
 };
 
 #endif // GAMEDISPLAY_H
