@@ -4,6 +4,7 @@
 #include <QWidget>
 
 #include "obstacle.h"
+#include "enemies/enemies.h"
 
 class Building
     : public Obstacle

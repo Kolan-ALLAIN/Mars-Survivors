@@ -3,7 +3,7 @@
 
 #include <QWidget>
 
-#include "weapon.h"
+#include "building/weapon.h"
 #include <vector>
 
 // ====================================================================

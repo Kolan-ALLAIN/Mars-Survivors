@@ -3,17 +3,7 @@
 
 #include <QWidget>
 
-// ====================================================================
-// à supprimer quand les bullet setont fait et ajoutée le include !!!
-// ====================================================================
-class Enemy
-{
-public:
-    double getX();
-    bool isDead();
-};
 
-// !!:
 
 class Obstacle : public QWidget
 {

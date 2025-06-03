@@ -12,6 +12,7 @@ Cannon::~Cannon() {}
 
 void Cannon::update(double dt)
 {
+    /*
     if (targetEnemy!=nullptr)
     {
         if (targetEnemy->isDead())
@@ -23,8 +24,8 @@ void Cannon::update(double dt)
     // change de cible ?
     // peut tiré ?
     //
-
-
+    //game
+*/
 }
 
 // matter est TOUT la matter et renvoie la matter restante !
