@@ -4,8 +4,6 @@
 #include <QWidget>
 #include <QPainter>
 #include "game.h"
-#include "enemies/soldier.h"
-#include "enemies/enemy.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

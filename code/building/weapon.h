@@ -17,7 +17,7 @@ class Weapon : public Building
 
 public:
     explicit Weapon( Game* game , int buildX,int buildY,int width,int height);
-    ~Weapon();
+    virtual ~Weapon();
     void setTarget(Enemy * enemy);
     void rotate();
     int getAtkDmg() const;
@@ -27,7 +27,9 @@ public:
     double getDefaultDelay() const;
     Enemy* getTargetEnemy() const;
     Orientation getOrientation() const;
-
+    virtual void update(double dt) {
+        // Default implementation (can be empty if derived classes handle all logic)
+    }
 
 protected:
     int atkDmg;

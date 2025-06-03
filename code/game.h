@@ -43,10 +43,13 @@ class Game: public QObject {
         double getGameTime();
         std::vector<Enemy *> getEnemies();
         std::vector<Enemy *> getEnemies(double x, double y, int radius);
+        std::vector<Obstacle *> getObstacles() const; // Added getter for obstacles AJOUT KOX
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
         void endTimers();
+
+        void spawnSoldier(int x, int y); // ajout kox
 
     signals:
         void playerWon();

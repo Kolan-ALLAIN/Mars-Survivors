@@ -13,13 +13,14 @@ class Obstacle
 {
 public:
     explicit Obstacle(Game* game, int buildX, int buildY, int width, int height);
-    ~Obstacle();
+    virtual ~Obstacle();
     int getX();
     int getY();
     int getWidth();
     int getHeight();
     void setGame(Game* g);
     Game* getGame() ;
+
 
 private:
 

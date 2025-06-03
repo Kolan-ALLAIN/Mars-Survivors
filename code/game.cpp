@@ -9,6 +9,16 @@ Game::Game(QObject *parent): QObject{parent} {
 
 Game::~Game() {
     delete timer;
+    // ajout kox
+    for (Enemy *enemy : enemies) {
+        delete enemy;
+    }
+    enemies.clear();
+
+    for (Obstacle *obstacle : obstacles) { // Clean up obstacles
+        delete obstacle;
+    }
+    obstacles.clear();
 }
 
 void Game::gameLoop() {
@@ -19,13 +29,43 @@ void Game::gameLoop() {
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
-    for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end(); ++it) {
-        (**it).update(delta);
-        if ((**it).isDead()) {
-            enemies.erase(it);
-            delete *it;
+    // ajout kox
+    for (auto it = enemies.begin(); it != enemies.end(); /* no increment here */) {
+        (*it)->update(delta);
+        if ((*it)->isDead()) {
+            delete *it;       // Delete the enemy object
+            it = enemies.erase(it); // Erase from vector and get next valid iterator
+        } else {
+            ++it;             // Increment iterator only if not erased
         }
     }
+
+
+    // Example: Keep wave countdown for now, but it means player wins quickly if no other logic
+    if (!enemies.empty() && waveCountdown > 0) { // Let's assume wave continues if enemies are present
+        // Potentially reset waveCountdown or handle waves differently
+    } else if (enemies.empty() && waveCountdown <=0) { // No enemies left AND timer ran out
+        // This condition might need refinement based on actual win condition
+        // For now, if countdown finishes, player wins.
+    }
+
+
+    for (Obstacle* obs : obstacles) {
+        Weapon* weapon = dynamic_cast<Weapon*>(obs); // This will now work if Obstacle is polymorphic
+        if (weapon) {
+            weapon->update(delta); // This will now work and call the appropriate derived class's update
+        }
+    }
+
+
+
+    // for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end(); ++it) {
+    //     (**it).update(delta);
+    //     if ((**it).isDead()) {
+    //         enemies.erase(it);
+    //         delete *it;
+    //     }
+    // }
 
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
@@ -36,12 +76,19 @@ void Game::gameLoop() {
 
 void Game::startGame() {
     gameFinished = false;
-    waveCountdown = 5.0;
+    waveCountdown = 20.0;
     dtChrono.start();
     gameChrono.start();
     gameLoop();
     timer->start();
 }
+
+// ajout kox affichage ennemies
+void Game::spawnSoldier(int x, int y) {
+    Soldier* newSoldier = new Soldier(x, y);
+    enemies.push_back(newSoldier);
+}
+//fina ajout kox affichage ennemies
 
 int Game::getCurrentMatter() {
     return currentMatter;
@@ -63,6 +110,10 @@ std::vector<Enemy *> Game::getEnemies() {
     return enemies;
 }
 
+// Added implementation for getObstacles
+std::vector<Obstacle *> Game::getObstacles() const {
+    return obstacles;
+}
 // À tester psk chuis honnêtement pas convaincu que ça marche
 std::vector<Enemy *> Game::getEnemies(double x, double y, int radius) {
     std::vector<Enemy *> res;
