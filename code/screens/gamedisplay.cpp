@@ -24,7 +24,6 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
 }
 
 GameDisplay::~GameDisplay() {
-    delete m_soldier;
     delete ui;
     delete game;
 }
