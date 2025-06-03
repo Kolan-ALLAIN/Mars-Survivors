@@ -16,6 +16,7 @@ class GameDisplay: public QWidget {
     private:
         Ui::GameDisplay *ui;
         Game *game;
+        void paintEvent(QPaintEvent *event) override;
 
     public:
         GameDisplay(QWidget *parent = nullptr);
@@ -26,5 +27,6 @@ class GameDisplay: public QWidget {
     public slots:
         void draw();
 };
+
 
 #endif // GAMEDISPLAY_H

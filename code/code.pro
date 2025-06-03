@@ -10,6 +10,8 @@ CONFIG += c++17
 
 SOURCES += \
     game.cpp \
+    enemies/enemies.cpp \
+    enemies/soldier.cpp \
     main.cpp \
     screens/creditsmenu.cpp \
     screens/gamedisplay.cpp \
@@ -22,6 +24,8 @@ SOURCES += \
 
 HEADERS += \
     game.h \
+    enemies/enemies.h \
+    enemies/soldier.h \
     screens/creditsmenu.h \
     screens/gamedisplay.h \
     screens/gameoverscreen.h \
