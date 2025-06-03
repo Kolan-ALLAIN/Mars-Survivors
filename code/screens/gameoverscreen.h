@@ -21,6 +21,8 @@ class GameOverScreen: public QWidget {
         bool alreadyAdded;
         Database* d;
 
+    signals:
+        void dataAdded();
 
     public:
         GameOverScreen(QWidget *parent = nullptr);

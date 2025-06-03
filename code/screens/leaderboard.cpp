@@ -26,30 +26,36 @@ Leaderboard::Leaderboard(QWidget *parent): QDialog(parent), ui(new Ui::Leaderboa
     for (QPushButton* button : buttons) {
         button->setStyleSheet(buttonStyle);
     }
+
     d = new Database();
-    if (d->open())
-    {
-
-         QSqlQueryModel *ModelScore = d->getQueryModelScore();
-         QSqlQueryModel *ModelTime = d->getQueryModelTime();
-
-
-         ui->tableScore->setModel(ModelScore);
-         ui->tableTime->setModel(ModelTime);
-
-    }
-
+    refreshData();  // Utilise la nouvelle méthode
 
     connect(ui->btnQuit, SIGNAL(clicked(bool)), parent, SLOT(goToPrevious()));
 }
 
 Leaderboard::~Leaderboard() {
     delete ui;
+    delete d;  // N'oubliez pas de supprimer la base de données
 }
 
+void Leaderboard::refreshData() {
+    if (d->open()) {
+        QSqlQueryModel *ModelScore = d->getQueryModelScore();
+        QSqlQueryModel *ModelTime = d->getQueryModelTime();
 
-void Leaderboard::adjustTableColumns(QTableView* table)
-{
+        ui->tableScore->setModel(ModelScore);
+        ui->tableTime->setModel(ModelTime);
+
+        d->close();  // Fermer après utilisation
+    }
+}
+
+void Leaderboard::showEvent(QShowEvent *event) {
+    QDialog::showEvent(event);
+    refreshData();  // Rafraîchir à chaque affichage
+}
+
+void Leaderboard::adjustTableColumns(QTableView* table) {
     if (!table || !table->model()) return;
 
     int columnCount = table->model()->columnCount();
@@ -64,14 +70,9 @@ void Leaderboard::adjustTableColumns(QTableView* table)
     vHeader->setDefaultSectionSize(30);
 }
 
-
-
-
-void Leaderboard::resizeEvent(QResizeEvent *event)
-{
+void Leaderboard::resizeEvent(QResizeEvent *event) {
     QDialog::resizeEvent(event);
 
     adjustTableColumns(ui->tableScore);
     adjustTableColumns(ui->tableTime);
 }
-
