@@ -1,7 +1,7 @@
 #ifndef SOLDIER_H
 #define SOLDIER_H
 
-#include "enemies/enemies.h"
+#include "enemies/enemy.h"
 
 class Soldier : public Enemy {
 public:

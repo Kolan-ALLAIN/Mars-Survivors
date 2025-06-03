@@ -19,6 +19,14 @@ void Game::gameLoop() {
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
+    for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end(); ++it) {
+        (**it).update(delta);
+        if ((**it).isDead()) {
+            enemies.erase(it);
+            delete *it;
+        }
+    }
+
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
         gameFinished = true;
@@ -49,4 +57,20 @@ int Game::getAvailableEnergy() {
 
 double Game::getGameTime() {
     return gameChrono.elapsed() / 1000.0;
+}
+
+std::vector<Enemy *> Game::getEnemies() {
+    return enemies;
+}
+
+// À tester psk chuis honnêtement pas convaincu que ça marche
+std::vector<Enemy *> Game::getEnemies(double x, double y, int radius) {
+    std::vector<Enemy *> res;
+    for (Enemy *e: enemies) {
+        double dx = e->getX() - x, dy = e->getY() - y;
+        if (sqrt(dx * dx + dy * dy) <= radius) {
+            res.push_back(e);
+        }
+    }
+    return res;
 }

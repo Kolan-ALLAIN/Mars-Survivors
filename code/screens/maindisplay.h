@@ -13,8 +13,6 @@
 #include "screens/victoryscreen.h"
 #include "screens/gameoverscreen.h"
 
-Game *game;
-
 class MainDisplay: public QWidget {
     Q_OBJECT
 
