@@ -3,7 +3,7 @@
 
 #include <QWidget>
 
-#include "building/weapon.h"
+#include "weapon.h"
 #include <vector>
 
 // ====================================================================
@@ -15,9 +15,9 @@ class Bullet;
 
 class Cannon : public Weapon
 {
-    Q_OBJECT
+
 public:
-    explicit Cannon(QWidget *parent = nullptr);
+    explicit Cannon(Game* game, int buildX, int buildY, int width, int height);
     ~Cannon();
     void update(double dt);
     int upgrade(int matter);

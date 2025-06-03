@@ -1,10 +1,9 @@
 #include "building.h"
 
-Building::Building(QWidget *parent)
-    : Obstacle(parent)
-{
+Building::Building(Game* game, int buildX, int buildY, int width, int height )
+    : Obstacle(game, buildX, buildY, width, height )
+{}
 
-}
 
 Building::~Building() {}
 

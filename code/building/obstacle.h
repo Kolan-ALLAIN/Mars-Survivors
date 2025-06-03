@@ -3,18 +3,19 @@
 
 #include <QWidget>
 
+class Game; // déclaration anticipée
 
-
-class Obstacle : public QWidget
+class Obstacle
 {
-    Q_OBJECT
 public:
-    explicit Obstacle(QWidget *parent = nullptr, int buildX=-1, int buildY=-1, int width=-1, int height=-1);
+    explicit Obstacle(Game* game, int buildX, int buildY, int width, int height);
     ~Obstacle();
     int getX();
     int getY();
     int getWidth();
     int getHeight();
+    void setGame(Game* g);
+    Game* getGame() const;
 
 private:
 
@@ -23,6 +24,7 @@ protected:
     int y;
     int w;
     int h;
+    Game* gameRef = nullptr; // pointeur vers Game
 
 signals:
 };

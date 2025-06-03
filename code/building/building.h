@@ -9,9 +9,14 @@
 class Building
     : public Obstacle
 {
-    Q_OBJECT
+
 public:
-    explicit Building(QWidget *parent = nullptr);
+    explicit Building(Game* game ,
+                      int buildX ,
+                      int buildY ,
+                      int width ,
+                      int height
+                      );
      ~Building();
     int getHp();
     int getMaxHp();

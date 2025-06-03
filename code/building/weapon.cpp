@@ -1,7 +1,7 @@
 #include "weapon.h"
 
-Weapon::Weapon(QWidget *parent)
-    : Building (parent)
+Weapon::Weapon( Game* game, int buildX, int buildY, int width, int height)
+    : Building(game, buildX, buildY, width, height )
 {}
 
 Weapon::~Weapon()

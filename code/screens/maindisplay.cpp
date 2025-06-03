@@ -21,7 +21,6 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     layout->addWidget(screens);
 
     GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
-    game = gd->getGame();
 }
 
 MainDisplay::~MainDisplay() {

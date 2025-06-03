@@ -14,9 +14,9 @@ enum Orientation
 
 class Weapon : public Building
 {
-    Q_OBJECT
+
 public:
-    explicit Weapon(QWidget *parent = nullptr);
+    explicit Weapon( Game* game , int buildX,int buildY,int width,int height);
     ~Weapon();
     void setTarget(Enemy * enemy);
     void rotate();

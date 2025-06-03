@@ -1,7 +1,7 @@
 #include "cannon.h"
 
-Cannon::Cannon(QWidget *parent)
-    : Weapon(parent)
+Cannon::Cannon(Game* game, int buildX, int buildY, int width, int height )
+    : Weapon(game, buildX, buildY, width, height)
 {
     // chauper les infos de la BD !!!
 
@@ -12,7 +12,7 @@ Cannon::~Cannon() {}
 
 void Cannon::update(double dt)
 {
-    /*
+
     if (targetEnemy!=nullptr)
     {
         if (targetEnemy->isDead())
@@ -21,11 +21,23 @@ void Cannon::update(double dt)
         }
     }
 
+/*
+void Cannon::fire() {
+    if (!getGame()) return;
+
+    for (Enemy* e : getGame()->getEnemies()) {
+        if (isInRange(e)) {
+            // tirer sur e
+        }
+    }
+}
+*/
+
     // change de cible ?
     // peut tiré ?
     //
     //game
-*/
+
 }
 
 // matter est TOUT la matter et renvoie la matter restante !
