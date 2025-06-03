@@ -39,6 +39,7 @@ class Game: public QObject {
         int availableEnergy;
         double waveCountdown = 5.0;
         std::vector<Enemy *> enemies;
+        int score = 0 ;
         QTimer *timer;
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
@@ -59,6 +60,8 @@ class Game: public QObject {
         std::vector<Enemy *> getEnemies(double x, double y, int radius);
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
+        int getGameScore();
+        void endTimers();
 
     signals:
         void playerWon();

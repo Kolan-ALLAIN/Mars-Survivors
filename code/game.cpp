@@ -119,3 +119,11 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         return false; // Type inconnu
     }
 }
+
+int Game::getGameScore() {
+    return score;
+}
+
+void Game::endTimers() {
+    timer->stop();
+}

@@ -5,6 +5,8 @@
 #include <QSqlDatabase>
 #include <QSqlQueryModel>
 
+using namespace std;
+
 class Database
 {
 
@@ -12,7 +14,6 @@ private:
     QSqlDatabase db;
     QSqlQueryModel *modelScore;
     QSqlQueryModel *modelTime;
-
 
 public:
     Database();
@@ -23,6 +24,8 @@ public:
     QString lastError() const;
     QSqlQueryModel* getQueryModelScore();
     QSqlQueryModel* getQueryModelTime();
+    void insertScoreandTime(QString player, int score, float time);
+
 };
 
 #endif // DATABASE_H
