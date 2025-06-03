@@ -2,50 +2,51 @@
 #define BUILDING_H
 
 #include <QWidget>
-
 #include "obstacle.h"
-#include "enemies/enemies.h"
+#include "enemies/enemy.h"
 
-class Building
-    : public Obstacle
-{
+enum BuildingType {
+    CANNON,
+    SPADEFLOOR,
+    SHOCKWAVEGRENADELAUNCHER,
+    FLAMETHROWER,
+    ROCKETLAUNCHER,
+    GIGALASER,
+    TESLA,
+    MINIGUN,
+    ROCKET,
+    WALL,
+    SOLAR,
+    EXTRACTOR
+};
 
-public:
-    explicit Building(Game* game ,
-                      int buildX ,
-                      int buildY ,
-                      int width ,
-                      int height
-                      );
-     ~Building();
-    int getHp();
-    int getMaxHp();
-    bool isBroken();
-    bool isDisabled();
-    int getEnergyConsumption();
-    int getBuildingCost();
-    int getUpgradeCost();
-    int getLevel();
-    int getRepairCost();
+class Building: public Obstacle {
+    protected:
+        int repairCost;
+        int hp;
+        int maxHp;
+        bool itsBroken;
+        bool itsDisable;
+        int energyConsumption;
+        int buildingCost;
+        int upgradeCost;
+        int level;
 
-
-    void repair();
-    //
-    void changeDisable();
-    int destructionResource();
-
-protected:
-    int repairCost;
-    int hp;
-    int maxHp;
-    bool itsBroken;
-    bool itsDisable;
-    int energyConsumption;
-    int buildingCost;
-    int upgradeCost;
-    int level;
-
-signals:
+    public:
+        Building(Game* game, int buildX, int buildY, int width, int height);
+        ~Building();
+        int getHp();
+        int getMaxHp();
+        bool isBroken();
+        bool isDisabled();
+        int getEnergyConsumption();
+        int getBuildingCost();
+        int getUpgradeCost();
+        int getLevel();
+        int getRepairCost();
+        void repair();
+        void changeDisable();
+        int destructionResource();
 };
 
 #endif // BUILDING_H

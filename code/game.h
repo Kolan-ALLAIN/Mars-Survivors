@@ -5,29 +5,11 @@
 #include <QTimer>
 #include <QElapsedTimer>
 #include <vector>
+#include <map>
 #include <cmath>
 #include "enemies/enemy.h"
-
-#include "building/cannon.h"
 #include "enemies/soldier.h"
-
-#include <vector>
-
-enum BuildingType
-{
-    Cannon,
-    SpadeFloor,
-    ShockwaveGrenadeLauncher,
-    Flamethrower,
-    RocketLauncher,
-    GigaLaser,
-    Tesla,
-    Minigun,
-    Rocket,
-    Wall,
-    SolarPanel,
-    Extractor
-};
+#include "building/cannon.h"
 
 class Game: public QObject {
     Q_OBJECT
@@ -40,10 +22,11 @@ class Game: public QObject {
         double waveCountdown = 5.0;
         std::vector<Enemy *> enemies;
         int score = 0 ;
+        std::vector<Obstacle *> obstacles;
+        std::map<std::pair<int, int>, Obstacle *> cases;
         QTimer *timer;
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
-        std::vector<Obstacle*> AllObstacles;
 
     private slots:
         void gameLoop();
