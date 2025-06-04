@@ -25,6 +25,8 @@ void Game::gameLoop() {
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
+    energyConsumption = 0;
+    maxEnergy = 0;
     for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end();) {
         (**it).update(delta);
         if ((**it).isDead()) {
@@ -38,7 +40,17 @@ void Game::gameLoop() {
     for (std::vector<Obstacle *>::iterator it = obstacles.begin(); it != obstacles.end();) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
             b->update(delta);
+            energyConsumption += b->getEnergyConsumption();
+            if (Production *prod = dynamic_cast<Production *>(b)) {
+                // maxEnergy += prod->getEnergyProduction();
+                // currentMatter = prod->getMatterStock();
+            }
             if (b->isBroken()) {
+                for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
+                    for (int j = b->getY(); j < b->getY() + b->getHeight(); j++) {
+                        cases.erase({i, j});
+                    }
+                }
                 delete *it;
                 it = obstacles.erase(it);
             }
@@ -76,7 +88,7 @@ int Game::getMaxEnergy() {
 }
 
 int Game::getAvailableEnergy() {
-    return availableEnergy;
+    return maxEnergy - energyConsumption;
 }
 
 double Game::getGameTime() {
@@ -99,6 +111,19 @@ std::vector<Enemy *> Game::getEnemies(double x, double y, int radius) {
     return res;
 }
 
+Obstacle *Game::getObstacle(int x, int y) {
+    if (cases.find({x, y}) != cases.end()) {
+        return cases.at({x, y});
+    }
+    else {
+        return nullptr;
+    }
+}
+
+std::vector<Obstacle *> Game::getObstacles() {
+    return obstacles;
+}
+
 bool Game::build(BuildingType type, int buildX, int buildY, int width, int height) {
     Building *newBuilding;
     switch (type) {
@@ -112,9 +137,6 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case EXTRACTOR:
         newBuilding = new Extractor(this, buildX, buildY, width, height );
         break;
-
-*/
-    /*
     case SpadeFloor:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
         break;
