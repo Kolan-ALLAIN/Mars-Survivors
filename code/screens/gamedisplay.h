@@ -3,13 +3,34 @@
 
 #include <QWidget>
 #include <QPainter>
+#include <QDrag>
+#include <QMimeData>
+#include <QMouseEvent>
+#include <QDropEvent>
+#include <QDragEnterEvent>
+#include <QPixmap>
+
 #include "game.h"
+
+
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
     class GameDisplay;
 }
 QT_END_NAMESPACE
+
+struct BuildingIcon {
+    QRect zone;
+    QPixmap image;
+    QString type;
+};
+
+
+
+
+
+
 
 class GameDisplay: public QWidget {
     Q_OBJECT
@@ -18,7 +39,15 @@ class GameDisplay: public QWidget {
         Ui::GameDisplay *ui;
         Game *game;
         void paintEvent(QPaintEvent *event) override;
+        // void dragEnterEvent(QDragEnterEvent *event) override;
+        void mouseMoveEvent(QMouseEvent *event) override;
+        void mousePressEvent(QMouseEvent *event) override;
+        void mouseReleaseEvent(QMouseEvent *event) override;
         QTimer *timer;
+        QList<BuildingIcon> buildingIcons;
+        bool isDragging = false;
+        QPixmap draggedPixmap;
+        QPoint dragOffset;
 
     public:
         GameDisplay(QWidget *parent = nullptr);
@@ -35,6 +64,7 @@ class GameDisplay: public QWidget {
         void drawProjectiles(QPainter *painter);
         void drawEnemy(QPainter *painter);
 
+        void updateInterfaceText();
 };
 
 
