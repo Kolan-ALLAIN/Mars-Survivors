@@ -59,6 +59,7 @@ void MainDisplay::goToGame() {
     screens->setCurrentIndex(4);
     GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
     gd->getGame()->startGame();
+    gd->startDrawing();
 }
 
 void MainDisplay::goToVictory() {
@@ -66,6 +67,7 @@ void MainDisplay::goToVictory() {
     screens->setCurrentIndex(5);
     GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
     gd->getGame()->endTimers();
+    gd->stopDrawing();
     VictoryScreen *vs = dynamic_cast<VictoryScreen *>(screens->widget(5));
     vs->setValues(gd->getGame()->getGameScore(), gd->getGame()->getGameTime());
 }
@@ -75,6 +77,7 @@ void MainDisplay::goToGameOver() {
     screens->setCurrentIndex(6);
     GameDisplay *gd = dynamic_cast<GameDisplay *>(screens->widget(4));
     gd->getGame()->endTimers();
+    gd->stopDrawing();
     GameOverScreen *gos = dynamic_cast<GameOverScreen *>(screens->widget(6));
     gos->setValues(gd->getGame()->getGameScore(), gd->getGame()->getGameTime());
 }

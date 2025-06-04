@@ -73,8 +73,13 @@ void Cannon::update(double dt)
 
         if (atkDelay-dt<=0 )
         {
-            atkDelay=defaultDelay;
-            shoot();
+            if(firingCost < getGame()->getCurrentMatter() )
+            {
+                getGame()->reduceMatter(firingCost);
+                atkDelay=defaultDelay;
+                shoot();
+            }
+
         }
         else
         {
@@ -85,7 +90,37 @@ void Cannon::update(double dt)
 }
 void Cannon::shoot()
 {
+    Game* theGame=getGame();
+    if (!targetEnemy || !getGame())
+        return; // Sécurité : pas de cible ou pas de contexte de jeu
 
+
+    // !!! J'ai mis 10 mais c'est ajustable !!!
+    int bulletW = 10;
+    int bulletH = 10;
+
+    int bulletX = x + w / 2 - bulletW / 2; // Par défaut : centre horizontal
+    int bulletY = y + h / 2 - bulletH / 2; // Par défaut : centre vertical
+
+    switch (orientation) {
+    case UP:
+        bulletY = y - bulletH;
+        break;
+    case DOWN:
+        bulletY = y + h;
+        break;
+    case LEFT:
+        bulletX = x - bulletW;
+        break;
+    case RIGHT:
+        bulletX = x + w;
+        break;
+    }
+
+    Bullet* bullet = new Bullet(theGame, bulletX, bulletY, 10, 10, targetEnemy);
+
+    // Ajouter au jeu
+    theGame->addProjectile(bullet);
 }
 
 // matter est TOUT la matter et renvoie la matter restante !

@@ -1,19 +1,22 @@
-QT += core gui widgets
+QT += core gui widgets sql
 CONFIG += c++17
-QT += core gui sql
 
 
 SOURCES += \
-    Projectile/projectile.cpp \
-    building/extractor.cpp \
-    building/production.cpp \
+
     building/rocket.cpp \
-    building/solarpanel.cpp \
+    projectiles/buildingprojectile.cpp \
+    projectiles/bullet.cpp \
+    projectiles/enemyprojectile.cpp \
+    projectiles/projectile.cpp \
+    buildings/extractor.cpp \
+    buildings/production.cpp \
+    buildings/solarpanel.cpp \
     enemies/enemy.cpp \
-    building/building.cpp \
-    building/cannon.cpp \
-    building/obstacle.cpp \
-    building/weapon.cpp \
+    buildings/building.cpp \
+    buildings/cannon.cpp \
+    buildings/obstacle.cpp \
+    buildings/weapon.cpp \
     game.cpp \
     enemies/soldier.cpp \
     database/database.cpp \
@@ -25,19 +28,23 @@ SOURCES += \
     screens/homemenu.cpp \
     screens/optionsmenu.cpp \
     screens/leaderboard.cpp \
-    screens/victoryscreen.cpp
+    screens/victoryscreen.cpp \
+    wave.cpp
 
 HEADERS += \
-    Projectile/projectile.h \
-    building/extractor.h \
-    building/production.h \
     building/rocket.h \
-    building/solarpanel.h \
+    projectiles/buildingprojectile.h \
+    projectiles/bullet.h \
+    projectiles/enemyprojectile.h \
+    projectiles/projectile.h \
+    buildings/extractor.h \
+    buildings/production.h \
+    buildings/solarpanel.h \
     enemies/enemy.h \
-    building/building.h \
-    building/cannon.h \
-    building/obstacle.h \
-    building/weapon.h \
+    buildings/building.h \
+    buildings/cannon.h \
+    buildings/obstacle.h \
+    buildings/weapon.h \
     game.h \
     enemies/soldier.h \
     database/database.h \
@@ -48,7 +55,8 @@ HEADERS += \
     screens/homemenu.h \
     screens/optionsmenu.h \
     screens/leaderboard.h \
-    screens/victoryscreen.h
+    screens/victoryscreen.h \
+    wave.h
 
 FORMS += \
     screens/homemenu.ui \

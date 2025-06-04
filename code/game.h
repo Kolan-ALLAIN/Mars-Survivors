@@ -1,6 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "wave.h"
 #pragma once
 
 #include <QObject>
@@ -11,22 +12,25 @@
 #include <cmath>
 #include "enemies/enemy.h"
 #include "enemies/soldier.h"
-#include "building/cannon.h"
-#include "building/solarpanel.h"
-#include "building/extractor.h"
+#include "buildings/cannon.h"
+#include "buildings/solarpanel.h"
+#include "buildings/extractor.h"
+#include "projectiles/bullet.h"
 
 class Game: public QObject {
     Q_OBJECT
 
     private:
+        Wave wave;
         bool gameFinished = true;
-        int currentMatter;
+        int currentMatter = 150;
         int maxEnergy;
         int energyConsumption;
         double waveCountdown = 5.0;
         int score = 0;
         std::vector<Enemy *> enemies;
         std::vector<Obstacle *> obstacles;
+        std::vector<Projectile*> projectiles;
         std::map<std::pair<int, int>, Obstacle *> cases;
         QTimer *timer;
         QElapsedTimer dtChrono;
@@ -40,6 +44,7 @@ class Game: public QObject {
         ~Game();
         void startGame();
         int getCurrentMatter();
+        void reduceMatter(int nb);
         int getMaxEnergy();
         int getAvailableEnergy();
         double getGameTime();
@@ -47,12 +52,19 @@ class Game: public QObject {
         std::vector<Enemy *> getEnemies(double x, double y, int radius);
         Obstacle *getObstacle(int x, int y);
         std::vector<Obstacle *> getObstacles();
+        std::vector<Projectile*> getProjectile();
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
         void endTimers();
-        void spawnSoldier(int x, int y); // ajout kox
         bool consumeMatter(int matter);
+        void addProjectile(Projectile* aProkectile);
+
+        double getWaveCountDown();
+        void spawnSoldier(int x, int y); // ajout kox
+        bool isWaveComplete();
+        Wave getWave();
+
     signals:
         void playerWon();
         void playerLost();

@@ -1,16 +1,10 @@
 #include "gamedisplay.h"
 #include "ui_gamedisplay.h"
-#include "building/building.h" // For BuildingType::CANNON enum
-#include "building/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
+#include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
 
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
-
     game = new Game();
-
-    connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
-    connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
-
 
     // Spawn a soldier via the Game class instance
     game->spawnSoldier(100, 150); // Example position for the soldier
@@ -18,36 +12,36 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     game->spawnSoldier(200, 100);
     game->spawnSoldier(1000, 250);
 
-
-    // Build a cannon
-    // Parameters: type, x, y, width, height
+    // Build a cannon (type, x, y, width, height)
     game->build(CANNON, 50, 50, 40, 40);
     game->build(CANNON, 300, 150, 40, 40);
 
     // Start the game logic (which includes enemy updates)
-    game->startGame();
-    // On crée et configure le minuteur
     timer = new QTimer(this);
+    timer->setInterval(20); // 16 pour ~60 fps
+
     connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
-    timer->start(16); // Vise environ 60 FPS (1000ms / 16ms ≈ 62.5 FPS)
+    connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
+    connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
 }
 
 GameDisplay::~GameDisplay() {
     delete ui;
     delete game;
+    delete timer;
 }
 
 Game *GameDisplay::getGame() {
     return game;
 }
 
-int GameDisplay::getScore() {
-    if (game) {
-        return game->getGameScore(); // Get score from the game instance
-    }
-    return 0;
+void GameDisplay::startDrawing() {
+    timer->start();
 }
 
+void GameDisplay::stopDrawing() {
+    timer->stop();
+}
 
 // La fonction de dessin
 // void GameDisplay::paintEvent(QPaintEvent *event) {
@@ -82,6 +76,7 @@ void GameDisplay::draw()
 {
     QPainter painter(this);
     drawInterface(&painter);
+    drawBuildings(&painter);
 }
 
 
@@ -100,12 +95,62 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::drawInterface(QPainter *painter)
 {
-    game->getMaxEnergy();
+
+    //
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     qDebug()<<game->getAvailableEnergy();
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
+    QString qstring;
+    if(!game->isWaveComplete())
+    {
+        qstring = "Attaque en cours!";
+    }
+    else
+        qstring = "L'attaque approche";
+    ui->label_attack->setText(qstring);
+    ui->label_nextwave->setText(QString::number(game->getWaveCountDown()));
+    ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
     // To ensure continuous updates visually if game logic changes:
     // You might want to call this->update() at the end of game->gameLoop()
     // or have game emit a signal that GameDisplay connects to, calling this->update().
     // For now, Qt's event loop and the timer in Game should handle repaints.
+void GameDisplay::drawBuildings(QPainter *painter)
+{
+    if (!game || !painter)
+        return;
+
+    std::vector<Obstacle*> obstacles = game->getObstacles();
+
+    painter->setPen(Qt::darkBlue);
+    painter->setBrush(Qt::blue);
+
+    for ( Obstacle* obstacle : obstacles)
+    {
+        QRect rect(obstacle->getX(), obstacle->getY(),
+                   obstacle->getWidth(), obstacle->getHeight());
+
+        painter->drawRect(rect);
+    }
+}
+void GameDisplay::drawProjectiles(QPainter *painter)
+{
+    if (!game || !painter)
+        return;
+
+    std::vector<Projectile*> Projectiles = game->getProjectile();
+
+    painter->setPen(Qt::darkGreen);
+    painter->setBrush(Qt::green);
+
+    for ( Projectile* Projectile : Projectiles)
+    {
+        QRect rect(Projectile->getX(), Projectile->getY(),
+                   Projectile->getWidth(), Projectile->getHeight());
+
+        painter->drawRect(rect);
+    }
+}
+
+
+
