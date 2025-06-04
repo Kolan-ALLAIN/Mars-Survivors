@@ -5,6 +5,10 @@ Game::Game(QObject *parent): QObject{parent} {
     timer->setInterval(20);
 
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
+
+
+
+
 }
 
 Game::~Game() {
@@ -120,6 +124,11 @@ std::vector<Enemy *> Game::getEnemies() {
     return enemies;
 }
 
+std::vector<Projectile*> Game::getProjectile()
+{
+    return projectiles;
+}
+
 // À tester psk chuis honnêtement pas convaincu que ça marche
 std::vector<Enemy *> Game::getEnemies(double x, double y, int radius) {
     std::vector<Enemy *> res;
@@ -225,7 +234,34 @@ void Game::addProjectile(Projectile* aProkectile)
         projectiles.push_back(aProkectile);
     }
 }
+
 void Game::reduceMatter(int nb)
 {
     currentMatter-=nb;
+}
+
+double Game::getWaveCountDown()
+{
+    return waveCountdown;
+}
+
+
+bool Game::isWaveComplete()
+{
+    //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
+    for(auto elt : enemies)
+    {
+        if(!elt->isDead())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+
+Wave Game::getWave()
+{
+    return wave;
 }

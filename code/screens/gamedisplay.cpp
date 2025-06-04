@@ -76,6 +76,7 @@ void GameDisplay::draw()
 {
     QPainter painter(this);
     drawInterface(&painter);
+    drawBuildings(&painter);
 }
 
 
@@ -94,12 +95,62 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::drawInterface(QPainter *painter)
 {
-    game->getMaxEnergy();
+
+    //
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     qDebug()<<game->getAvailableEnergy();
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
+    QString qstring;
+    if(!game->isWaveComplete())
+    {
+        qstring = "Attaque en cours!";
+    }
+    else
+        qstring = "L'attaque approche";
+    ui->label_attack->setText(qstring);
+    ui->label_nextwave->setText(QString::number(game->getWaveCountDown()));
+    ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
     // To ensure continuous updates visually if game logic changes:
     // You might want to call this->update() at the end of game->gameLoop()
     // or have game emit a signal that GameDisplay connects to, calling this->update().
     // For now, Qt's event loop and the timer in Game should handle repaints.
+void GameDisplay::drawBuildings(QPainter *painter)
+{
+    if (!game || !painter)
+        return;
+
+    std::vector<Obstacle*> obstacles = game->getObstacles();
+
+    painter->setPen(Qt::darkBlue);
+    painter->setBrush(Qt::blue);
+
+    for ( Obstacle* obstacle : obstacles)
+    {
+        QRect rect(obstacle->getX(), obstacle->getY(),
+                   obstacle->getWidth(), obstacle->getHeight());
+
+        painter->drawRect(rect);
+    }
+}
+void GameDisplay::drawProjectiles(QPainter *painter)
+{
+    if (!game || !painter)
+        return;
+
+    std::vector<Projectile*> Projectiles = game->getProjectile();
+
+    painter->setPen(Qt::darkGreen);
+    painter->setBrush(Qt::green);
+
+    for ( Projectile* Projectile : Projectiles)
+    {
+        QRect rect(Projectile->getX(), Projectile->getY(),
+                   Projectile->getWidth(), Projectile->getHeight());
+
+        painter->drawRect(rect);
+    }
+}
+
+
+

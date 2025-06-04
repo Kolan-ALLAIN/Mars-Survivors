@@ -24,6 +24,8 @@ public:
     int getY();
     virtual void update(double dt) = 0;
     void remove();
+    int getWidth();
+    int getHeight();
 
 
 };

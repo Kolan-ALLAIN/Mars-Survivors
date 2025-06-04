@@ -1,6 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "wave.h"
 #pragma once
 
 #include <QObject>
@@ -20,8 +21,9 @@ class Game: public QObject {
     Q_OBJECT
 
     private:
+        Wave wave;
         bool gameFinished = true;
-        int currentMatter;
+        int currentMatter = 150;
         int maxEnergy;
         int energyConsumption;
         double waveCountdown = 5.0;
@@ -50,13 +52,17 @@ class Game: public QObject {
         std::vector<Enemy *> getEnemies(double x, double y, int radius);
         Obstacle *getObstacle(int x, int y);
         std::vector<Obstacle *> getObstacles();
+        std::vector<Projectile*> getProjectile();
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
         void endTimers();
         void addProjectile(Projectile* aProkectile);
 
+        double getWaveCountDown();
         void spawnSoldier(int x, int y); // ajout kox
+        bool isWaveComplete();
+        Wave getWave();
 
     signals:
         void playerWon();
