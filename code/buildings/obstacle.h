@@ -14,7 +14,7 @@ class Obstacle {
         int y;
         int w;
         int h;
-        Game* gameRef = nullptr; // pointeur vers Game
+        Game* gameRef; // pointeur vers Game
 
     public:
         Obstacle(Game* game, int buildX, int buildY, int width, int height);

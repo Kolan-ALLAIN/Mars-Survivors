@@ -13,31 +13,30 @@ enum Orientation {
 };
 
 class Weapon: public Building {
+    protected:
+        int atkDmg;
+        int firingCost;
+        double atkRange;
+        double atkDelay;
+        double defaultDelay;
+        Enemy *targetEnemy;
+        Orientation orientation = DOWN;
 
-protected:
-    int atkDmg;
-    int firingCost;
-    double atkRange;
-    double atkDelay;
-    double defaultDelay;
-    Enemy * targetEnemy;
-    Orientation orientation = DOWN;
-
-public:
-    explicit Weapon( Game* game , int buildX,int buildY,int width,int height);
-    virtual ~Weapon();
-    void setTarget(Enemy * enemy);
-    void rotate();
-    int getAtkDmg() const;
-    int getFiringCost() const;
-    double getAtkRange() const;
-    double getAtkDelay() const;
-    double getDefaultDelay() const;
-    Enemy* getTargetEnemy() const;
-    Orientation getOrientation() const;
-    virtual void update(double dt) = 0;
-    virtual int upgrade(int matter) = 0;
-    void setRange (int range);
+    public:
+        explicit Weapon( Game* game , int buildX,int buildY,int width,int height);
+        virtual ~Weapon();
+        void setTarget(Enemy * enemy);
+        void rotate();
+        int getAtkDmg() const;
+        int getFiringCost() const;
+        double getAtkRange() const;
+        double getAtkDelay() const;
+        double getDefaultDelay() const;
+        Enemy* getTargetEnemy() const;
+        Orientation getOrientation() const;
+        virtual void update(double dt) = 0;
+        virtual bool upgrade() = 0;
+        void setRange(int range);
 };
 
 #endif // WEAPON_H

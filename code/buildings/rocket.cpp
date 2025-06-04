@@ -5,7 +5,7 @@ const int MAX_ROCKET_LEVEL = 4;
 
 Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
     : Building(game, buildX, buildY, width, height),
-    itsUpgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
+    upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
 {
     hp = 50;
     maxHp = 200;              // Rocket max HP +50hp pour chaques etapes d'amelioration de la fusée
@@ -17,22 +17,16 @@ Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
     repairCost = 100;
 }
 
-Rocket::~Rocket() {
-    // A completer
-}
+Rocket::~Rocket() {}
 
 int Rocket::getUpgradeEnergyCost() const {
-    return itsUpgradeEnergyCost;
+    return upgradeEnergyCost;
 }
-int Rocket::getUpgradeMatterCost() const {
-    return itsUpgradeMaterialsCost;
-}
+
 void Rocket::setUpgradeEnergyCost(int cost) {
-    itsUpgradeEnergyCost = cost;
+    upgradeEnergyCost = cost;
 }
-void Rocket::setUpgradeMatterCost(int cost) {
-    itsUpgradeMaterialsCost = cost;
-}
+
 void Rocket::update(double dt) {
     // Prevent updates if the rocket is disabled or broken
     if (isDisabled() || isBroken()) {
@@ -53,25 +47,18 @@ void Rocket::update(double dt) {
     // }
 }
 
-int Rocket::upgrade() {
+bool Rocket::upgrade() {
     // Example implementation for leveling up:
     // (Assuming MAX_ROCKET_LEVEL is defined, e.g., as a global const or static member)
-    if (level < MAX_ROCKET_LEVEL) {
-        int elec = getGame()->getAvailableEnergy();
-        int mat = getGame()->getCurrentMatter();
-        if ( elec >= getUpgradeEnergyCost() &&  mat >= getUpgradeMatterCost()) { // Simplified condition without max level for now
-            getGame()->consumeMatter(getUpgradeMatterCost());
-            energyConsumption -= getUpgradeEnergyCost();
-            level++;
-            maxHp += 50;
-            hp = maxHp;
-            //changer les valeur de upgradeEnergy matter et elec cost() avec le prochain niveau d'amelioration dans la base de données.
-        }
-    }else{
-        if(level ==4){
-            return 0;
-        }
+    if (level < MAX_ROCKET_LEVEL
+        && gameRef->consumeMatter(upgradeCost)
+        && gameRef->getAvailableEnergy() >= getUpgradeEnergyCost())
+    {
+        energyConsumption += upgradeEnergyCost;
+        level++;
+        maxHp += 50;
+        hp = maxHp;
     }
-    return 0;
+    return false;
 }
 

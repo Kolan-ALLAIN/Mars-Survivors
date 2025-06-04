@@ -1,58 +1,59 @@
 #include "building.h"
+#include "game.h"
 
 Building::Building(Game* game, int buildX, int buildY, int width, int height )
     : Obstacle(game, buildX, buildY, width, height )
 {}
 
-void Building::changeDisable() {
+void Building::toggleDisabled() {
     disabled = !disabled;
 }
 
-void Building::repair()
-{
-    hp=maxHp;
+bool Building::repair() {
+    int cost = maxHp - hp;
+    if (gameRef->consumeMatter(cost)) {
+        hp = maxHp;
+        return true;
+    }
+    return false;
 }
 
-int Building::destructionResource()
-{
-    return buildingCost * (1-(hp/maxHp)) / 1.75 ;
+int Building::getUserDestroyResources() {
+    return (int)(buildingCost * (1-(hp/maxHp)) / 1.75);
 }
 
-int Building::getRepairCost()
-{
+int Building::getRepairCost() {
     return repairCost;
 }
 
-int Building::getHp()
-{
+int Building::getHp() {
     return hp;
 }
 
-int Building::getMaxHp()
-{
+int Building::getMaxHp() {
     return maxHp;
 }
 
-bool Building::isBroken()  {
+bool Building::isBroken() {
     return broken;
 }
 
-bool Building::isDisabled()  {
+bool Building::isDisabled() {
     return disabled;
 }
 
-int Building::getEnergyConsumption()  {
+int Building::getEnergyConsumption() {
     return energyConsumption;
 }
 
-int Building::getBuildingCost()  {
+int Building::getBuildingCost() {
     return buildingCost;
 }
 
-int Building::getUpgradeCost()  {
+int Building::getUpgradeCost() {
     return upgradeCost;
 }
 
-int Building::getLevel()  {
+int Building::getLevel() {
     return level;
 }
