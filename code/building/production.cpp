@@ -1,7 +1,7 @@
 #include "production.h"
 
-Production::Production(Game* game , int buildX,int buildY,int width,int height)
-    : Building(game, buildX, buildY, width, height )
+Production::Production(Game* game, int buildX, int buildY, int width, int height)
+    : Building(game, buildX, buildY, width, height)
 {
 
 }
@@ -15,7 +15,11 @@ int Production::getMatterStock()
     return temp;
 }
 
-int Production::getEnergyProduction()
-{
-
+int Production::getEnergyProduction() {
+    if (broken || disabled) {
+        return 0;
+    }
+    else {
+        return energyProd;
+    }
 }
