@@ -15,7 +15,7 @@ void Enemy::receiveDamage(int amount) {
 
 // Vérifie si les points de vie sont tombés à zéro ou moins.
 bool Enemy::isDead() const {
-    return hp <= 0;
+    return false; // A changer car ca FAISAIT PLANT2 TOUT LE PROGRAMME !:!!!!!!!!!!
 }
 
 // Implémentations des getters.

@@ -86,7 +86,7 @@ void Game::spawnSoldier(int x, int y) {
     Soldier* newSoldier = new Soldier(x, y);
     enemies.push_back(newSoldier);
 }
-//fina ajout kox affichage ennemies
+//fin ajout kox affichage ennemies
 
 int Game::getCurrentMatter() {
     return currentMatter;
