@@ -7,18 +7,20 @@ Leaderboard::Leaderboard(QWidget *parent): QDialog(parent), ui(new Ui::Leaderboa
     QString buttonStyle = R"(
     QPushButton {
         border: 2px solid orange;
-        background-color: rgba(255, 255, 255, 0.75);
+        background-color: rgb(255, 165, 0); /* orange normal */
         color: white;
         padding: 6px 12px;
         font-size: 14px;
     }
 
     QPushButton:hover {
-        background-color: rgba(255, 165, 0, 30);  /* orange clair */
+        background-color: white; /* fond blanc au survol */
+        color: rgb(255, 165, 0);  /* texte orange au survol */
+        border: 2px solid rgb(255, 165, 0); /* garde la bordure orange */
     }
 
     QPushButton:pressed {
-        background-color: rgba(255, 165, 0, 80);  /* orange un peu plus vif */
+        background-color: rgba(255, 165, 0, 0.6); /* orange plus clair pressé */
     }
     )";
 

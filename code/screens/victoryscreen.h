@@ -2,6 +2,7 @@
 #define VICTORYSCREEN_H
 
 #include <QWidget>
+#include <QPainter>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -17,6 +18,9 @@ class VictoryScreen: public QWidget {
         int score;
         double time;
         bool alreadyAdded;
+
+    protected:
+        void paintEvent(QPaintEvent *event) override;
 
     public:
         VictoryScreen(QWidget *parent = nullptr);

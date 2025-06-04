@@ -38,42 +38,15 @@
     </rect>
    </property>
    <layout class="QGridLayout" name="gridLayout">
-    <item row="2" column="3">
-     <widget class="QLabel" name="label_3">
+    <item row="8" column="4">
+     <widget class="QPushButton" name="btnHome">
       <property name="text">
-       <string>Temps</string>
-      </property>
-      <property name="alignment">
-       <set>Qt::AlignmentFlag::AlignCenter</set>
+       <string>Menu</string>
       </property>
      </widget>
     </item>
-    <item row="5" column="2">
-     <widget class="QLineEdit" name="inputName">
-      <property name="placeholderText">
-       <string>Votre nom...</string>
-      </property>
-     </widget>
-    </item>
-    <item row="2" column="1">
-     <widget class="QLabel" name="label_2">
-      <property name="text">
-       <string>Score</string>
-      </property>
-      <property name="alignment">
-       <set>Qt::AlignmentFlag::AlignCenter</set>
-      </property>
-     </widget>
-    </item>
-    <item row="6" column="2">
-     <widget class="QPushButton" name="btnAddLeaderboard">
-      <property name="text">
-       <string>Ajouter au classement</string>
-      </property>
-     </widget>
-    </item>
-    <item row="8" column="3">
-     <spacer name="horizontalSpacer">
+    <item row="8" column="1">
+     <spacer name="horizontalSpacer_3">
       <property name="orientation">
        <enum>Qt::Orientation::Horizontal</enum>
       </property>
@@ -85,31 +58,15 @@
       </property>
      </spacer>
     </item>
-    <item row="1" column="2">
-     <spacer name="verticalSpacer">
-      <property name="orientation">
-       <enum>Qt::Orientation::Vertical</enum>
+    <item row="6" column="2">
+     <widget class="QPushButton" name="btnAddLeaderboard">
+      <property name="text">
+       <string>Ajouter au classement</string>
       </property>
-      <property name="sizeHint" stdset="0">
-       <size>
-        <width>20</width>
-        <height>40</height>
-       </size>
-      </property>
-     </spacer>
+     </widget>
     </item>
-    <item row="7" column="2">
-     <spacer name="verticalSpacer_3">
-      <property name="orientation">
-       <enum>Qt::Orientation::Vertical</enum>
-      </property>
-      <property name="sizeHint" stdset="0">
-       <size>
-        <width>20</width>
-        <height>40</height>
-       </size>
-      </property>
-     </spacer>
+    <item row="3" column="3">
+     <widget class="QLCDNumber" name="lcdTime"/>
     </item>
     <item row="4" column="2">
      <spacer name="verticalSpacer_2">
@@ -127,6 +84,29 @@
       </property>
      </spacer>
     </item>
+    <item row="2" column="1">
+     <widget class="QLabel" name="label_2">
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;Score&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="2">
+     <spacer name="verticalSpacer">
+      <property name="orientation">
+       <enum>Qt::Orientation::Vertical</enum>
+      </property>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
+    </item>
     <item row="8" column="0">
      <widget class="QPushButton" name="btnSeeLeaderboard">
       <property name="text">
@@ -134,8 +114,8 @@
       </property>
      </widget>
     </item>
-    <item row="8" column="1">
-     <spacer name="horizontalSpacer_3">
+    <item row="8" column="3">
+     <spacer name="horizontalSpacer">
       <property name="orientation">
        <enum>Qt::Orientation::Horizontal</enum>
       </property>
@@ -147,18 +127,18 @@
       </property>
      </spacer>
     </item>
-    <item row="3" column="1">
-     <widget class="QLCDNumber" name="lcdScore"/>
-    </item>
-    <item row="3" column="3">
-     <widget class="QLCDNumber" name="lcdTime"/>
-    </item>
-    <item row="8" column="4">
-     <widget class="QPushButton" name="btnHome">
-      <property name="text">
-       <string>Menu</string>
+    <item row="7" column="2">
+     <spacer name="verticalSpacer_3">
+      <property name="orientation">
+       <enum>Qt::Orientation::Vertical</enum>
       </property>
-     </widget>
+      <property name="sizeHint" stdset="0">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+     </spacer>
     </item>
     <item row="0" column="0" colspan="5">
      <widget class="QLabel" name="label">
@@ -168,12 +148,32 @@
        </font>
       </property>
       <property name="text">
-       <string>Victoire !</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:18pt;&quot;&gt;Victoire !&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignmentFlag::AlignCenter</set>
       </property>
      </widget>
+    </item>
+    <item row="2" column="3">
+     <widget class="QLabel" name="label_3">
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;Temps&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item row="5" column="2">
+     <widget class="QLineEdit" name="inputName">
+      <property name="placeholderText">
+       <string>Votre nom...</string>
+      </property>
+     </widget>
+    </item>
+    <item row="3" column="1">
+     <widget class="QLCDNumber" name="lcdScore"/>
     </item>
    </layout>
   </widget>
