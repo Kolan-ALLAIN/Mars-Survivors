@@ -57,6 +57,7 @@ class Game: public QObject {
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
         void endTimers();
+        bool consumeMatter(int matter);
         void addProjectile(Projectile* aProkectile);
 
         double getWaveCountDown();
