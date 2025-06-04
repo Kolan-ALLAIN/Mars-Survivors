@@ -9,21 +9,45 @@ Game::Game(QObject *parent): QObject{parent} {
 
 Game::~Game() {
     delete timer;
+    for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end(); ++it) {
+        delete *it;
+    }
+    for (std::vector<Obstacle *>::iterator it = obstacles.begin(); it != obstacles.end(); ++it) {
+        delete *it;
+    }
 }
 
 void Game::gameLoop() {
     if (gameFinished) {
-        timer->stop();
+        endTimers();
         return;
     }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
-    for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end(); ++it) {
+    for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end();) {
         (**it).update(delta);
         if ((**it).isDead()) {
-            enemies.erase(it);
             delete *it;
+            it = enemies.erase(it); // erase() retourne le nouvel itérateur
+        }
+        else {
+            ++it; // Avance seulement si pas de suppression
+        }
+    }
+    for (std::vector<Obstacle *>::iterator it = obstacles.begin(); it != obstacles.end();) {
+        if (Building *b = dynamic_cast<Building *>(*it)) {
+            b->update(delta);
+            if (b->isBroken()) {
+                delete *it;
+                obstacles.erase(it);
+            }
+            else {
+                ++it;
+            }
+        }
+        else {
+            ++it;
         }
     }
 

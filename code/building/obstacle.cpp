@@ -19,11 +19,6 @@ Game* Obstacle::getGame()
     return gameRef;
 }
 
-Obstacle::~Obstacle()
-{
-
-}
-
 int Obstacle::getX()
 {
     return x;

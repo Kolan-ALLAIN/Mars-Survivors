@@ -12,25 +12,19 @@
 class Bullet;
 
 
+class Cannon: public Weapon {
+    private:
+        void shoot();
+        bool isEnemyInDirection(double enemyCenterX, double enemyCenterY, double cannonCenterX, double cannonCenterY);
 
-class Cannon : public Weapon
-{
+    protected:
+        std::vector<Bullet*> itsBullet;
 
-public:
-    explicit Cannon(Game* game, int buildX, int buildY, int width, int height);
-    ~Cannon();
-    void update(double dt);
-    int upgrade(int matter);
-
-
-protected:
-    std::vector<Bullet*> itsBullet;
-
-private:
-    void shoot();
-    bool isEnemyInDirection(double enemyCenterX, double enemyCenterY, double cannonCenterX, double cannonCenterY);
-
-signals:
+    public:
+        explicit Cannon(Game* game, int buildX, int buildY, int width, int height);
+        ~Cannon();
+        void update(double dt);
+        int upgrade(int matter);
 };
 
 #endif // CANNON_H
