@@ -3,5 +3,8 @@
         <file>images/PlaneteMars.png</file>
         <file>images/backgroundDefaite.png</file>
         <file>images/backgroundVictoire.png</file>
+        <file>images/electicite.png</file>
+        <file>images/matiere.png</file>
     </qresource>
+    <qresource prefix="/image/electicite"/>
 </RCC>

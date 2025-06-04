@@ -20,6 +20,7 @@ class GameDisplay: public QWidget {
         Ui::GameDisplay *ui;
         Game *game;
         void paintEvent(QPaintEvent *event) override;
+        QTimer* timer;
 
     public:
         GameDisplay(QWidget *parent = nullptr);
@@ -29,6 +30,9 @@ class GameDisplay: public QWidget {
 
     public slots:
         void draw();
+        void drawGround(QPainter *painter);
+        void drawInterface(QPainter *painter);
+
 };
 
 
