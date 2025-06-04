@@ -41,42 +41,45 @@ Cannon::~Cannon() {}
 
 void Cannon::update(double dt)
 {
-    // Coordonnées du centre du canon
-    double cannonCenterX = x + w / 2.0;
-    double cannonCenterY = y + h / 2.0;
-
-    if (targetEnemy==nullptr or targetEnemy->isDead())
+    if(isBroken()==false && isDisabled()==false )
     {
-        Enemy* closestEnemy = nullptr;
-        double minDistance = std::numeric_limits<double>::max();
-        for (Enemy* e : getGame()->getEnemies())
-        {
-            if(! e->isDead() /*and*/ )
-            {
-                // Coordonnées du centre de l'ennemi
-                double enemyCenterX = e->getX() + e->getW() / 2.0;
-                double enemyCenterY = e->getY() + e->getH() / 2.0;
+        // Coordonnées du centre du canon
+        double cannonCenterX = x + w / 2.0;
+        double cannonCenterY = y + h / 2.0;
 
-                // Calcul de la distance
-                double distance = std::sqrt(std::pow(enemyCenterX - cannonCenterX, 2) + std::pow(enemyCenterY - cannonCenterY, 2));
-                if (distance < minDistance && distance < atkRange && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY))
+        if (targetEnemy==nullptr or targetEnemy->isDead())
+        {
+            Enemy* closestEnemy = nullptr;
+            double minDistance = std::numeric_limits<double>::max();
+            for (Enemy* e : getGame()->getEnemies())
+            {
+                if(! e->isDead() /*and*/ )
                 {
-                    minDistance = distance;       // Met à jour la distance minimale
-                    closestEnemy = e;             // Met à jour l'ennemi le plus proche
+                    // Coordonnées du centre de l'ennemi
+                    double enemyCenterX = e->getX() + e->getW() / 2.0;
+                    double enemyCenterY = e->getY() + e->getH() / 2.0;
+
+                    // Calcul de la distance
+                    double distance = std::sqrt(std::pow(enemyCenterX - cannonCenterX, 2) + std::pow(enemyCenterY - cannonCenterY, 2));
+                    if (distance < minDistance && distance < atkRange && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY))
+                    {
+                        minDistance = distance;       // Met à jour la distance minimale
+                        closestEnemy = e;             // Met à jour l'ennemi le plus proche
+                    }
                 }
             }
+            targetEnemy = closestEnemy;
         }
-        targetEnemy = closestEnemy;
-    }
 
-    if (atkDelay-dt<=0 )
-    {
-        atkDelay=defaultDelay;
-        shoot();
-    }
-    else
-    {
-        atkDelay-=dt;
+        if (atkDelay-dt<=0 )
+        {
+            atkDelay=defaultDelay;
+            shoot();
+        }
+        else
+        {
+            atkDelay-=dt;
+        }
     }
 
 }

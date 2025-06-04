@@ -10,6 +10,7 @@ public:
     ~SolarPanel();
     int upgrade(int matter);
     void update(double dt);
+
 };
 
 #endif // SOLARPANEL_H
