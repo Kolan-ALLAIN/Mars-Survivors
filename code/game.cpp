@@ -172,3 +172,14 @@ int Game::getGameScore() {
 void Game::endTimers() {
     timer->stop();
 }
+
+void Game::addProjectile(Projectile* aProkectile)
+{
+    if (aProkectile) {
+        projectiles.push_back(aProkectile);
+    }
+}
+void Game::reduceMatter(int nb)
+{
+    currentMatter-=nb;
+}

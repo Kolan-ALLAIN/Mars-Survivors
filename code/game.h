@@ -14,6 +14,7 @@
 #include "building/cannon.h"
 #include "building/solarpanel.h"
 #include "building/extractor.h"
+#include "Projectile/bullet.h"
 
 class Game: public QObject {
     Q_OBJECT
@@ -27,6 +28,7 @@ class Game: public QObject {
         std::vector<Enemy *> enemies;
         int score = 0 ;
         std::vector<Obstacle *> obstacles;
+        std::vector<Projectile*> projectiles;
         std::map<std::pair<int, int>, Obstacle *> cases;
         QTimer *timer;
         QElapsedTimer dtChrono;
@@ -40,6 +42,7 @@ class Game: public QObject {
         ~Game();
         void startGame();
         int getCurrentMatter();
+        void reduceMatter(int nb);
         int getMaxEnergy();
         int getAvailableEnergy();
         double getGameTime();
@@ -49,6 +52,7 @@ class Game: public QObject {
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
         void endTimers();
+        void addProjectile(Projectile* aProkectile);
 
     signals:
         void playerWon();

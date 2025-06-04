@@ -4,6 +4,9 @@ QT += core gui sql
 
 
 SOURCES += \
+    Projectile/buildingprojectile.cpp \
+    Projectile/bullet.cpp \
+    Projectile/enemyprojectile.cpp \
     Projectile/projectile.cpp \
     building/extractor.cpp \
     building/production.cpp \
@@ -27,6 +30,9 @@ SOURCES += \
     screens/victoryscreen.cpp
 
 HEADERS += \
+    Projectile/buildingprojectile.h \
+    Projectile/bullet.h \
+    Projectile/enemyprojectile.h \
     Projectile/projectile.h \
     building/extractor.h \
     building/production.h \

@@ -1,17 +1,31 @@
 #ifndef PROJECTILE_H
 #define PROJECTILE_H
 
+class Game;
+class Enemy;
+class Building;
+
 class Projectile
 {
+protected:
+    Game* gameRef = nullptr; // pointeur vers Game
+
 public:
-    Projectile();
-    int x;
-    int y;
-    int w;
-    int h;
+    Projectile(Game* game, double buildX, double buildY, double width, double height);
+    ~Projectile();
+    double x;
+    double y;
+    double w;
+    double h;
     int dmg;
-    int speed;
-    bool touched;
+    double speed;
+    Game* getGame();
+    int getX();
+    int getY();
+    virtual void update(double dt) = 0;
+    void remove();
+
+
 };
 
 #endif // PROJECTILE_H
