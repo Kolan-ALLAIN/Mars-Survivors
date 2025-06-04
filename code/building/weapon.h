@@ -4,6 +4,7 @@
 #include <QWidget>
 #include "building.h"
 
+
 enum Orientation {
     UP,
     RIGHT,
@@ -35,6 +36,7 @@ public:
     Enemy* getTargetEnemy() const;
     Orientation getOrientation() const;
     virtual void update(double dt) = 0;
+    virtual int upgrade(int matter) = 0;
 };
 
 #endif // WEAPON_H
