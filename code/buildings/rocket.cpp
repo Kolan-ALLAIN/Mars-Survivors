@@ -8,7 +8,7 @@ Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
     upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
 {
     hp = 50;
-    maxHp = 200;              // Rocket max HP +50hp pour chaques etapes d'amelioration de la fusée
+    maxHp = 50;
     broken = false;
     disabled = false;
     energyConsumption = 20;
