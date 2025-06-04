@@ -120,10 +120,6 @@ std::vector<Enemy *> Game::getEnemies() {
     return enemies;
 }
 
-// Added implementation for getObstacles
-std::vector<Obstacle *> Game::getObstacles() const {
-    return obstacles;
-}
 // À tester psk chuis honnêtement pas convaincu que ça marche
 std::vector<Enemy *> Game::getEnemies(double x, double y, int radius) {
     std::vector<Enemy *> res;
