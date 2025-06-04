@@ -42,8 +42,8 @@ void Game::gameLoop() {
             b->update(delta);
             energyConsumption += b->getEnergyConsumption();
             if (Production *prod = dynamic_cast<Production *>(b)) {
-                // maxEnergy += prod->getEnergyProduction();
-                // currentMatter = prod->getMatterStock();
+                maxEnergy += prod->getEnergyProduction();
+                currentMatter = prod->getMatterStock();
             }
             if (b->isBroken()) {
                 for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
