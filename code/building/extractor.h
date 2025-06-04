@@ -10,6 +10,7 @@ public:
     ~Extractor();
     int upgrade(int matter);
     void update(double dt);
+
 };
 
 #endif // EXTRACTOR_H
