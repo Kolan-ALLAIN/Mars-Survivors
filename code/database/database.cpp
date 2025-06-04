@@ -156,3 +156,24 @@ void Database::insertScoreandTime(QString player, int score, float time) {
 
     close();
 }
+
+
+void Database::deleteScoreandTime()
+{
+    QSqlQuery query(db);
+    query.prepare("delete from leaderboardScore");
+    if (!query.exec()) {
+        qDebug() << "Erreur de suppréssion dans LeaderBoardScore:" << query.lastError().text();
+    } else {
+        qDebug() << "Score Supprimé";
+    }
+    query.prepare("delete from leaderboardTime");
+    if (!query.exec()) {
+        qDebug() << "Erreur de suppréssion dans LeaderBoardTime:" << query.lastError().text();
+    } else {
+        qDebug() << "Temps Supprimé";
+    }
+    insertScoreandTime("Expert",2000,50.0);
+    insertScoreandTime("Intermédiaire",1000,150.0);
+    insertScoreandTime("Novice",500,500.0);
+}
