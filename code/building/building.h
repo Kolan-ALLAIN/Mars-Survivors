@@ -25,8 +25,8 @@ class Building: public Obstacle {
         int repairCost;
         int hp;
         int maxHp;
-        bool itsBroken;
-        bool itsDisable;
+        bool broken;
+        bool disabled;
         int energyConsumption;
         int buildingCost;
         int upgradeCost;
