@@ -82,6 +82,7 @@ void GameDisplay::draw()
 {
     QPainter painter(this);
     drawInterface(&painter);
+    drawBuildings(&painter);
 }
 
 
@@ -109,3 +110,42 @@ void GameDisplay::drawInterface(QPainter *painter)
     // You might want to call this->update() at the end of game->gameLoop()
     // or have game emit a signal that GameDisplay connects to, calling this->update().
     // For now, Qt's event loop and the timer in Game should handle repaints.
+void GameDisplay::drawBuildings(QPainter *painter)
+{
+    if (!game || !painter)
+        return;
+
+    std::vector<Obstacle*> obstacles = game->getObstacles();
+
+    painter->setPen(Qt::darkBlue);
+    painter->setBrush(Qt::blue);
+
+    for ( Obstacle* obstacle : obstacles)
+    {
+        QRect rect(obstacle->getX(), obstacle->getY(),
+                   obstacle->getWidth(), obstacle->getHeight());
+
+        painter->drawRect(rect);
+    }
+}
+void GameDisplay::drawProjectiles(QPainter *painter)
+{
+    if (!game || !painter)
+        return;
+
+    std::vector<Projectile*> Projectiles = game->getProjectile();
+
+    painter->setPen(Qt::darkGreen);
+    painter->setBrush(Qt::green);
+
+    for ( Projectile* Projectile : Projectiles)
+    {
+        QRect rect(Projectile->getX(), Projectile->getY(),
+                   Projectile->getWidth(), Projectile->getHeight());
+
+        painter->drawRect(rect);
+    }
+}
+
+
+

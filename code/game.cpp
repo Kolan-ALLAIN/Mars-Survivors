@@ -5,6 +5,10 @@ Game::Game(QObject *parent): QObject{parent} {
     timer->setInterval(20);
 
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
+
+
+
+
 }
 
 Game::~Game() {
@@ -118,6 +122,11 @@ double Game::getGameTime() {
 
 std::vector<Enemy *> Game::getEnemies() {
     return enemies;
+}
+
+std::vector<Projectile*> Game::getProjectile()
+{
+    return projectiles;
 }
 
 // À tester psk chuis honnêtement pas convaincu que ça marche
