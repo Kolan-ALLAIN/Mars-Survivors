@@ -96,10 +96,21 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::drawInterface(QPainter *painter)
 {
-    game->getMaxEnergy();
+
+    //
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     qDebug()<<game->getAvailableEnergy();
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
+    QString qstring;
+    if(!game->isWaveComplete())
+    {
+        qstring = "Attaque en cours!";
+    }
+    else
+        qstring = "L'attaque approche";
+    ui->label_attack->setText(qstring);
+    ui->label_nextwave->setText(QString::number(game->getWaveCountDown()));
+    ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
     // To ensure continuous updates visually if game logic changes:
     // You might want to call this->update() at the end of game->gameLoop()
