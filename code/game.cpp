@@ -40,7 +40,7 @@ void Game::gameLoop() {
             b->update(delta);
             if (b->isBroken()) {
                 delete *it;
-                obstacles.erase(it);
+                it = obstacles.erase(it);
             }
             else {
                 ++it;

@@ -10,13 +10,14 @@ Extractor::Extractor(Game* game , int buildX,int buildY,int width,int height)
 
 Extractor::~Extractor() {}
 
-void Production::update(double dt)
+void Extractor::update(double dt)
 {
 
 }
 
-int Production::upgrade(int matter)
+int Extractor::upgrade(int matter)
 {
-
+    // À faire
+    return 0;
 }
 
