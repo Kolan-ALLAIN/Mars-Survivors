@@ -12,6 +12,7 @@
 #include <cmath>
 #include "enemies/enemy.h"
 #include "enemies/soldier.h"
+#include "buildings/rocket.h"
 #include "buildings/cannon.h"
 #include "buildings/solarpanel.h"
 #include "buildings/extractor.h"
@@ -24,9 +25,9 @@ class Game: public QObject {
         Wave wave;
         bool gameFinished = true;
         int currentMatter = 150;
-        int maxEnergy;
-        int energyConsumption;
-        double waveCountdown = 5.0;
+        int maxEnergy = 0;
+        int energyConsumption = 0;
+        double waveCountdown = 90.0;
         int score = 0;
         std::vector<Enemy *> *enemies;
         std::vector<Obstacle *> *obstacles;
@@ -49,7 +50,7 @@ class Game: public QObject {
         int getAvailableEnergy();
         double getGameTime();
         std::vector<Enemy *> *getEnemies();
-        std::vector<Enemy *> *getEnemies(double x, double y, int radius);
+        std::vector<Enemy *> *getEnemies(double x, double y, int radius);  // Crée un nouveau vector qu'il faudra delete !!!
         Obstacle *getObstacle(int x, int y);
         std::vector<Obstacle *> *getObstacles();
         std::vector<Projectile*> *getProjectile();
@@ -59,7 +60,6 @@ class Game: public QObject {
         void endTimers();
         bool consumeMatter(int matter);
         void addProjectile(Projectile* projectile);
-
         double getWaveCountDown();
         void spawnSoldier(int x, int y); // ajout kox
         bool isWaveComplete();

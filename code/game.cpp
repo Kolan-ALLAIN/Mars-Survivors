@@ -21,7 +21,9 @@ Game::~Game() {
         delete *it;
     }
     delete obstacles;
-    // ...
+    for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end(); ++it) {
+        delete *it;
+    }
     delete projectiles;
 }
 
@@ -51,7 +53,7 @@ void Game::gameLoop() {
             energyConsumption += b->getEnergyConsumption();
             if (Production *prod = dynamic_cast<Production *>(b)) {
                 maxEnergy += prod->getEnergyProduction();
-                currentMatter = prod->getMatterStock();
+                currentMatter += prod->getMatterStock();
             }
             if (b->isBroken()) {
                 for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
@@ -161,43 +163,41 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     Building *newBuilding;
     switch (type) {
     case CANNON:
-        newBuilding = new Cannon(this, buildX, buildY, width, height );
+        newBuilding = new Cannon(this, buildX, buildY, width, height);
         break;
-/*
     case SOLAR:
-        newBuilding = new SolarPanel(this, buildX, buildY, width, height );
+        newBuilding = new SolarPanel(this, buildX, buildY, width, height);
         break;
     case EXTRACTOR:
-        newBuilding = new Extractor(this, buildX, buildY, width, height );
-        break;
-    case SpadeFloor:
+        newBuilding = new Extractor(this, buildX, buildY, width, height);
+        break; /*
+    case SPADEFLOOR:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
         break;
-    case ShockwaveGrenadeLauncher:
+    case SHOCKWAVEGRENADELAUNCHER:
         newBuilding = new ShockwaveGrenadeLauncher(nullptr, x, y, width, height, this);
         break;
-    case Flamethrower:
+    case FLAMETHROWER:
         newBuilding = new Flamethrower(nullptr, x, y, width, height, this);
         break;
-    case RocketLauncher:
+    case ROCKETLAUNCHER:
         newBuilding = new RocketLauncher(nullptr, x, y, width, height, this);
         break;
-    case GigaLaser:
+    case GIGALASER:
         newBuilding = new GigaLaser(nullptr, x, y, width, height, this);
         break;
-    case Tesla:
+    case TESLA:
         newBuilding = new Tesla(nullptr, x, y, width, height, this);
         break;
-    case Minigun:
+    case MINIGUN:
         newBuilding = new Minigun(nullptr, x, y, width, height, this);
-        break;
-    case Rocket:
-        newBuilding = new Rocket(nullptr, x, y, width, height, this);
-        break;
-    case Wall:
+        break; */
+    case ROCKET:
+        newBuilding = new Rocket(this, buildX, buildY, width, height);
+        break; /*
+    case WALL:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
-        break;
-     */
+        break; */
     default:
         return false; // Type inconnu
     }

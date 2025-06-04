@@ -6,6 +6,7 @@ Extractor::Extractor(Game* game, int buildX, int buildY, int width, int height)
     // BD
     delay = 1.0;
     defaultDelay = 1.0;
+    matterProd = 10;
 }
 
 Extractor::~Extractor() {}

@@ -6,9 +6,8 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     ui->setupUi(this);
     game = new Game();
 
-
     // =====================================================================
-    // PROGRAMME DE TESTE !!!
+    // PROGRAMME DE TEST !!!
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
@@ -16,7 +15,9 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     game->spawnSoldier(50, 50 + 140);
     game->spawnSoldier(50, 50 + 190);
 
-    // Build a cannon (type, x, y, width, height)
+    // Build the buildings (type, x, y, width, height)
+    game->build(SOLAR, 200, 200, 30, 30);
+    game->build(EXTRACTOR, 200, 300, 40, 40);
     game->build(CANNON, 50, 50, 40, 40);
     //game->build(CANNON, 300, 150, 40, 40);
 
@@ -73,10 +74,7 @@ void GameDisplay::stopDrawing() {
 //     //painter.setBrush(Qt::green); // On choisit la couleur de remplissage
 //     // On dessine un rectangle à la position de notre soldat
 //     // painter.drawRect((int)m_soldier->getX(), (int)m_soldier->getY(), 32, 32);
-
-
 //
-
 // }
 
 void GameDisplay::paintEvent(QPaintEvent *event)
@@ -89,17 +87,17 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     drawBuildings(&painter);
     drawEnemy(&painter);
     drawProjectiles(&painter);
-
 }
 
 void GameDisplay::draw()
 {
+    paintEvent(nullptr);
     /*
     QPainter painter(this);
     drawInterface(&painter);
     drawBuildings(&painter);
     drawProjectiles(&painter);
-*/
+    */
 }
 
 
@@ -118,7 +116,6 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::drawInterface(QPainter *painter)
 {
-
     //
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     qDebug()<<game->getAvailableEnergy();
@@ -134,6 +131,7 @@ void GameDisplay::drawInterface(QPainter *painter)
     ui->label_nextwave->setText(QString::number(game->getWaveCountDown()));
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
+
     // To ensure continuous updates visually if game logic changes:
     // You might want to call this->update() at the end of game->gameLoop()
     // or have game emit a signal that GameDisplay connects to, calling this->update().
