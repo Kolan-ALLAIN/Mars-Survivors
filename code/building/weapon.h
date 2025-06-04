@@ -25,7 +25,7 @@ protected:
 
 public:
     explicit Weapon( Game* game , int buildX,int buildY,int width,int height);
-    ~Weapon();
+    virtual ~Weapon();
     void setTarget(Enemy * enemy);
     void rotate();
     int getAtkDmg() const;

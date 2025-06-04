@@ -52,6 +52,8 @@ class Game: public QObject {
         int getGameScore();
         void endTimers();
 
+        void spawnSoldier(int x, int y); // ajout kox
+
     signals:
         void playerWon();
         void playerLost();
