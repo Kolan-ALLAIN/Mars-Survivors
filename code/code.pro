@@ -3,6 +3,7 @@ CONFIG += c++17
 
 
 SOURCES += \
+    buildings/rocket.cpp \
     projectiles/buildingprojectile.cpp \
     projectiles/bullet.cpp \
     projectiles/enemyprojectile.cpp \
@@ -30,6 +31,7 @@ SOURCES += \
     wave.cpp
 
 HEADERS += \
+    buildings/rocket.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
     projectiles/enemyprojectile.h \
