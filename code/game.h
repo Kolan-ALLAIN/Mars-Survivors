@@ -50,6 +50,7 @@ class Game: public QObject {
         std::vector<Enemy *> getEnemies(double x, double y, int radius);
         Obstacle *getObstacle(int x, int y);
         std::vector<Obstacle *> getObstacles();
+        std::vector<Projectile*> getProjectile();
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
