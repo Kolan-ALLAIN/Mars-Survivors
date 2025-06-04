@@ -34,7 +34,7 @@ class Building: public Obstacle {
 
     public:
         Building(Game* game, int buildX, int buildY, int width, int height);
-        ~Building();
+        virtual ~Building() {}
         int getHp();
         int getMaxHp();
         bool isBroken();
@@ -47,6 +47,7 @@ class Building: public Obstacle {
         void repair();
         void changeDisable();
         int destructionResource();
+        virtual void update(double dt) = 0;
 };
 
 #endif // BUILDING_H
