@@ -21,10 +21,8 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
 
     // Build a cannon
     // Parameters: type, x, y, width, height
-    // Ensure these coordinates and dimensions are suitable for your display area.
-    game->build(CANNON, 50, 50, 40, 40); // Example: Cannon at (50,50) with size 40x4
-    // Example: Build another cannon
-    game->build(CANNON, 300, 150, 30, 60); // A taller cannon
+    game->build(CANNON, 50, 50, 40, 40);
+    game->build(CANNON, 300, 150, 40, 40);
 
     // Start the game logic (which includes enemy updates)
     game->startGame();
@@ -48,7 +46,6 @@ int GameDisplay::getScore() {
 
 void GameDisplay::draw() {}
 
-// La fonction de dessin
 void GameDisplay::paintEvent(QPaintEvent *event) {
     Q_UNUSED(event);
 
@@ -57,7 +54,7 @@ void GameDisplay::paintEvent(QPaintEvent *event) {
     // Background
     painter.fillRect(rect(), QColorConstants::Svg::orange);
 
-    if (!game) return; // Ensure game object exists
+    if (!game) return;
 
     // Draw Enemies
     painter.setBrush(Qt::green); // Color for soldiers
@@ -82,24 +79,9 @@ void GameDisplay::paintEvent(QPaintEvent *event) {
                              static_cast<int>(obs->getY()),
                              obs->getWidth(),
                              obs->getHeight());
-                /*
-            // Optional: If you want to draw cannon orientation (if available)
-            Cannon* cannon = dynamic_cast<Cannon*>(obs);
-            if (cannon) {
-                // Example: Draw a line indicating orientation for RIGHT-facing cannon
-                // This requires 'orientation' and center calculation logic from Cannon
-                // For simplicity, this part is illustrative.
-                if (cannon->getOrientation() == Cannon::RIGHT) { // Assuming getOrientation() and enum Orientation
-                    painter.setPen(Qt::black);
-                    painter.drawLine(cannon->getX() + cannon->getW() / 2,
-                                     cannon->getY() + cannon->getH() / 2,
-                                     cannon->getX() + cannon->getW(),
-                                     cannon->getY() + cannon->getH() / 2);
-                }
-                */
             }
         }
-    }
+}
     // To ensure continuous updates visually if game logic changes:
     // You might want to call this->update() at the end of game->gameLoop()
     // or have game emit a signal that GameDisplay connects to, calling this->update().

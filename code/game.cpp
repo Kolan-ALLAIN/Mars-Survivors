@@ -40,7 +40,7 @@ void Game::gameLoop() {
             b->update(delta);
             if (b->isBroken()) {
                 delete *it;
-                obstacles.erase(it);
+                it = obstacles.erase(it);
             }
             else {
                 ++it;
@@ -51,7 +51,6 @@ void Game::gameLoop() {
         }
     }
 
-
     // Example: Keep wave countdown for now, but it means player wins quickly if no other logic
     if (!enemies.empty() && waveCountdown > 0) { // Let's assume wave continues if enemies are present
         // Potentially reset waveCountdown or handle waves differently
@@ -60,23 +59,12 @@ void Game::gameLoop() {
         // For now, if countdown finishes, player wins.
     }
 
-
     for (Obstacle* obs : obstacles) {
         Weapon* weapon = dynamic_cast<Weapon*>(obs); // This will now work if Obstacle is polymorphic
         if (weapon) {
             weapon->update(delta); // This will now work and call the appropriate derived class's update
         }
     }
-
-
-
-    // for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end(); ++it) {
-    //     (**it).update(delta);
-    //     if ((**it).isDead()) {
-    //         enemies.erase(it);
-    //         delete *it;
-    //     }
-    // }
 
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
@@ -90,7 +78,6 @@ void Game::startGame() {
     waveCountdown = 20.0;
     dtChrono.start();
     gameChrono.start();
-    gameLoop();
     timer->start();
 }
 
@@ -183,6 +170,9 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     if (isLocationAvailable(newBuilding->getX(), newBuilding->getY(), newBuilding->getWidth(), newBuilding->getHeight())) {
         obstacles.push_back(newBuilding);
         return true;
+    }else{
+        delete newBuilding;
+        return false;
     }
     return false;
 }
