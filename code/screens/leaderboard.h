@@ -27,8 +27,8 @@ protected:
 public:
     Leaderboard(QWidget *parent = nullptr);
     ~Leaderboard();
-    void refreshData();  // Ajouté
-
+    void refreshData();
+    void deleteLeaderboard();
 };
 
 #endif // LEADERBOARD_H
