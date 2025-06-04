@@ -234,9 +234,11 @@ void Game::addProjectile(Projectile* aProkectile)
         projectiles.push_back(aProkectile);
     }
 }
+
 void Game::reduceMatter(int nb)
 {
     currentMatter-=nb;
+}
 
 double Game::getWaveCountDown()
 {
