@@ -4,16 +4,23 @@
 #include <QWidget>
 #include "building.h"
 
-enum Orientation
-{
+enum Orientation {
     UP,
     RIGHT,
     DOWN,
     LEFT
 };
 
-class Weapon : public Building
-{
+class Weapon: public Building {
+
+protected:
+    int atkDmg;
+    int firingCost;
+    double atkRange;
+    double atkDelay;
+    double defaultDelay;
+    Enemy * targetEnemy;
+    Orientation orientation = DOWN;
 
 public:
     explicit Weapon( Game* game , int buildX,int buildY,int width,int height);
@@ -27,20 +34,7 @@ public:
     double getDefaultDelay() const;
     Enemy* getTargetEnemy() const;
     Orientation getOrientation() const;
-    virtual void update(double dt) {
-        // Default implementation (can be empty if derived classes handle all logic)
-    }
-
-protected:
-    int atkDmg;
-    int firingCost;
-    double atkRange;
-    double atkDelay;
-    double defaultDelay;
-    Enemy * targetEnemy;
-    Orientation orientation = DOWN;
-
-signals:
+    virtual void update(double dt) = 0;
 };
 
 #endif // WEAPON_H

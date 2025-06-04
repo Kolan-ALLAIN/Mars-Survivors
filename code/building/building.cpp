@@ -4,9 +4,6 @@ Building::Building(Game* game, int buildX, int buildY, int width, int height )
     : Obstacle(game, buildX, buildY, width, height )
 {}
 
-
-Building::~Building() {}
-
 void Building::changeDisable()
 {
     if(itsDisable==false)

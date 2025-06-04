@@ -9,34 +9,45 @@ Game::Game(QObject *parent): QObject{parent} {
 
 Game::~Game() {
     delete timer;
-    // ajout kox
-    for (Enemy *enemy : enemies) {
-        delete enemy;
+    for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end(); ++it) {
+        delete *it;
     }
-    enemies.clear();
-
-    for (Obstacle *obstacle : obstacles) { // Clean up obstacles
-        delete obstacle;
+    for (std::vector<Obstacle *>::iterator it = obstacles.begin(); it != obstacles.end(); ++it) {
+        delete *it;
     }
-    obstacles.clear();
 }
 
 void Game::gameLoop() {
     if (gameFinished) {
-        timer->stop();
+        endTimers();
         return;
     }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
-    // ajout kox
-    for (auto it = enemies.begin(); it != enemies.end(); /* no increment here */) {
-        (*it)->update(delta);
-        if ((*it)->isDead()) {
-            delete *it;       // Delete the enemy object
-            it = enemies.erase(it); // Erase from vector and get next valid iterator
-        } else {
-            ++it;             // Increment iterator only if not erased
+    for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end();) {
+        (**it).update(delta);
+        if ((**it).isDead()) {
+            delete *it;
+            it = enemies.erase(it); // erase() retourne le nouvel itérateur
+        }
+        else {
+            ++it; // Avance seulement si pas de suppression
+        }
+    }
+    for (std::vector<Obstacle *>::iterator it = obstacles.begin(); it != obstacles.end();) {
+        if (Building *b = dynamic_cast<Building *>(*it)) {
+            b->update(delta);
+            if (b->isBroken()) {
+                delete *it;
+                obstacles.erase(it);
+            }
+            else {
+                ++it;
+            }
+        }
+        else {
+            ++it;
         }
     }
 

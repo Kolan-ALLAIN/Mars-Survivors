@@ -18,6 +18,9 @@ class HomeMenu: public QWidget {
     private:
         Ui::HomeMenu *ui;
 
+    protected:
+        void paintEvent(QPaintEvent *event) override;
+
     public:
         HomeMenu(QWidget *parent = nullptr);
         ~HomeMenu();
