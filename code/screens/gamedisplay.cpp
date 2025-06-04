@@ -77,6 +77,7 @@ void GameDisplay::draw()
     QPainter painter(this);
     drawInterface(&painter);
     drawBuildings(&painter);
+    drawProjectiles(&painter);
 }
 
 
