@@ -1,4 +1,5 @@
 #include "gamedisplay.h"
+#include "qevent.h"
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
 
@@ -6,23 +7,18 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     ui->setupUi(this);
     game = new Game();
 
-    // Spawn a soldier via the Game class instance
-    game->spawnSoldier(100, 150); // Example position for the soldier
-    game->spawnSoldier(150, 250); // Spawn another one for testing
-    game->spawnSoldier(200, 100);
-    game->spawnSoldier(1000, 250);
-
-    // Build a cannon (type, x, y, width, height)
+    // Exemple build
     game->build(CANNON, 50, 50, 40, 40);
     game->build(CANNON, 300, 150, 40, 40);
 
-    // Start the game logic (which includes enemy updates)
     timer = new QTimer(this);
-    timer->setInterval(20); // 16 pour ~60 fps
+    timer->setInterval(20); // ~60fps
 
     connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
     connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
     connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
+
+    setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
 }
 
 GameDisplay::~GameDisplay() {
@@ -43,43 +39,26 @@ void GameDisplay::stopDrawing() {
     timer->stop();
 }
 
-// La fonction de dessin
-// void GameDisplay::paintEvent(QPaintEvent *event) {
-//     Q_UNUSED(event); // Pour éviter un avertissement de variable non utilisée
-
-//     // QPainter est l'outil de dessin de Qt
-//     QPainter painter(this);
-
-//     // Fond noir
-//     painter.fillRect(rect(), Qt::black);
-
-//     // On dessine le soldat
-//     //painter.setBrush(Qt::green); // On choisit la couleur de remplissage
-//     // On dessine un rectangle à la position de notre soldat
-//     // painter.drawRect((int)m_soldier->getX(), (int)m_soldier->getY(), 32, 32);
-
-
-//
-
-// }
-
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
 
     QPainter painter(this);
-
     drawGround(&painter);
+    drawBuildings(&painter);
+    drawInterface(&painter);
+
+    // Image qui suit la souris pendant le drag
+    if (isDragging && !draggedPixmap.isNull()) {
+        QPoint pos = mapFromGlobal(QCursor::pos()) - dragOffset;
+        painter.drawPixmap(pos, draggedPixmap);
+    }
 }
 
 void GameDisplay::draw()
 {
-    QPainter painter(this);
-    drawInterface(&painter);
-    drawBuildings(&painter);
+    updateInterfaceText();
 }
-
-
 
 void GameDisplay::drawGround(QPainter *painter)
 {
@@ -87,34 +66,101 @@ void GameDisplay::drawGround(QPainter *painter)
     painter->setBrush(marsColor);
     painter->setPen(Qt::NoPen);
 
-    int groundHeight = 720; // hauteur du sol en pixels (à ajuster)
-
+    int groundHeight = 720; // Ajuste si besoin
     painter->drawRect(0, height() - groundHeight, width(), groundHeight);
 }
 
-
-void GameDisplay::drawInterface(QPainter *painter)
+void GameDisplay::updateInterfaceText()
 {
-
-    //
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
-    qDebug()<<game->getAvailableEnergy();
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
     QString qstring;
     if(!game->isWaveComplete())
-    {
         qstring = "Attaque en cours!";
-    }
     else
         qstring = "L'attaque approche";
     ui->label_attack->setText(qstring);
     ui->label_nextwave->setText(QString::number(game->getWaveCountDown()));
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
-    // To ensure continuous updates visually if game logic changes:
-    // You might want to call this->update() at the end of game->gameLoop()
-    // or have game emit a signal that GameDisplay connects to, calling this->update().
-    // For now, Qt's event loop and the timer in Game should handle repaints.
+
+
+void GameDisplay::drawInterface(QPainter *painter)
+{
+    int rectWidth = 400;
+    int rectHeight = 80;
+
+    int startx = (width() - rectWidth) / 2;
+    int y = height() - rectHeight - 20;
+
+    painter->setBrush(QColor(217, 217, 217, 128));
+    painter->setPen(Qt::NoPen);
+    painter->drawRect(startx, y, rectWidth, rectHeight);
+
+    if (buildingIcons.isEmpty()) {
+        int tempStartX = startx + 10;
+        for (int i = 0; i < 3; i++) {
+            QRect rect(tempStartX, y + 15, 50, 50);
+            QString imagePath = QString("C:/Users/simon/Documents/mars-survivors/code/images/batiments/canon.png"); // test même image pour voir
+            QPixmap img(imagePath);
+            if (img.isNull()) {
+                qDebug() << "Erreur chargement image :" << imagePath;
+            }
+            buildingIcons.append({ rect, img, "bat" + QString::number(i + 1) });
+            tempStartX += 60; // 50 largeur + 10 marge
+        }
+    }
+
+    // Dessiner un cadre autour de la zone d'icône (pour debug)
+    for (const BuildingIcon &icon : buildingIcons) {
+        painter->drawRect(icon.zone);
+    }
+
+    // Dessiner les icônes dans la zone
+    painter->setPen(Qt::NoPen);
+    for (const BuildingIcon &icon : buildingIcons) {
+        QPixmap scaled = icon.image.scaled(icon.zone.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        painter->drawPixmap(icon.zone.topLeft(), scaled);
+    }
+
+}
+
+
+
+void GameDisplay::mousePressEvent(QMouseEvent *event)
+{
+    for (const BuildingIcon &icon : buildingIcons) {
+        if (icon.zone.contains(event->pos())) {
+            isDragging = true;
+            draggedPixmap = icon.image;
+            dragOffset = event->pos() - icon.zone.topLeft();
+            update();
+            break;
+        }
+    }
+}
+
+void GameDisplay::mouseMoveEvent(QMouseEvent *event)
+{
+    if (isDragging) {
+        update();  // Redessine pendant le déplacement
+    }
+}
+
+void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
+{
+
+    //poser un batiment
+    if (isDragging) {
+        isDragging = false;
+        QPoint dropPos = event->pos();
+
+        game->build(CANNON,dropPos.x(),dropPos.y(),40,40);
+
+        update();
+    }
+}
+
 void GameDisplay::drawBuildings(QPainter *painter)
 {
     if (!game || !painter)
@@ -125,7 +171,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
     painter->setPen(Qt::darkBlue);
     painter->setBrush(Qt::blue);
 
-    for ( Obstacle* obstacle : obstacles)
+    for (Obstacle* obstacle : obstacles)
     {
         QRect rect(obstacle->getX(), obstacle->getY(),
                    obstacle->getWidth(), obstacle->getHeight());
@@ -133,6 +179,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
         painter->drawRect(rect);
     }
 }
+
 void GameDisplay::drawProjectiles(QPainter *painter)
 {
     if (!game || !painter)
@@ -143,7 +190,7 @@ void GameDisplay::drawProjectiles(QPainter *painter)
     painter->setPen(Qt::darkGreen);
     painter->setBrush(Qt::green);
 
-    for ( Projectile* Projectile : Projectiles)
+    for (Projectile* Projectile : Projectiles)
     {
         QRect rect(Projectile->getX(), Projectile->getY(),
                    Projectile->getWidth(), Projectile->getHeight());
@@ -151,6 +198,3 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         painter->drawRect(rect);
     }
 }
-
-
-
