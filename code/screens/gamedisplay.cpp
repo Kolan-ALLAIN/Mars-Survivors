@@ -67,7 +67,6 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     Q_UNUSED(event);
     QPainter painter(this);
     drawGround(&painter);
-<<<<<<< HEAD
     drawBuildings(&painter);
     drawInterface(&painter);
 
@@ -76,27 +75,19 @@ void GameDisplay::paintEvent(QPaintEvent *event)
         QPoint pos = mapFromGlobal(QCursor::pos()) - dragOffset;
         painter.drawPixmap(pos, draggedPixmap);
     }
-=======
-    drawInterface(&painter);
-    drawBuildings(&painter);
     drawEnemy(&painter);
     drawProjectiles(&painter);
-
->>>>>>> dev
 }
 
 void GameDisplay::draw()
 {
-<<<<<<< HEAD
     updateInterfaceText();
-=======
     /*
     QPainter painter(this);
     drawInterface(&painter);
     drawBuildings(&painter);
     drawProjectiles(&painter);
 */
->>>>>>> dev
 }
 
 void GameDisplay::drawGround(QPainter *painter)
@@ -210,11 +201,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
     painter->setPen(Qt::darkBlue);
     painter->setBrush(Qt::blue);
 
-<<<<<<< HEAD
-    for (Obstacle* obstacle : obstacles)
-=======
-    for ( Obstacle* obstacle : *obstacles)
->>>>>>> dev
+    for (Obstacle* obstacle : *obstacles)
     {
         QRect rect(obstacle->getX(), obstacle->getY(),
                    obstacle->getWidth(), obstacle->getHeight());
@@ -233,11 +220,7 @@ void GameDisplay::drawProjectiles(QPainter *painter)
     painter->setPen(Qt::darkGreen);
     painter->setBrush(Qt::green);
 
-<<<<<<< HEAD
-    for (Projectile* Projectile : Projectiles)
-=======
     for (Projectile* projectile : *projectiles)
->>>>>>> dev
     {
         QRect rect(projectile->getX(), projectile->getY(),
                    projectile->getWidth(), projectile->getHeight());
@@ -245,8 +228,6 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         painter->drawRect(rect);
     }
 }
-<<<<<<< HEAD
-=======
 
 void GameDisplay::drawEnemy(QPainter *painter)
 {
@@ -266,5 +247,3 @@ void GameDisplay::drawEnemy(QPainter *painter)
         painter->drawRect(rect);
     }
 }
-
->>>>>>> dev
