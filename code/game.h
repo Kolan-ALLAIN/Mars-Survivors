@@ -14,7 +14,7 @@
 #include "buildings/cannon.h"
 #include "buildings/solarpanel.h"
 #include "buildings/extractor.h"
-#include "Projectile/bullet.h"
+#include "projectiles/bullet.h"
 
 class Game: public QObject {
     Q_OBJECT
