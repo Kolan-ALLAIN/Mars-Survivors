@@ -4,7 +4,7 @@
 #include "buildings/obstacle.h"
 #include "enemies/enemy.h" // For Obstacle* type and its getters (getX, getY, etc.)
 #include "buildings/rocket.h"
-
+#include <QDebug>
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
     game = new Game();
@@ -15,9 +15,9 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
-    game->spawnSoldier(50, 50 + 90);
-    game->spawnSoldier(50, 50 + 140);
-    game->spawnSoldier(50, 50 + 190);
+    game->spawnSoldier(500, 50 + 90);
+    game->spawnSoldier(500, 50 + 140);
+    game->spawnSoldier(500, 50 + 190);
 
     // Build a cannon (type, x, y, width, height)
     game->build(CANNON, 50, 50, 20, 20);
@@ -93,6 +93,7 @@ void GameDisplay::draw()
     drawProjectiles(&painter);
 */
     updateInterfaceText();
+    this->update();
 }
 
 void GameDisplay::drawGround(QPainter *painter)
@@ -107,6 +108,7 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::updateInterfaceText()
 {
+
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
     QString qstring;
@@ -117,6 +119,12 @@ void GameDisplay::updateInterfaceText()
     ui->label_attack->setText(qstring);
     ui->label_nextwave->setText(QString::number(game->getWaveCountDown()));
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
+
+    ui->label_elec->setStyleSheet("background: transparent;");
+    ui->label_mat->setStyleSheet("background: transparent;");
+    ui->label_attack->setStyleSheet("background: transparent;");
+    ui->label_nextwave->setStyleSheet("background: transparent;");
+    ui->label_wave->setStyleSheet("background: transparent;");
 }
 
 
@@ -162,6 +170,7 @@ void GameDisplay::drawInterface(QPainter *painter)
 
 
 
+
 void GameDisplay::mousePressEvent(QMouseEvent *event)
 {
     for (const BuildingIcon &icon : buildingIcons) {
@@ -202,10 +211,12 @@ void GameDisplay::drawBuildings(QPainter *painter)
         return;
 
     std::vector<Obstacle*> obstacles = game->getObstacles();
-    
+    qDebug() << "drawBuildings - Nombre d'obstacles:" << obstacles.size(); // Combien d'objets ?
+
     for (Obstacle* obstacle : obstacles)
     {
         if (!obstacle) continue; // Sécurité
+        qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
 
         Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle); // Essaie de caster en Rocket
 

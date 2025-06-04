@@ -196,7 +196,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         break;
      */
     default:
-        return false; // Type inconnu
+        return false;
     }
 
     if (isLocationAvailable(newBuilding->getX(), newBuilding->getY(), newBuilding->getWidth(), newBuilding->getHeight())) {
