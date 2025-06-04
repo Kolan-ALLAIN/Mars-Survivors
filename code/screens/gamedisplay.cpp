@@ -1,6 +1,7 @@
 #include "gamedisplay.h"
 #include "ui_gamedisplay.h"
-#include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
+#include "buildings/obstacle.h"
+#include "enemies/enemy.h" // For Obstacle* type and its getters (getX, getY, etc.)
 
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
@@ -65,11 +66,13 @@ void GameDisplay::stopDrawing() {
 
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
-    Q_UNUSED(event);
 
     QPainter painter(this);
-
     drawGround(&painter);
+
+    Q_UNUSED(event);
+
+
 }
 
 void GameDisplay::draw()
@@ -77,6 +80,7 @@ void GameDisplay::draw()
     QPainter painter(this);
     drawInterface(&painter);
     drawBuildings(&painter);
+    drawEnemies(&painter);
 }
 
 
@@ -151,6 +155,42 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         painter->drawRect(rect);
     }
 }
+
+void GameDisplay::drawEnemies(QPainter *painter)
+{
+    if (!game || !painter)
+        return;
+
+    std::vector<Enemy*> enemies = game->getEnemies(); // Récupère la liste des ennemis
+
+    // Choisis des couleurs pour les ennemis (par exemple, rouge)
+    painter->setPen(Qt::darkRed);
+    painter->setBrush(Qt::red);
+
+    for (Enemy* enemy : enemies)
+    {
+        if (enemy) // Vérifie que le pointeur n'est pas nul
+        {
+            QRect rect(enemy->getX(), enemy->getY(),
+                       enemy->getW(), enemy->getH());
+            painter->drawRect(rect);
+
+            // Optionnel: Dessiner une barre de vie pour l'ennemi
+            // if (enemy->getMaxHp() > 0) {
+            //     double healthPercentage = (double)enemy->getCurrentHp() / enemy->getMaxHp();
+            //     painter->setBrush(Qt::green);
+            //     painter->setPen(Qt::NoPen);
+            //     painter->drawRect(enemy->getX(), enemy->getY() - 6, // Un peu au-dessus de l'ennemi
+            //                       (int)(enemy->getWidth() * healthPercentage), 4); // Largeur proportionnelle à la vie
+
+            //     // Remettre le pen et brush pour le prochain ennemi si nécessaire
+            //     painter->setPen(Qt::darkRed);
+            //     painter->setBrush(Qt::red);
+            // }
+        }
+    }
+}
+
 
 
 

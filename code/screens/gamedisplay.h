@@ -33,6 +33,7 @@ class GameDisplay: public QWidget {
         void drawInterface(QPainter *painter);
         void drawBuildings(QPainter *painter);
         void drawProjectiles(QPainter *painter);
+        void drawEnemies(QPainter *painter);
 
 };
 
