@@ -10,7 +10,7 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
 
     connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
     connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
-    connect(ui->pushButton_2, SIGNAL(clicked(bool)), parent, SLOT(goToGameOver()));
+
 
     // Spawn a soldier via the Game class instance
     game->spawnSoldier(100, 150); // Example position for the soldier
@@ -26,6 +26,10 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
 
     // Start the game logic (which includes enemy updates)
     game->startGame();
+    // On crée et configure le minuteur
+    timer = new QTimer(this);
+    connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
+    timer->start(16); // Vise environ 60 FPS (1000ms / 16ms ≈ 62.5 FPS)
 }
 
 GameDisplay::~GameDisplay() {
@@ -44,43 +48,62 @@ int GameDisplay::getScore() {
     return 0;
 }
 
-void GameDisplay::draw() {}
 
-void GameDisplay::paintEvent(QPaintEvent *event) {
+// La fonction de dessin
+// void GameDisplay::paintEvent(QPaintEvent *event) {
+//     Q_UNUSED(event); // Pour éviter un avertissement de variable non utilisée
+
+//     // QPainter est l'outil de dessin de Qt
+//     QPainter painter(this);
+
+//     // Fond noir
+//     painter.fillRect(rect(), Qt::black);
+
+//     // On dessine le soldat
+//     //painter.setBrush(Qt::green); // On choisit la couleur de remplissage
+//     // On dessine un rectangle à la position de notre soldat
+//     // painter.drawRect((int)m_soldier->getX(), (int)m_soldier->getY(), 32, 32);
+
+
+//
+
+// }
+
+void GameDisplay::paintEvent(QPaintEvent *event)
+{
     Q_UNUSED(event);
 
     QPainter painter(this);
 
-    // Background
-    painter.fillRect(rect(), QColorConstants::Svg::orange);
+    drawGround(&painter);
+}
 
-    if (!game) return;
+void GameDisplay::draw()
+{
+    QPainter painter(this);
+    drawInterface(&painter);
+}
 
-    // Draw Enemies
-    painter.setBrush(Qt::green); // Color for soldiers
-    std::vector<Enemy*> currentEnemies = game->getEnemies();
-    for (Enemy* enemy : currentEnemies) {
-        if (enemy) {
-            painter.drawRect(static_cast<int>(enemy->getX()),
-                             static_cast<int>(enemy->getY()),
-                             enemy->getW(),
-                             enemy->getH());
-        }
-    }
 
-    // Draw Obstacles (including Cannons)
-    painter.setBrush(Qt::blue); // Color for cannons/obstacles
-    std::vector<Obstacle*> currentObstacles = game->getObstacles();
-    for (Obstacle* obs : currentObstacles) {
-        if (obs) {
-            // Here we assume Obstacle has getX(), getY(), getW(), getH()
-            // These should be public methods in the Obstacle class (or its accessible base).
-            painter.drawRect(static_cast<int>(obs->getX()),
-                             static_cast<int>(obs->getY()),
-                             obs->getWidth(),
-                             obs->getHeight());
-            }
-        }
+
+void GameDisplay::drawGround(QPainter *painter)
+{
+    QColor marsColor(201, 97, 42);
+    painter->setBrush(marsColor);
+    painter->setPen(Qt::NoPen);
+
+    int groundHeight = 720; // hauteur du sol en pixels (à ajuster)
+
+    painter->drawRect(0, height() - groundHeight, width(), groundHeight);
+}
+
+
+void GameDisplay::drawInterface(QPainter *painter)
+{
+    game->getMaxEnergy();
+    ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
+    qDebug()<<game->getAvailableEnergy();
+    ui->label_mat->setText(QString::number(game->getCurrentMatter()));
 }
     // To ensure continuous updates visually if game logic changes:
     // You might want to call this->update() at the end of game->gameLoop()
