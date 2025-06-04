@@ -2,6 +2,7 @@
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h"
 #include "enemies/enemy.h" // For Obstacle* type and its getters (getX, getY, etc.)
+#include "buildings/rocket.h"
 
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
@@ -18,8 +19,11 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     game->spawnSoldier(50, 50 + 190);
 
     // Build a cannon (type, x, y, width, height)
-    game->build(CANNON, 50, 50, 40, 40);
+    game->build(CANNON, 50, 50, 20, 20);
     //game->build(CANNON, 300, 150, 40, 40);
+
+    // build la fusée
+    game->build(ROCKET, 400, 200, 40, 80);
 
     std::vector<Enemy *> g = game->getEnemies();
     std::vector<Obstacle *> h = game->getObstacles();
@@ -145,15 +149,24 @@ void GameDisplay::drawBuildings(QPainter *painter)
         return;
 
     std::vector<Obstacle*> obstacles = game->getObstacles();
-
-    painter->setPen(Qt::darkBlue);
-    painter->setBrush(Qt::blue);
-
-    for ( Obstacle* obstacle : obstacles)
+    for (Obstacle* obstacle : obstacles)
     {
+        if (!obstacle) continue; // Sécurité
+
+        Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle); // Essaie de caster en Rocket
+
+        if (rocket_ptr) {
+            // C'est une fusée ! Dessinons-la en gris/blanc.
+            painter->setPen(Qt::darkGray);
+            painter->setBrush(Qt::lightGray); // Couleur pour la fusée
+        } else {
+            // C'est un autre type de bâtiment (ex: Cannon)
+            painter->setPen(Qt::darkBlue);
+            painter->setBrush(Qt::blue); // Couleur par défaut pour les autres bâtiments
+        }
+
         QRect rect(obstacle->getX(), obstacle->getY(),
                    obstacle->getWidth(), obstacle->getHeight());
-
         painter->drawRect(rect);
     }
 }

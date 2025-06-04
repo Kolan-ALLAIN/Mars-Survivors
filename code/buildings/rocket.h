@@ -1,13 +1,12 @@
 #ifndef ROCKET_H
 #define ROCKET_H
 
-#include "building.h"
+#include "building.h" // Includes Obstacle.h, and Game.h indirectly
 
 class Rocket : public Building {
 private:
     int itsUpgradeEnergyCost;
-    int itsUpgradeMaterialsCost;
-
+    int itsUpgradeMatterCost;
 public:
     // Constructor
     Rocket(Game* game, int buildX, int buildY, int width, int height);
@@ -24,8 +23,7 @@ public:
     void setUpgradeMatterCost(int cost);
 
     void update(double dt) override;
-    int upgrade();
-
+    void upgrade();
 };
 
 #endif // ROCKET_H

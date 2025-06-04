@@ -1,4 +1,5 @@
 #include "game.h"
+#include "buildings/rocket.h"
 
 Game::Game(QObject *parent): QObject{parent} {
     timer = new QTimer(this);
@@ -184,9 +185,12 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case Minigun:
         newBuilding = new Minigun(nullptr, x, y, width, height, this);
         break;
-    case Rocket:
-        newBuilding = new Rocket(nullptr, x, y, width, height, this);
+    */
+    case ROCKET:
+        newBuilding = new Rocket(this, buildX, buildY, width, height);
         break;
+
+    /*
     case Wall:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
         break;
