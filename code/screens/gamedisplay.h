@@ -18,19 +18,19 @@ class GameDisplay: public QWidget {
         Ui::GameDisplay *ui;
         Game *game;
         void paintEvent(QPaintEvent *event) override;
-        QTimer* timer;
+        QTimer *timer;
 
     public:
         GameDisplay(QWidget *parent = nullptr);
         ~GameDisplay();
         Game *getGame();
-        int getScore();
+        void startDrawing();
+        void stopDrawing();
 
     public slots:
         void draw();
         void drawGround(QPainter *painter);
         void drawInterface(QPainter *painter);
-
 };
 
 

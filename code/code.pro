@@ -1,18 +1,17 @@
-QT += core gui widgets
+QT += core gui widgets sql
 CONFIG += c++17
-QT += core gui sql
 
 
 SOURCES += \
-    Projectile/projectile.cpp \
-    building/extractor.cpp \
-    building/production.cpp \
-    building/solarpanel.cpp \
+    projectiles/projectile.cpp \
+    buildings/extractor.cpp \
+    buildings/production.cpp \
+    buildings/solarpanel.cpp \
     enemies/enemy.cpp \
-    building/building.cpp \
-    building/cannon.cpp \
-    building/obstacle.cpp \
-    building/weapon.cpp \
+    buildings/building.cpp \
+    buildings/cannon.cpp \
+    buildings/obstacle.cpp \
+    buildings/weapon.cpp \
     game.cpp \
     enemies/soldier.cpp \
     database/database.cpp \
@@ -27,15 +26,15 @@ SOURCES += \
     screens/victoryscreen.cpp
 
 HEADERS += \
-    Projectile/projectile.h \
-    building/extractor.h \
-    building/production.h \
-    building/solarpanel.h \
+    projectiles/projectile.h \
+    buildings/extractor.h \
+    buildings/production.h \
+    buildings/solarpanel.h \
     enemies/enemy.h \
-    building/building.h \
-    building/cannon.h \
-    building/obstacle.h \
-    building/weapon.h \
+    buildings/building.h \
+    buildings/cannon.h \
+    buildings/obstacle.h \
+    buildings/weapon.h \
     game.h \
     enemies/soldier.h \
     database/database.h \

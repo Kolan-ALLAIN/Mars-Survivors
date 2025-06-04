@@ -11,9 +11,9 @@
 #include <cmath>
 #include "enemies/enemy.h"
 #include "enemies/soldier.h"
-#include "building/cannon.h"
-#include "building/solarpanel.h"
-#include "building/extractor.h"
+#include "buildings/cannon.h"
+#include "buildings/solarpanel.h"
+#include "buildings/extractor.h"
 
 class Game: public QObject {
     Q_OBJECT
