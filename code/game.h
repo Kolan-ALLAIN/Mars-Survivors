@@ -1,6 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "wave.h"
 #pragma once
 
 #include <QObject>
@@ -20,8 +21,9 @@ class Game: public QObject {
     Q_OBJECT
 
     private:
+        Wave wave;
         bool gameFinished = true;
-        int currentMatter;
+        int currentMatter = 150;
         int maxEnergy;
         int energyConsumption;
         double waveCountdown = 5.0;
@@ -57,7 +59,10 @@ class Game: public QObject {
         void endTimers();
         void addProjectile(Projectile* aProkectile);
 
+        double getWaveCountDown();
         void spawnSoldier(int x, int y); // ajout kox
+        bool isWaveComplete();
+        Wave getWave();
 
     signals:
         void playerWon();

@@ -237,4 +237,29 @@ void Game::addProjectile(Projectile* aProkectile)
 void Game::reduceMatter(int nb)
 {
     currentMatter-=nb;
+
+double Game::getWaveCountDown()
+{
+    return waveCountdown;
+}
+
+
+bool Game::isWaveComplete()
+{
+    //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
+    for(auto elt : enemies)
+    {
+        if(!elt->isDead())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+
+Wave Game::getWave()
+{
+    return wave;
 }

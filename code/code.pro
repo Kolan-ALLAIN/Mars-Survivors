@@ -26,7 +26,8 @@ SOURCES += \
     screens/homemenu.cpp \
     screens/optionsmenu.cpp \
     screens/leaderboard.cpp \
-    screens/victoryscreen.cpp
+    screens/victoryscreen.cpp \
+    wave.cpp
 
 HEADERS += \
     projectiles/buildingprojectile.h \
@@ -51,7 +52,8 @@ HEADERS += \
     screens/homemenu.h \
     screens/optionsmenu.h \
     screens/leaderboard.h \
-    screens/victoryscreen.h
+    screens/victoryscreen.h \
+    wave.h
 
 FORMS += \
     screens/homemenu.ui \
