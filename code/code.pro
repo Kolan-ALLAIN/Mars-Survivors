@@ -7,6 +7,7 @@ SOURCES += \
     Projectile/projectile.cpp \
     building/extractor.cpp \
     building/production.cpp \
+    building/rocket.cpp \
     building/solarpanel.cpp \
     enemies/enemy.cpp \
     building/building.cpp \
@@ -30,6 +31,7 @@ HEADERS += \
     Projectile/projectile.h \
     building/extractor.h \
     building/production.h \
+    building/rocket.h \
     building/solarpanel.h \
     enemies/enemy.h \
     building/building.h \

@@ -51,9 +51,8 @@ class Game: public QObject {
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
         void endTimers();
-
         void spawnSoldier(int x, int y); // ajout kox
-
+        bool consumeMatter(int matter);
     signals:
         void playerWon();
         void playerLost();
