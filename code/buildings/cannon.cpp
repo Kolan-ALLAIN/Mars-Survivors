@@ -51,9 +51,9 @@ void Cannon::update(double dt)
         {
             Enemy* closestEnemy = nullptr;
             double minDistance = std::numeric_limits<double>::max();
-            for (Enemy* e : getGame()->getEnemies())
+            for (Enemy* e : *(getGame()->getEnemies()))
             {
-                if(! e->isDead() /*and*/ )
+                if(!e->isDead() /*and*/ )
                 {
                     // Coordonnées du centre de l'ennemi
                     double enemyCenterX = e->getX() + e->getW() / 2.0;
@@ -73,9 +73,8 @@ void Cannon::update(double dt)
 
         if (atkDelay-dt<=0 )
         {
-            if(firingCost < getGame()->getCurrentMatter() )
+            if(getGame()->consumeMatter(firingCost))
             {
-                getGame()->reduceMatter(firingCost);
                 atkDelay=defaultDelay;
                 shoot();
             }
