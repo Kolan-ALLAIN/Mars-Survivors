@@ -5,10 +5,6 @@ Game::Game(QObject *parent): QObject{parent} {
     timer->setInterval(20);
 
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
-
-
-
-
 }
 
 Game::~Game() {

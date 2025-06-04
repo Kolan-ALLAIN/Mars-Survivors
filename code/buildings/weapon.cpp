@@ -69,3 +69,8 @@ Enemy* Weapon::getTargetEnemy() const {
 Orientation Weapon::getOrientation() const {
     return orientation;
 }
+
+void Weapon::setRange(int range)
+{
+    atkRange=range;
+}

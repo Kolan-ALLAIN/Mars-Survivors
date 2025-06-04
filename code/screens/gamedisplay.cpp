@@ -7,15 +7,31 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     ui->setupUi(this);
     game = new Game();
 
+
+    // =====================================================================
+    // PROGRAMME DE TESTE !!!
+    // =====================================================================
+
     // Spawn a soldier via the Game class instance
-    game->spawnSoldier(100, 150); // Example position for the soldier
-    game->spawnSoldier(150, 250); // Spawn another one for testing
-    game->spawnSoldier(200, 100);
-    game->spawnSoldier(1000, 250);
+    game->spawnSoldier(50, 50 + 90);
+    game->spawnSoldier(50, 50 + 140);
+    game->spawnSoldier(50, 50 + 190);
 
     // Build a cannon (type, x, y, width, height)
     game->build(CANNON, 50, 50, 40, 40);
-    game->build(CANNON, 300, 150, 40, 40);
+    //game->build(CANNON, 300, 150, 40, 40);
+
+    std::vector<Enemy *> g = game->getEnemies();
+    std::vector<Obstacle *> h = game->getObstacles();
+    std::vector<Weapon*> weapons;
+
+    for (Obstacle* obs : h) {
+        if (Weapon* w = dynamic_cast<Weapon*>(obs)) {
+            weapons.push_back(w);
+        }
+    }
+    weapons[0]->setRange(10000);
+    weapons[0]->setTarget(g[0]);
 
     // Start the game logic (which includes enemy updates)
     timer = new QTimer(this);
@@ -66,21 +82,25 @@ void GameDisplay::stopDrawing() {
 
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
-
+    Q_UNUSED(event);
     QPainter painter(this);
     drawGround(&painter);
-
-    Q_UNUSED(event);
-
+    drawInterface(&painter);
+    drawBuildings(&painter);
+    drawEnemy(&painter);
+    drawProjectiles(&painter);
 
 }
 
 void GameDisplay::draw()
 {
+    /*
     QPainter painter(this);
     drawInterface(&painter);
     drawBuildings(&painter);
     drawEnemies(&painter);
+    drawProjectiles(&painter);
+*/
 }
 
 
@@ -156,41 +176,22 @@ void GameDisplay::drawProjectiles(QPainter *painter)
     }
 }
 
-void GameDisplay::drawEnemies(QPainter *painter)
+void GameDisplay::drawEnemy(QPainter *painter)
 {
     if (!game || !painter)
         return;
 
-    std::vector<Enemy*> enemies = game->getEnemies(); // Récupère la liste des ennemis
+    std::vector<Enemy*> Enemys = game->getEnemies();
 
-    // Choisis des couleurs pour les ennemis (par exemple, rouge)
     painter->setPen(Qt::darkRed);
     painter->setBrush(Qt::red);
 
-    for (Enemy* enemy : enemies)
+    for ( Enemy* Enemy : Enemys)
     {
-        if (enemy) // Vérifie que le pointeur n'est pas nul
-        {
-            QRect rect(enemy->getX(), enemy->getY(),
-                       enemy->getW(), enemy->getH());
-            painter->drawRect(rect);
+        QRect rect(Enemy->getX(), Enemy->getY(),
+                   Enemy->getW(), Enemy->getH());
 
-            // Optionnel: Dessiner une barre de vie pour l'ennemi
-            // if (enemy->getMaxHp() > 0) {
-            //     double healthPercentage = (double)enemy->getCurrentHp() / enemy->getMaxHp();
-            //     painter->setBrush(Qt::green);
-            //     painter->setPen(Qt::NoPen);
-            //     painter->drawRect(enemy->getX(), enemy->getY() - 6, // Un peu au-dessus de l'ennemi
-            //                       (int)(enemy->getWidth() * healthPercentage), 4); // Largeur proportionnelle à la vie
-
-            //     // Remettre le pen et brush pour le prochain ennemi si nécessaire
-            //     painter->setPen(Qt::darkRed);
-            //     painter->setBrush(Qt::red);
-            // }
-        }
+        painter->drawRect(rect);
     }
 }
-
-
-
 

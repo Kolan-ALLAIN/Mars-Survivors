@@ -37,6 +37,7 @@ public:
     Orientation getOrientation() const;
     virtual void update(double dt) = 0;
     virtual int upgrade(int matter) = 0;
+    void setRange (int range);
 };
 
 #endif // WEAPON_H
