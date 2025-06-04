@@ -5,19 +5,6 @@ Game::Game(QObject *parent): QObject{parent} {
     timer->setInterval(20);
 
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
-
-    // ========== AJOUT DE TEST ==========
-
-    // Création d'un canon
-    Cannon* testCannon = new Cannon(this, 100, 100, 40, 40); // pos x=100, y=100
-    obstacles.push_back(testCannon);
-
-    // Création d’un ennemi proche
-    Soldier* testEnemy = new Soldier(100, 100); // proche du canon
-    enemies.push_back(testEnemy);
-
-
-
 }
 
 Game::~Game() {
