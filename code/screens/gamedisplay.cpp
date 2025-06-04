@@ -1,5 +1,7 @@
 #include "gamedisplay.h"
 #include "ui_gamedisplay.h"
+#include "building/building.h" // For BuildingType::CANNON enum
+#include "building/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
 
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
@@ -8,15 +10,26 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
 
     connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
     connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
-    connect(ui->pushButton_2, SIGNAL(clicked(bool)), parent, SLOT(goToGameOver()));
 
-    // On crée une instance de notre soldat
-    //m_soldier = new Soldier(400, 300); // Position initiale au centre
 
+    // Spawn a soldier via the Game class instance
+    game->spawnSoldier(100, 150); // Example position for the soldier
+    game->spawnSoldier(150, 250); // Spawn another one for testing
+    game->spawnSoldier(200, 100);
+    game->spawnSoldier(1000, 250);
+
+
+    // Build a cannon
+    // Parameters: type, x, y, width, height
+    game->build(CANNON, 50, 50, 40, 40);
+    game->build(CANNON, 300, 150, 40, 40);
+
+    // Start the game logic (which includes enemy updates)
+    game->startGame();
     // On crée et configure le minuteur
-    //m_timer = new QTimer(this);
-    //connect(m_timer, &QTimer::timeout, this, &GameDisplay::updateGame);
-    //m_timer->start(16); // Vise environ 60 FPS (1000ms / 16ms ≈ 62.5 FPS)
+    timer = new QTimer(this);
+    connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
+    timer->start(16); // Vise environ 60 FPS (1000ms / 16ms ≈ 62.5 FPS)
 }
 
 GameDisplay::~GameDisplay() {
@@ -29,23 +42,70 @@ Game *GameDisplay::getGame() {
 }
 
 int GameDisplay::getScore() {
-    return 69;
+    if (game) {
+        return game->getGameScore(); // Get score from the game instance
+    }
+    return 0;
 }
 
-void GameDisplay::draw() {}
 
 // La fonction de dessin
-void GameDisplay::paintEvent(QPaintEvent *event) {
-    Q_UNUSED(event); // Pour éviter un avertissement de variable non utilisée
+// void GameDisplay::paintEvent(QPaintEvent *event) {
+//     Q_UNUSED(event); // Pour éviter un avertissement de variable non utilisée
 
-    // QPainter est l'outil de dessin de Qt
+//     // QPainter est l'outil de dessin de Qt
+//     QPainter painter(this);
+
+//     // Fond noir
+//     painter.fillRect(rect(), Qt::black);
+
+//     // On dessine le soldat
+//     //painter.setBrush(Qt::green); // On choisit la couleur de remplissage
+//     // On dessine un rectangle à la position de notre soldat
+//     // painter.drawRect((int)m_soldier->getX(), (int)m_soldier->getY(), 32, 32);
+
+
+//
+
+// }
+
+void GameDisplay::paintEvent(QPaintEvent *event)
+{
+    Q_UNUSED(event);
+
     QPainter painter(this);
 
-    // Fond noir
-    painter.fillRect(rect(), Qt::black);
-
-    // On dessine le soldat
-    painter.setBrush(Qt::green); // On choisit la couleur de remplissage
-    // On dessine un rectangle à la position de notre soldat
-    // painter.drawRect((int)m_soldier->getX(), (int)m_soldier->getY(), 32, 32);
+    drawGround(&painter);
 }
+
+void GameDisplay::draw()
+{
+    QPainter painter(this);
+    drawInterface(&painter);
+}
+
+
+
+void GameDisplay::drawGround(QPainter *painter)
+{
+    QColor marsColor(201, 97, 42);
+    painter->setBrush(marsColor);
+    painter->setPen(Qt::NoPen);
+
+    int groundHeight = 720; // hauteur du sol en pixels (à ajuster)
+
+    painter->drawRect(0, height() - groundHeight, width(), groundHeight);
+}
+
+
+void GameDisplay::drawInterface(QPainter *painter)
+{
+    game->getMaxEnergy();
+    ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
+    qDebug()<<game->getAvailableEnergy();
+    ui->label_mat->setText(QString::number(game->getCurrentMatter()));
+}
+    // To ensure continuous updates visually if game logic changes:
+    // You might want to call this->update() at the end of game->gameLoop()
+    // or have game emit a signal that GameDisplay connects to, calling this->update().
+    // For now, Qt's event loop and the timer in Game should handle repaints.

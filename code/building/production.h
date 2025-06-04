@@ -12,9 +12,9 @@ public:
     virtual void update(double dt) = 0;
     int getMatterStock(); // !!! met le matterStock à zéro en même temps !!!
     int getEnergyProduction();
-    int matterStock=0;
-    int energyProd;
-    int matterProd;
+    int matterStock = 0;
+    int energyProd = 0;
+    int matterProd = 0;
 
 };
 

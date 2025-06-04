@@ -25,6 +25,7 @@ public:
     QSqlQueryModel* getQueryModelScore();
     QSqlQueryModel* getQueryModelTime();
     void insertScoreandTime(QString player, int score, float time);
+    void deleteScoreandTime();
 
 };
 

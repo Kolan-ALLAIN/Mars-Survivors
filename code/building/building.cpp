@@ -4,16 +4,8 @@ Building::Building(Game* game, int buildX, int buildY, int width, int height )
     : Obstacle(game, buildX, buildY, width, height )
 {}
 
-void Building::changeDisable()
-{
-    if(itsDisable==false)
-    {
-        itsDisable=true;
-    }
-    else
-    {
-        itsDisable=false;
-    }
+void Building::changeDisable() {
+    disabled = !disabled;
 }
 
 void Building::repair()
@@ -42,11 +34,11 @@ int Building::getMaxHp()
 }
 
 bool Building::isBroken()  {
-    return itsBroken;
+    return broken;
 }
 
 bool Building::isDisabled()  {
-    return itsDisable;
+    return disabled;
 }
 
 int Building::getEnergyConsumption()  {

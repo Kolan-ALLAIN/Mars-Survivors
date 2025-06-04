@@ -22,7 +22,26 @@ Leaderboard::Leaderboard(QWidget *parent): QDialog(parent), ui(new Ui::Leaderboa
     QPushButton:pressed {
         background-color: rgba(255, 165, 0, 0.6); /* orange plus clair pressé */
     }
-    )";
+
+    #btnDelete {
+        border: 2px solid red;
+        background-color: rgb(255, 0, 0); /* rouge */
+        color: white;
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    #btnDelete:hover {
+        background-color: white;
+        color: red;
+        border: 2px solid red;
+    }
+
+    #btnDelete:pressed {
+        background-color: rgba(255, 0, 0, 0.6);
+    }
+)";
+
 
     QList<QPushButton*> buttons = this->findChildren<QPushButton*>();
     for (QPushButton* button : buttons) {
@@ -33,6 +52,7 @@ Leaderboard::Leaderboard(QWidget *parent): QDialog(parent), ui(new Ui::Leaderboa
     refreshData();  // Utilise la nouvelle méthode
 
     connect(ui->btnQuit, SIGNAL(clicked(bool)), parent, SLOT(goToPrevious()));
+    connect(ui->btnDelete, &QPushButton::clicked, this, &Leaderboard::deleteLeaderboard);
 }
 
 Leaderboard::~Leaderboard() {
@@ -48,13 +68,13 @@ void Leaderboard::refreshData() {
         ui->tableScore->setModel(ModelScore);
         ui->tableTime->setModel(ModelTime);
 
-        d->close();  // Fermer après utilisation
+        d->close();
     }
 }
 
 void Leaderboard::showEvent(QShowEvent *event) {
     QDialog::showEvent(event);
-    refreshData();  // Rafraîchir à chaque affichage
+    refreshData();
 }
 
 void Leaderboard::adjustTableColumns(QTableView* table) {
@@ -77,4 +97,15 @@ void Leaderboard::resizeEvent(QResizeEvent *event) {
 
     adjustTableColumns(ui->tableScore);
     adjustTableColumns(ui->tableTime);
+}
+
+
+void Leaderboard::deleteLeaderboard()
+{
+    if(d->open())
+    {
+        d->deleteScoreandTime();
+        refreshData();
+    }
+
 }

@@ -5,18 +5,16 @@ Extractor::Extractor(Game* game , int buildX,int buildY,int width,int height)
 : Production(game, buildX, buildY, width, height )
 {
     // BD
-
 }
 
 Extractor::~Extractor() {}
 
-
 void Extractor::update(double dt)
 {
-    if(isBroken()==false && isDisabled()==false )
+    if (isBroken()==false && isDisabled()==false)
     {
         double Delay=1;
-        if (Delay-dt<=0 )
+        if (Delay-dt<=0)
         {
             Delay=1;
             matterStock+=matterProd;

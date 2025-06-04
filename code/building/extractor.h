@@ -8,9 +8,8 @@ class Extractor : public Production
 public:
     Extractor(Game* game , int buildX,int buildY,int width,int height);
     ~Extractor();
-    int upgrade(int matter);
     void update(double dt);
-
+    int upgrade(int matter);
 };
 
 #endif // EXTRACTOR_H

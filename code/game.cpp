@@ -25,6 +25,8 @@ void Game::gameLoop() {
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
+    energyConsumption = 0;
+    maxEnergy = 0;
     for (std::vector<Enemy *>::iterator it = enemies.begin(); it != enemies.end();) {
         (**it).update(delta);
         if ((**it).isDead()) {
@@ -38,9 +40,19 @@ void Game::gameLoop() {
     for (std::vector<Obstacle *>::iterator it = obstacles.begin(); it != obstacles.end();) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
             b->update(delta);
+            energyConsumption += b->getEnergyConsumption();
+            if (Production *prod = dynamic_cast<Production *>(b)) {
+                maxEnergy += prod->getEnergyProduction();
+                currentMatter = prod->getMatterStock();
+            }
             if (b->isBroken()) {
+                for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
+                    for (int j = b->getY(); j < b->getY() + b->getHeight(); j++) {
+                        cases.erase({i, j});
+                    }
+                }
                 delete *it;
-                obstacles.erase(it);
+                it = obstacles.erase(it);
             }
             else {
                 ++it;
@@ -48,6 +60,21 @@ void Game::gameLoop() {
         }
         else {
             ++it;
+        }
+    }
+
+    // Example: Keep wave countdown for now, but it means player wins quickly if no other logic
+    if (!enemies.empty() && waveCountdown > 0) { // Let's assume wave continues if enemies are present
+        // Potentially reset waveCountdown or handle waves differently
+    } else if (enemies.empty() && waveCountdown <=0) { // No enemies left AND timer ran out
+        // This condition might need refinement based on actual win condition
+        // For now, if countdown finishes, player wins.
+    }
+
+    for (Obstacle* obs : obstacles) {
+        Weapon* weapon = dynamic_cast<Weapon*>(obs); // This will now work if Obstacle is polymorphic
+        if (weapon) {
+            weapon->update(delta); // This will now work and call the appropriate derived class's update
         }
     }
 
@@ -60,12 +87,18 @@ void Game::gameLoop() {
 
 void Game::startGame() {
     gameFinished = false;
-    waveCountdown = 5.0;
+    waveCountdown = 20.0;
     dtChrono.start();
     gameChrono.start();
-    gameLoop();
     timer->start();
 }
+
+// ajout kox affichage ennemies
+void Game::spawnSoldier(int x, int y) {
+    Soldier* newSoldier = new Soldier(x, y);
+    enemies.push_back(newSoldier);
+}
+//fin ajout kox affichage ennemies
 
 int Game::getCurrentMatter() {
     return currentMatter;
@@ -76,7 +109,7 @@ int Game::getMaxEnergy() {
 }
 
 int Game::getAvailableEnergy() {
-    return availableEnergy;
+    return maxEnergy - energyConsumption;
 }
 
 double Game::getGameTime() {
@@ -99,6 +132,19 @@ std::vector<Enemy *> Game::getEnemies(double x, double y, int radius) {
     return res;
 }
 
+Obstacle *Game::getObstacle(int x, int y) {
+    if (cases.find({x, y}) != cases.end()) {
+        return cases.at({x, y});
+    }
+    else {
+        return nullptr;
+    }
+}
+
+std::vector<Obstacle *> Game::getObstacles() {
+    return obstacles;
+}
+
 bool Game::build(BuildingType type, int buildX, int buildY, int width, int height) {
     Building *newBuilding;
     switch (type) {
@@ -112,9 +158,6 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case EXTRACTOR:
         newBuilding = new Extractor(this, buildX, buildY, width, height );
         break;
-
-*/
-    /*
     case SpadeFloor:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
         break;
@@ -150,6 +193,9 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     if (isLocationAvailable(newBuilding->getX(), newBuilding->getY(), newBuilding->getWidth(), newBuilding->getHeight())) {
         obstacles.push_back(newBuilding);
         return true;
+    }else{
+        delete newBuilding;
+        return false;
     }
     return false;
 }

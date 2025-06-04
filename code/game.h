@@ -23,10 +23,10 @@ class Game: public QObject {
         bool gameFinished = true;
         int currentMatter;
         int maxEnergy;
-        int availableEnergy;
+        int energyConsumption;
         double waveCountdown = 5.0;
+        int score = 0;
         std::vector<Enemy *> enemies;
-        int score = 0 ;
         std::vector<Obstacle *> obstacles;
         std::vector<Projectile*> projectiles;
         std::map<std::pair<int, int>, Obstacle *> cases;
@@ -48,11 +48,15 @@ class Game: public QObject {
         double getGameTime();
         std::vector<Enemy *> getEnemies();
         std::vector<Enemy *> getEnemies(double x, double y, int radius);
+        Obstacle *getObstacle(int x, int y);
+        std::vector<Obstacle *> getObstacles();
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
         void endTimers();
         void addProjectile(Projectile* aProkectile);
+
+        void spawnSoldier(int x, int y); // ajout kox
 
     signals:
         void playerWon();
