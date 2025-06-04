@@ -237,6 +237,15 @@ void Game::endTimers() {
     timer->stop();
 }
 
+bool Game::consumeMatter(int matter) {
+    if(matter > currentMatter ){
+        return false;
+    }
+    currentMatter -= matter;
+    return true;
+}
+
+
 void Game::addProjectile(Projectile* aProkectile)
 {
     if (aProkectile) {
