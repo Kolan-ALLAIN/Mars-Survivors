@@ -7,18 +7,20 @@ HomeMenu::HomeMenu(QWidget *parent): QWidget(parent), ui(new Ui::HomeMenu) {
     QString buttonStyle = R"(
     QPushButton {
         border: 2px solid orange;
-        background-color: rgba(255, 255, 255, 0.75);
+        background-color: rgb(255, 165, 0); /* orange normal */
         color: white;
         padding: 6px 12px;
         font-size: 14px;
     }
 
     QPushButton:hover {
-        background-color: rgba(255, 165, 0, 30);  /* orange clair */
+        background-color: white; /* fond blanc au survol */
+        color: rgb(255, 165, 0);  /* texte orange au survol */
+        border: 2px solid rgb(255, 165, 0); /* garde la bordure orange */
     }
 
     QPushButton:pressed {
-        background-color: rgba(255, 165, 0, 80);  /* orange un peu plus vif */
+        background-color: rgba(255, 165, 0, 0.6); /* orange plus clair pressé */
     }
     )";
 
@@ -26,12 +28,6 @@ HomeMenu::HomeMenu(QWidget *parent): QWidget(parent), ui(new Ui::HomeMenu) {
     for (QPushButton* button : buttons) {
         button->setStyleSheet(buttonStyle);
     }
-
-    // Appliquer une image de fond à tout le widget
-    this->setStyleSheet("background-image: url(:/images/PlaneteMars.png);"
-                        "background-position: center;"
-                        "background-repeat: no-repeat;"
-                        "background-attachment: fixed;");
 
     // Rendre tous les enfants transparents (labels, boutons, etc.)
     QList<QLabel*> labels = this->findChildren<QLabel*>();
@@ -49,4 +45,16 @@ HomeMenu::HomeMenu(QWidget *parent): QWidget(parent), ui(new Ui::HomeMenu) {
 
 HomeMenu::~HomeMenu() {
     delete ui;
+}
+
+void HomeMenu::paintEvent(QPaintEvent *event) {
+    QPainter painter(this);
+    QPixmap background(":/images/PlaneteMars.png");
+
+    if (!background.isNull()) {
+        QPixmap scaled = background.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+        painter.drawPixmap(0, 0, scaled);
+    }
+
+    QWidget::paintEvent(event);
 }

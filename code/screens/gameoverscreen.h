@@ -3,7 +3,7 @@
 
 #include <QWidget>
 #include "database/database.h"
-
+#include <QPainter>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -23,6 +23,9 @@ class GameOverScreen: public QWidget {
 
     signals:
         void dataAdded();
+
+    protected:
+        void paintEvent(QPaintEvent *event) override;
 
     public:
         GameOverScreen(QWidget *parent = nullptr);
