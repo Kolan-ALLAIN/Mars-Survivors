@@ -4,24 +4,20 @@
 const int MAX_ROCKET_LEVEL = 4;
 
 Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
-    : Building(game, buildX, buildY, width, height)
+    : Building(game, buildX, buildY, width, height),
+    upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
 {
-    upgradeEnergyCost(75);
     hp = 50;
     maxHp = 50;
     broken = false;
     disabled = false;
-    energyConsumption = 20;   // Energy upkeep for the rocket (if any)
-    buildingCost = 0;      // Cost to build the rocket
-    upgradeCost = 500;        // Cost for the next general upgrade (from Building's upgrade mechanism)
+    energyConsumption = 20;
+    buildingCost = 0;
     level = 1;
-    repairCost = 100;         // Cost to repair the rocket
-
+    repairCost = 100;
 }
 
-Rocket::~Rocket() {
-    // Perform any cleanup specific to Rocket if necessary
-}
+Rocket::~Rocket() {}
 
 int Rocket::getUpgradeEnergyCost() const {
     return upgradeEnergyCost;
@@ -31,7 +27,7 @@ void Rocket::setUpgradeEnergyCost(int cost) {
     upgradeEnergyCost = cost;
 }
 
-void Rocket::update() {
+void Rocket::update(double dt) {
     // Prevent updates if the rocket is disabled or broken
     if (isDisabled() || isBroken()) {
         return;
@@ -50,23 +46,7 @@ void Rocket::update() {
     //     launch();
     // }
 }
-/*
-void Rocket::upgrade() {
-    // This 'upgrade' method handles the general leveling up of the rocket.
-    // It likely uses the 'upgradeCost' attribute inherited from the Building class.
-    // The 'itsUpgradeEnergyCost' could be for a different, rocket-specific action or an additional cost.
 
-    if (level < MAX_ROCKET_LEVEL) {
-        if (getGame()->getCurrentMatter() >= getUpgradeMatterCost() && getGame()->getAvailableEnergy() >= getUpgradeEnergyCost()) {
-            getGame()->consumeMatter( getUpgradeMatterCost() );
-            level++;
-            maxHp += 50; // Increase max HP (example value)
-            hp = maxHp;  // Optionally fully repair on upgrade
-            // Return remaining matter
-        }
-    }
-
-*/
 bool Rocket::upgrade() {
     // Example implementation for leveling up:
     // (Assuming MAX_ROCKET_LEVEL is defined, e.g., as a global const or static member)
