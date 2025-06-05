@@ -1,7 +1,6 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "wave.h"
 #pragma once
 
 #include <QObject>
@@ -10,6 +9,8 @@
 #include <vector>
 #include <map>
 #include <cmath>
+#include <random>
+#include "wave.h"
 #include "enemies/enemy.h"
 #include "enemies/soldier.h"
 #include "buildings/rocket.h"
@@ -17,6 +18,20 @@
 #include "buildings/solarpanel.h"
 #include "buildings/extractor.h"
 #include "projectiles/bullet.h"
+
+enum EnemyType {
+    SCOUT,
+    SOLDIER,
+    KAMIKAZE,
+    SAPPER,
+    TANK,
+    UFO,
+    JETPACK,
+    DRONE,
+    KRAKEN,
+    ROBOT,
+    GENERALE
+};
 
 class Game: public QObject {
     Q_OBJECT
@@ -28,6 +43,7 @@ class Game: public QObject {
         int maxEnergy = 0;
         int energyConsumption = 0;
         double waveCountdown = 90.0;
+        double defaultWaveCoutdown = 20.;
         int score = 0;
         std::vector<Enemy *> *enemies;
         std::vector<Obstacle *> *obstacles;
@@ -36,6 +52,7 @@ class Game: public QObject {
         QTimer *timer;
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
+        void emptyVectors();
 
     private slots:
         void gameLoop();
@@ -44,6 +61,7 @@ class Game: public QObject {
         Game(QObject *parent = nullptr);
         ~Game();
         void startGame();
+        void startNextWave();
         int getCurrentMatter();
         void reduceMatter(int nb);
         int getMaxEnergy();
@@ -53,7 +71,7 @@ class Game: public QObject {
         std::vector<Enemy *> *getEnemies(double x, double y, int radius);  // Crée un nouveau vector qu'il faudra delete !!!
         Obstacle *getObstacle(int x, int y);
         std::vector<Obstacle *> *getObstacles();
-        std::vector<Projectile*> *getProjectile();
+        std::vector<Projectile *> *getProjectiles();
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();
@@ -62,10 +80,14 @@ class Game: public QObject {
         void addProjectile(Projectile* projectile);
         double getWaveCountDown();
         void spawnSoldier(int x, int y); // ajout kox
+        void spawnEnemies(EnemyType type, int nb);
         bool isWaveComplete();
         Wave getWave();
+        double getWaveCountdown();
+        double getDefaultWaveCountdown();
 
     signals:
+        void gameStarted();
         void playerWon();
         void playerLost();
 };

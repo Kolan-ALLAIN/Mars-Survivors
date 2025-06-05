@@ -61,4 +61,3 @@ bool Rocket::upgrade() {
     }
     return false;
 }
-

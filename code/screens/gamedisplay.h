@@ -27,11 +27,6 @@ struct BuildingIcon {
 };
 
 
-
-
-
-
-
 class GameDisplay: public QWidget {
     Q_OBJECT
 
@@ -59,15 +54,16 @@ class GameDisplay: public QWidget {
         void stopDrawing();
 
     public slots:
+        void init();
         void draw();
         void drawGround(QPainter *painter);
         void drawInterface(QPainter *painter);
         void drawBuildings(QPainter *painter);
         void drawProjectiles(QPainter *painter);
-        void updateInterfaceText();
         void drawEnemy(QPainter *painter);
 
 
+        void updateInterfaceText();
 };
 
 

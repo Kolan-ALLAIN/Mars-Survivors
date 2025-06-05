@@ -1,21 +1,18 @@
 #include "projectile.h"
 
 Projectile::Projectile(Game* game, double buildX, double buildY, double width, double height)
-    :  gameRef(game)
+    : gameRef(game)
 {
-    x=buildX;
-    y=buildY;
-    w=width;
-    h=height;
+    x = buildX;
+    y = buildY;
+    w = width;
+    h = height;
 }
-
-Projectile::~Projectile() {}
 
 Game* Projectile::getGame()
 {
     return gameRef;
 }
-
 
 int Projectile::getX()
 {
@@ -28,14 +25,18 @@ int Projectile::getY()
 }
 int Projectile::getWidth()
 {
-    return y;
+    return w;
 }
 int Projectile::getHeight()
 {
-    return y;
+    return h;
 }
 
 void Projectile::remove()
 {
+    touched = true;
+}
 
+bool Projectile::hasTouched() {
+    return touched;
 }

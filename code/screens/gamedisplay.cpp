@@ -7,21 +7,39 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     ui->setupUi(this);
     game = new Game();
 
+    timer = new QTimer(this);
+    timer->setInterval(16); // ~60fps
+
+    connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
+    connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
+    connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
+    connect(game, SIGNAL(gameStarted()), this, SLOT(init()));
+
+    setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
+}
+
+GameDisplay::~GameDisplay() {
+    delete ui;
+    delete game;
+    delete timer;
+}
+
+void GameDisplay::init() {
     // =====================================================================
     // PROGRAMME DE TEST !!!
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
-    // game->spawnSoldier(50, 50 + 90);
-    // game->spawnSoldier(50, 50 + 140);
-     game->spawnSoldier(50, 50 + 190);
+    //game->reduceMatter(-200);
 
+    game->spawnEnemies(SOLDIER,3);
     // Build the buildings (type, x, y, width, height)
     //game->build(SOLAR, 200, 200, 30, 30);
-    // game->build(EXTRACTOR, 200, 300, 40, 40);
-     game->build(CANNON, 50, 50, 40, 40);
-    // game->build(CANNON, 300, 150, 40, 40);
 
+    game->build(EXTRACTOR, 200, 300, 40, 40);
+    //game->build(CANNON, 50, 50, 40, 40);
+
+/*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
     std::vector<Weapon*> weapons;
@@ -33,24 +51,7 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     }
     weapons[0]->setRange(10000);
     weapons[0]->setTarget((*g)[0]);
-
-    timer = new QTimer(this);
-    timer->setInterval(20); // ~60fps
-
-    connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
-    connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
-    connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
-
-    setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
-
-
-
-}
-
-GameDisplay::~GameDisplay() {
-    delete ui;
-    delete game;
-    delete timer;
+*/
 }
 
 Game *GameDisplay::getGame() {
@@ -65,15 +66,14 @@ void GameDisplay::stopDrawing() {
     timer->stop();
 }
 
-
-
-
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
     QPainter painter(this);
     drawGround(&painter);
     drawBuildings(&painter);
+    drawEnemy(&painter);
+    drawProjectiles(&painter);
     drawInterface(&painter);
 
     // Image qui suit la souris pendant le drag
@@ -84,16 +84,11 @@ void GameDisplay::paintEvent(QPaintEvent *event)
 
         painter.drawPixmap(drawPos, draggedPixmap);
     }
-    drawEnemy(&painter);
-    drawProjectiles(&painter);
 }
 
-void GameDisplay::draw()
-{
-
-    //paintEvent(nullptr);
+void GameDisplay::draw() {
+    update();
     updateInterfaceText();
-
 }
 
 void GameDisplay::drawGround(QPainter *painter)
@@ -108,7 +103,6 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::updateInterfaceText()
 {
-
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
     QString qstring;
@@ -121,6 +115,7 @@ void GameDisplay::updateInterfaceText()
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
 
+<<<<<<< HEAD
 
 void GameDisplay::initializeBuildingIcons()
 {
@@ -143,6 +138,8 @@ void GameDisplay::initializeBuildingIcons()
 }
 
 
+=======
+>>>>>>> dev
 void GameDisplay::drawInterface(QPainter *painter)
 {
     int rectWidth = 400;
@@ -206,11 +203,9 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 void GameDisplay::mouseMoveEvent(QMouseEvent *event)
 {
     if (isDragging) {
-        update();  // Redessine pendant le déplacement
+        // update();  // Redessine pendant le déplacement
     }
 }
-
-
 
 void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
 {
@@ -224,8 +219,8 @@ void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
             qDebug() << "Impossible de placer le bâtiment à la position ("
                      << dropPos.x() << ", " << dropPos.y() << ")";
         }
-        qDebug() <<"batiment placée"<<game->getObstacles()->size();
-        update();
+        //qDebug() <<"batiment placée"<<game->getObstacles()->size();
+        // update();
     }
 }
 
@@ -284,6 +279,39 @@ void GameDisplay::drawBuildings(QPainter *painter)
             painter->drawRect(x, y, w, h);
         }
 
+    //qDebug() << "drawBuildings - Nombre d'obstacles:" << obstacles->size(); // Combien d'objets ?
+
+    for (Obstacle* obstacle : *obstacles)
+    {
+        if (!obstacle) continue; // Sécurité
+        //qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
+
+        Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
+        SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
+        Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
+
+        if (rocket_ptr) {
+            // C'est une fusée ! Dessinons-la en gris/blanc.
+            painter->setPen(Qt::darkGray);
+            painter->setBrush(Qt::lightGray); // Couleur pour la fusée
+        } else if (solar_ptr) {
+            // C'est un panneau solaire ! Dessinons-le en jaune/orange.
+            painter->setPen(Qt::darkYellow);
+            painter->setBrush(Qt::yellow);    // Couleur pour Solar
+        } else if (extractor_ptr) {
+            // C'est un extracteur ! Dessinons-le en marron/sable.
+            painter->setPen(QColor(139, 69, 19)); // saddlebrown
+            painter->setBrush(QColor(210, 180, 140)); // tan // Couleur pour Extractor
+        }
+        else {
+            // C'est un autre type de bâtiment (ex: Cannon)
+            painter->setPen(Qt::darkBlue);
+            painter->setBrush(Qt::blue);      // Couleur par défaut pour les autres bâtiments
+        }
+
+        QRect rect(obstacle->getX(), obstacle->getY(),
+                   obstacle->getWidth(), obstacle->getHeight());
+        painter->drawRect(rect);
     }
 }
 
@@ -293,17 +321,43 @@ void GameDisplay::drawProjectiles(QPainter *painter)
     if (!game || !painter)
         return;
 
-    std::vector<Projectile*> *projectiles = game->getProjectile();
-
-    painter->setPen(Qt::darkGreen);
-    painter->setBrush(Qt::green);
+    std::vector<Projectile*> *projectiles = game->getProjectiles();
+    //qDebug() << "drawProjectiles - Nombre de projectiles:" << projectiles->size(); // Combien d'objets ?
 
     for (Projectile* projectile : *projectiles)
     {
-        QRect rect(projectile->getX(), projectile->getY(),
-                   projectile->getWidth(), projectile->getHeight());
+        if (!projectile) continue; // Sécurité
 
-        painter->drawRect(rect);
+        // Ne dessine que les projectiles qui n'ont pas encore touché
+        if (!projectile->hasTouched()) {
+            //qDebug() << "drawProjectiles - Dessin du projectile à x:" << projectile->getX() << "y:" << projectile->getY();
+
+            // Ici, vous pouvez ajouter des dynamic_cast pour différents types de projectiles
+            // Par exemple, si vous aviez une classe "Laser" ou "Missile"
+            Bullet* bullet_ptr = dynamic_cast<Bullet*>(projectile);
+
+            if (bullet_ptr) {
+                // C'est une balle, dessinons-la en vert
+                painter->setPen(Qt::darkGreen);
+                painter->setBrush(Qt::green);
+            }
+            // else if (Laser* laser_ptr = dynamic_cast<Laser*>(projectile)) {
+            //     // C'est un laser, dessinons-le en rouge
+            //     painter->setPen(Qt::darkRed);
+            //     painter->setBrush(Qt::red);
+            // }
+            else {
+                // Type de projectile par défaut
+                painter->setPen(Qt::darkMagenta);
+                painter->setBrush(Qt::magenta);
+            }
+
+            QRect rect(projectile->getX(), projectile->getY(),
+                       projectile->getWidth(), projectile->getHeight());
+            painter->drawRect(rect);
+        } else {
+            //qDebug() << "drawProjectiles - Projectile a touché, ne sera pas dessiné. x:" << projectile->getX() << "y:" << projectile->getY();
+        }
     }
 }
 
@@ -317,11 +371,11 @@ void GameDisplay::drawEnemy(QPainter *painter)
     painter->setPen(Qt::darkRed);
     painter->setBrush(Qt::red);
 
-    for (Enemy* enemy : *enemies)
-    {
-        QRect rect(enemy->getX(), enemy->getY(),
-                   enemy->getW(), enemy->getH());
-
-        painter->drawRect(rect);
+    for (Enemy* enemy: *enemies) {
+        if (!enemy->isDead()) {
+            QRect rect(enemy->getX(), enemy->getY(),
+                       enemy->getW(), enemy->getH());
+            painter->drawRect(rect);
+        }
     }
 }

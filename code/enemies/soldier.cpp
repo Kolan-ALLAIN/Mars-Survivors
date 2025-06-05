@@ -1,19 +1,84 @@
+// soldier.cpp
 #include "enemies/soldier.h"
-#include <iostream> // Pour l'affichage
+#include "buildings/building.h"      // For the definition of Building and its methods like getX(), getY(), isBroken(), isDisabled()
+#include "game.h"
 
-// Le constructeur du soldat appelle le constructeur de la classe de base "Enemy"
-// avec les valeurs spécifiques au soldat tirées du cahier des charges.
-// PV: 60, Dégâts: 10, Vitesse: 1 case/s (valeur arbitraire de 50 pixels/s ici).
-Soldier::Soldier(int startX, int startY)
-    : Enemy(startX, startY, 32, 32, 60, 50, 10, EnemyCategory::NORMAL) {
-    std::cout << "A Soldier has spawned at (" << x << ", " << y << ")!" << std::endl;
+// Le constructeur du soldat appelle le constructeur de la classe de base "Enemy".
+Soldier::Soldier(Game *game, int startX, int startY)
+    : Enemy(game, startX, startY, 32, 32, 60, 50, 10, EnemyCategory::NORMAL) { // Default stats
+    // std::cout << "A Soldier has spawned at (" << getX() << ", " << getY() << ")!" << std::endl;
 }
 
 // Logique de mise à jour pour le soldat.
-// Pour cet exemple simple, il se déplace vers la gauche.
 void Soldier::update(double dt) {
+<<<<<<< HEAD
     // dt est le temps écoulé, ce qui garantit un mouvement fluide
     // quelle que soit la vitesse de rafraîchissement de l'image.
     // x -= speed * dt;
+=======
+    // 1. Find the closest, operational target building
+
+    Building* newClosestTarget = nullptr;
+    double minDistSquared = std::numeric_limits<double>::max();
+
+    std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
+
+    if (gameRef->getObstacles()->empty()) {
+        currentTarget = nullptr; // No targets available
+    }
+    else {
+        for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
+            Building *b = dynamic_cast<Building *>(*it);
+            if (b && !b->isBroken()) {
+                double dx = b->getX() - x;
+                double dy = b->getY() - y;
+                double distSquared = dx * dx + dy * dy;
+
+                if (distSquared < minDistSquared) {
+                    minDistSquared = distSquared;
+                    newClosestTarget = b;
+                }
+            }
+        }
+        currentTarget = newClosestTarget; // Update the current target
+    }
+
+    // 2. Move towards the current target if it exists and is valid
+    if (currentTarget) { // currentTarget could be null if all buildings were broken
+        // Ensure target is still valid (it might have been destroyed/disabled by another source between target acquisition and movement)
+        if (currentTarget->isBroken()) {
+            currentTarget = nullptr; // Invalidate target
+            // Optionally, re-scan for a new target immediately or wait for next update cycle
+        } else {
+            double targetX = currentTarget->getX();
+            double targetY = currentTarget->getY();
+
+            double dx_move = targetX - x;
+            double dy_move = targetY - y;
+
+            double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
+
+            // Check if already at/near target (e.g., within half a step) to prevent jittering or overshooting
+            double stepDistance = speed * dt;
+            if (distance > stepDistance / 2.0) { // Move if not too close
+                // Normalize the direction vector
+                double normalizedDx = dx_move / distance;
+                double normalizedDy = dy_move / distance;
+
+                // Move the soldier
+                x += normalizedDx * stepDistance;
+                y += normalizedDy * stepDistance;
+            }
+            else {  // Optionally, snap to target or just stop
+                x = targetX;
+                y = targetY;
+            }
+            // std::cout << "Soldier at (" << this->getX() << ", " << this->getY() << ") moving towards Building at (" << targetX << ", " << targetY << ")" << std::endl;
+        }
+    } else {
+        // No target, soldier could stand still, patrol, or have other default behavior
+        // std::cout << "Soldier at (" << this->getX() << ", " << this->getY() << ") has no target or target is invalid." << std::endl;
+    }
+>>>>>>> dev
     // On pourrait ajouter ici la logique d'attaque, d'animation, etc.
 }

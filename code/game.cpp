@@ -1,6 +1,8 @@
 #include "game.h"
 #include "buildings/rocket.h"
 
+using namespace std;
+
 Game::Game(QObject *parent): QObject{parent} {
     timer = new QTimer(this);
     timer->setInterval(20);
@@ -14,19 +16,29 @@ Game::Game(QObject *parent): QObject{parent} {
 
 Game::~Game() {
     delete timer;
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-        delete *it;
-    }
+    emptyVectors();
     delete enemies;
-    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
-        delete *it;
-    }
-
     delete obstacles;
-    for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end(); ++it) {
-        delete *it;
-    }
     delete projectiles;
+}
+
+void Game::emptyVectors() {
+    std::vector<Enemy *>::iterator it1 = enemies->begin();
+    while (it1 != enemies->end()) {
+        delete *it1;
+        it1 = enemies->erase(it1);
+    }
+    std::vector<Obstacle *>::iterator it2 = obstacles->begin();
+    while (it2 != obstacles->end()) {
+        delete *it2;
+        it2 = obstacles->erase(it2);
+    }
+    std::vector<Projectile *>::iterator it3 = projectiles->begin();
+    while (it3 != projectiles->end()) {
+        delete *it3;
+        it3 = projectiles->erase(it3);
+    }
+    cases.clear();
 }
 
 void Game::gameLoop() {
@@ -40,71 +52,114 @@ void Game::gameLoop() {
     energyConsumption = 0;
     maxEnergy = 0;
 
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end();) {
-        (**it).update(delta);
-        if ((**it).isDead()) {
-            delete *it;
-            it = enemies->erase(it);
-        }
-        else {
-            ++it;
+    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+        if (!(**it).isDead()) {
+            (**it).update(delta);
         }
     }
 
-    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end();) {
+    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
-            b->update(delta);
-            energyConsumption += b->getEnergyConsumption();
-            if (Production *prod = dynamic_cast<Production *>(b)) {
-                maxEnergy += prod->getEnergyProduction();
-                currentMatter += prod->getMatterStock(); // CORRECTION : += au lieu de =
+            if (!b->isBroken()) {
+                b->update(delta);
+                energyConsumption += b->getEnergyConsumption();
+                if (Production *prod = dynamic_cast<Production *>(b)) {
+                    maxEnergy += prod->getEnergyProduction();
+                    currentMatter += prod->getMatterStock();
+                }
             }
+        }
+    }
+
+    // Mise à jour et nettoyage des projectiles
+    for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
+        // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
+        (*it)->update(delta);
+
+        // Si le projectile a touché (ou est invalide après update), supprimez-le
+        if ((*it)->hasTouched()) {
+            delete *it; // Libère la mémoire de l'objet
+            it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
+        } else {
+            ++it; // Passe à l'élément suivant si le projectile n'a pas touché
+        }
+    }
+
+
+
+    if(waveCountdown - delta <= 0)
+    {
+        waveCountdown = defaultWaveCoutdown ;
+        spawnEnemies(SOLDIER,wave.getNumberScout());
+        wave.increaseWave();
+    }
+    else
+        waveCountdown -= delta;
+
+
+
+    if (wave.getWaveNumber()>=3)
+    {
+        wave.resetWave();
+        gameFinished = true;
+        if (enemies->empty()) {
+            emit playerWon();
+        }
+        else {
+            emit playerLost();
+        }
+    }
+}
+
+void Game::startGame() {
+    emptyVectors();
+    gameFinished = false;
+    waveCountdown = 20.0;
+    currentMatter = 150;
+    dtChrono.start();
+    gameChrono.start();
+    timer->start();
+    emit gameStarted();
+}
+
+void Game::startNextWave() {
+    std::vector<Enemy *>::iterator it1 = enemies->begin();
+    while (it1 != enemies->end()) {
+        // Pas besoin de vérifier s'ils sont morts puisque c'est la condition pour que la prochaine vague se lance
+        delete *it1;
+        it1 = enemies->erase(it1);
+    }
+    std::vector<Obstacle *>::iterator it2 = obstacles->begin();
+    while (it2 != obstacles->end()) {
+        if (Building *b = dynamic_cast<Building *>(*it2)) {
             if (b->isBroken()) {
-                // CORRECTION : Nettoyer cases quand un bâtiment est détruit
                 for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
                     for (int j = b->getY(); j < b->getY() + b->getHeight(); j++) {
                         cases.erase({i, j});
                     }
                 }
-                delete *it;
-                it = obstacles->erase(it);
+                delete *it2;
+                it2 = obstacles->erase(it2);
             }
-            else {
-                ++it;
+            else if (Weapon *w = dynamic_cast<Weapon *>(b)) {
+                w->setTarget(nullptr);
+                ++it2;
             }
-        }
-        else {
-            ++it;
-        }
-    }
-
-    // Mise à jour des armes
-    for (Obstacle* obs : *obstacles) {
-        Weapon* weapon = dynamic_cast<Weapon*>(obs);
-        if (weapon) {
-            weapon->update(delta);
+        } else {
+            ++it2;
         }
     }
-
-    waveCountdown -= delta;
-    if (waveCountdown <= 0) {
-        gameFinished = true;
-        emit playerWon();
+    std::vector<Projectile *>::iterator it3 = projectiles->begin();
+    while (it3 != projectiles->end()) {
+        // On supprime tous les projectiles
+        delete *it3;
+        it3 = projectiles->erase(it3);
     }
-}
-
-
-void Game::startGame() {
-    gameFinished = false;
-    waveCountdown = 20.0;
-    dtChrono.start();
-    gameChrono.start();
-    timer->start();
 }
 
 // ajout kox affichage ennemies
 void Game::spawnSoldier(int x, int y) {
-    Soldier* newSoldier = new Soldier(x, y);
+    Soldier* newSoldier = new Soldier(this, x, y);
     enemies->push_back(newSoldier);
 }
 //fin ajout kox affichage ennemies
@@ -129,7 +184,7 @@ std::vector<Enemy *> *Game::getEnemies() {
     return enemies;
 }
 
-std::vector<Projectile*> *Game::getProjectile() {
+std::vector<Projectile *> *Game::getProjectiles() {
     return projectiles;
 }
 
@@ -163,13 +218,26 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
 
     switch (type) {
     case CANNON:
-        newBuilding = new Cannon(this,type, buildX, buildY, width, height);
+        if (50<= currentMatter)
+        {
+            newBuilding = new Cannon(this, buildX, buildY, width, height);
+            currentMatter-=50;
+        }
+
         break;
     case SOLAR:
-        newBuilding = new SolarPanel(this,type,buildX, buildY, width, height);
+        if (100<= currentMatter)
+        {
+            newBuilding = new SolarPanel(this, buildX, buildY, width, height);
+            currentMatter-=100;
+        }
         break;
     case EXTRACTOR:
-        newBuilding = new Extractor(this,type, buildX, buildY, width, height);
+        if (100<= currentMatter)
+        {
+            newBuilding = new Extractor(this, buildX, buildY, width, height );
+            currentMatter-=100;
+        }
         break; /*
     case SPADEFLOOR:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
@@ -202,8 +270,9 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         return false; // Type inconnu
     }
 
-    if (isLocationAvailable(buildX, buildY, width, height)) {
-        obstacles->push_back(newBuilding);
+    if (isLocationAvailable(buildX, buildY, width, height ) && newBuilding!=nullptr )
+    {
+        obstacles->push_back(newBuilding  );
         for (int i = buildX; i < buildX + width; i++) {
             for (int j = buildY; j < buildY + height; j++) {
                 cases.insert({{i, j}, newBuilding});
@@ -211,19 +280,20 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         }
         return true;
     }
-    else
-    {
+    else {
         delete newBuilding;
         return false;
     }
-
 }
 
 bool Game::isLocationAvailable(int x, int y, int width, int height) {
     for (int i = x; i < x+width; i++) {
         for (int j = y; j < y+height; j++) {
             if (cases.count({i, j})) {
-                return false;
+                Building *b = dynamic_cast<Building *>(cases.at({i, j}));
+                if (b != nullptr && !b->isBroken()) {
+                    return false;
+                }
             }
         }
     }
@@ -239,13 +309,12 @@ void Game::endTimers() {
 }
 
 bool Game::consumeMatter(int matter) {
-    if(matter > currentMatter ){
+    if (matter > currentMatter){
         return false;
     }
     currentMatter -= matter;
     return true;
 }
-
 
 void Game::addProjectile(Projectile* projectile) {
     if (projectile) {
@@ -259,14 +328,74 @@ double Game::getWaveCountDown() {
 
 bool Game::isWaveComplete() {
     //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
-    for(Enemy *elt : *enemies) {
-        if(!elt->isDead()) {
-            return true;
+    for (Enemy *elt: *enemies) {
+        if (!elt->isDead()) {
+            return false;
         }
     }
-    return false;
+    return true;
 }
 
 Wave Game::getWave() {
     return wave;
+}
+
+double Game::getWaveCountdown()
+{
+    return waveCountdown;
+}
+double Game::getDefaultWaveCountdown()
+{
+    return defaultWaveCoutdown;
+}
+
+void Game::spawnEnemies(EnemyType type, int nb)
+{
+    const int SCREEN_WIDTH = 1080;
+    const int SCREEN_HEIGHT = 720;
+    int x,y;
+    random_device rd;
+    default_random_engine eng(rd());
+
+    switch (type) {
+    case SOLDIER:
+        for (int i=0; i<nb;i++)
+        {
+            uniform_int_distribution<int> distr(0, 3); //1080 720
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH );
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+            switch (distr(eng))
+            {
+            case 0:
+                x=0;
+                y=distrY(eng);
+                break;
+
+            case 1:
+                x=SCREEN_WIDTH;
+                y=distrY(eng);
+                break;
+            case 2:
+
+                y=0;
+                x=distrX(eng);
+                break;
+
+            case 3:
+                y=SCREEN_HEIGHT;
+                x=distrX(eng);
+                break;
+            default:
+                break;
+            }
+
+            Soldier* newSoldier = new Soldier(this,x , y);
+            enemies->push_back(newSoldier);
+        }
+
+        break;
+    default:
+        break;
+    }
+
 }

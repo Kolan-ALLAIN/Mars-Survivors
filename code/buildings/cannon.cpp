@@ -4,10 +4,38 @@
 Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, int height )
     : Weapon(game,type, buildX, buildY, width, height)
 {
-    // chauper les infos de la BD !!!
+    // choper les infos de la BD !!!
+    defaultDelay = 0.8;
+    atkDelay = 0.8;
+    atkRange = 150;
+    firingCost = 1;
+    buildingCost = 50;
 
+    double cannonCenterX = x + w / 2.0;
+    double cannonCenterY = y + h / 2.0;
+    Enemy* closestEnemy = nullptr;
+    double minDistance = std::numeric_limits<double>::max();
+    for (Enemy* e : *(getGame()->getEnemies()))
+    {
+        if (!e->isDead())
+        {
+            // Coordonnées du centre de l'ennemi
+            double enemyCenterX = e->getX() + e->getW() / 2.0;
+            double enemyCenterY = e->getY() + e->getH() / 2.0;
+
+            // Calcul de la distance
+            double distance = std::sqrt(std::pow(enemyCenterX - cannonCenterX, 2) + std::pow(enemyCenterY - cannonCenterY, 2));
+            if (distance < minDistance && distance < atkRange && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY)) {
+                minDistance = distance;       // Met à jour la distance minimale
+                closestEnemy = e;             // Met à jour l'ennemi le plus proche
+            }
+        }
+    }
+    targetEnemy = closestEnemy;
 
 }
+
+Cannon::~Cannon() {}
 
 bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, double cannonY)
 {
@@ -17,6 +45,10 @@ bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, do
 
     // Déterminez si l'ennemi est dans la "tranche" angulaire de l'orientation du canon
     // On peut utiliser des seuils ou des vérifications de signes
+
+// AFAC CAR POUR TESTER !!!
+    return true;
+
     switch (orientation)
     {
     case UP:
@@ -37,23 +69,19 @@ bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, do
     }
 }
 
-Cannon::~Cannon() {}
-
-void Cannon::update(double dt)
-{
-    if(isBroken()==false && isDisabled()==false )
+void Cannon::update(double dt) {
+    if (!broken && !disabled)
     {
         // Coordonnées du centre du canon
         double cannonCenterX = x + w / 2.0;
         double cannonCenterY = y + h / 2.0;
 
-        if (targetEnemy==nullptr or targetEnemy->isDead())
-        {
+        if (targetEnemy == nullptr || targetEnemy->isDead()) {
             Enemy* closestEnemy = nullptr;
             double minDistance = std::numeric_limits<double>::max();
             for (Enemy* e : *(getGame()->getEnemies()))
             {
-                if(!e->isDead() /*and*/ )
+                if (!e->isDead())
                 {
                     // Coordonnées du centre de l'ennemi
                     double enemyCenterX = e->getX() + e->getW() / 2.0;
@@ -61,30 +89,37 @@ void Cannon::update(double dt)
 
                     // Calcul de la distance
                     double distance = std::sqrt(std::pow(enemyCenterX - cannonCenterX, 2) + std::pow(enemyCenterY - cannonCenterY, 2));
-                    if (distance < minDistance && distance < atkRange && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY))
+                    if (distance < minDistance && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY) && distance < atkRange  )
                     {
-                        minDistance = distance;       // Met à jour la distance minimale
-                        closestEnemy = e;             // Met à jour l'ennemi le plus proche
+
+                        minDistance = distance;
+                        closestEnemy = e;
+
                     }
                 }
             }
             targetEnemy = closestEnemy;
         }
-
-        if (atkDelay-dt<=0 )
+        // C'est moche mais sa empêche de crash donc pas touche !
+        if (atkDelay - dt <= 0 )
         {
-            if(getGame()->consumeMatter(firingCost))
+            if (targetEnemy != nullptr )
             {
-                atkDelay=defaultDelay;
-                shoot();
+                if( targetEnemy->isDead()==false)
+                {
+                    if (getGame()->consumeMatter(firingCost)) {
+                        atkDelay = defaultDelay;
+                        shoot();
+                    }
+                }
             }
+        }
+        else {
+            atkDelay -= dt;
+        }
 
-        }
-        else
-        {
-            atkDelay-=dt;
-        }
     }
+
 
 }
 void Cannon::shoot()

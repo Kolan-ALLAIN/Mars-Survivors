@@ -5,5 +5,3 @@ EnemyProjectile::EnemyProjectile(Game* game, double buildX, double buildY, doubl
 {
     target=itsTarget;
 }
-
-EnemyProjectile::~EnemyProjectile() {}
