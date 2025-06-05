@@ -19,3 +19,9 @@ int Wave::getNumberScout()
 {
     return numberScout;
 }
+
+void Wave::resetWave()
+{
+    waveNumber=0;
+    numberScout=3;
+}

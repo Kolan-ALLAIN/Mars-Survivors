@@ -100,6 +100,7 @@ void Game::gameLoop() {
 
     if (wave.getWaveNumber()>=3)
     {
+        wave.resetWave();
         gameFinished = true;
         if (enemies->empty()) {
             emit playerWon();
@@ -361,8 +362,8 @@ void Game::spawnEnemies(EnemyType type, int nb)
         for (int i=0; i<nb;i++)
         {
             uniform_int_distribution<int> distr(0, 3); //1080 720
-            uniform_int_distribution<int> distrX(0,SCREEN_HEIGHT );
-            uniform_int_distribution<int> distrY(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH );
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
             switch (distr(eng))
             {
             case 0:
@@ -371,7 +372,7 @@ void Game::spawnEnemies(EnemyType type, int nb)
                 break;
 
             case 1:
-                x=SCREEN_HEIGHT;
+                x=SCREEN_WIDTH;
                 y=distrY(eng);
                 break;
             case 2:
@@ -381,7 +382,7 @@ void Game::spawnEnemies(EnemyType type, int nb)
                 break;
 
             case 3:
-                y=SCREEN_WIDTH;
+                y=SCREEN_HEIGHT;
                 x=distrX(eng);
                 break;
             default:

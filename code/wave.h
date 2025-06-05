@@ -14,6 +14,7 @@ public:
     int getWaveNumber();
     int getNumberScout();
     void increaseWave();
+    void resetWave();
 };
 
 #endif // WAVE_H

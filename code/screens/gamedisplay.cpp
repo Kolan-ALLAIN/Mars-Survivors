@@ -31,10 +31,8 @@ void GameDisplay::init() {
 
     // Spawn a soldier via the Game class instance
     //game->reduceMatter(-200);
-    game->spawnSoldier(50, 50 + 90);
-    game->spawnSoldier(50, 50 + 140);
-    game->spawnSoldier(50, 50 + 190);
 
+    game->spawnEnemies(SOLDIER,3);
     // Build the buildings (type, x, y, width, height)
     //game->build(SOLAR, 200, 200, 30, 30);
 
