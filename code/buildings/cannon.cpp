@@ -9,6 +9,7 @@ Cannon::Cannon(Game* game, int buildX, int buildY, int width, int height )
     atkDelay=1;
     atkRange=100;
     firingCost=1;
+    buildingCost=50;
 
     double cannonCenterX = x + w / 2.0;
     double cannonCenterY = y + h / 2.0;

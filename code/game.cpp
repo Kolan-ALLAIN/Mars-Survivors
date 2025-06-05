@@ -252,13 +252,26 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
 
     switch (type) {
     case CANNON:
-        newBuilding = new Cannon(this, buildX, buildY, width, height);
+        if (50<= currentMatter)
+        {
+            newBuilding = new Cannon(this, buildX, buildY, width, height);
+            currentMatter-=50;
+        }
+
         break;
     case SOLAR:
-        newBuilding = new SolarPanel(this, buildX, buildY, width, height);
+        if (100<= currentMatter)
+        {
+            newBuilding = new SolarPanel(this, buildX, buildY, width, height);
+            currentMatter-=100;
+        }
         break;
     case EXTRACTOR:
-        newBuilding = new Extractor(this, buildX, buildY, width, height );
+        if (100<= currentMatter)
+        {
+            newBuilding = new Extractor(this, buildX, buildY, width, height );
+            currentMatter-=100;
+        }
         break;
         /*
     case SpadeFloor:
@@ -294,8 +307,9 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         return false;
     }
 
-    if (isLocationAvailable(buildX, buildY, width, height)) {
-        obstacles->push_back(newBuilding);
+    if (isLocationAvailable(buildX, buildY, width, height ) && newBuilding!=nullptr )
+    {
+        obstacles->push_back(newBuilding  );
         for (int i = buildX; i < buildX + width; i++) {
             for (int j = buildY; j < buildY + height; j++) {
                 cases.insert({{i, j}, newBuilding});
