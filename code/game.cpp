@@ -1,7 +1,7 @@
 #include "game.h"
 #include "buildings/rocket.h"
 
-
+using namespace std;
 
 Game::Game(QObject *parent): QObject{parent} {
     timer = new QTimer(this);
@@ -350,11 +350,45 @@ double Game::getDefaultWaveCountdown()
 
 void Game::spawnEnemies(EnemyType type, int nb)
 {
+    const int SCREEN_WIDTH = 1080;
+    const int SCREEN_HEIGHT = 720;
+    int x,y;
+    random_device rd;
+    default_random_engine eng(rd());
+
     switch (type) {
     case SOLDIER:
         for (int i=0; i<nb;i++)
         {
-            Soldier* newSoldier = new Soldier(this,0 , 0);
+            uniform_int_distribution<int> distr(0, 3); //1080 720
+            uniform_int_distribution<int> distrX(0,SCREEN_HEIGHT );
+            uniform_int_distribution<int> distrY(0, SCREEN_WIDTH);
+            switch (distr(eng))
+            {
+            case 0:
+                x=0;
+                y=distrY(eng);
+                break;
+
+            case 1:
+                x=SCREEN_HEIGHT;
+                y=distrY(eng);
+                break;
+            case 2:
+
+                y=0;
+                x=distrX(eng);
+                break;
+
+            case 3:
+                y=SCREEN_WIDTH;
+                x=distrX(eng);
+                break;
+            default:
+                break;
+            }
+
+            Soldier* newSoldier = new Soldier(this,x , y);
             enemies->push_back(newSoldier);
         }
 

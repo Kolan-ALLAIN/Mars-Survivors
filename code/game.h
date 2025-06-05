@@ -9,6 +9,7 @@
 #include <vector>
 #include <map>
 #include <cmath>
+#include <random>
 #include "wave.h"
 #include "enemies/enemy.h"
 #include "enemies/soldier.h"
