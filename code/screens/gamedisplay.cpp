@@ -62,26 +62,9 @@ void GameDisplay::stopDrawing() {
     timer->stop();
 }
 
-<<<<<<< HEAD
-// La fonction de dessin
-// void GameDisplay::paintEvent(QPaintEvent *event) {
-//     Q_UNUSED(event); // Pour éviter un avertissement de variable non utilisée
 
-//     // QPainter est l'outil de dessin de Qt
-//     QPainter painter(this);
 
-//     // Fond noir
-//     painter.fillRect(rect(), Qt::black);
 
-//     // On dessine le soldat
-//     //painter.setBrush(Qt::green); // On choisit la couleur de remplissage
-//     // On dessine un rectangle à la position de notre soldat
-//     // painter.drawRect((int)m_soldier->getX(), (int)m_soldier->getY(), 32, 32);
-//
-// }
-
-=======
->>>>>>> simon
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
@@ -101,17 +84,10 @@ void GameDisplay::paintEvent(QPaintEvent *event)
 
 void GameDisplay::draw()
 {
-<<<<<<< HEAD
-    paintEvent(nullptr);
-=======
+
+    //paintEvent(nullptr);
     updateInterfaceText();
->>>>>>> simon
-    /*
-    QPainter painter(this);
-    drawInterface(&painter);
-    drawBuildings(&painter);
-    drawProjectiles(&painter);
-    */
+
 }
 
 void GameDisplay::drawGround(QPainter *painter)
@@ -126,10 +102,7 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::updateInterfaceText()
 {
-<<<<<<< HEAD
-    //
-=======
->>>>>>> simon
+
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
     QString qstring;
@@ -142,12 +115,7 @@ void GameDisplay::updateInterfaceText()
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
 
-<<<<<<< HEAD
-    // To ensure continuous updates visually if game logic changes:
-    // You might want to call this->update() at the end of game->gameLoop()
-    // or have game emit a signal that GameDisplay connects to, calling this->update().
-    // For now, Qt's event loop and the timer in Game should handle repaints.
-=======
+
 
 void GameDisplay::drawInterface(QPainter *painter)
 {
@@ -232,7 +200,6 @@ void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
     }
 }
 
->>>>>>> simon
 void GameDisplay::drawBuildings(QPainter *painter)
 {
     if (!game || !painter)

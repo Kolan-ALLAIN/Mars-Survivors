@@ -170,7 +170,6 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         break;
     case EXTRACTOR:
         newBuilding = new Extractor(this, buildX, buildY, width, height);
-<<<<<<< HEAD
         break; /*
     case SPADEFLOOR:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
@@ -199,17 +198,10 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case WALL:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
         break; */
-=======
-        break;
-    case ROCKET:
-        newBuilding = new Rocket(this, buildX, buildY, width, height);
-        break;
->>>>>>> simon
     default:
         return false; // Type inconnu
     }
 
-<<<<<<< HEAD
     if (isLocationAvailable(buildX, buildY, width, height)) {
         obstacles->push_back(newBuilding);
         for (int i = buildX; i < buildX + width; i++) {
@@ -219,36 +211,12 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         }
         return true;
     }
-    else {
+    else
+    {
         delete newBuilding;
         return false;
     }
-=======
 
-
-    obstacles->push_back(newBuilding);
-    return true;
-
-
-    // Vérifier si l'emplacement est disponible
-    // if (isLocationAvailable(buildX, buildY, width, height)) {
-
-    //     // Ajouter aux obstacles
-    //     obstacles->push_back(newBuilding);
-    //     qDebug()<<"nombre de bat : "<< obstacles->size();
-
-    //     for (int i = buildX; i < buildX + width; i++) {
-    //         for (int j = buildY; j < buildY + height; j++) {
-    //             cases[{i, j}] = newBuilding;
-    //         }
-    //     }
-
-    //     return true;
-    // } else {
-    //     delete newBuilding;
-    //     return false;
-    // }
->>>>>>> simon
 }
 
 bool Game::isLocationAvailable(int x, int y, int width, int height) {
