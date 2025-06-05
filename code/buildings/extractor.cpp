@@ -7,6 +7,7 @@ Extractor::Extractor(Game* game, int buildX, int buildY, int width, int height)
     delay = 1.0;
     defaultDelay = 1.0;
     matterProd = 10;
+    energyConsumption = 5;
 }
 
 Extractor::~Extractor() {}
