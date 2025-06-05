@@ -69,15 +69,11 @@ bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, do
 }
 
 void Cannon::update(double dt) {
-    if (!broken && !disabled) {
+    if (!broken && !disabled)
+    {
         // Coordonnées du centre du canon
         double cannonCenterX = x + w / 2.0;
         double cannonCenterY = y + h / 2.0;
-
-        if(targetEnemy==0)
-        {
-            qDebug()<<"AAAAAAAAAAAAAAA";
-        }
 
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
             Enemy* closestEnemy = nullptr;
@@ -103,16 +99,24 @@ void Cannon::update(double dt) {
             }
             targetEnemy = closestEnemy;
         }
-
-        if (atkDelay - dt <= 0) {
-            if (getGame()->consumeMatter(firingCost)) {
-                atkDelay = defaultDelay;
-                shoot();
+        // C'est moche mais sa empêche de crash donc pas touche !
+        if (atkDelay - dt <= 0 )
+        {
+            if (targetEnemy != nullptr )
+            {
+                if( targetEnemy->isDead()==false)
+                {
+                    if (getGame()->consumeMatter(firingCost)) {
+                        atkDelay = defaultDelay;
+                        shoot();
+                    }
+                }
             }
         }
         else {
             atkDelay -= dt;
         }
+
     }
 
 
