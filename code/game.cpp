@@ -132,7 +132,7 @@ void Game::gameLoop()
 }
 
 void Game::startGame() {
-    //emptyVectors();
+    emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
     currentMatter = 150;
