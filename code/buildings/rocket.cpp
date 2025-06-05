@@ -5,7 +5,7 @@ const int MAX_ROCKET_LEVEL = 4;
 
 Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
     : Building(game, buildX, buildY, width, height),
-    itsUpgradeEnergyCost(75)
+    upgradeEnergyCost(75)
 {
     hp = 50;
     maxHp = 50;
@@ -24,14 +24,14 @@ Rocket::~Rocket() {
 }
 
 int Rocket::getUpgradeEnergyCost() const {
-    return itsUpgradeEnergyCost;
+    return upgradeEnergyCost;
 }
 
 void Rocket::setUpgradeEnergyCost(int cost) {
-    itsUpgradeEnergyCost = cost;
+    upgradeEnergyCost = cost;
 }
 
-void Rocket::update(double dt) {
+void Rocket::update() {
     // Prevent updates if the rocket is disabled or broken
     if (isDisabled() || isBroken()) {
         return;
@@ -50,12 +50,12 @@ void Rocket::update(double dt) {
     //     launch();
     // }
 }
-
+/*
 void Rocket::upgrade() {
     // This 'upgrade' method handles the general leveling up of the rocket.
     // It likely uses the 'upgradeCost' attribute inherited from the Building class.
     // The 'itsUpgradeEnergyCost' could be for a different, rocket-specific action or an additional cost.
-/*
+
     if (level < MAX_ROCKET_LEVEL) {
         if (getGame()->getCurrentMatter() >= getUpgradeMatterCost() && getGame()->getAvailableEnergy() >= getUpgradeEnergyCost()) {
             getGame()->consumeMatter( getUpgradeMatterCost() );
@@ -65,6 +65,8 @@ void Rocket::upgrade() {
             // Return remaining matter
         }
     }
+
+*/
 bool Rocket::upgrade() {
     // Example implementation for leveling up:
     // (Assuming MAX_ROCKET_LEVEL is defined, e.g., as a global const or static member)
@@ -78,8 +80,4 @@ bool Rocket::upgrade() {
         hp = maxHp;
     }
     return false;
-}
-
-// Not enough matter or max level reached, return original amount
-*/
 }

@@ -12,7 +12,7 @@ class Rocket: public Building {
         ~Rocket() override;
         int getUpgradeEnergyCost() const;
         void setUpgradeEnergyCost(int cost);
-        void update(double dt) override;
+        void update();
         bool upgrade();
 };
 
