@@ -5,8 +5,10 @@
 // No need for <vector>, <cmath>, <limits> here as they are used in derived class (Soldier) or not directly by base Enemy logic
 
 // Implémentation du constructeur de la classe Enemy.
-Enemy::Enemy(int startX, int startY, int w, int h, int health, int spd, int dmg, EnemyCategory cat)
-    : x(startX), y(startY), width(w), height(h), hp(health), maxHp(health), speed(spd), damage(dmg), category(cat), currentTarget(nullptr) {} // Initialize currentTarget
+Enemy::Enemy(Game *game, int startX, int startY, int w, int h, int health, int spd, int dmg, EnemyCategory cat)
+    : x(startX), y(startY), width(w), height(h), hp(health), maxHp(health), speed(spd), damage(dmg), category(cat), currentTarget(nullptr) {
+    gameRef = game;
+}
 
 void Enemy::receiveDamage(int amount) {
     hp -= amount;
@@ -16,12 +18,10 @@ void Enemy::receiveDamage(int amount) {
     // std::cout << "Enemy took " << amount << " damage, " << hp << "/" << maxHp << " HP left." << std::endl; // Debugging
 }
 
-// Vérifie si les points de vie sont tombés à zéro ou moins.
 bool Enemy::isDead() const {
-    return false; // Corrected implementation
+    return hp <= 0;
 }
 
-// Implémentations des getters.
 int Enemy::getHp() const {
     return hp;
 }
@@ -49,5 +49,3 @@ int Enemy::getH() const {
 Building* Enemy::getCurrentTarget() const {
     return currentTarget;
 }
-
-// The pure virtual update method is implemented in derived classes like Soldier.

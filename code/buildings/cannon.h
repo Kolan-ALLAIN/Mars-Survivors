@@ -13,9 +13,6 @@ class Cannon: public Weapon {
         void shoot();
         bool isEnemyInDirection(double enemyCenterX, double enemyCenterY, double cannonCenterX, double cannonCenterY);
 
-    protected:
-        std::vector<Bullet*> itsBullet;
-
     public:
         explicit Cannon(Game* game, int buildX, int buildY, int width, int height);
         ~Cannon();

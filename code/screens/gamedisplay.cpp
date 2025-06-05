@@ -81,15 +81,12 @@ void GameDisplay::paintEvent(QPaintEvent *event)
         QPoint pos = mapFromGlobal(QCursor::pos()) - dragOffset;
         painter.drawPixmap(pos, draggedPixmap);
     }
-
 }
 
 void GameDisplay::draw()
 {
-
-    paintEvent(nullptr);
+    // paintEvent(nullptr);
     updateInterfaceText();
-
 }
 
 void GameDisplay::drawGround(QPainter *painter)
@@ -104,7 +101,6 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::updateInterfaceText()
 {
-
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
     QString qstring;
@@ -156,10 +152,7 @@ void GameDisplay::drawInterface(QPainter *painter)
         QPixmap scaled = icon.image.scaled(icon.zone.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
         painter->drawPixmap(icon.zone.topLeft(), scaled);
     }
-
 }
-
-
 
 void GameDisplay::mousePressEvent(QMouseEvent *event)
 {

@@ -4,6 +4,8 @@
 
 #include "enemies/enemy.h"
 #include <vector> // For std::vector in the update method signature
+#include <cmath>           // For std::sqrt
+#include <limits>          // For std::numeric_limits
 
 // Forward declaration of Building is handled by enemy.h including it or forward declaring
 // No, enemy.h forward declares. If Soldier methods here needed Building details,
@@ -12,11 +14,11 @@
 class Soldier : public Enemy {
 public:
     // Constructeur spécifique pour le Soldat.
-    Soldier(int startX, int startY);
+    Soldier(Game *game, int startX, int startY);
 
     // Implémentation de la méthode de mise à jour pour le Soldat.
     // Takes a list of potential Building targets.
-    void update(double dt, const std::vector<Building*>& potentialTargets) override;
+    void update(double dt) override;
 };
 
 #endif // SOLDIER_H
