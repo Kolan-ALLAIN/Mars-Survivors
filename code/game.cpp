@@ -14,19 +14,28 @@ Game::Game(QObject *parent): QObject{parent} {
 
 Game::~Game() {
     delete timer;
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-        delete *it;
-    }
+    emptyVectors();
     delete enemies;
-    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
-        delete *it;
-    }
-
     delete obstacles;
-    for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end(); ++it) {
-        delete *it;
-    }
     delete projectiles;
+}
+
+void Game::emptyVectors() {
+    std::vector<Enemy *>::iterator it1 = enemies->begin();
+    while (it1 != enemies->end()) {
+        delete *it1;
+        it1 = enemies->erase(it1);
+    }
+    std::vector<Obstacle *>::iterator it2 = obstacles->begin();
+    while (it2 != obstacles->end()) {
+        delete *it2;
+        it2 = obstacles->erase(it2);
+    }
+    std::vector<Projectile *>::iterator it3 = projectiles->begin();
+    while (it3 != projectiles->end()) {
+        delete *it3;
+        it3 = projectiles->erase(it3);
+    }
 }
 
 void Game::gameLoop() {
@@ -78,14 +87,6 @@ void Game::gameLoop() {
         }
     }
 
-    // Mise à jour des armes
-    for (Obstacle* obs : *obstacles) {
-        Weapon* weapon = dynamic_cast<Weapon*>(obs);
-        if (weapon) {
-            weapon->update(delta);
-        }
-    }
-
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
         gameFinished = true;
@@ -95,6 +96,7 @@ void Game::gameLoop() {
 
 
 void Game::startGame() {
+    emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
     dtChrono.start();
@@ -248,7 +250,6 @@ bool Game::consumeMatter(int matter) {
     return true;
 }
 
-
 void Game::addProjectile(Projectile* projectile) {
     if (projectile) {
         projectiles->push_back(projectile);
@@ -261,8 +262,8 @@ double Game::getWaveCountDown() {
 
 bool Game::isWaveComplete() {
     //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
-    for(Enemy *elt : *enemies) {
-        if(!elt->isDead()) {
+    for (Enemy *elt: *enemies) {
+        if (!elt->isDead()) {
             return true;
         }
     }
