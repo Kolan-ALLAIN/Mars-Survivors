@@ -37,6 +37,9 @@ void Game::emptyVectors() {
         it3 = projectiles->erase(it3);
     }
 }
+// Assure-toi que "building.h" et "enemy.h" sont inclus en haut de ton fichier game.cpp
+// et que la classe Game a accès aux types Building et Enemy.
+// Tu auras aussi besoin de #include <vector> si ce n'est pas déjà fait.
 
 void Game::gameLoop() {
     if (gameFinished) {
@@ -49,34 +52,78 @@ void Game::gameLoop() {
     energyConsumption = 0;
     maxEnergy = 0;
 
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-        if (!(**it).isDead()) {
-            (**it).update(delta);
+    // 1. Collecter tous les bâtiments actifs pour que les ennemis puissent les cibler.
+    std::vector<Building*> activeBuildings;
+    for (Obstacle* obs : *obstacles) { // Utilisation d'une boucle for-range pour la lisibilité
+        Building* b = dynamic_cast<Building*>(obs);
+        if (b && !b->isBroken() && !b->isDisabled()) { // S'assurer que le bâtiment est une cible valide
+            activeBuildings.push_back(b);
         }
     }
 
-    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
-        if (Building *b = dynamic_cast<Building *>(*it)) {
-            if (!b->isBroken()) {
-                b->update(delta);
+    // Mettre à jour les ennemis et leur passer la liste des bâtiments
+    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end();) {
+        // --- Ligne modifiée ---
+        (*it)->update(delta, activeBuildings);
+        // Utilisation de -> pour la lisibilité et passage de activeBuildings
+        // --- Fin de la ligne modifiée ---
+
+        if ((*it)->isDead()) { // Utilisation de ->
+            delete *it;
+            it = enemies->erase(it);
+        } else {
+            ++it;
+        }
+    }
+
+    // Mettre à jour les obstacles/bâtiments
+    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end();) {
+        Building *b = dynamic_cast<Building *>(*it); // dynamic_cast une seule fois
+        if (b) {
+            b->update(delta); // L'update de Building ne prend que delta
+            if (!b->isBroken()) { // Ne compter la consommation d'énergie que si le bâtiment n'est pas cassé
                 energyConsumption += b->getEnergyConsumption();
-                if (Production *prod = dynamic_cast<Production *>(b)) {
-                    maxEnergy += prod->getEnergyProduction();
-                    currentMatter += prod->getMatterStock();
-                }
             }
+
+            Production *prod = dynamic_cast<Production *>(b);
+            if (prod && !prod->isBroken()) { // Vérifier aussi si la production n'est pas cassée
+                maxEnergy += prod->getEnergyProduction();
+                currentMatter += prod->getMatterStock();
+                // prod->clearMatterStock(); // Si la matière est collectée ici, il faut la remettre à zéro dans Production
+            }
+
+            if (b->isBroken()) {
+                // Nettoyer cases quand un bâtiment est détruit
+                // Attention: les coordonnées de getX/getY sont relatives à la grille/map
+                // S'assurer que ces coordonnées sont correctes pour 'cases'
+                for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
+                    for (int j = b->getY(); j < b->getY() + b->getHeight(); j++) {
+                        // Si 'cases' est une map de std::pair<int,int> à autre chose:
+                        cases.erase({i, j});
+                    }
+                }
+                delete *it;
+                it = obstacles->erase(it);
+            } else {
+                ++it;
+            }
+        } else {
+            // Gérer le cas où ce n'est pas un Building mais un autre type d'Obstacle si nécessaire
+            // Par exemple, (*it)->update(delta); si les Obstacles non-Building ont aussi un update.
+            ++it;
         }
     }
 
     waveCountdown -= delta;
-    if (waveCountdown <= 0) {
+    if (waveCountdown <= 0 && !gameFinished) { // Ajouter !gameFinished pour éviter d'émettre le signal plusieurs fois
         gameFinished = true;
         emit playerWon();
     }
+
 }
 
 void Game::startGame() {
-    emptyVectors();
+    //emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
     dtChrono.start();
@@ -181,9 +228,10 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         newBuilding = new SolarPanel(this, buildX, buildY, width, height);
         break;
     case EXTRACTOR:
-        newBuilding = new Extractor(this, buildX, buildY, width, height);
-        break; /*
-    case SPADEFLOOR:
+        newBuilding = new Extractor(this, buildX, buildY, width, height );
+        break;
+        /*
+    case SpadeFloor:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
         break;
     case SHOCKWAVEGRENADELAUNCHER:
@@ -203,15 +251,17 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         break;
     case MINIGUN:
         newBuilding = new Minigun(nullptr, x, y, width, height, this);
-        break; */
+        break;
+    */
     case ROCKET:
         newBuilding = new Rocket(this, buildX, buildY, width, height);
-        break; /*
-    case WALL:
+        break;
+    /*
+    case Wall:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
         break; */
     default:
-        return false; // Type inconnu
+        return false;
     }
 
     if (isLocationAvailable(buildX, buildY, width, height)) {
@@ -222,9 +272,8 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
             }
         }
         return true;
-    }
-    else {
-        delete newBuilding;
+    }else{
+        //delete newBuilding;
         return false;
     }
 }
