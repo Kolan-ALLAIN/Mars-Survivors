@@ -36,10 +36,10 @@ void GameDisplay::init() {
     // Build the buildings (type, x, y, width, height)
     //game->build(SOLAR, 200, 200, 30, 30);
 
-    game->build(EXTRACTOR, 200, 300, 40, 40);
+    game->build(ROCKET, 200, 300, 100, 100);
     //game->build(CANNON, 50, 50, 40, 40);
 
-/*
+    /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
     std::vector<Weapon*> weapons;
@@ -115,7 +115,6 @@ void GameDisplay::updateInterfaceText()
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
 
-<<<<<<< HEAD
 
 void GameDisplay::initializeBuildingIcons()
 {
@@ -138,8 +137,6 @@ void GameDisplay::initializeBuildingIcons()
 }
 
 
-=======
->>>>>>> dev
 void GameDisplay::drawInterface(QPainter *painter)
 {
     int rectWidth = 400;
@@ -189,6 +186,22 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         if (icon.zone.contains(event->pos())) {
             isDragging = true;
             draggedPixmap = icon.image;
+            BuildingType typetmp;
+            if(icon.type == "CANNON")
+            {
+                typetmp = CANNON;
+            }
+            else if(icon.type == "SOLAR")
+            {
+                typetmp = SOLAR;
+            }
+            else if(icon.type == "EXTRACTOR")
+            {
+                typetmp = EXTRACTOR;
+            }
+
+
+            draggedType = typetmp;
 
             QPoint iconCenter = icon.zone.center();
             dragOffset = event->pos() - iconCenter;
@@ -212,8 +225,48 @@ void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
     if (isDragging) {
         isDragging = false;
         QPoint dropPos = event->pos();
+        bool success;
+        switch(draggedType){
+        // case SPADEFLOOR:
+        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+        //     break;
+        // case SHOCKWAVEGRENADELAUNCHER:
+        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+        //     break;
+        // case FLAMETHROWER:
+        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+        //     break;
+        // case ROCKETLAUNCHER:
+        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+        //     break;
+        // case GIGALASER:
+        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+        //     break;
+        // case TESLA:
+        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+        //     break;
+        // case MINIGUN:
+        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+        //     break;
+        case ROCKET:
+            success = game->build(ROCKET, dropPos.x(), dropPos.y(), 40, 40);
+            break;
+        // case WALL:
+        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+        //     break;
+        case SOLAR:
+            success = game->build(SOLAR, dropPos.x(), dropPos.y(), 40, 40);
+            break;
+        case EXTRACTOR:
+            success = game->build(EXTRACTOR, dropPos.x(), dropPos.y(), 40, 40);
+            break;
+        case CANNON:
+            success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+            break;
+        }
 
-        bool success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+
+
 
         if (!success) {
             qDebug() << "Impossible de placer le bâtiment à la position ("
@@ -234,52 +287,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
 
     std::vector<Obstacle*> *obstacles = game->getObstacles();
 
-    for (Obstacle* obstacle : *obstacles)
-    {
-        int x = obstacle->getX();
-        int y = obstacle->getY();
-        int w = obstacle->getWidth();
-        int h = obstacle->getHeight();
 
-        QString path = "";
-        if(Building *b = dynamic_cast<Building *>(obstacle))
-        {
-
-
-            if(b->getType()==CANNON)
-            {
-                path = ":/images/batiments/canon.png";
-            }
-            else if(b->getType()==SOLAR)
-            {
-                path =":/images/batiments/panneau_solaire.png";
-            }
-            else if(b->getType()==EXTRACTOR)
-            {
-                path = ":/images/batiments/extracteur.png";
-            }
-            else
-            {
-                path = ":/images/batiments/texturebug.png";
-            }
-
-            // qDebug()<<b->getType();
-        }
-
-        QPixmap buildingImg(path);
-        if (!buildingImg.isNull())
-        {
-            QPixmap scaled = buildingImg.scaled(w, h, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->drawPixmap(x, y, scaled);
-        }
-        else
-        {
-            //dessine un carré si image manquante
-            painter->setBrush(Qt::blue);
-            painter->drawRect(x, y, w, h);
-        }
-
-    //qDebug() << "drawBuildings - Nombre d'obstacles:" << obstacles->size(); // Combien d'objets ?
 
     for (Obstacle* obstacle : *obstacles)
     {
@@ -290,28 +298,34 @@ void GameDisplay::drawBuildings(QPainter *painter)
         SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
         Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
 
-        if (rocket_ptr) {
-            // C'est une fusée ! Dessinons-la en gris/blanc.
-            painter->setPen(Qt::darkGray);
-            painter->setBrush(Qt::lightGray); // Couleur pour la fusée
-        } else if (solar_ptr) {
-            // C'est un panneau solaire ! Dessinons-le en jaune/orange.
-            painter->setPen(Qt::darkYellow);
-            painter->setBrush(Qt::yellow);    // Couleur pour Solar
-        } else if (extractor_ptr) {
-            // C'est un extracteur ! Dessinons-le en marron/sable.
-            painter->setPen(QColor(139, 69, 19)); // saddlebrown
-            painter->setBrush(QColor(210, 180, 140)); // tan // Couleur pour Extractor
+        QString path = "";
+        if (rocket_ptr)
+        {
+            path =":/images/batiments/fusee.png";
+        } else if (solar_ptr)
+        {
+            path =":/images/batiments/panneau_solaire.png";
+        } else if (extractor_ptr)
+        {
+            path = ":/images/batiments/extracteur.png";
         }
         else {
-            // C'est un autre type de bâtiment (ex: Cannon)
-            painter->setPen(Qt::darkBlue);
-            painter->setBrush(Qt::blue);      // Couleur par défaut pour les autres bâtiments
+            path = ":/images/batiments/canon.png";
         }
-
-        QRect rect(obstacle->getX(), obstacle->getY(),
-                   obstacle->getWidth(), obstacle->getHeight());
-        painter->drawRect(rect);
+        QPixmap buildingImg(path);
+        if (!buildingImg.isNull())
+        {
+            QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->setBrush(QColor(0, 0, 0, 128));
+            painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+            painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
+        }
+        else
+        {
+            //dessine un carré si image manquante
+            painter->setBrush(Qt::blue);
+            painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+        }
     }
 }
 
@@ -371,11 +385,30 @@ void GameDisplay::drawEnemy(QPainter *painter)
     painter->setPen(Qt::darkRed);
     painter->setBrush(Qt::red);
 
-    for (Enemy* enemy: *enemies) {
-        if (!enemy->isDead()) {
-            QRect rect(enemy->getX(), enemy->getY(),
-                       enemy->getW(), enemy->getH());
-            painter->drawRect(rect);
+    for (Enemy* enemy: *enemies)
+    {
+        if (!enemy->isDead())
+        {
+            QPixmap buildingImg(":/images/ennemie/soldat.png");
+            if (!buildingImg.isNull())
+            {
+                QPixmap scaled = buildingImg.scaled(enemy->getW(), enemy->getH(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                painter->drawPixmap(enemy->getX(), enemy->getY(), scaled);
+            }
+            else
+            {
+                //dessine un carré si image manquante
+                painter->setBrush(Qt::red);
+                painter->drawRect(enemy->getX(), enemy->getY(), enemy->getW(), enemy->getH());
+            }
         }
+
+        // if (!enemy->isDead())
+        // {
+        //     QRect rect(enemy->getX(), enemy->getY(),
+        //                enemy->getW(), enemy->getH());
+        //     painter->drawRect(rect);
+        // }
+
     }
 }

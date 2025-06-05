@@ -10,5 +10,7 @@
         <file>images/batiments/panneau_solaire.png</file>
         <file>images/batiments/extracteur.png</file>
         <file>images/batiments/texturebug.png</file>
+        <file>images/batiments/fusee.png</file>
+        <file>images/ennemie/soldat.png</file>
     </qresource>
 </RCC>

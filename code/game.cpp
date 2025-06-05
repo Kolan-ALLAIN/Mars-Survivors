@@ -102,7 +102,7 @@ void Game::gameLoop() {
     {
         wave.resetWave();
         gameFinished = true;
-        if (enemies->empty()) {
+        if (isWaveComplete()) {
             emit playerWon();
         }
         else {
@@ -220,7 +220,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case CANNON:
         if (50<= currentMatter)
         {
-            newBuilding = new Cannon(this, buildX, buildY, width, height);
+            newBuilding = new Cannon(this,CANNON, buildX, buildY, width, height);
             currentMatter-=50;
         }
 
@@ -228,14 +228,14 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case SOLAR:
         if (100<= currentMatter)
         {
-            newBuilding = new SolarPanel(this, buildX, buildY, width, height);
+            newBuilding = new SolarPanel(this,SOLAR, buildX, buildY, width, height);
             currentMatter-=100;
         }
         break;
     case EXTRACTOR:
         if (100<= currentMatter)
         {
-            newBuilding = new Extractor(this, buildX, buildY, width, height );
+            newBuilding = new Extractor(this,EXTRACTOR, buildX, buildY, width, height );
             currentMatter-=100;
         }
         break; /*

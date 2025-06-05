@@ -11,11 +11,6 @@ Soldier::Soldier(Game *game, int startX, int startY)
 
 // Logique de mise à jour pour le soldat.
 void Soldier::update(double dt) {
-<<<<<<< HEAD
-    // dt est le temps écoulé, ce qui garantit un mouvement fluide
-    // quelle que soit la vitesse de rafraîchissement de l'image.
-    // x -= speed * dt;
-=======
     // 1. Find the closest, operational target building
 
     Building* newClosestTarget = nullptr;
@@ -79,6 +74,5 @@ void Soldier::update(double dt) {
         // No target, soldier could stand still, patrol, or have other default behavior
         // std::cout << "Soldier at (" << this->getX() << ", " << this->getY() << ") has no target or target is invalid." << std::endl;
     }
->>>>>>> dev
     // On pourrait ajouter ici la logique d'attaque, d'animation, etc.
 }
