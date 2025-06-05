@@ -202,14 +202,19 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         return false; // Type inconnu
     }
 
-    if (isLocationAvailable(newBuilding->getX(), newBuilding->getY(), newBuilding->getWidth(), newBuilding->getHeight())) {
+    if (isLocationAvailable(buildX, buildY, width, height)) {
         obstacles->push_back(newBuilding);
+        for (int i = buildX; i < buildX + width; i++) {
+            for (int j = buildY; j < buildY + height; j++) {
+                cases.insert({{i, j}, newBuilding});
+            }
+        }
         return true;
-    }else{
+    }
+    else {
         delete newBuilding;
         return false;
     }
-    return false;
 }
 
 bool Game::isLocationAvailable(int x, int y, int width, int height) {
