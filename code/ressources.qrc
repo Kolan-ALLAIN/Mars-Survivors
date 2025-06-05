@@ -7,7 +7,5 @@
         <file>images/energie.png</file>
         <file>images/chrono.png</file>
         <file>images/batiments/canon.png</file>
-        <file>images/batiments/mine.png</file>
-        <file>images/batiments/panneau_solaire.png</file>
     </qresource>
 </RCC>

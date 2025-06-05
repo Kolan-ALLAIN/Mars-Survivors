@@ -4,6 +4,8 @@
 #include "buildings/obstacle.h"
 #include "enemies/enemy.h" // For Obstacle* type and its getters (getX, getY, etc.)
 #include "buildings/rocket.h"
+#include "buildings/production.h"
+#include "buildings/rocket.h"
 #include <QDebug>
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
@@ -25,6 +27,11 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
 
     // build la fusée
     game->build(ROCKET, 400, 200, 40, 80);
+
+
+    // build les batiments de ressources
+    game->build(SOLAR, 600, 500, 40, 80);
+    game->build(EXTRACTOR, 700, 400, 40, 80);
 
     std::vector<Enemy *> g = game->getEnemies();
     std::vector<Obstacle *> h = game->getObstacles();
@@ -144,7 +151,7 @@ void GameDisplay::drawInterface(QPainter *painter)
         int tempStartX = startx + 10;
         for (int i = 0; i < 3; i++) {
             QRect rect(tempStartX, y + 15, 50, 50);
-            QString imagePath = QString("C:/Users/simon/Documents/mars-survivors/code/images/batiments/canon.png"); // test même image pour voir
+            QString imagePath = QString(":/images/batiments/canon.png");
             QPixmap img(imagePath);
             if (img.isNull()) {
                 qDebug() << "Erreur chargement image :" << imagePath;
@@ -167,8 +174,6 @@ void GameDisplay::drawInterface(QPainter *painter)
     }
 
 }
-
-
 
 
 void GameDisplay::mousePressEvent(QMouseEvent *event)
@@ -219,17 +224,27 @@ void GameDisplay::drawBuildings(QPainter *painter)
         qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
 
         Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle); // Essaie de caster en Rocket
+        SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
+        Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
 
         if (rocket_ptr) {
             // C'est une fusée ! Dessinons-la en gris/blanc.
             painter->setPen(Qt::darkGray);
             painter->setBrush(Qt::lightGray); // Couleur pour la fusée
-        } else {
+        } else if (solar_ptr) {
+            // C'est un panneau solaire ! Dessinons-le en jaune/orange.
+            painter->setPen(Qt::darkYellow);
+            painter->setBrush(Qt::yellow);    // Couleur pour Solar
+        } else if (extractor_ptr) {
+            // C'est un extracteur ! Dessinons-le en marron/sable.
+            painter->setPen(QColor(139, 69, 19)); // saddlebrown
+            painter->setBrush(QColor(210, 180, 140)); // tan // Couleur pour Extractor
+        }
+        else {
             // C'est un autre type de bâtiment (ex: Cannon)
             painter->setPen(Qt::darkBlue);
-            painter->setBrush(Qt::blue); // Couleur par défaut pour les autres bâtiments
+            painter->setBrush(Qt::blue);      // Couleur par défaut pour les autres bâtiments
         }
-
         QRect rect(obstacle->getX(), obstacle->getY(),
                    obstacle->getWidth(), obstacle->getHeight());
         painter->drawRect(rect);

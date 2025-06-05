@@ -157,13 +157,13 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case CANNON:
         newBuilding = new Cannon(this, buildX, buildY, width, height );
         break;
-/*
     case SOLAR:
         newBuilding = new SolarPanel(this, buildX, buildY, width, height );
         break;
     case EXTRACTOR:
         newBuilding = new Extractor(this, buildX, buildY, width, height );
         break;
+        /*
     case SpadeFloor:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
         break;
@@ -203,7 +203,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         obstacles.push_back(newBuilding);
         return true;
     }else{
-        delete newBuilding;
+        //delete newBuilding;
         return false;
     }
     return false;
