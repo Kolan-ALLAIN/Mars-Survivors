@@ -37,6 +37,9 @@ void Game::emptyVectors() {
         it3 = projectiles->erase(it3);
     }
 }
+// Assure-toi que "building.h" et "enemy.h" sont inclus en haut de ton fichier game.cpp
+// et que la classe Game a accès aux types Building et Enemy.
+// Tu auras aussi besoin de #include <vector> si ce n'est pas déjà fait.
 
 void Game::gameLoop() {
     if (gameFinished) {
@@ -49,49 +52,74 @@ void Game::gameLoop() {
     energyConsumption = 0;
     maxEnergy = 0;
 
+    // 1. Collecter tous les bâtiments actifs pour que les ennemis puissent les cibler.
+    std::vector<Building*> activeBuildings;
+    for (Obstacle* obs : *obstacles) { // Utilisation d'une boucle for-range pour la lisibilité
+        Building* b = dynamic_cast<Building*>(obs);
+        if (b && !b->isBroken() && !b->isDisabled()) { // S'assurer que le bâtiment est une cible valide
+            activeBuildings.push_back(b);
+        }
+    }
+
+    // Mettre à jour les ennemis et leur passer la liste des bâtiments
     for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end();) {
-        (**it).update(delta);
-        if ((**it).isDead()) {
+        // --- Ligne modifiée ---
+        (*it)->update(delta, activeBuildings);
+        // Utilisation de -> pour la lisibilité et passage de activeBuildings
+        // --- Fin de la ligne modifiée ---
+
+        if ((*it)->isDead()) { // Utilisation de ->
             delete *it;
             it = enemies->erase(it);
-        }
-        else {
+        } else {
             ++it;
         }
     }
 
+    // Mettre à jour les obstacles/bâtiments
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end();) {
-        if (Building *b = dynamic_cast<Building *>(*it)) {
-            b->update(delta);
-            energyConsumption += b->getEnergyConsumption();
-            if (Production *prod = dynamic_cast<Production *>(b)) {
-                maxEnergy += prod->getEnergyProduction();
-                currentMatter += prod->getMatterStock(); // CORRECTION : += au lieu de =
+        Building *b = dynamic_cast<Building *>(*it); // dynamic_cast une seule fois
+        if (b) {
+            b->update(delta); // L'update de Building ne prend que delta
+            if (!b->isBroken()) { // Ne compter la consommation d'énergie que si le bâtiment n'est pas cassé
+                energyConsumption += b->getEnergyConsumption();
             }
+
+            Production *prod = dynamic_cast<Production *>(b);
+            if (prod && !prod->isBroken()) { // Vérifier aussi si la production n'est pas cassée
+                maxEnergy += prod->getEnergyProduction();
+                currentMatter += prod->getMatterStock();
+                // prod->clearMatterStock(); // Si la matière est collectée ici, il faut la remettre à zéro dans Production
+            }
+
             if (b->isBroken()) {
-                // CORRECTION : Nettoyer cases quand un bâtiment est détruit
+                // Nettoyer cases quand un bâtiment est détruit
+                // Attention: les coordonnées de getX/getY sont relatives à la grille/map
+                // S'assurer que ces coordonnées sont correctes pour 'cases'
                 for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
                     for (int j = b->getY(); j < b->getY() + b->getHeight(); j++) {
+                        // Si 'cases' est une map de std::pair<int,int> à autre chose:
                         cases.erase({i, j});
                     }
                 }
                 delete *it;
                 it = obstacles->erase(it);
-            }
-            else {
+            } else {
                 ++it;
             }
-        }
-        else {
+        } else {
+            // Gérer le cas où ce n'est pas un Building mais un autre type d'Obstacle si nécessaire
+            // Par exemple, (*it)->update(delta); si les Obstacles non-Building ont aussi un update.
             ++it;
         }
     }
 
     waveCountdown -= delta;
-    if (waveCountdown <= 0) {
+    if (waveCountdown <= 0 && !gameFinished) { // Ajouter !gameFinished pour éviter d'émettre le signal plusieurs fois
         gameFinished = true;
         emit playerWon();
     }
+
 }
 
 

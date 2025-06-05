@@ -278,4 +278,5 @@ void GameDisplay::drawEnemy(QPainter *painter)
 
         painter->drawRect(rect);
     }
+    update();
 }
