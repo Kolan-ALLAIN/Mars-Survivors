@@ -1,7 +1,6 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "wave.h"
 #pragma once
 
 #include <QObject>
@@ -10,6 +9,7 @@
 #include <vector>
 #include <map>
 #include <cmath>
+#include "wave.h"
 #include "enemies/enemy.h"
 #include "enemies/soldier.h"
 #include "buildings/rocket.h"
@@ -36,6 +36,7 @@ class Game: public QObject {
         QTimer *timer;
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
+        void emptyVectors();
 
     private slots:
         void gameLoop();

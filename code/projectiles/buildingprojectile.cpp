@@ -5,5 +5,3 @@ BuildingProjectile::BuildingProjectile(Game* game, double buildX, double buildY,
 {
     target=itsTarget;
 }
-
-BuildingProjectile::~BuildingProjectile() {}
