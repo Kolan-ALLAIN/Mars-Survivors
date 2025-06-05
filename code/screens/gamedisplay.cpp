@@ -1,12 +1,8 @@
 #include "gamedisplay.h"
 #include "qevent.h"
 #include "ui_gamedisplay.h"
-#include "buildings/obstacle.h"
-#include "enemies/enemy.h" // For Obstacle* type and its getters (getX, getY, etc.)
-#include "buildings/rocket.h"
-#include "buildings/production.h"
-#include "buildings/rocket.h"
-#include <QDebug>
+#include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
+
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
     game = new Game();
@@ -16,9 +12,9 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
-    game->spawnSoldier(500, 50 + 90);
-    game->spawnSoldier(500, 50 + 140);
-    game->spawnSoldier(500, 50 + 190);
+    game->spawnSoldier(50, 50 + 90);
+    game->spawnSoldier(50, 50 + 140);
+    game->spawnSoldier(50, 50 + 190);
 
     // Build the buildings (type, x, y, width, height)
     game->build(SOLAR, 200, 200, 30, 30);
@@ -74,29 +70,24 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     Q_UNUSED(event);
     QPainter painter(this);
     drawGround(&painter);
-    drawInterface(&painter);
     drawBuildings(&painter);
-    drawEnemy(&painter);
-    drawProjectiles(&painter);
+    drawInterface(&painter);
 
     // Image qui suit la souris pendant le drag
     if (isDragging && !draggedPixmap.isNull()) {
         QPoint pos = mapFromGlobal(QCursor::pos()) - dragOffset;
         painter.drawPixmap(pos, draggedPixmap);
     }
+    drawEnemy(&painter);
+    drawProjectiles(&painter);
 }
 
 void GameDisplay::draw()
 {
-    /*
-    QPainter painter(this);
-    drawInterface(&painter);
-    drawBuildings(&painter);
-    drawEnemies(&painter);
-    drawProjectiles(&painter);
-*/
+
+    //paintEvent(nullptr);
     updateInterfaceText();
-    this->update();
+
 }
 
 void GameDisplay::drawGround(QPainter *painter)
@@ -122,12 +113,6 @@ void GameDisplay::updateInterfaceText()
     ui->label_attack->setText(qstring);
     ui->label_nextwave->setText(QString::number(game->getWaveCountDown()));
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
-
-    ui->label_elec->setStyleSheet("background: transparent;");
-    ui->label_mat->setStyleSheet("background: transparent;");
-    ui->label_attack->setStyleSheet("background: transparent;");
-    ui->label_nextwave->setStyleSheet("background: transparent;");
-    ui->label_wave->setStyleSheet("background: transparent;");
 }
 
 
@@ -148,7 +133,7 @@ void GameDisplay::drawInterface(QPainter *painter)
         int tempStartX = startx + 10;
         for (int i = 0; i < 3; i++) {
             QRect rect(tempStartX, y + 15, 50, 50);
-            QString imagePath = QString(":/images/batiments/canon.png");
+            QString imagePath = QString(":/images/batiments/canon.png"); // test même image pour voir
             QPixmap img(imagePath);
             if (img.isNull()) {
                 qDebug() << "Erreur chargement image :" << imagePath;
@@ -171,6 +156,7 @@ void GameDisplay::drawInterface(QPainter *painter)
     }
 
 }
+
 
 
 void GameDisplay::mousePressEvent(QMouseEvent *event)
@@ -219,38 +205,16 @@ void GameDisplay::drawBuildings(QPainter *painter)
     if (!game || !painter)
         return;
 
-    std::vector<Obstacle*> obstacles = game->getObstacles();
-    qDebug() << "drawBuildings - Nombre d'obstacles:" << obstacles.size(); // Combien d'objets ?
+    std::vector<Obstacle*> *obstacles = game->getObstacles();
+
+    painter->setPen(Qt::darkBlue);
+    painter->setBrush(Qt::blue);
 
     for (Obstacle* obstacle : *obstacles)
     {
-        if (!obstacle) continue; // Sécurité
-        qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
-
-        Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle); // Essaie de caster en Rocket
-        SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
-        Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
-
-        if (rocket_ptr) {
-            // C'est une fusée ! Dessinons-la en gris/blanc.
-            painter->setPen(Qt::darkGray);
-            painter->setBrush(Qt::lightGray); // Couleur pour la fusée
-        } else if (solar_ptr) {
-            // C'est un panneau solaire ! Dessinons-le en jaune/orange.
-            painter->setPen(Qt::darkYellow);
-            painter->setBrush(Qt::yellow);    // Couleur pour Solar
-        } else if (extractor_ptr) {
-            // C'est un extracteur ! Dessinons-le en marron/sable.
-            painter->setPen(QColor(139, 69, 19)); // saddlebrown
-            painter->setBrush(QColor(210, 180, 140)); // tan // Couleur pour Extractor
-        }
-        else {
-            // C'est un autre type de bâtiment (ex: Cannon)
-            painter->setPen(Qt::darkBlue);
-            painter->setBrush(Qt::blue);      // Couleur par défaut pour les autres bâtiments
-        }
         QRect rect(obstacle->getX(), obstacle->getY(),
                    obstacle->getWidth(), obstacle->getHeight());
+
         painter->drawRect(rect);
     }
 }

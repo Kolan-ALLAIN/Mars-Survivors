@@ -4,9 +4,9 @@
 const int MAX_ROCKET_LEVEL = 4;
 
 Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
-    : Building(game, buildX, buildY, width, height),
-    upgradeEnergyCost(75)
+    : Building(game, buildX, buildY, width, height)
 {
+    upgradeEnergyCost(75);
     hp = 50;
     maxHp = 50;
     broken = false;
