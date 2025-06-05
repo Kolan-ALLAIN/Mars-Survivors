@@ -96,7 +96,7 @@ void Game::gameLoop() {
 
 
 void Game::startGame() {
-    emptyVectors();
+    //emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
     dtChrono.start();
@@ -199,7 +199,6 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case ROCKET:
         newBuilding = new Rocket(this, buildX, buildY, width, height);
         break;
-
     /*
     case Wall:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
