@@ -49,41 +49,22 @@ void Game::gameLoop() {
     energyConsumption = 0;
     maxEnergy = 0;
 
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end();) {
-        (**it).update(delta);
-        if ((**it).isDead()) {
-            delete *it;
-            it = enemies->erase(it);
-        }
-        else {
-            ++it;
+    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+        if (!(**it).isDead()) {
+            (**it).update(delta);
         }
     }
 
-    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end();) {
+    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
-            b->update(delta);
-            energyConsumption += b->getEnergyConsumption();
-            if (Production *prod = dynamic_cast<Production *>(b)) {
-                maxEnergy += prod->getEnergyProduction();
-                currentMatter += prod->getMatterStock(); // CORRECTION : += au lieu de =
-            }
-            if (b->isBroken()) {
-                // CORRECTION : Nettoyer cases quand un bâtiment est détruit
-                for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
-                    for (int j = b->getY(); j < b->getY() + b->getHeight(); j++) {
-                        cases.erase({i, j});
-                    }
+            if (!b->isBroken()) {
+                b->update(delta);
+                energyConsumption += b->getEnergyConsumption();
+                if (Production *prod = dynamic_cast<Production *>(b)) {
+                    maxEnergy += prod->getEnergyProduction();
+                    currentMatter += prod->getMatterStock();
                 }
-                delete *it;
-                it = obstacles->erase(it);
             }
-            else {
-                ++it;
-            }
-        }
-        else {
-            ++it;
         }
     }
 
@@ -94,7 +75,6 @@ void Game::gameLoop() {
     }
 }
 
-
 void Game::startGame() {
     emptyVectors();
     gameFinished = false;
@@ -102,6 +82,36 @@ void Game::startGame() {
     dtChrono.start();
     gameChrono.start();
     timer->start();
+}
+
+void Game::startNextWave() {
+    std::vector<Enemy *>::iterator it1 = enemies->begin();
+    while (it1 != enemies->end()) {
+        // Pas besoin de vérifier s'ils sont morts puisque c'est la condition pour que la prochaine vague se lance
+        delete *it1;
+        it1 = enemies->erase(it1);
+    }
+    std::vector<Obstacle *>::iterator it2 = obstacles->begin();
+    while (it2 != obstacles->end()) {
+        if (Building *b = dynamic_cast<Building *>(*it2)) {
+            if (b->isBroken()) {
+                delete *it2;
+                it2 = obstacles->erase(it2);
+            }
+            else if (Weapon *w = dynamic_cast<Weapon *>(b)) {
+                w->setTarget(nullptr);
+                ++it2;
+            }
+        } else {
+            ++it2;
+        }
+    }
+    std::vector<Projectile *>::iterator it3 = projectiles->begin();
+    while (it3 != projectiles->end()) {
+        // On supprime tous les projectiles
+        delete *it3;
+        it3 = projectiles->erase(it3);
+    }
 }
 
 // ajout kox affichage ennemies
@@ -131,7 +141,7 @@ std::vector<Enemy *> *Game::getEnemies() {
     return enemies;
 }
 
-std::vector<Projectile*> *Game::getProjectile() {
+std::vector<Projectile *> *Game::getProjectiles() {
     return projectiles;
 }
 
@@ -217,14 +227,16 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         delete newBuilding;
         return false;
     }
-
 }
 
 bool Game::isLocationAvailable(int x, int y, int width, int height) {
     for (int i = x; i < x+width; i++) {
         for (int j = y; j < y+height; j++) {
             if (cases.count({i, j})) {
-                return false;
+                Building *b = dynamic_cast<Building *>(cases.at({i, j}));
+                if (b != nullptr && !b->isBroken()) {
+                    return false;
+                }
             }
         }
     }
@@ -240,7 +252,7 @@ void Game::endTimers() {
 }
 
 bool Game::consumeMatter(int matter) {
-    if(matter > currentMatter ){
+    if (matter > currentMatter){
         return false;
     }
     currentMatter -= matter;
@@ -261,10 +273,10 @@ bool Game::isWaveComplete() {
     //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
     for (Enemy *elt: *enemies) {
         if (!elt->isDead()) {
-            return true;
+            return false;
         }
     }
-    return false;
+    return true;
 }
 
 Wave Game::getWave() {

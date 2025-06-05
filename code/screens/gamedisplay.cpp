@@ -224,7 +224,7 @@ void GameDisplay::drawProjectiles(QPainter *painter)
     if (!game || !painter)
         return;
 
-    std::vector<Projectile*> *projectiles = game->getProjectile();
+    std::vector<Projectile*> *projectiles = game->getProjectiles();
 
     painter->setPen(Qt::darkGreen);
     painter->setBrush(Qt::green);
