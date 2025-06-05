@@ -45,6 +45,7 @@ class Game: public QObject {
         Game(QObject *parent = nullptr);
         ~Game();
         void startGame();
+        void startNextWave();
         int getCurrentMatter();
         void reduceMatter(int nb);
         int getMaxEnergy();
@@ -54,7 +55,7 @@ class Game: public QObject {
         std::vector<Enemy *> *getEnemies(double x, double y, int radius);  // Crée un nouveau vector qu'il faudra delete !!!
         Obstacle *getObstacle(int x, int y);
         std::vector<Obstacle *> *getObstacles();
-        std::vector<Projectile*> *getProjectile();
+        std::vector<Projectile *> *getProjectiles();
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         int getGameScore();

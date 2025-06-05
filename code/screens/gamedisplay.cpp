@@ -36,9 +36,10 @@ void GameDisplay::init() {
 
     // Build the buildings (type, x, y, width, height)
     game->build(SOLAR, 200, 200, 30, 30);
+
     game->build(EXTRACTOR, 200, 300, 40, 40);
     game->build(CANNON, 50, 50, 40, 40);
-    //game->build(CANNON, 300, 150, 40, 40);
+
 
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -207,25 +208,47 @@ void GameDisplay::drawBuildings(QPainter *painter)
         return;
 
     std::vector<Obstacle*> *obstacles = game->getObstacles();
-
-    painter->setPen(Qt::darkBlue);
-    painter->setBrush(Qt::blue);
+    qDebug() << "drawBuildings - Nombre d'obstacles:" << obstacles->size(); // Combien d'objets ?
 
     for (Obstacle* obstacle : *obstacles)
     {
+        if (!obstacle) continue; // Sécurité
+        qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
+
+        Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
+        SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
+        Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
+
+        if (rocket_ptr) {
+            // C'est une fusée ! Dessinons-la en gris/blanc.
+            painter->setPen(Qt::darkGray);
+            painter->setBrush(Qt::lightGray); // Couleur pour la fusée
+        } else if (solar_ptr) {
+            // C'est un panneau solaire ! Dessinons-le en jaune/orange.
+            painter->setPen(Qt::darkYellow);
+            painter->setBrush(Qt::yellow);    // Couleur pour Solar
+        } else if (extractor_ptr) {
+            // C'est un extracteur ! Dessinons-le en marron/sable.
+            painter->setPen(QColor(139, 69, 19)); // saddlebrown
+            painter->setBrush(QColor(210, 180, 140)); // tan // Couleur pour Extractor
+        }
+        else {
+            // C'est un autre type de bâtiment (ex: Cannon)
+            painter->setPen(Qt::darkBlue);
+            painter->setBrush(Qt::blue);      // Couleur par défaut pour les autres bâtiments
+        }
+
         QRect rect(obstacle->getX(), obstacle->getY(),
                    obstacle->getWidth(), obstacle->getHeight());
-
         painter->drawRect(rect);
     }
 }
-
 void GameDisplay::drawProjectiles(QPainter *painter)
 {
     if (!game || !painter)
         return;
 
-    std::vector<Projectile*> *projectiles = game->getProjectile();
+    std::vector<Projectile*> *projectiles = game->getProjectiles();
 
     painter->setPen(Qt::darkGreen);
     painter->setBrush(Qt::green);
@@ -256,4 +279,5 @@ void GameDisplay::drawEnemy(QPainter *painter)
 
         painter->drawRect(rect);
     }
+    update();
 }
