@@ -30,17 +30,18 @@ void GameDisplay::init() {
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
+    //game->reduceMatter(-200);
     game->spawnSoldier(50, 50 + 90);
     game->spawnSoldier(50, 50 + 140);
     game->spawnSoldier(50, 50 + 190);
 
     // Build the buildings (type, x, y, width, height)
-    game->build(SOLAR, 200, 200, 30, 30);
+    //game->build(SOLAR, 200, 200, 30, 30);
 
     game->build(EXTRACTOR, 200, 300, 40, 40);
-    game->build(CANNON, 50, 50, 40, 40);
+    //game->build(CANNON, 50, 50, 40, 40);
 
-
+/*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
     std::vector<Weapon*> weapons;
@@ -52,6 +53,7 @@ void GameDisplay::init() {
     }
     weapons[0]->setRange(10000);
     weapons[0]->setTarget((*g)[0]);
+*/
 }
 
 Game *GameDisplay::getGame() {
