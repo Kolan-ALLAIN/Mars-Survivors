@@ -87,6 +87,14 @@ void Game::gameLoop() {
         }
     }
 
+    for (Projectile* pro : *projectiles) {
+        Bullet* aBullet = dynamic_cast<Bullet*>(pro);
+        if (aBullet) {
+            aBullet->update(delta);
+        }
+    }
+
+
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
         gameFinished = true;

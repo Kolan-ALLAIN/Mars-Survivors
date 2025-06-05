@@ -5,12 +5,12 @@ class Game;
 
 class Projectile {
     protected:
-        double x;
-        double y;
-        double w;
-        double h;
-        int dmg;
-        double speed;
+        double x = 10;
+        double y = 10;
+        double w = 10;
+        double h = 10;
+        int dmg = 1;
+        double speed = 2;
         bool touched = false;
         Game* gameRef = nullptr; // pointeur vers Game
 

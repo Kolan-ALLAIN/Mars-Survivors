@@ -25,11 +25,11 @@ int Projectile::getY()
 }
 int Projectile::getWidth()
 {
-    return y;
+    return w;
 }
 int Projectile::getHeight()
 {
-    return y;
+    return h;
 }
 
 void Projectile::remove()

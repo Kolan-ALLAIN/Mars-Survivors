@@ -12,6 +12,9 @@ Bullet::~Bullet() {}
 
 void Bullet::update(double dt)
 {
+    if (!target || !getGame())
+        return; // Sécurité : pas de cible ou pas de contexte de jeu
+
     // vérifie colision
     // déplace
     // Coordonnées de la cible (ennemi)
@@ -52,7 +55,7 @@ void Bullet::update(double dt)
             target->receiveDamage(dmg);
         }
         //getGame()->removeBullet(this); // FAIRE LE REMOVEBULLET DANS QUELLE
-        delete this;
+        //delete this;
 
     }
     else
