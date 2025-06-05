@@ -3,8 +3,8 @@
 
 const int MAX_ROCKET_LEVEL = 4;
 
-Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
-    : Building(game, buildX, buildY, width, height),
+Rocket::Rocket(Game* game,BuildingType type, int buildX, int buildY, int width, int height)
+    : Building(game,type, buildX, buildY, width, height),
     upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
 {
     hp = 50;

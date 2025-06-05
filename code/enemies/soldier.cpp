@@ -14,6 +14,6 @@ Soldier::Soldier(int startX, int startY)
 void Soldier::update(double dt) {
     // dt est le temps écoulé, ce qui garantit un mouvement fluide
     // quelle que soit la vitesse de rafraîchissement de l'image.
-    x -= speed * dt;
+    // x -= speed * dt;
     // On pourrait ajouter ici la logique d'attaque, d'animation, etc.
 }

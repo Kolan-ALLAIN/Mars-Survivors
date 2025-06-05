@@ -1,8 +1,8 @@
 #include "cannon.h"
 #include "game.h"
 
-Cannon::Cannon(Game* game, int buildX, int buildY, int width, int height )
-    : Weapon(game, buildX, buildY, width, height)
+Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, int height )
+    : Weapon(game,type, buildX, buildY, width, height)
 {
     // chauper les infos de la BD !!!
 
@@ -95,8 +95,8 @@ void Cannon::shoot()
 
 
     // !!! J'ai mis 10 mais c'est ajustable !!!
-    int bulletW = 10;
-    int bulletH = 10;
+    int bulletW = 5;
+    int bulletH = 5;
 
     int bulletX = x + w / 2 - bulletW / 2; // Par défaut : centre horizontal
     int bulletY = y + h / 2 - bulletH / 2; // Par défaut : centre vertical
@@ -135,3 +135,5 @@ bool Cannon::upgrade() {
     }
     return false;
 }
+
+

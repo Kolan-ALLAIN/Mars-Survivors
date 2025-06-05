@@ -10,7 +10,7 @@ class Production: public Building {
         int matterProd = 0;
 
     public:
-        Production(Game* game , int buildX,int buildY,int width,int height);
+        Production(Game* game ,BuildingType type, int buildX,int buildY,int width,int height);
         ~Production();
         int getMatterStock(); // !!! met le matterStock à zéro en même temps !!!
         int getEnergyProduction();

@@ -12,15 +12,15 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
-    game->spawnSoldier(50, 50 + 90);
-    game->spawnSoldier(50, 50 + 140);
-    game->spawnSoldier(50, 50 + 190);
+    // game->spawnSoldier(50, 50 + 90);
+    // game->spawnSoldier(50, 50 + 140);
+     game->spawnSoldier(50, 50 + 190);
 
     // Build the buildings (type, x, y, width, height)
-    game->build(SOLAR, 200, 200, 30, 30);
-    game->build(EXTRACTOR, 200, 300, 40, 40);
-    game->build(CANNON, 50, 50, 40, 40);
-    //game->build(CANNON, 300, 150, 40, 40);
+    // game->build(SOLAR, 200, 200, 30, 30);
+    // game->build(EXTRACTOR, 200, 300, 40, 40);
+     game->build(CANNON, 50, 50, 40, 40);
+    // game->build(CANNON, 300, 150, 40, 40);
 
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -42,6 +42,9 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
 
     setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
+
+
+
 }
 
 GameDisplay::~GameDisplay() {
@@ -75,8 +78,11 @@ void GameDisplay::paintEvent(QPaintEvent *event)
 
     // Image qui suit la souris pendant le drag
     if (isDragging && !draggedPixmap.isNull()) {
-        QPoint pos = mapFromGlobal(QCursor::pos()) - dragOffset;
-        painter.drawPixmap(pos, draggedPixmap);
+        QPoint mousePos = mapFromGlobal(QCursor::pos());
+
+        QPoint drawPos = mousePos - QPoint(draggedPixmap.width() / 2, draggedPixmap.height() / 2);
+
+        painter.drawPixmap(drawPos, draggedPixmap);
     }
     drawEnemy(&painter);
     drawProjectiles(&painter);
@@ -96,7 +102,7 @@ void GameDisplay::drawGround(QPainter *painter)
     painter->setBrush(marsColor);
     painter->setPen(Qt::NoPen);
 
-    int groundHeight = 720; // Ajuste si besoin
+    int groundHeight = 720;
     painter->drawRect(0, height() - groundHeight, width(), groundHeight);
 }
 
@@ -116,47 +122,68 @@ void GameDisplay::updateInterfaceText()
 }
 
 
+void GameDisplay::initializeBuildingIcons()
+{
+    if (!buildingIcons.isEmpty()) return;
+
+    QStringList imagePaths = {
+        ":/images/batiments/canon.png",
+        ":/images/batiments/panneau_solaire.png",
+        ":/images/batiments/extracteur.png"
+    };
+    QStringList types = { "CANNON", "SOLAR", "EXTRACTOR" };
+
+    for (int i = 0; i < imagePaths.size(); i++) {
+        QPixmap img(imagePaths[i]);
+        if (img.isNull()) {
+            qDebug() << "Erreur chargement image :" << imagePaths[i];
+        }
+        buildingIcons.append({ QRect(), img, types[i] });
+    }
+}
+
 
 void GameDisplay::drawInterface(QPainter *painter)
 {
     int rectWidth = 400;
     int rectHeight = 80;
-
     int startx = (width() - rectWidth) / 2;
     int y = height() - rectHeight - 20;
 
+    // Fond semi-transparent
     painter->setBrush(QColor(217, 217, 217, 128));
     painter->setPen(Qt::NoPen);
     painter->drawRect(startx, y, rectWidth, rectHeight);
 
+    // Initialiser les icônes si nécessaire
     if (buildingIcons.isEmpty()) {
-        int tempStartX = startx + 10;
-        for (int i = 0; i < 3; i++) {
-            QRect rect(tempStartX, y + 15, 50, 50);
-            QString imagePath = QString(":/images/batiments/canon.png"); // test même image pour voir
-            QPixmap img(imagePath);
-            if (img.isNull()) {
-                qDebug() << "Erreur chargement image :" << imagePath;
-            }
-            buildingIcons.append({ rect, img, "bat" + QString::number(i + 1) });
-            tempStartX += 60; // 50 largeur + 10 marge
-        }
+        initializeBuildingIcons();
     }
 
-    // Dessiner un cadre autour de la zone d'icône (pour debug)
+    // Mettre à jour les positions des icônes
+    int iconSize = 50;
+    int spacing = 70;
+    int totalWidth = buildingIcons.size() * iconSize + (buildingIcons.size() - 1) * (spacing - iconSize);
+    int tempStartX = startx + (rectWidth - totalWidth) / 2;
+
+    for (int i = 0; i < buildingIcons.size(); i++) {
+        buildingIcons[i].zone = QRect(tempStartX, y + 15, iconSize, iconSize);
+        tempStartX += spacing;
+    }
+
+    // Contours des zones d'icônes
+    painter->setPen(Qt::black);
     for (const BuildingIcon &icon : buildingIcons) {
         painter->drawRect(icon.zone);
     }
 
-    // Dessiner les icônes dans la zone
+    // Affichage des images
     painter->setPen(Qt::NoPen);
     for (const BuildingIcon &icon : buildingIcons) {
         QPixmap scaled = icon.image.scaled(icon.zone.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
         painter->drawPixmap(icon.zone.topLeft(), scaled);
     }
-
 }
-
 
 
 void GameDisplay::mousePressEvent(QMouseEvent *event)
@@ -165,12 +192,16 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         if (icon.zone.contains(event->pos())) {
             isDragging = true;
             draggedPixmap = icon.image;
-            dragOffset = event->pos() - icon.zone.topLeft();
+
+            QPoint iconCenter = icon.zone.center();
+            dragOffset = event->pos() - iconCenter;
+
             update();
             break;
         }
     }
 }
+
 
 void GameDisplay::mouseMoveEvent(QMouseEvent *event)
 {
@@ -187,11 +218,9 @@ void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
         isDragging = false;
         QPoint dropPos = event->pos();
 
-        // CORRECTION : Vérifier si le placement a réussi
         bool success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
 
         if (!success) {
-            // Optionnel : afficher un message d'erreur ou un feedback visuel
             qDebug() << "Impossible de placer le bâtiment à la position ("
                      << dropPos.x() << ", " << dropPos.y() << ")";
         }
@@ -200,6 +229,9 @@ void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
     }
 }
 
+
+
+
 void GameDisplay::drawBuildings(QPainter *painter)
 {
     if (!game || !painter)
@@ -207,17 +239,53 @@ void GameDisplay::drawBuildings(QPainter *painter)
 
     std::vector<Obstacle*> *obstacles = game->getObstacles();
 
-    painter->setPen(Qt::darkBlue);
-    painter->setBrush(Qt::blue);
-
     for (Obstacle* obstacle : *obstacles)
     {
-        QRect rect(obstacle->getX(), obstacle->getY(),
-                   obstacle->getWidth(), obstacle->getHeight());
+        int x = obstacle->getX();
+        int y = obstacle->getY();
+        int w = obstacle->getWidth();
+        int h = obstacle->getHeight();
 
-        painter->drawRect(rect);
+        QString path = "";
+        if(Building *b = dynamic_cast<Building *>(obstacle))
+        {
+
+            if(b->getType()==CANNON)
+            {
+                path = ":/images/batiments/canon.png";
+            }
+            else if(b->getType()==SOLAR)
+            {
+                path =":/images/batiments/panneau_solaire.png";
+            }
+            else if(b->getType()==EXTRACTOR)
+            {
+                path = ":/images/batiments/extracteur.png";
+            }
+            else
+            {
+                path = ":/images/batiments/texturebug.png";
+            }
+
+            // qDebug()<<b->getType();
+        }
+
+        QPixmap buildingImg(path);
+        if (!buildingImg.isNull())
+        {
+            QPixmap scaled = buildingImg.scaled(w, h, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(x, y, scaled);
+        }
+        else
+        {
+            //dessine un carré si image manquante
+            painter->setBrush(Qt::blue);
+            painter->drawRect(x, y, w, h);
+        }
+
     }
 }
+
 
 void GameDisplay::drawProjectiles(QPainter *painter)
 {

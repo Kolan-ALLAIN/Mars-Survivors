@@ -1,7 +1,7 @@
 #include "building.h"
 #include "game.h"
 
-Building::Building(Game* game, int buildX, int buildY, int width, int height )
+Building::Building(Game* game,BuildingType type,int buildX, int buildY, int width, int height )
     : Obstacle(game, buildX, buildY, width, height )
 {}
 
@@ -57,3 +57,5 @@ int Building::getUpgradeCost() {
 int Building::getLevel() {
     return level;
 }
+
+

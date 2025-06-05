@@ -15,9 +15,11 @@ class Cannon: public Weapon {
 
     protected:
         std::vector<Bullet*> itsBullet;
+        BuildingType getType() override { return type; }
+
 
     public:
-        explicit Cannon(Game* game, int buildX, int buildY, int width, int height);
+        explicit Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, int height);
         ~Cannon();
         void update(double dt);
         bool upgrade();

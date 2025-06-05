@@ -163,13 +163,13 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
 
     switch (type) {
     case CANNON:
-        newBuilding = new Cannon(this, buildX, buildY, width, height);
+        newBuilding = new Cannon(this,type, buildX, buildY, width, height);
         break;
     case SOLAR:
-        newBuilding = new SolarPanel(this, buildX, buildY, width, height);
+        newBuilding = new SolarPanel(this,type,buildX, buildY, width, height);
         break;
     case EXTRACTOR:
-        newBuilding = new Extractor(this, buildX, buildY, width, height);
+        newBuilding = new Extractor(this,type, buildX, buildY, width, height);
         break; /*
     case SPADEFLOOR:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
@@ -193,7 +193,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         newBuilding = new Minigun(nullptr, x, y, width, height, this);
         break; */
     case ROCKET:
-        newBuilding = new Rocket(this, buildX, buildY, width, height);
+        newBuilding = new Rocket(this,type, buildX, buildY, width, height);
         break; /*
     case WALL:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
