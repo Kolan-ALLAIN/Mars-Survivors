@@ -177,16 +177,23 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event)
     }
 }
 
+
+
 void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
 {
-
-    //poser un batiment
     if (isDragging) {
         isDragging = false;
         QPoint dropPos = event->pos();
 
-        game->build(CANNON,dropPos.x(),dropPos.y(),40,40);
+        // CORRECTION : Vérifier si le placement a réussi
+        bool success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
 
+        if (!success) {
+            // Optionnel : afficher un message d'erreur ou un feedback visuel
+            qDebug() << "Impossible de placer le bâtiment à la position ("
+                     << dropPos.x() << ", " << dropPos.y() << ")";
+        }
+        qDebug() <<"batiment placée"<<game->getObstacles()->size();
         update();
     }
 }
