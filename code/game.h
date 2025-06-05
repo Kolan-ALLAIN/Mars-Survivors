@@ -18,6 +18,20 @@
 #include "buildings/extractor.h"
 #include "projectiles/bullet.h"
 
+enum EnemyType {
+    SCOUT,
+    SOLDIER,
+    KAMIKAZE,
+    SAPPER,
+    TANK,
+    UFO,
+    JETPACK,
+    DRONE,
+    KRAKEN,
+    ROBOT,
+    GENERALE
+};
+
 class Game: public QObject {
     Q_OBJECT
 
@@ -28,6 +42,7 @@ class Game: public QObject {
         int maxEnergy = 0;
         int energyConsumption = 0;
         double waveCountdown = 90.0;
+        double defaultWaveCoutdown = 20.;
         int score = 0;
         std::vector<Enemy *> *enemies;
         std::vector<Obstacle *> *obstacles;
@@ -64,8 +79,11 @@ class Game: public QObject {
         void addProjectile(Projectile* projectile);
         double getWaveCountDown();
         void spawnSoldier(int x, int y); // ajout kox
+        void spawnEnemies(EnemyType type, int nb);
         bool isWaveComplete();
         Wave getWave();
+        double getWaveCountdown();
+        double getDefaultWaveCountdown();
 
     signals:
         void gameStarted();

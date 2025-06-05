@@ -1,6 +1,8 @@
 #include "game.h"
 #include "buildings/rocket.h"
 
+
+
 Game::Game(QObject *parent): QObject{parent} {
     timer = new QTimer(this);
     timer->setInterval(20);
@@ -83,8 +85,21 @@ void Game::gameLoop() {
         }
     }
 
-    waveCountdown -= delta;
-    if (waveCountdown <= 0) {
+
+
+    if(waveCountdown - delta <= 0)
+    {
+        waveCountdown = defaultWaveCoutdown ;
+        spawnEnemies(SOLDIER,wave.getNumberScout());
+        wave.increaseWave();
+    }
+    else
+        waveCountdown -= delta;
+
+
+
+    if (wave.getWaveNumber()>=3)
+    {
         gameFinished = true;
         if (enemies->empty()) {
             emit playerWon();
@@ -322,4 +337,30 @@ bool Game::isWaveComplete() {
 
 Wave Game::getWave() {
     return wave;
+}
+
+double Game::getWaveCountdown()
+{
+    return waveCountdown;
+}
+double Game::getDefaultWaveCountdown()
+{
+    return defaultWaveCoutdown;
+}
+
+void Game::spawnEnemies(EnemyType type, int nb)
+{
+    switch (type) {
+    case SOLDIER:
+        for (int i=0; i<nb;i++)
+        {
+            Soldier* newSoldier = new Soldier(this,0 , 0);
+            enemies->push_back(newSoldier);
+        }
+
+        break;
+    default:
+        break;
+    }
+
 }

@@ -15,6 +15,8 @@ enum EnemyCategory {
     BOSS
 };
 
+
+
 class Enemy {
     protected:
         double x;
