@@ -187,10 +187,10 @@ void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
 
         if (!success) {
             // Optionnel : afficher un message d'erreur ou un feedback visuel
-            qDebug() << "Impossible de placer le bâtiment à la position ("
-                     << dropPos.x() << ", " << dropPos.y() << ")";
+            //qDebug() << "Impossible de placer le bâtiment à la position ("
+            //         << dropPos.x() << ", " << dropPos.y() << ")";
         }
-        qDebug() <<"batiment placée"<<game->getObstacles()->size();
+        //qDebug() <<"batiment placée"<<game->getObstacles()->size();
         update();
     }
 }
@@ -201,12 +201,12 @@ void GameDisplay::drawBuildings(QPainter *painter)
         return;
 
     std::vector<Obstacle*> *obstacles = game->getObstacles();
-    qDebug() << "drawBuildings - Nombre d'obstacles:" << obstacles->size(); // Combien d'objets ?
+    //qDebug() << "drawBuildings - Nombre d'obstacles:" << obstacles->size(); // Combien d'objets ?
 
     for (Obstacle* obstacle : *obstacles)
     {
         if (!obstacle) continue; // Sécurité
-        qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
+        //qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
 
         Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
         SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
@@ -236,22 +236,50 @@ void GameDisplay::drawBuildings(QPainter *painter)
         painter->drawRect(rect);
     }
 }
+
+
 void GameDisplay::drawProjectiles(QPainter *painter)
 {
     if (!game || !painter)
         return;
 
     std::vector<Projectile*> *projectiles = game->getProjectiles();
-
-    painter->setPen(Qt::darkGreen);
-    painter->setBrush(Qt::green);
+    //qDebug() << "drawProjectiles - Nombre de projectiles:" << projectiles->size(); // Combien d'objets ?
 
     for (Projectile* projectile : *projectiles)
     {
-        QRect rect(projectile->getX(), projectile->getY(),
-                   projectile->getWidth(), projectile->getHeight());
+        if (!projectile) continue; // Sécurité
 
-        painter->drawRect(rect);
+        // Ne dessine que les projectiles qui n'ont pas encore touché
+        if (!projectile->hasTouched()) {
+            //qDebug() << "drawProjectiles - Dessin du projectile à x:" << projectile->getX() << "y:" << projectile->getY();
+
+            // Ici, vous pouvez ajouter des dynamic_cast pour différents types de projectiles
+            // Par exemple, si vous aviez une classe "Laser" ou "Missile"
+            Bullet* bullet_ptr = dynamic_cast<Bullet*>(projectile);
+
+            if (bullet_ptr) {
+                // C'est une balle, dessinons-la en vert
+                painter->setPen(Qt::darkGreen);
+                painter->setBrush(Qt::green);
+            }
+            // else if (Laser* laser_ptr = dynamic_cast<Laser*>(projectile)) {
+            //     // C'est un laser, dessinons-le en rouge
+            //     painter->setPen(Qt::darkRed);
+            //     painter->setBrush(Qt::red);
+            // }
+            else {
+                // Type de projectile par défaut
+                painter->setPen(Qt::darkMagenta);
+                painter->setBrush(Qt::magenta);
+            }
+
+            QRect rect(projectile->getX(), projectile->getY(),
+                       projectile->getWidth(), projectile->getHeight());
+            painter->drawRect(rect);
+        } else {
+            //qDebug() << "drawProjectiles - Projectile a touché, ne sera pas dessiné. x:" << projectile->getX() << "y:" << projectile->getY();
+        }
     }
 }
 

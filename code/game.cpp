@@ -68,6 +68,24 @@ void Game::gameLoop() {
         }
     }
 
+
+    // Mise à jour et nettoyage des projectiles
+    int AFAC=0;
+    for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
+        // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
+        (*it)->update(delta);
+
+        // Si le projectile a touché (ou est invalide après update), supprimez-le
+        if ((*it)->hasTouched()) {
+            delete *it; // Libère la mémoire de l'objet
+            it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
+        } else {
+            ++it; // Passe à l'élément suivant si le projectile n'a pas touché
+        }
+        AFAC++;
+    }
+    qDebug()<<"Nombres de balles : "<<AFAC;
+
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
         gameFinished = true;

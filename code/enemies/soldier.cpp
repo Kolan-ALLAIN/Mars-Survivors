@@ -12,6 +12,7 @@ Soldier::Soldier(Game *game, int startX, int startY)
 // Logique de mise à jour pour le soldat.
 void Soldier::update(double dt) {
     // 1. Find the closest, operational target building
+
     Building* newClosestTarget = nullptr;
     double minDistSquared = std::numeric_limits<double>::max();
 
