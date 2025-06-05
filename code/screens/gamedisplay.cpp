@@ -131,7 +131,7 @@ void GameDisplay::drawInterface(QPainter *painter)
         int tempStartX = startx + 10;
         for (int i = 0; i < 3; i++) {
             QRect rect(tempStartX, y + 15, 50, 50);
-            QString imagePath = QString("C:/Users/simon/Documents/mars-survivors/code/images/batiments/canon.png"); // test même image pour voir
+            QString imagePath = QString(":/images/batiments/canon.png"); // test même image pour voir
             QPixmap img(imagePath);
             if (img.isNull()) {
                 qDebug() << "Erreur chargement image :" << imagePath;
