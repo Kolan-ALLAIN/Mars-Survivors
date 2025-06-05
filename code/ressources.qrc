@@ -5,6 +5,9 @@
         <file>images/backgroundVictoire.png</file>
         <file>images/matiere.png</file>
         <file>images/energie.png</file>
+        <file>images/batiments/canon.png</file>
+        <file>images/batiments/mine.png</file>
+        <file>images/batiments/panneau_solaire.png</file>
         <file>images/chrono.png</file>
     </qresource>
 </RCC>
