@@ -8,7 +8,7 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     game = new Game();
 
     timer = new QTimer(this);
-    timer->setInterval(20); // ~60fps
+    timer->setInterval(16); // ~60fps
 
     connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
     connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
@@ -85,9 +85,8 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     }
 }
 
-void GameDisplay::draw()
-{
-    // paintEvent(nullptr);
+void GameDisplay::draw() {
+    update();
     updateInterfaceText();
 }
 
@@ -114,8 +113,6 @@ void GameDisplay::updateInterfaceText()
     ui->label_nextwave->setText(QString::number(game->getWaveCountDown()));
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
-
-
 
 void GameDisplay::drawInterface(QPainter *painter)
 {
@@ -163,7 +160,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
             isDragging = true;
             draggedPixmap = icon.image;
             dragOffset = event->pos() - icon.zone.topLeft();
-            update();
+            // update();
             break;
         }
     }
@@ -172,11 +169,9 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 void GameDisplay::mouseMoveEvent(QMouseEvent *event)
 {
     if (isDragging) {
-        update();  // Redessine pendant le déplacement
+        // update();  // Redessine pendant le déplacement
     }
 }
-
-
 
 void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
 {
@@ -193,7 +188,7 @@ void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
             //         << dropPos.x() << ", " << dropPos.y() << ")";
         }
         //qDebug() <<"batiment placée"<<game->getObstacles()->size();
-        update();
+        // update();
     }
 }
 
@@ -295,12 +290,11 @@ void GameDisplay::drawEnemy(QPainter *painter)
     painter->setPen(Qt::darkRed);
     painter->setBrush(Qt::red);
 
-    for (Enemy* enemy : *enemies)
-    {
-        QRect rect(enemy->getX(), enemy->getY(),
-                   enemy->getW(), enemy->getH());
-
-        painter->drawRect(rect);
+    for (Enemy* enemy: *enemies) {
+        if (!enemy->isDead()) {
+            QRect rect(enemy->getX(), enemy->getY(),
+                       enemy->getW(), enemy->getH());
+            painter->drawRect(rect);
+        }
     }
-    update();
 }
