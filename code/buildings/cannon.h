@@ -12,10 +12,7 @@ class Cannon: public Weapon {
     private:
         void shoot();
         bool isEnemyInDirection(double enemyCenterX, double enemyCenterY, double cannonCenterX, double cannonCenterY);
-
-    protected:
         std::vector<Bullet*> itsBullet;
-        BuildingType getType() override { return type; }
 
 
     public:
@@ -23,6 +20,8 @@ class Cannon: public Weapon {
         ~Cannon();
         void update(double dt);
         bool upgrade();
+        BuildingType getType() override { return type; }
+
 };
 
 #endif // CANNON_H

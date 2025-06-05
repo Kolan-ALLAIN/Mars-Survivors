@@ -7,9 +7,6 @@ class Rocket: public Building {
     private:
         int upgradeEnergyCost;
 
-    protected:
-        BuildingType getType() override { return type; }
-
     public:
         Rocket(Game* game,BuildingType type, int buildX, int buildY, int width, int height);
         ~Rocket() override;
@@ -17,6 +14,8 @@ class Rocket: public Building {
         void setUpgradeEnergyCost(int cost);
         void update(double dt) override;
         bool upgrade();
+        BuildingType getType() override { return type; }
+
 };
 
 #endif // ROCKET_H

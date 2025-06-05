@@ -17,7 +17,7 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
      game->spawnSoldier(50, 50 + 190);
 
     // Build the buildings (type, x, y, width, height)
-    // game->build(SOLAR, 200, 200, 30, 30);
+    //game->build(SOLAR, 200, 200, 30, 30);
     // game->build(EXTRACTOR, 200, 300, 40, 40);
      game->build(CANNON, 50, 50, 40, 40);
     // game->build(CANNON, 300, 150, 40, 40);
@@ -249,6 +249,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
         QString path = "";
         if(Building *b = dynamic_cast<Building *>(obstacle))
         {
+
 
             if(b->getType()==CANNON)
             {
