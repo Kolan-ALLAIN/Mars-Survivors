@@ -67,6 +67,7 @@ class Game: public QObject {
         Wave getWave();
 
     signals:
+        void gameStarted();
         void playerWon();
         void playerLost();
 };

@@ -7,6 +7,24 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     ui->setupUi(this);
     game = new Game();
 
+    timer = new QTimer(this);
+    timer->setInterval(20); // ~60fps
+
+    connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
+    connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
+    connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
+    connect(game, SIGNAL(gameStarted()), this, SLOT(init()));
+
+    setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
+}
+
+GameDisplay::~GameDisplay() {
+    delete ui;
+    delete game;
+    delete timer;
+}
+
+void GameDisplay::init() {
     // =====================================================================
     // PROGRAMME DE TEST !!!
     // =====================================================================
@@ -33,21 +51,6 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     }
     weapons[0]->setRange(10000);
     weapons[0]->setTarget((*g)[0]);
-
-    timer = new QTimer(this);
-    timer->setInterval(20); // ~60fps
-
-    connect(timer, SIGNAL(timeout()), this, SLOT(draw()));
-    connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
-    connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
-
-    setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
-}
-
-GameDisplay::~GameDisplay() {
-    delete ui;
-    delete game;
-    delete timer;
 }
 
 Game *GameDisplay::getGame() {
@@ -61,9 +64,6 @@ void GameDisplay::startDrawing() {
 void GameDisplay::stopDrawing() {
     timer->stop();
 }
-
-
-
 
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
@@ -85,7 +85,7 @@ void GameDisplay::paintEvent(QPaintEvent *event)
 void GameDisplay::draw()
 {
 
-    //paintEvent(nullptr);
+    paintEvent(nullptr);
     updateInterfaceText();
 
 }

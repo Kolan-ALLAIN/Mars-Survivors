@@ -10,9 +10,9 @@ class Projectile {
         double w = 10;
         double h = 10;
         int dmg = 1;
-        double speed = 2;
+        double speed = 10;
         bool touched = false;
-        Game* gameRef = nullptr; // pointeur vers Game
+        Game* gameRef; // pointeur vers Game
 
     public:
         Projectile(Game* game, double buildX, double buildY, double width, double height);

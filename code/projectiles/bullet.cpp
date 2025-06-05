@@ -31,11 +31,11 @@ void Bullet::update(double dt)
 
     double dx = centerTargetX - centerBulletX;
     double dy = centerTargetY - centerBulletY;
-    double distance = std::sqrt(dx * dx + dy * dy);
+    double hypothenuse = std::sqrt(dx * dx + dy * dy);
 
     // Normalisation du vecteur direction
-    double dirX = dx / distance;
-    double dirY = dy / distance;
+    double dirX = dx / hypothenuse;
+    double dirY = dy / hypothenuse;
 
     // Simulation position future
     double nextX = x + dirX * speed * dt;
@@ -47,16 +47,14 @@ void Bullet::update(double dt)
         nextY < targetY + targetH &&
         nextY + h > targetY;
 
-    // la bullet à toucher ?
-    if (willCollide || distance==0)
+    // le bullet a touché ?
+    if (willCollide || hypothenuse==0)
     {
         if (target!=nullptr)
         {
             target->receiveDamage(dmg);
+            touched = true;
         }
-        //getGame()->removeBullet(this); // FAIRE LE REMOVEBULLET DANS QUELLE
-        //delete this;
-
     }
     else
     {

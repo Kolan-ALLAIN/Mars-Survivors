@@ -38,7 +38,9 @@ void Game::emptyVectors() {
     }
 }
 
-void Game::gameLoop() {
+void Game::gameLoop()
+{
+
     if (gameFinished) {
         endTimers();
         return;
@@ -88,12 +90,10 @@ void Game::gameLoop() {
     }
 
     for (Projectile* pro : *projectiles) {
-        Bullet* aBullet = dynamic_cast<Bullet*>(pro);
-        if (aBullet) {
-            aBullet->update(delta);
+        if (!pro->hasTouched()) {
+            pro->update(delta);
         }
     }
-
 
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
@@ -110,6 +110,7 @@ void Game::startGame() {
     dtChrono.start();
     gameChrono.start();
     timer->start();
+    emit gameStarted();
 }
 
 // ajout kox affichage ennemies
