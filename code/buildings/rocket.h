@@ -3,27 +3,17 @@
 
 #include "building.h" // Includes Obstacle.h, and Game.h indirectly
 
-class Rocket : public Building {
-private:
-    int itsUpgradeEnergyCost;
-    int itsUpgradeMatterCost;
-public:
-    // Constructor
-    Rocket(Game* game, int buildX, int buildY, int width, int height);
+class Rocket: public Building {
+    private:
+        int upgradeEnergyCost;
 
-    // Destructor
-    ~Rocket() override;
-
-    // Getter for the Rocket-specific upgrade energy cost
-    int getUpgradeEnergyCost() const;
-    int getUpgradeMatterCost() const;
-
-    // Setter for the Rocket-specific upgrade energy cost
-    void setUpgradeEnergyCost(int cost);
-    void setUpgradeMatterCost(int cost);
-
-    void update(double dt) override;
-    void upgrade();
+    public:
+        Rocket(Game* game, int buildX, int buildY, int width, int height);
+        ~Rocket() override;
+        int getUpgradeEnergyCost() const;
+        void setUpgradeEnergyCost(int cost);
+        void update(double dt) override;
+        bool upgrade();
 };
 
 #endif // ROCKET_H

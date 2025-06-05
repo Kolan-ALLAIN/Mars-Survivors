@@ -11,9 +11,8 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     ui->setupUi(this);
     game = new Game();
 
-
     // =====================================================================
-    // PROGRAMME DE TESTE !!!
+    // PROGRAMME DE TEST !!!
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
@@ -21,29 +20,23 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     game->spawnSoldier(500, 50 + 140);
     game->spawnSoldier(500, 50 + 190);
 
-    // Build a cannon (type, x, y, width, height)
-    game->build(CANNON, 50, 50, 20, 20);
+    // Build the buildings (type, x, y, width, height)
+    game->build(SOLAR, 200, 200, 30, 30);
+    game->build(EXTRACTOR, 200, 300, 40, 40);
+    game->build(CANNON, 50, 50, 40, 40);
     //game->build(CANNON, 300, 150, 40, 40);
 
-    // build la fusée
-    game->build(ROCKET, 400, 200, 40, 80);
-
-
-    // build les batiments de ressources
-    game->build(SOLAR, 600, 500, 40, 80);
-    game->build(EXTRACTOR, 700, 400, 40, 80);
-
-    std::vector<Enemy *> g = game->getEnemies();
-    std::vector<Obstacle *> h = game->getObstacles();
+    std::vector<Enemy *> *g = game->getEnemies();
+    std::vector<Obstacle *> *h = game->getObstacles();
     std::vector<Weapon*> weapons;
 
-    for (Obstacle* obs : h) {
+    for (Obstacle* obs : *h) {
         if (Weapon* w = dynamic_cast<Weapon*>(obs)) {
             weapons.push_back(w);
         }
     }
     weapons[0]->setRange(10000);
-    weapons[0]->setTarget(g[0]);
+    weapons[0]->setTarget((*g)[0]);
 
     timer = new QTimer(this);
     timer->setInterval(20); // ~60fps
@@ -72,6 +65,9 @@ void GameDisplay::startDrawing() {
 void GameDisplay::stopDrawing() {
     timer->stop();
 }
+
+
+
 
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
@@ -135,6 +131,7 @@ void GameDisplay::updateInterfaceText()
 }
 
 
+
 void GameDisplay::drawInterface(QPainter *painter)
 {
     int rectWidth = 400;
@@ -196,16 +193,23 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event)
     }
 }
 
+
+
 void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
 {
-
-    //poser un batiment
     if (isDragging) {
         isDragging = false;
         QPoint dropPos = event->pos();
 
-        game->build(CANNON,dropPos.x(),dropPos.y(),40,40);
+        // CORRECTION : Vérifier si le placement a réussi
+        bool success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
 
+        if (!success) {
+            // Optionnel : afficher un message d'erreur ou un feedback visuel
+            qDebug() << "Impossible de placer le bâtiment à la position ("
+                     << dropPos.x() << ", " << dropPos.y() << ")";
+        }
+        qDebug() <<"batiment placée"<<game->getObstacles()->size();
         update();
     }
 }
@@ -218,7 +222,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
     std::vector<Obstacle*> obstacles = game->getObstacles();
     qDebug() << "drawBuildings - Nombre d'obstacles:" << obstacles.size(); // Combien d'objets ?
 
-    for (Obstacle* obstacle : obstacles)
+    for (Obstacle* obstacle : *obstacles)
     {
         if (!obstacle) continue; // Sécurité
         qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
@@ -256,15 +260,15 @@ void GameDisplay::drawProjectiles(QPainter *painter)
     if (!game || !painter)
         return;
 
-    std::vector<Projectile*> Projectiles = game->getProjectile();
+    std::vector<Projectile*> *projectiles = game->getProjectile();
 
     painter->setPen(Qt::darkGreen);
     painter->setBrush(Qt::green);
 
-    for (Projectile* Projectile : Projectiles)
+    for (Projectile* projectile : *projectiles)
     {
-        QRect rect(Projectile->getX(), Projectile->getY(),
-                   Projectile->getWidth(), Projectile->getHeight());
+        QRect rect(projectile->getX(), projectile->getY(),
+                   projectile->getWidth(), projectile->getHeight());
 
         painter->drawRect(rect);
     }
@@ -275,17 +279,16 @@ void GameDisplay::drawEnemy(QPainter *painter)
     if (!game || !painter)
         return;
 
-    std::vector<Enemy*> Enemys = game->getEnemies();
+    std::vector<Enemy*> *enemies = game->getEnemies();
 
     painter->setPen(Qt::darkRed);
     painter->setBrush(Qt::red);
 
-    for ( Enemy* Enemy : Enemys)
+    for (Enemy* enemy : *enemies)
     {
-        QRect rect(Enemy->getX(), Enemy->getY(),
-                   Enemy->getW(), Enemy->getH());
+        QRect rect(enemy->getX(), enemy->getY(),
+                   enemy->getW(), enemy->getH());
 
         painter->drawRect(rect);
     }
 }
-

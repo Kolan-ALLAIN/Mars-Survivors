@@ -7,9 +7,8 @@ Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
     : Building(game, buildX, buildY, width, height),
     itsUpgradeEnergyCost(75)
 {
-
-    hp = 50;                 // Rocket starting HP
-    maxHp = 200;              // Rocket max HP + 50hp a chaque niveaux
+    hp = 50;
+    maxHp = 50;
     broken = false;
     disabled = false;
     energyConsumption = 20;   // Energy upkeep for the rocket (if any)
@@ -66,6 +65,20 @@ void Rocket::upgrade() {
             // Return remaining matter
         }
     }
+bool Rocket::upgrade() {
+    // Example implementation for leveling up:
+    // (Assuming MAX_ROCKET_LEVEL is defined, e.g., as a global const or static member)
+    if (level < MAX_ROCKET_LEVEL
+        && gameRef->consumeMatter(upgradeCost)
+        && gameRef->getAvailableEnergy() >= getUpgradeEnergyCost())
+    {
+        energyConsumption += upgradeEnergyCost;
+        level++;
+        maxHp += 50;
+        hp = maxHp;
+    }
+    return false;
+}
 
 // Not enough matter or max level reached, return original amount
 */

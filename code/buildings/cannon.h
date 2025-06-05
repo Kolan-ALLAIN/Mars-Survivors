@@ -5,11 +5,7 @@
 
 #include "weapon.h"
 #include <vector>
-
-// ====================================================================
-// à supprimer quand les bullet setont fait et ajoutée le include !!!
-// ====================================================================
-class Bullet;
+#include "projectiles/bullet.h"
 
 
 class Cannon: public Weapon {
@@ -24,7 +20,7 @@ class Cannon: public Weapon {
         explicit Cannon(Game* game, int buildX, int buildY, int width, int height);
         ~Cannon();
         void update(double dt);
-        int upgrade(int matter);
+        bool upgrade();
 };
 
 #endif // CANNON_H

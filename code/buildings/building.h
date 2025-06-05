@@ -25,9 +25,9 @@ class Building: public Obstacle {
         int repairCost;
         int hp;
         int maxHp;
-        bool broken;
-        bool disabled;
-        int energyConsumption;
+        bool broken = false;
+        bool disabled = false;
+        int energyConsumption = 0;
         int buildingCost;
         int upgradeCost;
         int level;
@@ -44,9 +44,10 @@ class Building: public Obstacle {
         int getUpgradeCost();
         int getLevel();
         int getRepairCost();
-        void repair();
-        void changeDisable();
-        int destructionResource();
+        bool repair();
+        void toggleDisabled();
+        int getUserDestroyResources();
+        virtual bool upgrade() = 0;
         virtual void update(double dt) = 0;
 };
 

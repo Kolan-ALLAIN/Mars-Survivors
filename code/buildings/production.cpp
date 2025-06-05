@@ -8,10 +8,9 @@ Production::Production(Game* game, int buildX, int buildY, int width, int height
 
 Production::~Production() {}
 
-int Production::getMatterStock()
-{
-    int temp=matterStock;
-    matterStock=0;
+int Production::getMatterStock() {
+    int temp = matterStock;
+    matterStock = 0;
     return temp;
 }
 
