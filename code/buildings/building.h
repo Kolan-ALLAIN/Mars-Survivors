@@ -45,7 +45,7 @@ class Building: public Obstacle {
         int getLevel();
         int getRepairCost();
         bool repair();
-        void toggleDisabled();
+        void setDisabledState(bool state);
         int getUserDestroyResources();
         virtual bool upgrade() = 0;
         virtual void update(double dt) = 0;

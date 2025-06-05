@@ -5,8 +5,8 @@ Building::Building(Game* game, int buildX, int buildY, int width, int height )
     : Obstacle(game, buildX, buildY, width, height )
 {}
 
-void Building::toggleDisabled() {
-    disabled = !disabled;
+void Building::setDisabledState(bool state) {
+    disabled = state;
 }
 
 bool Building::repair() {
