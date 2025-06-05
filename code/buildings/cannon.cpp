@@ -5,6 +5,8 @@ Cannon::Cannon(Game* game, int buildX, int buildY, int width, int height )
     : Weapon(game, buildX, buildY, width, height)
 {
     // choper les infos de la BD !!!
+    defaultDelay=1;
+    atkDelay=1;
 }
 
 Cannon::~Cannon() {}
