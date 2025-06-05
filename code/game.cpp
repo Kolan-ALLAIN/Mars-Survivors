@@ -86,7 +86,12 @@ void Game::gameLoop() {
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
         gameFinished = true;
-        emit playerWon();
+        if (enemies->empty()) {
+            emit playerWon();
+        }
+        else {
+            emit playerLost();
+        }
     }
 }
 
@@ -94,6 +99,7 @@ void Game::startGame() {
     emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
+    currentMatter = 150;
     dtChrono.start();
     gameChrono.start();
     timer->start();

@@ -7,7 +7,7 @@ Bullet::Bullet(Game* game, double buildX, double buildY, double width, double he
     : BuildingProjectile(game, buildX, buildY, width, height, itsTarget )
 {
     // Initialisation des propriétés spécifiques à la balle
-    speed = 50.0; // Vitesse de la balle en pixels/seconde
+    speed = 150.0; // Vitesse de la balle en pixels/seconde
     dmg = 10;      // Dégâts de la balle
 }
 
