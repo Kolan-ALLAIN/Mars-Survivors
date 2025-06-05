@@ -1,5 +1,6 @@
 #include "game.h"
 #include "buildings/rocket.h"
+#include "projectiles/buildingprojectile.h"
 
 Game::Game(QObject *parent): QObject{parent} {
     timer = new QTimer(this);
@@ -107,6 +108,7 @@ void Game::startGame() {
     emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
+    currentMatter = 150;
     dtChrono.start();
     gameChrono.start();
     timer->start();
@@ -154,6 +156,7 @@ std::vector<Enemy *> *Game::getEnemies(double x, double y, int radius) {
         }
     }
     return res;
+
 }
 
 Obstacle *Game::getObstacle(int x, int y) {

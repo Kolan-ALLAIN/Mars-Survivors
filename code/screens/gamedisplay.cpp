@@ -71,6 +71,8 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     QPainter painter(this);
     drawGround(&painter);
     drawBuildings(&painter);
+    drawEnemy(&painter);
+    drawProjectiles(&painter);
     drawInterface(&painter);
 
     // Image qui suit la souris pendant le drag
@@ -78,8 +80,7 @@ void GameDisplay::paintEvent(QPaintEvent *event)
         QPoint pos = mapFromGlobal(QCursor::pos()) - dragOffset;
         painter.drawPixmap(pos, draggedPixmap);
     }
-    drawEnemy(&painter);
-    drawProjectiles(&painter);
+
 }
 
 void GameDisplay::draw()

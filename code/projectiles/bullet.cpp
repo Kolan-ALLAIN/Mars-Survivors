@@ -48,7 +48,7 @@ void Bullet::update(double dt)
         nextY + h > targetY;
 
     // le bullet a touché ?
-    if (willCollide || hypothenuse==0)
+    if (willCollide)
     {
         if (target!=nullptr)
         {

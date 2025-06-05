@@ -28,10 +28,10 @@
   <widget class="QWidget" name="formLayoutWidget">
    <property name="geometry">
     <rect>
-     <x>-30</x>
-     <y>-30</y>
-     <width>211</width>
-     <height>291</height>
+     <x>20</x>
+     <y>20</y>
+     <width>111</width>
+     <height>151</height>
     </rect>
    </property>
    <layout class="QFormLayout" name="formLayout">
