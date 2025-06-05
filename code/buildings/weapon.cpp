@@ -1,46 +1,33 @@
 #include "weapon.h"
 
-Weapon::Weapon( Game* game, int buildX, int buildY, int width, int height)
-    : Building(game, buildX, buildY, width, height )
-{}
+Weapon::Weapon(Game* game, int buildX, int buildY, int width, int height)
+    : Building(game, buildX, buildY, width, height) {}
 
-Weapon::~Weapon()
-{
+Weapon::~Weapon() {}
 
-}
-
-void Weapon::setTarget(Enemy * enemy)
-{
-    targetEnemy=enemy;
+void Weapon::setTarget(Enemy *enemy) {
+    targetEnemy = enemy;
 }
 
 // tourne le battiment dans le sens des aiguiles d'une montre
-void Weapon::rotate()
-{
+void Weapon::rotate() {
     switch (orientation) {
     case UP:
         orientation=RIGHT;
         break;
-
     case RIGHT:
         orientation=DOWN;
         break;
-
     case DOWN:
         orientation=LEFT;
         break;
-
     case LEFT:
         orientation=UP;
         break;
-
     default:
         break;
     }
-
-
 }
-
 
 int Weapon::getAtkDmg() const {
     return atkDmg;
@@ -70,7 +57,7 @@ Orientation Weapon::getOrientation() const {
     return orientation;
 }
 
-void Weapon::setRange(int range)
-{
-    atkRange=range;
+// Temporaire, à remplacer par la BD
+void Weapon::setRange(int range) {
+    atkRange = range;
 }
