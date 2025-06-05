@@ -36,6 +36,7 @@ void Game::emptyVectors() {
         delete *it3;
         it3 = projectiles->erase(it3);
     }
+    cases.clear();
 }
 
 void Game::gameLoop() {
@@ -68,9 +69,7 @@ void Game::gameLoop() {
         }
     }
 
-
     // Mise à jour et nettoyage des projectiles
-    int AFAC=0;
     for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
         // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
         (*it)->update(delta);
@@ -82,9 +81,7 @@ void Game::gameLoop() {
         } else {
             ++it; // Passe à l'élément suivant si le projectile n'a pas touché
         }
-        AFAC++;
     }
-    qDebug()<<"Nombres de balles : "<<AFAC;
 
     waveCountdown -= delta;
     if (waveCountdown <= 0) {
@@ -114,6 +111,11 @@ void Game::startNextWave() {
     while (it2 != obstacles->end()) {
         if (Building *b = dynamic_cast<Building *>(*it2)) {
             if (b->isBroken()) {
+                for (int i = b->getX(); i < b->getX() + b->getWidth(); i++) {
+                    for (int j = b->getY(); j < b->getY() + b->getHeight(); j++) {
+                        cases.erase({i, j});
+                    }
+                }
                 delete *it2;
                 it2 = obstacles->erase(it2);
             }
