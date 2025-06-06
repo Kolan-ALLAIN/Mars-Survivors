@@ -43,7 +43,12 @@ bool Building::isDisabled() {
 }
 
 int Building::getEnergyConsumption() {
-    return energyConsumption;
+    if (disabled || broken) {
+        return 0;
+    }
+    else {
+        return energyConsumption;
+    }
 }
 
 int Building::getBuildingCost() {
