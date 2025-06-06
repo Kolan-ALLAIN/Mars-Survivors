@@ -33,7 +33,7 @@ void GameDisplay::init() {
     game->spawnEnemies(SOLDIER,3);
 
     // Build the buildings (type, x, y, width, height)
-    game->build(SOLAR, 200, 200, 30, 30);
+    game->build(SOLAR, 200, 200, 40, 40);
     game->build(EXTRACTOR, 200, 300, 40, 40);
     game->build(ROCKET, 400, 400, 100, 100);
     //game->build(CANNON, 50, 50, 40, 40);
