@@ -1,7 +1,7 @@
 #include "building.h"
 #include "game.h"
 
-Building::Building(Game* game, int buildX, int buildY, int width, int height )
+Building::Building(Game* game,BuildingType type,int buildX, int buildY, int width, int height )
     : Obstacle(game, buildX, buildY, width, height )
 {}
 
@@ -16,6 +16,17 @@ bool Building::repair() {
         return true;
     }
     return false;
+}
+
+
+void Building::receiveDamage(int amount)
+{
+    hp -= amount;
+    if (hp < 0)
+    {
+        hp = 0;
+        broken = true;
+    }
 }
 
 int Building::getUserDestroyResources() {
@@ -62,3 +73,5 @@ int Building::getUpgradeCost() {
 int Building::getLevel() {
     return level;
 }
+
+

@@ -21,9 +21,11 @@ class Weapon: public Building {
         double defaultDelay;
         Enemy *targetEnemy;
         Orientation orientation = DOWN;
+        BuildingType getType() override { return type; }
+
 
     public:
-        explicit Weapon( Game* game , int buildX,int buildY,int width,int height);
+        explicit Weapon( Game* game ,BuildingType type, int buildX,int buildY,int width,int height);
         virtual ~Weapon();
         void setTarget(Enemy * enemy);
         void rotate();

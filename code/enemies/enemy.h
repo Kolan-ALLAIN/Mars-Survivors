@@ -44,6 +44,8 @@ class Enemy {
         int getW() const;
         int getH() const;
         Building* getCurrentTarget() const;
+        void hit();
+
 };
 
 #endif // ENEMIES_H

@@ -38,7 +38,7 @@ class Game: public QObject {
 
     private:
         Wave wave;
-        bool gameFinished = true;
+
         int currentMatter = 150;
         int maxEnergy = 0;
         int energyConsumption = 0;
@@ -85,6 +85,7 @@ class Game: public QObject {
         Wave getWave();
         double getWaveCountdown();
         double getDefaultWaveCountdown();
+        static bool gameFinished;
 
     signals:
         void gameStarted();

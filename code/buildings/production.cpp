@@ -1,7 +1,7 @@
 #include "production.h"
 
-Production::Production(Game* game, int buildX, int buildY, int width, int height)
-    : Building(game, buildX, buildY, width, height)
+Production::Production(Game* game,BuildingType type, int buildX, int buildY, int width, int height)
+    : Building(game,type, buildX, buildY, width, height)
 {
 
 }
@@ -22,3 +22,4 @@ int Production::getEnergyProduction() {
         return energyProd;
     }
 }
+

@@ -3,7 +3,8 @@
 
 using namespace std;
 
-Game::Game(QObject *parent): QObject{parent} {
+Game::Game(QObject *parent): QObject{parent}
+{
     timer = new QTimer(this);
     timer->setInterval(20);
 
@@ -14,7 +15,8 @@ Game::Game(QObject *parent): QObject{parent} {
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
 }
 
-Game::~Game() {
+Game::~Game()
+{
     delete timer;
     emptyVectors();
     delete enemies;
@@ -22,7 +24,8 @@ Game::~Game() {
     delete projectiles;
 }
 
-void Game::emptyVectors() {
+void Game::emptyVectors()
+{
     std::vector<Enemy *>::iterator it1 = enemies->begin();
     while (it1 != enemies->end()) {
         delete *it1;
@@ -41,26 +44,40 @@ void Game::emptyVectors() {
     cases.clear();
 }
 
-void Game::gameLoop() {
-    if (gameFinished) {
+bool Game::gameFinished = false;
+
+void Game::gameLoop()
+{
+    if (gameFinished)
+    {
+        qDebug()<<"Game fini";
         endTimers();
         return;
     }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
-    energyConsumption = 0;
-    maxEnergy = 0;
-
     for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
         if (!(**it).isDead()) {
             (**it).update(delta);
+            (**it).hit();
         }
     }
 
+    energyConsumption = 0;
+    maxEnergy = 0;
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
+            if (b->isDisabled()) {
+                continue; // Ignore les bâtiments désactivés
+            }
+            qDebug()<<b->isBroken();
             if (!b->isBroken()) {
+                if (dynamic_cast<Rocket *>(*it)) {
+                    gameFinished = true;
+                    emit playerLost();
+                    return;
+                }
                 b->update(delta);
                 energyConsumption += b->getEnergyConsumption();
                 if (Production *prod = dynamic_cast<Production *>(b)) {
@@ -85,9 +102,6 @@ void Game::gameLoop() {
             ++it; // Passe à l'élément suivant si le projectile n'a pas touché
         }
     }
-
-
-
     
     if (energyConsumption > maxEnergy) {
         std::vector<Building *> buildings;
@@ -238,7 +252,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case CANNON:
         if (50<= currentMatter)
         {
-            newBuilding = new Cannon(this, buildX, buildY, width, height);
+            newBuilding = new Cannon(this,CANNON, buildX, buildY, width, height);
             currentMatter-=50;
         }
 
@@ -246,14 +260,14 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case SOLAR:
         if (100<= currentMatter)
         {
-            newBuilding = new SolarPanel(this, buildX, buildY, width, height);
+            newBuilding = new SolarPanel(this,SOLAR, buildX, buildY, width, height);
             currentMatter-=100;
         }
         break;
     case EXTRACTOR:
         if (100<= currentMatter)
         {
-            newBuilding = new Extractor(this, buildX, buildY, width, height );
+            newBuilding = new Extractor(this,EXTRACTOR, buildX, buildY, width, height );
             currentMatter-=100;
         }
         break; /*
@@ -279,7 +293,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         newBuilding = new Minigun(nullptr, x, y, width, height, this);
         break; */
     case ROCKET:
-        newBuilding = new Rocket(this, buildX, buildY, width, height);
+        newBuilding = new Rocket(this,type, buildX, buildY, width, height);
         break; /*
     case WALL:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
@@ -340,10 +354,6 @@ void Game::addProjectile(Projectile* projectile) {
     }
 }
 
-double Game::getWaveCountDown() {
-    return waveCountdown;
-}
-
 bool Game::isWaveComplete() {
     //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
     for (Enemy *elt: *enemies) {
@@ -358,12 +368,11 @@ Wave Game::getWave() {
     return wave;
 }
 
-double Game::getWaveCountdown()
-{
+double Game::getWaveCountdown() {
     return waveCountdown;
 }
-double Game::getDefaultWaveCountdown()
-{
+
+double Game::getDefaultWaveCountdown() {
     return defaultWaveCoutdown;
 }
 

@@ -1,7 +1,8 @@
 #include "weapon.h"
 
-Weapon::Weapon(Game* game, int buildX, int buildY, int width, int height)
-    : Building(game, buildX, buildY, width, height) {}
+Weapon::Weapon( Game* game,BuildingType type, int buildX, int buildY, int width, int height)
+    : Building(game,type, buildX, buildY, width, height )
+{}
 
 Weapon::~Weapon() {}
 
@@ -61,3 +62,5 @@ Orientation Weapon::getOrientation() const {
 void Weapon::setRange(int range) {
     atkRange = range;
 }
+
+

@@ -7,7 +7,10 @@
         <file>images/energie.png</file>
         <file>images/batiments/canon.png</file>
         <file>images/chrono.png</file>
-        <file>images/batiments/extractor.png</file>
-        <file>images/batiments/solar.png</file>
+        <file>images/batiments/panneau_solaire.png</file>
+        <file>images/batiments/extracteur.png</file>
+        <file>images/batiments/texturebug.png</file>
+        <file>images/batiments/fusee.png</file>
+        <file>images/ennemie/soldat.png</file>
     </qresource>
 </RCC>

@@ -5,7 +5,7 @@
 
 // Le constructeur du soldat appelle le constructeur de la classe de base "Enemy".
 Soldier::Soldier(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 32, 32, 60, 50, 10, EnemyCategory::NORMAL) { // Default stats
+    : Enemy(game, startX, startY, 32, 32, 60, 50, 1, EnemyCategory::NORMAL) { // Default stats
     // std::cout << "A Soldier has spawned at (" << getX() << ", " << getY() << ")!" << std::endl;
 }
 
