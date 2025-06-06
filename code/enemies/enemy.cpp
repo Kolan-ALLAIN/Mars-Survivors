@@ -1,7 +1,7 @@
-// enemy.cpp
 #include "enemies/enemy.h"
 #include "buildings/building.h" // Include the full Building definition
 #include <iostream>
+#include "game.h"
 // No need for <vector>, <cmath>, <limits> here as they are used in derived class (Soldier) or not directly by base Enemy logic
 
 // Implémentation du constructeur de la classe Enemy.
@@ -19,8 +19,9 @@ void Enemy::receiveDamage(int amount) {
 }
 
 bool Enemy::isDead() const {
-    return hp <= 0;
+    return hp <=0;
 }
+
 
 int Enemy::getHp() const {
     return hp;

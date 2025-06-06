@@ -85,6 +85,8 @@ class Game: public QObject {
         Wave getWave();
         double getWaveCountdown();
         double getDefaultWaveCountdown();
+        void setScore(int newScore);
+
 
     signals:
         void gameStarted();

@@ -44,6 +44,7 @@ class Enemy {
         int getW() const;
         int getH() const;
         Building* getCurrentTarget() const;
+        void updatescore();
 };
 
 #endif // ENEMIES_H

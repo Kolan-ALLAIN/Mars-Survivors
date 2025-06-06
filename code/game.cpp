@@ -1,6 +1,6 @@
 #include "game.h"
 #include "buildings/rocket.h"
-
+#include "QDebug"
 using namespace std;
 
 Game::Game(QObject *parent): QObject{parent} {
@@ -13,7 +13,6 @@ Game::Game(QObject *parent): QObject{parent} {
 
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
 }
-
 Game::~Game() {
     delete timer;
     emptyVectors();
@@ -397,5 +396,9 @@ void Game::spawnEnemies(EnemyType type, int nb)
     default:
         break;
     }
+}
 
+void Game::setScore(int NewScore){
+    score = NewScore;
+    qDebug() << "Score after update:" << score;
 }

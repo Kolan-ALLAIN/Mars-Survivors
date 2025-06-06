@@ -75,6 +75,11 @@ void Bullet::update(double dt)
         // Collision : la balle touche la cible
         target->receiveDamage(dmg);
         touched = true; // Marque la balle comme ayant touché
+        if (target->isDead()){
+            int temp = gameRef->getGameScore();
+            temp +=10;
+            gameRef->setScore(temp);
+        }
         // Optionnel: ajustez la position pour qu'elle "frappe" exactement la cible si vous voulez éviter le dépassement
         // x = centerTargetX - w / 2.0;
         // y = centerTargetY - h / 2.0;

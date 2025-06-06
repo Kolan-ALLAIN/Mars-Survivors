@@ -1,5 +1,6 @@
 #include "gameoverscreen.h"
 #include "ui_gameoverscreen.h"
+#include "game.h"
 
 GameOverScreen::GameOverScreen(QWidget *parent): QWidget(parent), ui(new Ui::GameOverScreen) {
     ui->setupUi(this);
@@ -106,3 +107,4 @@ void GameOverScreen::paintEvent(QPaintEvent *event) {
 
     QWidget::paintEvent(event);
 }
+
