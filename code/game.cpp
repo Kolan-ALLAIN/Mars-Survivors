@@ -58,11 +58,16 @@ void Game::gameLoop()
     dtChrono.restart();
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
-            if(b->getType()==ROCKET and b->isBroken())
+            if(Building *b = dynamic_cast<Rocket *>(*it))
             {
-                gameFinished = true;
-                qDebug()<<"fini";
-                return;
+                if(b->isBroken())
+                {
+                    gameFinished = true;
+                    emit playerLost();
+                    return;
+
+                }
+                qDebug()<<b->isBroken();
             }
             if (!b->isBroken()) {
                 b->update(delta);
@@ -80,44 +85,43 @@ void Game::gameLoop()
 
     if(gameFinished == false)
     {
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-        if (!(**it).isDead()) {
-            (**it).update(delta);
-            (**it).hit();
+        qDebug()<<"test";
+
+        for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+            if (!(**it).isDead()) {
+                (**it).update(delta);
+                (**it).hit();
+            }
         }
-    }
-    }
 
 
 
 
 
-    // Mise à jour et nettoyage des projectiles
-    for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
-        // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
-        (*it)->update(delta);
 
-        // Si le projectile a touché (ou est invalide après update), supprimez-le
-        if ((*it)->hasTouched()) {
-            delete *it; // Libère la mémoire de l'objet
-            it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
-        } else {
-            ++it; // Passe à l'élément suivant si le projectile n'a pas touché
+        // Mise à jour et nettoyage des projectiles
+        for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
+            // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
+            (*it)->update(delta);
+
+            // Si le projectile a touché (ou est invalide après update), supprimez-le
+            if ((*it)->hasTouched()) {
+                delete *it; // Libère la mémoire de l'objet
+                it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
+            } else {
+                ++it; // Passe à l'élément suivant si le projectile n'a pas touché
+            }
         }
+
+        if(waveCountdown - delta <= 0)
+        {
+            waveCountdown = defaultWaveCoutdown ;
+            spawnEnemies(SOLDIER,wave.getNumberScout());
+            wave.increaseWave();
+        }
+        else
+            waveCountdown -= delta;
     }
-
-
-
-    if(waveCountdown - delta <= 0)
-    {
-        waveCountdown = defaultWaveCoutdown ;
-        spawnEnemies(SOLDIER,wave.getNumberScout());
-        wave.increaseWave();
-    }
-    else
-        waveCountdown -= delta;
-
-
 
     if (wave.getWaveNumber()>=3)
     {
