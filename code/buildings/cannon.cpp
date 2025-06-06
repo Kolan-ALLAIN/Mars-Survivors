@@ -48,9 +48,6 @@ bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, do
     // Déterminez si l'ennemi est dans la "tranche" angulaire de l'orientation du canon
     // On peut utiliser des seuils ou des vérifications de signes
 
-    // AFAC CAR POUR TESTER !!!
-    return true;
-
     switch (orientation)
     {
     case UP:

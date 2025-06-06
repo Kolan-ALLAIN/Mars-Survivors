@@ -313,20 +313,56 @@ void GameDisplay::drawBuildings(QPainter *painter)
                 {
                     painter->save();
 
+                    qreal centerX = obstacle->getX() + obstacle->getWidth() / 2.0;
+                    qreal centerY = obstacle->getY() + obstacle->getHeight() / 2.0;
+
+                    Weapon* weapon_ptr = dynamic_cast<Weapon*>(obstacle);
+                    if (weapon_ptr)
+                    {
+                        switch (dynamic_cast<Weapon*>(obstacle)->getOrientation()) {
+                        case UP:
+
+                            break;
+                        case RIGHT:
+                            painter->translate(centerX, centerY);
+                            painter->rotate(90);
+                            painter->translate(-centerX, -centerY);
+                            break;
+                        case DOWN:
+                            painter->translate(centerX, centerY);
+                            painter->rotate(180);
+                            painter->translate(-centerX, -centerY);
+                            break;
+                        case LEFT:
+                            painter->translate(centerX, centerY);
+                            painter->rotate(270);
+                            painter->translate(-centerX, -centerY);
+                            break;
+                        default:
+                            break;
+                        }
+                    }
+
+
                     QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                     painter->setBrush(QColor(0, 0, 0, 128));
                     painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
                     painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
 
+                    painter->restore();
+                    painter->save();
+
                     if (dynamic_cast<Building*>(obstacle)->isDisabled() )
                     {
+
+
                         painter->setPen(Qt::white); // Set the color of the "!"
                         painter->setFont(QFont("Arial", 24, QFont::Bold)); // Set font and size for "!"
                         // Center the "!" over the obstacle
                         QRectF textRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
                         painter->drawText(textRect, Qt::AlignCenter, "!");
                     }
-                    painter->restore();
+
 
                 }
                 else
@@ -334,7 +370,8 @@ void GameDisplay::drawBuildings(QPainter *painter)
                     //dessine un carré si image manquante
                     painter->setBrush(Qt::blue);
                     painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
-                }
+                }    
+                painter->restore();
         }
     }
 }
