@@ -7,6 +7,9 @@ VictoryScreen::VictoryScreen(QWidget *parent): QWidget(parent), ui(new Ui::Victo
     time = 0.0;
     alreadyAdded = false;
 
+    //basse de donnée
+    d = new Database();
+
     QPalette lcdPalette;
     lcdPalette.setColor(QPalette::Window, Qt::black);         // Fond noir
     lcdPalette.setColor(QPalette::WindowText, Qt::white);     // Chiffres verts
@@ -53,8 +56,7 @@ VictoryScreen::VictoryScreen(QWidget *parent): QWidget(parent), ui(new Ui::Victo
     // connect(ui->btnAddLeaderboard, SIGNAL(clicked(bool)), this, SLOT(addToLeaderboard()));
     connect(ui->btnSeeLeaderboard, SIGNAL(clicked(bool)), parent, SLOT(goToLeaderboard()));
     connect(ui->btnHome, SIGNAL(clicked(bool)), parent, SLOT(goToHome()));
-
-
+    connect(ui->btnAddLeaderboard, &QPushButton::clicked, this, &VictoryScreen::addToLeaderboard);
 }
 
 VictoryScreen::~VictoryScreen() {
@@ -79,4 +81,22 @@ void VictoryScreen::paintEvent(QPaintEvent *event) {
     }
 
     QWidget::paintEvent(event);
+}
+
+void VictoryScreen::addToLeaderboard() {
+    if (!alreadyAdded && !ui->inputName->text().isEmpty()) {
+        d->insertScoreandTime(ui->inputName->text(), score, time);
+        alreadyAdded = true;
+
+        // Feedback visuel pour cette partie seulement
+        ui->btnAddLeaderboard->setEnabled(false);
+        ui->btnAddLeaderboard->setText("Ajouté !");
+
+        qDebug() << "Score ajouté pour:" << ui->inputName->text();
+    } else if (ui->inputName->text().isEmpty()) {
+        qDebug() << "Nom vide, impossible d'ajouter au classement";
+        // Optionnel : afficher un message à l'utilisateur
+    } else {
+        qDebug() << "Déjà ajouté pour cette partie";
+    }
 }

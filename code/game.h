@@ -19,6 +19,8 @@
 #include "buildings/extractor.h"
 #include "projectiles/bullet.h"
 
+const int WAVE_MAX = 1;
+
 enum EnemyType {
     SCOUT,
     SOLDIER,

@@ -35,7 +35,7 @@ void GameDisplay::init() {
     // Build the buildings (type, x, y, width, height)
     game->build(SOLAR, 200, 200, 30, 30);
     game->build(EXTRACTOR, 200, 300, 40, 40);
-    game->build(ROCKET, 200, 300, 100, 100);
+    game->build(ROCKET, 400, 400, 100, 100);
     //game->build(CANNON, 50, 50, 40, 40);
 
     /*
@@ -422,12 +422,8 @@ void GameDisplay::drawEnemy(QPainter *painter)
             }
         }
 
-        // if (!enemy->isDead())
-        // {
-        //     QRect rect(enemy->getX(), enemy->getY(),
-        //                enemy->getW(), enemy->getH());
-        //     painter->drawRect(rect);
-        // }
+
+
 
     }
 }

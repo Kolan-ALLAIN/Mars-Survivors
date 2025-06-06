@@ -57,12 +57,18 @@ void Game::gameLoop()
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-        if (!(**it).isDead()) {
-            (**it).update(delta);
+    // for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+    //     if (!(**it).isDead()) {
+    //         (**it).update(delta);
+    //     }
+    // }
+
+    for(Enemy *e: *enemies) {
+        // qDebug() << "Enemy at x=" << e->getX() << ", y=" << e->getY() << ", isDead=" << e->isDead();
+        if (!e->isDead()) {
+            e->update(delta);
         }
     }
-
     energyConsumption = 0;
     maxEnergy = 0;
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
@@ -71,17 +77,17 @@ void Game::gameLoop()
                 continue; // Ignore les bâtiments désactivés
             }
             if (!b->isBroken()) {
-                if (dynamic_cast<Rocket *>(*it)) {
-                    gameFinished = true;
-                    emit playerLost();
-                    return;
-                }
                 b->update(delta);
                 energyConsumption += b->getEnergyConsumption();
                 if (Production *prod = dynamic_cast<Production *>(b)) {
                     maxEnergy += prod->getEnergyProduction();
                     currentMatter += prod->getMatterStock();
                 }
+            }
+            else if (dynamic_cast<Rocket *>(*it)) {
+                gameFinished = true;
+                emit playerLost();
+                return;
             }
         }
     }
@@ -120,23 +126,24 @@ void Game::gameLoop()
         }
     }
 
-    if (waveCountdown - delta <= 0) {
-        waveCountdown = defaultWaveCoutdown ;
-        spawnEnemies(SOLDIER,wave.getNumberScout());
-        wave.increaseWave();
-    }
-    else {
-        waveCountdown -= delta;
-    }
-
-    if (wave.getWaveNumber() >=5 ) {
-        wave.resetWave();
+    waveCountdown -= delta;
+    if (wave.getWaveNumber() >= WAVE_MAX) {
+        // wave.resetWave();
         gameFinished = true;
-        if (isWaveComplete()) {
-            emit playerWon();
-        }
-        else {
-            emit playerLost();
+        emit playerWon();
+        // if (isWaveComplete()) {
+        //     emit playerWon();
+        // }
+        // else {
+        //     emit playerLost();
+        // }
+        return;
+    }
+    else if (waveCountdown <= 0) {
+        wave.increaseWave();
+        if (wave.getWaveNumber() != WAVE_MAX - 1) {
+            waveCountdown = defaultWaveCoutdown ;
+            spawnEnemies(SOLDIER, wave.getNumberScout());
         }
     }
 }
@@ -376,8 +383,8 @@ double Game::getDefaultWaveCountdown() {
 
 void Game::spawnEnemies(EnemyType type, int nb)
 {
-    const int SCREEN_WIDTH = 1080;
-    const int SCREEN_HEIGHT = 720;
+    const int SCREEN_WIDTH = 1000;
+    const int SCREEN_HEIGHT = 700;
     int x,y;
     random_device rd;
     default_random_engine eng(rd());
