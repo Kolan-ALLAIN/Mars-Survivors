@@ -1,12 +1,12 @@
 #include "building.h"
 #include "game.h"
 
-Building::Building(Game* game, int buildX, int buildY, int width, int height )
+Building::Building(Game* game,BuildingType type,int buildX, int buildY, int width, int height )
     : Obstacle(game, buildX, buildY, width, height )
 {}
 
-void Building::toggleDisabled() {
-    disabled = !disabled;
+void Building::setDisabledState(bool state) {
+    disabled = state;
 }
 
 bool Building::repair() {
@@ -16,6 +16,17 @@ bool Building::repair() {
         return true;
     }
     return false;
+}
+
+
+void Building::receiveDamage(int amount)
+{
+    hp -= amount;
+    if (hp < 0)
+    {
+        hp = 0;
+        broken = true;
+    }
 }
 
 int Building::getUserDestroyResources() {
@@ -43,7 +54,12 @@ bool Building::isDisabled() {
 }
 
 int Building::getEnergyConsumption() {
-    return energyConsumption;
+    if (disabled || broken) {
+        return 0;
+    }
+    else {
+        return energyConsumption;
+    }
 }
 
 int Building::getBuildingCost() {
@@ -57,3 +73,5 @@ int Building::getUpgradeCost() {
 int Building::getLevel() {
     return level;
 }
+
+

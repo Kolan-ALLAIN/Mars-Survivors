@@ -1,13 +1,15 @@
 #include "extractor.h"
 #include "game.h"
 
-Extractor::Extractor(Game* game, int buildX, int buildY, int width, int height)
-    : Production(game, buildX, buildY, width, height) {
+Extractor::Extractor(Game* game,BuildingType type, int buildX, int buildY, int width, int height)
+    : Production(game,type, buildX, buildY, width, height) {
     // BD
     delay = 1.0;
     defaultDelay = 1.0;
     matterProd = 10;
     energyConsumption = 5;
+    hp = 50;
+    maxHp = 50;
 }
 
 Extractor::~Extractor() {}
@@ -37,3 +39,7 @@ bool Extractor::upgrade() {
     return false;
 }
 
+BuildingType Building::getType()
+{
+    return type;
+}

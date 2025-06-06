@@ -3,7 +3,8 @@
 #include "QDebug"
 using namespace std;
 
-Game::Game(QObject *parent): QObject{parent} {
+Game::Game(QObject *parent): QObject{parent}
+{
     timer = new QTimer(this);
     timer->setInterval(20);
 
@@ -13,7 +14,9 @@ Game::Game(QObject *parent): QObject{parent} {
 
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
 }
-Game::~Game() {
+
+Game::~Game()
+{
     delete timer;
     emptyVectors();
     delete enemies;
@@ -21,7 +24,8 @@ Game::~Game() {
     delete projectiles;
 }
 
-void Game::emptyVectors() {
+void Game::emptyVectors()
+{
     std::vector<Enemy *>::iterator it1 = enemies->begin();
     while (it1 != enemies->end()) {
         delete *it1;
@@ -40,25 +44,38 @@ void Game::emptyVectors() {
     cases.clear();
 }
 
-void Game::gameLoop() {
-    if (gameFinished) {
+bool Game::gameFinished = false;
+
+void Game::gameLoop()
+{
+    if (gameFinished)
+    {
+        qDebug()<<"Game fini";
         endTimers();
         return;
     }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
-    energyConsumption = 0;
-    maxEnergy = 0;
+    // for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+    //     if (!(**it).isDead()) {
+    //         (**it).update(delta);
+    //     }
+    // }
 
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-        if (!(**it).isDead()) {
-            (**it).update(delta);
+    for(Enemy *e: *enemies) {
+        // qDebug() << "Enemy at x=" << e->getX() << ", y=" << e->getY() << ", isDead=" << e->isDead();
+        if (!e->isDead()) {
+            e->update(delta);
         }
     }
-
+    energyConsumption = 0;
+    maxEnergy = 0;
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
+            if (b->isDisabled()) {
+                continue; // Ignore les bâtiments désactivés
+            }
             if (!b->isBroken()) {
                 b->update(delta);
                 energyConsumption += b->getEnergyConsumption();
@@ -67,45 +84,66 @@ void Game::gameLoop() {
                     currentMatter += prod->getMatterStock();
                 }
             }
+            else if (dynamic_cast<Rocket *>(*it)) {
+                gameFinished = true;
+                emit playerLost();
+                return;
+            }
         }
     }
 
     // Mise à jour et nettoyage des projectiles
     for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
         // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
-        (*it)->update(delta);
+        (**it).update(delta);
 
         // Si le projectile a touché (ou est invalide après update), supprimez-le
-        if ((*it)->hasTouched()) {
+        if ((**it).hasTouched()) {
             delete *it; // Libère la mémoire de l'objet
             it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
-        } else {
+        }
+        else {
             ++it; // Passe à l'élément suivant si le projectile n'a pas touché
         }
     }
-
-
-
-    if(waveCountdown - delta <= 0)
-    {
-        waveCountdown = defaultWaveCoutdown ;
-        spawnEnemies(SOLDIER,wave.getNumberScout());
-        wave.increaseWave();
-    }
-    else
-        waveCountdown -= delta;
-
-
-
-    if (wave.getWaveNumber()>=3)
-    {
-        wave.resetWave();
-        gameFinished = true;
-        if (enemies->empty()) {
-            emit playerWon();
+    
+    if (energyConsumption > maxEnergy) {
+        std::vector<Building *> buildings;
+        for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
+            if (Building *b = dynamic_cast<Building *>(*it)) {
+                if (b->getEnergyConsumption() > 0) {
+                    buildings.push_back(b);
+                }
+            }
         }
-        else {
-            emit playerLost();
+        std::random_device rd;
+        std::default_random_engine eng(rd());
+        std::uniform_int_distribution<int> distr(0, buildings.size() - 1);
+        while (energyConsumption > maxEnergy) {
+            Building *toDisable = buildings.at(distr(eng));
+            energyConsumption -= toDisable->getEnergyConsumption();
+            toDisable->setDisabledState(true);
+        }
+    }
+
+    waveCountdown -= delta;
+    if (wave.getWaveNumber() >= WAVE_MAX) {
+        // wave.resetWave();
+        gameFinished = true;
+        emit playerWon();
+        // if (isWaveComplete()) {
+        //     emit playerWon();
+        // }
+        // else {
+        //     emit playerLost();
+        // }
+        return;
+    }
+    else if (waveCountdown <= 0) {
+        wave.increaseWave();
+        if (wave.getWaveNumber() != WAVE_MAX - 1) {
+            waveCountdown = defaultWaveCoutdown ;
+            spawnEnemies(SOLDIER, wave.getNumberScout());
         }
     }
 }
@@ -114,7 +152,7 @@ void Game::startGame() {
     emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
-    currentMatter = 150;
+    currentMatter = 250;
     dtChrono.start();
     gameChrono.start();
     timer->start();
@@ -219,7 +257,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case CANNON:
         if (50<= currentMatter)
         {
-            newBuilding = new Cannon(this, buildX, buildY, width, height);
+            newBuilding = new Cannon(this,CANNON, buildX, buildY, width, height);
             currentMatter-=50;
         }
 
@@ -227,14 +265,14 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
     case SOLAR:
         if (100<= currentMatter)
         {
-            newBuilding = new SolarPanel(this, buildX, buildY, width, height);
+            newBuilding = new SolarPanel(this,SOLAR, buildX, buildY, width, height);
             currentMatter-=100;
         }
         break;
     case EXTRACTOR:
         if (100<= currentMatter)
         {
-            newBuilding = new Extractor(this, buildX, buildY, width, height );
+            newBuilding = new Extractor(this,EXTRACTOR, buildX, buildY, width, height );
             currentMatter-=100;
         }
         break; /*
@@ -260,7 +298,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         newBuilding = new Minigun(nullptr, x, y, width, height, this);
         break; */
     case ROCKET:
-        newBuilding = new Rocket(this, buildX, buildY, width, height);
+        newBuilding = new Rocket(this,type, buildX, buildY, width, height);
         break; /*
     case WALL:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
@@ -321,10 +359,6 @@ void Game::addProjectile(Projectile* projectile) {
     }
 }
 
-double Game::getWaveCountDown() {
-    return waveCountdown;
-}
-
 bool Game::isWaveComplete() {
     //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
     for (Enemy *elt: *enemies) {
@@ -339,19 +373,18 @@ Wave Game::getWave() {
     return wave;
 }
 
-double Game::getWaveCountdown()
-{
+double Game::getWaveCountdown() {
     return waveCountdown;
 }
-double Game::getDefaultWaveCountdown()
-{
+
+double Game::getDefaultWaveCountdown() {
     return defaultWaveCoutdown;
 }
 
 void Game::spawnEnemies(EnemyType type, int nb)
 {
-    const int SCREEN_WIDTH = 1080;
-    const int SCREEN_HEIGHT = 720;
+    const int SCREEN_WIDTH = 1000;
+    const int SCREEN_HEIGHT = 700;
     int x,y;
     random_device rd;
     default_random_engine eng(rd());
@@ -366,7 +399,7 @@ void Game::spawnEnemies(EnemyType type, int nb)
             switch (distr(eng))
             {
             case 0:
-                x=0;
+                x=-32;
                 y=distrY(eng);
                 break;
 
@@ -376,7 +409,7 @@ void Game::spawnEnemies(EnemyType type, int nb)
                 break;
             case 2:
 
-                y=0;
+                y=-32;
                 x=distrX(eng);
                 break;
 

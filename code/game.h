@@ -19,6 +19,8 @@
 #include "buildings/extractor.h"
 #include "projectiles/bullet.h"
 
+const int WAVE_MAX = 5;
+
 enum EnemyType {
     SCOUT,
     SOLDIER,
@@ -38,7 +40,7 @@ class Game: public QObject {
 
     private:
         Wave wave;
-        bool gameFinished = true;
+
         int currentMatter = 150;
         int maxEnergy = 0;
         int energyConsumption = 0;
@@ -53,6 +55,7 @@ class Game: public QObject {
         QElapsedTimer dtChrono;
         QElapsedTimer gameChrono;
         void emptyVectors();
+        void disableRandomBuilding();
 
     private slots:
         void gameLoop();
@@ -62,11 +65,12 @@ class Game: public QObject {
         ~Game();
         void startGame();
         void startNextWave();
+        double getGameTime();
+        int getGameScore();
+        int getAvailableEnergy();
+        int getMaxEnergy();
         int getCurrentMatter();
         void reduceMatter(int nb);
-        int getMaxEnergy();
-        int getAvailableEnergy();
-        double getGameTime();
         std::vector<Enemy *> *getEnemies();
         std::vector<Enemy *> *getEnemies(double x, double y, int radius);  // Crée un nouveau vector qu'il faudra delete !!!
         Obstacle *getObstacle(int x, int y);
@@ -74,11 +78,9 @@ class Game: public QObject {
         std::vector<Projectile *> *getProjectiles();
         bool build(BuildingType type, int buildX, int buildY, int width, int height);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
-        int getGameScore();
         void endTimers();
         bool consumeMatter(int matter);
         void addProjectile(Projectile* projectile);
-        double getWaveCountDown();
         void spawnSoldier(int x, int y); // ajout kox
         void spawnEnemies(EnemyType type, int nb);
         bool isWaveComplete();
@@ -86,7 +88,7 @@ class Game: public QObject {
         double getWaveCountdown();
         double getDefaultWaveCountdown();
         void setScore(int newScore);
-
+        static bool gameFinished;
 
     signals:
         void gameStarted();

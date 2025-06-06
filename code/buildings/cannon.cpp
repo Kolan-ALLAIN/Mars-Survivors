@@ -1,8 +1,8 @@
 #include "cannon.h"
 #include "game.h"
 
-Cannon::Cannon(Game* game, int buildX, int buildY, int width, int height )
-    : Weapon(game, buildX, buildY, width, height)
+Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, int height )
+    : Weapon(game,type, buildX, buildY, width, height)
 {
     // choper les infos de la BD !!!
     defaultDelay = 0.8;
@@ -10,6 +10,9 @@ Cannon::Cannon(Game* game, int buildX, int buildY, int width, int height )
     atkRange = 150;
     firingCost = 1;
     buildingCost = 50;
+    energyConsumption = 3;
+    maxHp = 80;
+    hp = 80;
 
     double cannonCenterX = x + w / 2.0;
     double cannonCenterY = y + h / 2.0;
@@ -32,7 +35,6 @@ Cannon::Cannon(Game* game, int buildX, int buildY, int width, int height )
         }
     }
     targetEnemy = closestEnemy;
-
 }
 
 Cannon::~Cannon() {}
@@ -46,7 +48,7 @@ bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, do
     // Déterminez si l'ennemi est dans la "tranche" angulaire de l'orientation du canon
     // On peut utiliser des seuils ou des vérifications de signes
 
-// AFAC CAR POUR TESTER !!!
+    // AFAC CAR POUR TESTER !!!
     return true;
 
     switch (orientation)
@@ -101,27 +103,18 @@ void Cannon::update(double dt) {
             targetEnemy = closestEnemy;
         }
         // C'est moche mais sa empêche de crash donc pas touche !
-        if (atkDelay - dt <= 0 )
-        {
-            if (targetEnemy != nullptr )
-            {
-                if( targetEnemy->isDead()==false)
-                {
-                    if (getGame()->consumeMatter(firingCost)) {
-                        atkDelay = defaultDelay;
-                        shoot();
-                    }
-                }
+        if (atkDelay - dt <= 0 ) {
+            if (targetEnemy != nullptr && !targetEnemy->isDead() && gameRef->consumeMatter(firingCost)) {
+                atkDelay = defaultDelay;
+                shoot();
             }
         }
         else {
             atkDelay -= dt;
         }
-
     }
-
-
 }
+
 void Cannon::shoot()
 {
     Game* theGame=getGame();
@@ -130,8 +123,8 @@ void Cannon::shoot()
 
 
     // !!! J'ai mis 10 mais c'est ajustable !!!
-    int bulletW = 10;
-    int bulletH = 10;
+    int bulletW = 5;
+    int bulletH = 5;
 
     int bulletX = x + w / 2 - bulletW / 2; // Par défaut : centre horizontal
     int bulletY = y + h / 2 - bulletH / 2; // Par défaut : centre vertical
@@ -170,3 +163,5 @@ bool Cannon::upgrade() {
     }
     return false;
 }
+
+

@@ -22,6 +22,7 @@ enum BuildingType {
 
 class Building: public Obstacle {
     protected:
+        BuildingType type;
         int repairCost;
         int hp;
         int maxHp;
@@ -33,7 +34,7 @@ class Building: public Obstacle {
         int level;
 
     public:
-        Building(Game* game, int buildX, int buildY, int width, int height);
+        Building(Game* game,BuildingType type,int buildX, int buildY, int width, int height);
         virtual ~Building() {}
         int getHp();
         int getMaxHp();
@@ -45,10 +46,12 @@ class Building: public Obstacle {
         int getLevel();
         int getRepairCost();
         bool repair();
-        void toggleDisabled();
+        void setDisabledState(bool state);
         int getUserDestroyResources();
+        virtual BuildingType getType() = 0;
         virtual bool upgrade() = 0;
         virtual void update(double dt) = 0;
+        void receiveDamage(int amount);
 };
 
 #endif // BUILDING_H

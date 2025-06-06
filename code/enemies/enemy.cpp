@@ -47,6 +47,11 @@ int Enemy::getH() const {
     return height;
 }
 
+bool Enemy::getIsAtk()
+{
+    return isAtk;
+}
+
 Building* Enemy::getCurrentTarget() const {
     return currentTarget;
 }

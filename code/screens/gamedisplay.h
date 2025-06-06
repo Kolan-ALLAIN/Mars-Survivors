@@ -38,11 +38,14 @@ class GameDisplay: public QWidget {
         void mouseMoveEvent(QMouseEvent *event) override;
         void mousePressEvent(QMouseEvent *event) override;
         void mouseReleaseEvent(QMouseEvent *event) override;
+        void initializeBuildingIcons();
         QTimer *timer;
         QList<BuildingIcon> buildingIcons;
         bool isDragging = false;
         QPixmap draggedPixmap;
         QPoint dragOffset;
+        BuildingType draggedType;
+
 
     public:
         GameDisplay(QWidget *parent = nullptr);
@@ -59,6 +62,8 @@ class GameDisplay: public QWidget {
         void drawBuildings(QPainter *painter);
         void drawProjectiles(QPainter *painter);
         void drawEnemy(QPainter *painter);
+
+
         void updateInterfaceText();
 };
 

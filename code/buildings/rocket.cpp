@@ -3,15 +3,15 @@
 
 const int MAX_ROCKET_LEVEL = 4;
 
-Rocket::Rocket(Game* game, int buildX, int buildY, int width, int height)
-    : Building(game, buildX, buildY, width, height),
+Rocket::Rocket(Game* game,BuildingType type, int buildX, int buildY, int width, int height)
+    : Building(game,type, buildX, buildY, width, height),
     upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
 {
-    hp = 50;
-    maxHp = 50;
+    hp = 150;
+    maxHp = 150;
     broken = false;
     disabled = false;
-    energyConsumption = 20;
+    energyConsumption = 0;
     buildingCost = 0;
     level = 1;
     repairCost = 100;
@@ -29,8 +29,8 @@ void Rocket::setUpgradeEnergyCost(int cost) {
 
 void Rocket::update(double dt) {
     // Prevent updates if the rocket is disabled or broken
-    if (isDisabled() || isBroken()) {
-        return;
+    if (isBroken()) {
+        Obstacle::fuseBreak = true;
     }
 
     // Implement Rocket-specific update logic here.
