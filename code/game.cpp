@@ -74,35 +74,53 @@ void Game::gameLoop() {
     // Mise à jour et nettoyage des projectiles
     for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
         // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
-        (*it)->update(delta);
+        (**it).update(delta);
 
         // Si le projectile a touché (ou est invalide après update), supprimez-le
-        if ((*it)->hasTouched()) {
+        if ((**it).hasTouched()) {
             delete *it; // Libère la mémoire de l'objet
             it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
-        } else {
+        }
+        else {
             ++it; // Passe à l'élément suivant si le projectile n'a pas touché
         }
     }
 
 
 
-    if(waveCountdown - delta <= 0)
-    {
+    
+    if (energyConsumption > maxEnergy) {
+        std::vector<Building *> buildings;
+        for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
+            if (Building *b = dynamic_cast<Building *>(*it)) {
+                if (b->getEnergyConsumption() > 0) {
+                    buildings.push_back(b);
+                }
+            }
+        }
+        std::random_device rd;
+        std::default_random_engine eng(rd());
+        std::uniform_int_distribution<int> distr(0, buildings.size() - 1);
+        while (energyConsumption > maxEnergy) {
+            Building *toDisable = buildings.at(distr(eng));
+            energyConsumption -= toDisable->getEnergyConsumption();
+            toDisable->setDisabledState(true);
+        }
+    }
+
+    if (waveCountdown - delta <= 0) {
         waveCountdown = defaultWaveCoutdown ;
         spawnEnemies(SOLDIER,wave.getNumberScout());
         wave.increaseWave();
     }
-    else
+    else {
         waveCountdown -= delta;
+    }
 
-
-
-    if (wave.getWaveNumber()>=3)
-    {
+    if (wave.getWaveNumber() >=3 ) {
         wave.resetWave();
         gameFinished = true;
-        if (enemies->empty()) {
+        if (isWaveComplete()) {
             emit playerWon();
         }
         else {
@@ -115,7 +133,7 @@ void Game::startGame() {
     emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
-    currentMatter = 150;
+    currentMatter = 250;
     dtChrono.start();
     gameChrono.start();
     timer->start();
