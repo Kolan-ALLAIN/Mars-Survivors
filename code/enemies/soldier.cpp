@@ -42,7 +42,15 @@ void Soldier::update(double dt) {
     if (currentTarget) { // currentTarget could be null if all buildings were broken
         // Ensure target is still valid (it might have been destroyed/disabled by another source between target acquisition and movement)
         if (currentTarget->isBroken()) {
-            currentTarget = nullptr; // Invalidate target
+            if(Building *b = dynamic_cast<Rocket *>(currentTarget))
+            {
+
+            }
+            else
+            {
+                currentTarget = nullptr; // Invalidate target
+            }
+
             // Optionally, re-scan for a new target immediately or wait for next update cycle
         } else {
             double targetX = currentTarget->getX();

@@ -10,8 +10,8 @@ Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, 
     atkRange = 150;
     firingCost = 1;
     buildingCost = 50;
-    maxHp = 100;
-    hp = 100;
+    maxHp = 500;
+    hp = 500;
 
     double cannonCenterX = x + w / 2.0;
     double cannonCenterY = y + h / 2.0;

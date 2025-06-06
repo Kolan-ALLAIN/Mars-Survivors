@@ -1,6 +1,7 @@
 #ifndef VICTORYSCREEN_H
 #define VICTORYSCREEN_H
 
+#include "database/database.h"
 #include <QWidget>
 #include <QPainter>
 
@@ -18,6 +19,7 @@ class VictoryScreen: public QWidget {
         int score;
         double time;
         bool alreadyAdded;
+        Database* d;
 
     protected:
         void paintEvent(QPaintEvent *event) override;
@@ -26,7 +28,7 @@ class VictoryScreen: public QWidget {
         VictoryScreen(QWidget *parent = nullptr);
         ~VictoryScreen();
         void setValues(int newScore, double newTime);
-
+        void addToLeaderboard();
     // public slots:
     //     void addToLeaderboard();
 };

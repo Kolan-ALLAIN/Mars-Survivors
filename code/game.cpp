@@ -85,19 +85,12 @@ void Game::gameLoop()
 
     if(gameFinished == false)
     {
-        qDebug()<<"test";
-
         for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
             if (!(**it).isDead()) {
                 (**it).update(delta);
                 (**it).hit();
             }
         }
-
-
-
-
-
 
         // Mise à jour et nettoyage des projectiles
         for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
