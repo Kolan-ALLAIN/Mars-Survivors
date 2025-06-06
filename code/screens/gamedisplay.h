@@ -23,7 +23,7 @@ QT_END_NAMESPACE
 struct BuildingIcon {
     QRect zone;
     QPixmap image;
-    QString type;
+    BuildingType type;
 };
 
 

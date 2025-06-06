@@ -1,9 +1,10 @@
 #include "building.h"
 #include "game.h"
 
-Building::Building(Game* game,BuildingType type,int buildX, int buildY, int width, int height )
-    : Obstacle(game, buildX, buildY, width, height )
-{}
+Building::Building(Game* game, BuildingType buildType, int buildX, int buildY, int width, int height )
+    : Obstacle(game, buildX, buildY, width, height) {
+    type = buildType;
+}
 
 void Building::setDisabledState(bool state) {
     disabled = state;
@@ -74,4 +75,6 @@ int Building::getLevel() {
     return level;
 }
 
-
+BuildingType Building::getType() {
+    return type;
+}

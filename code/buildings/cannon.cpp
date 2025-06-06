@@ -1,8 +1,8 @@
 #include "cannon.h"
 #include "game.h"
 
-Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, int height )
-    : Weapon(game,type, buildX, buildY, width, height)
+Cannon::Cannon(Game* game, int buildX, int buildY)
+    : Weapon(game, CANNON, buildX, buildY, 40, 40)
 {
     // choper les infos de la BD !!!
     defaultDelay = 0.8;
@@ -117,10 +117,8 @@ void Cannon::update(double dt) {
 
 void Cannon::shoot()
 {
-    Game* theGame=getGame();
-    if (!targetEnemy || !getGame())
+    if (!targetEnemy || !gameRef)
         return; // Sécurité : pas de cible ou pas de contexte de jeu
-
 
     // !!! J'ai mis 10 mais c'est ajustable !!!
     int bulletW = 5;
@@ -144,10 +142,9 @@ void Cannon::shoot()
         break;
     }
 
-    Bullet* bullet = new Bullet(theGame, bulletX, bulletY, 10, 10, targetEnemy);
-
     // Ajouter au jeu
-    theGame->addProjectile(bullet);
+    Bullet *bullet = new Bullet(gameRef, bulletX, bulletY, 10, 10, targetEnemy);
+    gameRef->addProjectile(bullet);
 }
 
 bool Cannon::upgrade() {

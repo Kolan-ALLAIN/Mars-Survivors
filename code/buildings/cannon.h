@@ -14,12 +14,10 @@ class Cannon: public Weapon {
         bool isEnemyInDirection(double enemyCenterX, double enemyCenterY, double cannonCenterX, double cannonCenterY);
 
     public:
-        explicit Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, int height);
+        explicit Cannon(Game* game, int buildX, int buildY);
         ~Cannon();
         void update(double dt);
         bool upgrade();
-        BuildingType getType() override { return type; }
-
 };
 
 #endif // CANNON_H

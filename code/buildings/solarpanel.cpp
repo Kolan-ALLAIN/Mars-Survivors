@@ -1,8 +1,8 @@
 #include "solarpanel.h"
 #include "game.h"
 
-SolarPanel::SolarPanel(Game* game,BuildingType type, int buildX, int buildY, int width, int height)
-    : Production(game,type, buildX, buildY, width, height)
+SolarPanel::SolarPanel(Game* game, int buildX, int buildY)
+    : Production(game, SOLAR, buildX, buildY, 30, 30)
 {
     // BD
     hp = 40;
@@ -27,6 +27,3 @@ bool SolarPanel::upgrade() {
     }
     return false;
 }
-
-
-

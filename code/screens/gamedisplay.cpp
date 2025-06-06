@@ -1,5 +1,5 @@
+#include <QEvent>
 #include "gamedisplay.h"
-#include "qevent.h"
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
 
@@ -30,13 +30,13 @@ void GameDisplay::init() {
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
-    game->spawnEnemies(SOLDIER,3);
+    game->spawnEnemies(SOLDIER, 3);
 
     // Build the buildings (type, x, y, width, height)
-    game->build(SOLAR, 200, 200, 30, 30);
-    game->build(EXTRACTOR, 200, 300, 40, 40);
-    game->build(ROCKET, 400, 400, 100, 100);
-    //game->build(CANNON, 50, 50, 40, 40);
+    game->build(SOLAR, 200, 200);
+    game->build(EXTRACTOR, 200, 300);
+    game->build(ROCKET, 400, 400);
+    //game->build(CANNON, 50, 50);
 
     /*
     std::vector<Enemy *> *g = game->getEnemies();
@@ -123,14 +123,14 @@ void GameDisplay::initializeBuildingIcons()
         ":/images/batiments/panneau_solaire.png",
         ":/images/batiments/extracteur.png"
     };
-    QStringList types = { "CANNON", "SOLAR", "EXTRACTOR" };
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
         if (img.isNull()) {
             qDebug() << "Erreur chargement image :" << imagePaths[i];
         }
-        buildingIcons.append({ QRect(), img, types[i] });
+        buildingIcons.append({QRect(), img, types[i]});
     }
 }
 
@@ -183,22 +183,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         if (icon.zone.contains(event->pos())) {
             isDragging = true;
             draggedPixmap = icon.image;
-            BuildingType typetmp;
-            if(icon.type == "CANNON")
-            {
-                typetmp = CANNON;
-            }
-            else if(icon.type == "SOLAR")
-            {
-                typetmp = SOLAR;
-            }
-            else if(icon.type == "EXTRACTOR")
-            {
-                typetmp = EXTRACTOR;
-            }
-
-
-            draggedType = typetmp;
+            draggedType = icon.type;
 
             QPoint iconCenter = icon.zone.center();
             dragOffset = event->pos() - iconCenter;
@@ -246,24 +231,24 @@ void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
         //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
         //     break;
         case ROCKET:
-            success = game->build(ROCKET, dropPos.x(), dropPos.y(), 40, 40);
+            success = game->build(ROCKET, dropPos.x(), dropPos.y());
             break;
         // case WALL:
         //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
         //     break;
         case SOLAR:
-            success = game->build(SOLAR, dropPos.x(), dropPos.y(), 40, 40);
+            success = game->build(SOLAR, dropPos.x(), dropPos.y());
             break;
         case EXTRACTOR:
-            success = game->build(EXTRACTOR, dropPos.x(), dropPos.y(), 40, 40);
+            success = game->build(EXTRACTOR, dropPos.x(), dropPos.y());
             break;
         case CANNON:
-            success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
+            success = game->build(CANNON, dropPos.x(), dropPos.y());
+            break;
+        default:
+            success = false;
             break;
         }
-
-
-
 
         if (!success) {
             qDebug() << "Impossible de placer le bâtiment à la position ("

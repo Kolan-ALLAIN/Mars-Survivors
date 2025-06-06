@@ -40,7 +40,6 @@ class Game: public QObject {
 
     private:
         Wave wave;
-
         int currentMatter = 150;
         int maxEnergy = 0;
         int energyConsumption = 0;
@@ -76,8 +75,9 @@ class Game: public QObject {
         Obstacle *getObstacle(int x, int y);
         std::vector<Obstacle *> *getObstacles();
         std::vector<Projectile *> *getProjectiles();
-        bool build(BuildingType type, int buildX, int buildY, int width, int height);
+        bool build(BuildingType type, int buildX, int buildY);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
+        bool isLocationAvailable(Obstacle *obstacle);
         void endTimers();
         bool consumeMatter(int matter);
         void addProjectile(Projectile* projectile);
