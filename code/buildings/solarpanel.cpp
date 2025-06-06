@@ -2,7 +2,7 @@
 #include "game.h"
 
 SolarPanel::SolarPanel(Game* game, int buildX, int buildY)
-    : Production(game, SOLAR, buildX, buildY, 30, 30)
+    : Production(game, SOLAR, buildX, buildY, 40, 40)
 {
     // BD
     hp = 40;

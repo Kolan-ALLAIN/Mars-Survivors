@@ -76,12 +76,15 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     drawInterface(&painter);
 
     // Image qui suit la souris pendant le drag
-    if (isDragging && !draggedPixmap.isNull()) {
+    if (isDragging && !draggedPixmap.isNull())
+    {
         QPoint mousePos = mapFromGlobal(QCursor::pos());
 
         QPoint drawPos = mousePos - QPoint(draggedPixmap.width() / 2, draggedPixmap.height() / 2);
 
         painter.drawPixmap(drawPos, draggedPixmap);
+        painter.setBrush(QColor(0, 0, 0, 128));
+        painter.drawRect(drawPos.x(), drawPos.y(), draggedPixmap.width(), draggedPixmap.height());
     }
 }
 
@@ -112,6 +115,7 @@ void GameDisplay::updateInterfaceText()
     ui->label_attack->setText(qstring);
     ui->label_nextwave->setText(QString::number(game->getWaveCountdown()));
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
+    ui->label_score->setText("score : "+QString::number(game->getGameScore()));
 }
 
 void GameDisplay::initializeBuildingIcons()
@@ -176,91 +180,69 @@ void GameDisplay::drawInterface(QPainter *painter)
     }
 }
 
-
 void GameDisplay::mousePressEvent(QMouseEvent *event)
 {
+    // Si on clique sur une icône de bâtiment
     for (const BuildingIcon &icon : buildingIcons) {
         if (icon.zone.contains(event->pos())) {
             isDragging = true;
             draggedPixmap = icon.image;
-            draggedType = icon.type;
 
-            QPoint iconCenter = icon.zone.center();
-            dragOffset = event->pos() - iconCenter;
+            int scaleX = 40;
+            int scaleY = 40;
 
+            if (icon.type == CANNON) {
+                draggedType = CANNON;
+            } else if (icon.type == SOLAR) {
+                draggedType = SOLAR;
+            } else if (icon.type == EXTRACTOR) {
+                draggedType = EXTRACTOR;
+            }
+
+            draggedPixmap = icon.image.scaled(scaleX, scaleY, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+
+            currentMousePos = event->pos();
             update();
-            break;
+            return;
         }
     }
-}
 
-
-void GameDisplay::mouseMoveEvent(QMouseEvent *event)
-{
+    // Sinon, si on a un bâtiment en main, on essaie de le poser
     if (isDragging) {
-        // update();  // Redessine pendant le déplacement
-    }
-}
-
-void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
-{
-    if (isDragging) {
-        isDragging = false;
         QPoint dropPos = event->pos();
-        bool success;
-        switch(draggedType){
-        // case SPADEFLOOR:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case SHOCKWAVEGRENADELAUNCHER:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case FLAMETHROWER:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case ROCKETLAUNCHER:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case GIGALASER:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case TESLA:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case MINIGUN:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        case ROCKET:
-            success = game->build(ROCKET, dropPos.x(), dropPos.y());
-            break;
-        // case WALL:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        case SOLAR:
-            success = game->build(SOLAR, dropPos.x(), dropPos.y());
-            break;
-        case EXTRACTOR:
-            success = game->build(EXTRACTOR, dropPos.x(), dropPos.y());
-            break;
-        case CANNON:
-            success = game->build(CANNON, dropPos.x(), dropPos.y());
-            break;
-        default:
-            success = false;
-            break;
-        }
+        bool success = false;
+
+        success = game->build(draggedType, dropPos.x() - 20, dropPos.y() - 20); // centrage
 
         if (!success) {
             qDebug() << "Impossible de placer le bâtiment à la position ("
                      << dropPos.x() << ", " << dropPos.y() << ")";
+        } else {
+            isDragging = false; // On a placé le bâtiment
+            update();
         }
-        //qDebug() <<"batiment placée"<<game->getObstacles()->size();
-        // update();
+    }
+}
+
+void GameDisplay::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Escape && isDragging) {
+        isDragging = false;
+        update();
+    }
+    if(event->key() == Qt::Key_R && isDragging)
+    {
+
     }
 }
 
 
 
+void GameDisplay::mouseMoveEvent(QMouseEvent *event)
+{
+    currentMousePos = event->pos();
+    update();
+}
 
 void GameDisplay::drawBuildings(QPainter *painter)
 {
@@ -275,51 +257,51 @@ void GameDisplay::drawBuildings(QPainter *painter)
         if(!dynamic_cast<Building*>(obstacle)->isBroken())
         {
 
-                Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
-                SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
-                Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
+            Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
+            SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
+            Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
 
-                QString path = "";
-                if (rocket_ptr)
-                {
-                    path =":/images/batiments/fusee.png";
-                } else if (solar_ptr)
-                {
-                    path =":/images/batiments/panneau_solaire.png";
-                } else if (extractor_ptr)
-                {
-                    path = ":/images/batiments/extracteur.png";
-                }
-                else {
-                    path = ":/images/batiments/canon.png";
-                }
-                QPixmap buildingImg(path);
-                if (!buildingImg.isNull())
-                {
-                    painter->save();
+            QString path = "";
+            if (rocket_ptr)
+            {
+                path =":/images/batiments/fusee.png";
+            } else if (solar_ptr)
+            {
+                path =":/images/batiments/panneau_solaire.png";
+            } else if (extractor_ptr)
+            {
+                path = ":/images/batiments/extracteur.png";
+            }
+            else {
+                path = ":/images/batiments/canon.png";
+            }
+            QPixmap buildingImg(path);
+            if (!buildingImg.isNull())
+            {
+                painter->save();
 
-                    QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-                    painter->setBrush(QColor(0, 0, 0, 128));
-                    painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
-                    painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
+                QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                painter->setBrush(QColor(0, 0, 0, 128));
+                painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+                painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
 
-                    if (dynamic_cast<Building*>(obstacle)->isDisabled() )
-                    {
-                        painter->setPen(Qt::white); // Set the color of the "!"
-                        painter->setFont(QFont("Arial", 24, QFont::Bold)); // Set font and size for "!"
-                        // Center the "!" over the obstacle
-                        QRectF textRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
-                        painter->drawText(textRect, Qt::AlignCenter, "!");
-                    }
-                    painter->restore();
-
-                }
-                else
+                if (dynamic_cast<Building*>(obstacle)->isDisabled() )
                 {
-                    //dessine un carré si image manquante
-                    painter->setBrush(Qt::blue);
-                    painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+                    painter->setPen(Qt::white); // Set the color of the "!"
+                    painter->setFont(QFont("Arial", 24, QFont::Bold)); // Set font and size for "!"
+                    // Center the "!" over the obstacle
+                    QRectF textRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+                    painter->drawText(textRect, Qt::AlignCenter, "!");
                 }
+                painter->restore();
+
+            }
+            else
+            {
+                //dessine un carré si image manquante
+                painter->setBrush(Qt::blue);
+                painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+            }
         }
     }
 }

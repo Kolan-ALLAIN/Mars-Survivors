@@ -141,6 +141,7 @@ void Game::gameLoop()
     }
     else if (waveCountdown <= 0) {
         wave.increaseWave();
+        score += 50;
         if (wave.getWaveNumber() != WAVE_MAX - 1) {
             waveCountdown = defaultWaveCoutdown ;
             spawnEnemies(SOLDIER, wave.getNumberScout());
