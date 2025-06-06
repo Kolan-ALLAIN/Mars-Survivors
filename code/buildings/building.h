@@ -51,6 +51,7 @@ class Building: public Obstacle {
         virtual BuildingType getType() = 0;
         virtual bool upgrade() = 0;
         virtual void update(double dt) = 0;
+        void receiveDamage(int amount);
 };
 
 #endif // BUILDING_H

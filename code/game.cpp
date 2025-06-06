@@ -3,7 +3,8 @@
 
 using namespace std;
 
-Game::Game(QObject *parent): QObject{parent} {
+Game::Game(QObject *parent): QObject{parent}
+{
     timer = new QTimer(this);
     timer->setInterval(20);
 
@@ -14,7 +15,8 @@ Game::Game(QObject *parent): QObject{parent} {
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
 }
 
-Game::~Game() {
+Game::~Game()
+{
     delete timer;
     emptyVectors();
     delete enemies;
@@ -22,7 +24,8 @@ Game::~Game() {
     delete projectiles;
 }
 
-void Game::emptyVectors() {
+void Game::emptyVectors()
+{
     std::vector<Enemy *>::iterator it1 = enemies->begin();
     while (it1 != enemies->end()) {
         delete *it1;
@@ -41,25 +44,26 @@ void Game::emptyVectors() {
     cases.clear();
 }
 
-void Game::gameLoop() {
-    if (gameFinished) {
+bool Game::gameFinished = false;
+
+void Game::gameLoop()
+{
+    if (gameFinished)
+    {
+        qDebug()<<"Game fini";
         endTimers();
         return;
     }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
-
-    energyConsumption = 0;
-    maxEnergy = 0;
-
-    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-        if (!(**it).isDead()) {
-            (**it).update(delta);
-        }
-    }
-
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
+            if(b->getType()==ROCKET and b->isBroken())
+            {
+                gameFinished = true;
+                qDebug()<<"fini";
+                return;
+            }
             if (!b->isBroken()) {
                 b->update(delta);
                 energyConsumption += b->getEnergyConsumption();
@@ -68,8 +72,25 @@ void Game::gameLoop() {
                     currentMatter += prod->getMatterStock();
                 }
             }
+
         }
     }
+    energyConsumption = 0;
+    maxEnergy = 0;
+
+    if(gameFinished == false)
+    {
+    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+        if (!(**it).isDead()) {
+            (**it).update(delta);
+            (**it).hit();
+        }
+    }
+    }
+
+
+
+
 
     // Mise à jour et nettoyage des projectiles
     for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {

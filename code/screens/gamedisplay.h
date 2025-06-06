@@ -46,6 +46,7 @@ class GameDisplay: public QWidget {
         QPoint dragOffset;
         BuildingType draggedType;
 
+
     public:
         GameDisplay(QWidget *parent = nullptr);
         ~GameDisplay();

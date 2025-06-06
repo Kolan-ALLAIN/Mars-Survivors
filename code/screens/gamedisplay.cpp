@@ -293,38 +293,40 @@ void GameDisplay::drawBuildings(QPainter *painter)
     {
         if (!obstacle) continue; // Sécurité
         //qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
+        if(!dynamic_cast<Building*>(obstacle)->isBroken())
+        {
+            Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
+            SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
+            Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
 
-        Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
-        SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
-        Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
-
-        QString path = "";
-        if (rocket_ptr)
-        {
-            path =":/images/batiments/fusee.png";
-        } else if (solar_ptr)
-        {
-            path =":/images/batiments/panneau_solaire.png";
-        } else if (extractor_ptr)
-        {
-            path = ":/images/batiments/extracteur.png";
-        }
-        else {
-            path = ":/images/batiments/canon.png";
-        }
-        QPixmap buildingImg(path);
-        if (!buildingImg.isNull())
-        {
-            QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            painter->setBrush(QColor(0, 0, 0, 128));
-            painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
-            painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
-        }
-        else
-        {
-            //dessine un carré si image manquante
-            painter->setBrush(Qt::blue);
-            painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+            QString path = "";
+            if (rocket_ptr)
+            {
+                path =":/images/batiments/fusee.png";
+            } else if (solar_ptr)
+            {
+                path =":/images/batiments/panneau_solaire.png";
+            } else if (extractor_ptr)
+            {
+                path = ":/images/batiments/extracteur.png";
+            }
+            else {
+                path = ":/images/batiments/canon.png";
+            }
+            QPixmap buildingImg(path);
+            if (!buildingImg.isNull())
+            {
+                QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                painter->setBrush(QColor(0, 0, 0, 128));
+                painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+                painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
+            }
+            else
+            {
+                //dessine un carré si image manquante
+                painter->setBrush(Qt::blue);
+                painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+            }
         }
     }
 }

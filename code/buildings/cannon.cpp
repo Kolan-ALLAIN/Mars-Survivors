@@ -10,6 +10,8 @@ Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, 
     atkRange = 150;
     firingCost = 1;
     buildingCost = 50;
+    maxHp = 100;
+    hp = 100;
 
     double cannonCenterX = x + w / 2.0;
     double cannonCenterY = y + h / 2.0;
@@ -46,7 +48,7 @@ bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, do
     // Déterminez si l'ennemi est dans la "tranche" angulaire de l'orientation du canon
     // On peut utiliser des seuils ou des vérifications de signes
 
-// AFAC CAR POUR TESTER !!!
+    // AFAC CAR POUR TESTER !!!
     return true;
 
     switch (orientation)

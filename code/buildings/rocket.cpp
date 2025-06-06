@@ -7,7 +7,7 @@ Rocket::Rocket(Game* game,BuildingType type, int buildX, int buildY, int width, 
     : Building(game,type, buildX, buildY, width, height),
     upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
 {
-    hp = 50;
+    hp = 500;
     maxHp = 50;
     broken = false;
     disabled = false;
@@ -29,8 +29,8 @@ void Rocket::setUpgradeEnergyCost(int cost) {
 
 void Rocket::update(double dt) {
     // Prevent updates if the rocket is disabled or broken
-    if (isDisabled() || isBroken()) {
-        return;
+    if (isBroken()) {
+        Obstacle::fuseBreak = true;
     }
 
     // Implement Rocket-specific update logic here.

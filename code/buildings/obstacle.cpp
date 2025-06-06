@@ -9,6 +9,12 @@ Obstacle::Obstacle(Game* game , int buildX, int buildY, int width, int height )
     h=height;
 }
 
+bool Obstacle::getfuseBreak()
+{
+    return fuseBreak;
+}
+
+
 void Obstacle::setGame(Game* g)
 {
     gameRef = g;
