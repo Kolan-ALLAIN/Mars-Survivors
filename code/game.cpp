@@ -129,7 +129,7 @@ void Game::gameLoop()
         waveCountdown -= delta;
     }
 
-    if (wave.getWaveNumber() >=3 ) {
+    if (wave.getWaveNumber() >=5 ) {
         wave.resetWave();
         gameFinished = true;
         if (isWaveComplete()) {
@@ -392,7 +392,7 @@ void Game::spawnEnemies(EnemyType type, int nb)
             switch (distr(eng))
             {
             case 0:
-                x=0;
+                x=-32;
                 y=distrY(eng);
                 break;
 
@@ -402,7 +402,7 @@ void Game::spawnEnemies(EnemyType type, int nb)
                 break;
             case 2:
 
-                y=0;
+                y=-32;
                 x=distrX(eng);
                 break;
 

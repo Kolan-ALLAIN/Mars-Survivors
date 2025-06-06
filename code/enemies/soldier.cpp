@@ -82,9 +82,11 @@ void Soldier::update(double dt) {
             qDebug() << currentTarget->getHp();
             currentTarget->receiveDamage(damage);
             atkDelay += defaultAtkDelay;
+            isAtk=true;
         }
     }
     else {
         atkDelay -= dt;
+        isAtk=false;
     }
 }

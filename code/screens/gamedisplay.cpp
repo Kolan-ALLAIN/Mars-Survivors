@@ -283,47 +283,58 @@ void GameDisplay::drawBuildings(QPainter *painter)
         return;
 
     std::vector<Obstacle*> *obstacles = game->getObstacles();
-
-
-
     for (Obstacle* obstacle : *obstacles)
     {
         if (!obstacle) continue; // Sécurité
         //qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
         if(!dynamic_cast<Building*>(obstacle)->isBroken())
         {
-            Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
-            SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
-            Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
 
-            QString path = "";
-            if (rocket_ptr)
-            {
-                path =":/images/batiments/fusee.png";
-            } else if (solar_ptr)
-            {
-                path =":/images/batiments/panneau_solaire.png";
-            } else if (extractor_ptr)
-            {
-                path = ":/images/batiments/extracteur.png";
-            }
-            else {
-                path = ":/images/batiments/canon.png";
-            }
-            QPixmap buildingImg(path);
-            if (!buildingImg.isNull())
-            {
-                QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-                painter->setBrush(QColor(0, 0, 0, 128));
-                painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
-                painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
-            }
-            else
-            {
-                //dessine un carré si image manquante
-                painter->setBrush(Qt::blue);
-                painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
-            }
+                Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
+                SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
+                Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
+
+                QString path = "";
+                if (rocket_ptr)
+                {
+                    path =":/images/batiments/fusee.png";
+                } else if (solar_ptr)
+                {
+                    path =":/images/batiments/panneau_solaire.png";
+                } else if (extractor_ptr)
+                {
+                    path = ":/images/batiments/extracteur.png";
+                }
+                else {
+                    path = ":/images/batiments/canon.png";
+                }
+                QPixmap buildingImg(path);
+                if (!buildingImg.isNull())
+                {
+                    painter->save();
+
+                    QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                    painter->setBrush(QColor(0, 0, 0, 128));
+                    painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+                    painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
+
+                    if (dynamic_cast<Building*>(obstacle)->isDisabled() )
+                    {
+                        painter->setPen(Qt::white); // Set the color of the "!"
+                        painter->setFont(QFont("Arial", 24, QFont::Bold)); // Set font and size for "!"
+                        // Center the "!" over the obstacle
+                        QRectF textRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+                        painter->drawText(textRect, Qt::AlignCenter, "!");
+                    }
+                    painter->restore();
+
+                }
+                else
+                {
+                    //dessine un carré si image manquante
+                    painter->setBrush(Qt::blue);
+                    painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+                }
         }
     }
 }
@@ -388,15 +399,24 @@ void GameDisplay::drawEnemy(QPainter *painter)
     {
         if (!enemy->isDead())
         {
-            QPixmap buildingImg(":/images/ennemie/soldat.png");
-            if (!buildingImg.isNull())
+            if(!enemy->getIsAtk())
             {
-                QPixmap scaled = buildingImg.scaled(enemy->getW(), enemy->getH(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-                painter->drawPixmap(enemy->getX(), enemy->getY(), scaled);
+                QPixmap buildingImg(":/images/ennemie/soldat.png");
+                if (!buildingImg.isNull())
+                {
+                    QPixmap scaled = buildingImg.scaled(enemy->getW(), enemy->getH(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                    painter->drawPixmap(enemy->getX(), enemy->getY(), scaled);
+                }
+                else
+                {
+                    //dessine un carré si image manquante
+                    painter->setBrush(Qt::red);
+                    painter->drawRect(enemy->getX(), enemy->getY(), enemy->getW(), enemy->getH());
+                }
             }
             else
             {
-                //dessine un carré si image manquante
+                // animation enemy qui tape
                 painter->setBrush(Qt::red);
                 painter->drawRect(enemy->getX(), enemy->getY(), enemy->getW(), enemy->getH());
             }

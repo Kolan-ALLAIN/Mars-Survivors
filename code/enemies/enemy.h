@@ -30,6 +30,7 @@ class Enemy {
         EnemyCategory category; // Catégorie de l'ennemi
         Building* currentTarget;
         Game *gameRef;
+        bool isAtk=false;
 
     public:
         Enemy(Game *game, int startX, int startY, int w, int h, int health, int spd, int dmg, EnemyCategory cat);
@@ -43,6 +44,7 @@ class Enemy {
         double getY() const;
         int getW() const;
         int getH() const;
+        bool getIsAtk();
         Building* getCurrentTarget() const;
 
 };
