@@ -114,7 +114,6 @@ void GameDisplay::updateInterfaceText()
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
 }
 
-
 void GameDisplay::initializeBuildingIcons()
 {
     if (!buildingIcons.isEmpty()) return;
@@ -134,7 +133,6 @@ void GameDisplay::initializeBuildingIcons()
         buildingIcons.append({ QRect(), img, types[i] });
     }
 }
-
 
 void GameDisplay::drawInterface(QPainter *painter)
 {

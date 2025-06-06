@@ -11,8 +11,8 @@ Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, 
     firingCost = 1;
     buildingCost = 50;
     energyConsumption = 3;
-    maxHp = 100;
-    hp = 100;
+    maxHp = 80;
+    hp = 80;
 
     double cannonCenterX = x + w / 2.0;
     double cannonCenterY = y + h / 2.0;

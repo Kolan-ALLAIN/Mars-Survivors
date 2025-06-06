@@ -60,7 +60,6 @@ void Game::gameLoop()
     for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
         if (!(**it).isDead()) {
             (**it).update(delta);
-            (**it).hit();
         }
     }
 
@@ -71,7 +70,6 @@ void Game::gameLoop()
             if (b->isDisabled()) {
                 continue; // Ignore les bâtiments désactivés
             }
-            qDebug()<<b->isBroken();
             if (!b->isBroken()) {
                 if (dynamic_cast<Rocket *>(*it)) {
                     gameFinished = true;
