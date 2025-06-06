@@ -152,6 +152,7 @@ void Game::startGame() {
     emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
+    wave.resetWave();
     currentMatter = 250;
     dtChrono.start();
     gameChrono.start();
