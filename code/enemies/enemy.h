@@ -15,8 +15,6 @@ enum EnemyCategory {
     BOSS
 };
 
-
-
 class Enemy {
     protected:
         double x;
@@ -25,7 +23,9 @@ class Enemy {
         int height;
         int hp;
         int maxHp;
-        int speed;
+        int speed; // Vitesse de déplacement
+        double atkDelay;
+        double defaultAtkDelay;
         int damage;           // Dégâts infligés par l'ennemi
         EnemyCategory category; // Catégorie de l'ennemi
         Building* currentTarget;
@@ -44,7 +44,6 @@ class Enemy {
         int getW() const;
         int getH() const;
         Building* getCurrentTarget() const;
-        void hit();
 
 };
 

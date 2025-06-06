@@ -7,6 +7,7 @@
 Soldier::Soldier(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 32, 32, 60, 50, 1, EnemyCategory::NORMAL) { // Default stats
     // std::cout << "A Soldier has spawned at (" << getX() << ", " << getY() << ")!" << std::endl;
+    defaultAtkDelay = 0.6;
 }
 
 // Logique de mise à jour pour le soldat.
@@ -83,4 +84,15 @@ void Soldier::update(double dt) {
         // std::cout << "Soldier at (" << this->getX() << ", " << this->getY() << ") has no target or target is invalid." << std::endl;
     }
     // On pourrait ajouter ici la logique d'attaque, d'animation, etc.
+
+    if (atkDelay <= 0) {
+        if (currentTarget && x == currentTarget->getX() && y == currentTarget->getY()) {
+            qDebug() << currentTarget->getHp();
+            currentTarget->receiveDamage(damage);
+            atkDelay += defaultAtkDelay;
+        }
+    }
+    else {
+        atkDelay -= dt;
+    }
 }

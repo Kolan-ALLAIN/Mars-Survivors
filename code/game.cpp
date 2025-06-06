@@ -56,18 +56,25 @@ void Game::gameLoop()
     }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
+
+    // for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+    //     if (!(**it).isDead()) {
+    //         (**it).update(delta);
+    //     }
+    // }
+
+    for(Enemy *e: *enemies) {
+        // qDebug() << "Enemy at x=" << e->getX() << ", y=" << e->getY() << ", isDead=" << e->isDead();
+        if (!e->isDead()) {
+            e->update(delta);
+        }
+    }
+    energyConsumption = 0;
+    maxEnergy = 0;
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
-            if(Building *b = dynamic_cast<Rocket *>(*it))
-            {
-                if(b->isBroken())
-                {
-                    gameFinished = true;
-                    emit playerLost();
-                    return;
-
-                }
-                qDebug()<<b->isBroken();
+            if (b->isDisabled()) {
+                continue; // Ignore les bâtiments désactivés
             }
             if (!b->isBroken()) {
                 b->update(delta);
@@ -77,55 +84,65 @@ void Game::gameLoop()
                     currentMatter += prod->getMatterStock();
                 }
             }
-
-        }
-    }
-    energyConsumption = 0;
-    maxEnergy = 0;
-
-    if(gameFinished == false)
-    {
-        for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-            if (!(**it).isDead()) {
-                (**it).update(delta);
-                (**it).hit();
+            else if (dynamic_cast<Rocket *>(*it)) {
+                gameFinished = true;
+                emit playerLost();
+                return;
             }
         }
-
-        // Mise à jour et nettoyage des projectiles
-        for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
-            // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
-            (*it)->update(delta);
-
-            // Si le projectile a touché (ou est invalide après update), supprimez-le
-            if ((*it)->hasTouched()) {
-                delete *it; // Libère la mémoire de l'objet
-                it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
-            } else {
-                ++it; // Passe à l'élément suivant si le projectile n'a pas touché
-            }
-        }
-
-        if(waveCountdown - delta <= 0)
-        {
-            waveCountdown = defaultWaveCoutdown ;
-            spawnEnemies(SOLDIER,wave.getNumberScout());
-            wave.increaseWave();
-        }
-        else
-            waveCountdown -= delta;
     }
 
-    if (wave.getWaveNumber()>=3)
-    {
-        wave.resetWave();
-        gameFinished = true;
-        if (isWaveComplete()) {
-            emit playerWon();
+    // Mise à jour et nettoyage des projectiles
+    for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
+        // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
+        (**it).update(delta);
+
+        // Si le projectile a touché (ou est invalide après update), supprimez-le
+        if ((**it).hasTouched()) {
+            delete *it; // Libère la mémoire de l'objet
+            it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
         }
         else {
-            emit playerLost();
+            ++it; // Passe à l'élément suivant si le projectile n'a pas touché
         }
+    }
+    
+    if (energyConsumption > maxEnergy) {
+        std::vector<Building *> buildings;
+        for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
+            if (Building *b = dynamic_cast<Building *>(*it)) {
+                if (b->getEnergyConsumption() > 0) {
+                    buildings.push_back(b);
+                }
+            }
+        }
+        std::random_device rd;
+        std::default_random_engine eng(rd());
+        std::uniform_int_distribution<int> distr(0, buildings.size() - 1);
+        while (energyConsumption > maxEnergy) {
+            Building *toDisable = buildings.at(distr(eng));
+            energyConsumption -= toDisable->getEnergyConsumption();
+            toDisable->setDisabledState(true);
+        }
+    }
+
+    waveCountdown -= delta;
+    if (wave.getWaveNumber() >= WAVE_MAX) {
+        // wave.resetWave();
+        gameFinished = true;
+        emit playerWon();
+        // if (isWaveComplete()) {
+        //     emit playerWon();
+        // }
+        // else {
+        //     emit playerLost();
+        // }
+        return;
+    }
+    else if (waveCountdown <= 0 && wave.getWaveNumber() == WAVE_MAX - 1) {
+        waveCountdown = defaultWaveCoutdown ;
+        spawnEnemies(SOLDIER, wave.getNumberScout());
+        wave.increaseWave();
     }
 }
 
@@ -133,7 +150,7 @@ void Game::startGame() {
     emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
-    currentMatter = 150;
+    currentMatter = 250;
     dtChrono.start();
     gameChrono.start();
     timer->start();
@@ -340,10 +357,6 @@ void Game::addProjectile(Projectile* projectile) {
     }
 }
 
-double Game::getWaveCountDown() {
-    return waveCountdown;
-}
-
 bool Game::isWaveComplete() {
     //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
     for (Enemy *elt: *enemies) {
@@ -358,19 +371,18 @@ Wave Game::getWave() {
     return wave;
 }
 
-double Game::getWaveCountdown()
-{
+double Game::getWaveCountdown() {
     return waveCountdown;
 }
-double Game::getDefaultWaveCountdown()
-{
+
+double Game::getDefaultWaveCountdown() {
     return defaultWaveCoutdown;
 }
 
 void Game::spawnEnemies(EnemyType type, int nb)
 {
-    const int SCREEN_WIDTH = 1080;
-    const int SCREEN_HEIGHT = 720;
+    const int SCREEN_WIDTH = 1000;
+    const int SCREEN_HEIGHT = 700;
     int x,y;
     random_device rd;
     default_random_engine eng(rd());

@@ -7,11 +7,11 @@ Rocket::Rocket(Game* game,BuildingType type, int buildX, int buildY, int width, 
     : Building(game,type, buildX, buildY, width, height),
     upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
 {
-    hp = 500;
-    maxHp = 50;
+    hp = 150;
+    maxHp = 150;
     broken = false;
     disabled = false;
-    energyConsumption = 20;
+    energyConsumption = 0;
     buildingCost = 0;
     level = 1;
     repairCost = 100;

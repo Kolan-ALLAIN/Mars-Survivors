@@ -8,6 +8,8 @@ Extractor::Extractor(Game* game,BuildingType type, int buildX, int buildY, int w
     defaultDelay = 1.0;
     matterProd = 10;
     energyConsumption = 5;
+    hp = 50;
+    maxHp = 50;
 }
 
 Extractor::~Extractor() {}

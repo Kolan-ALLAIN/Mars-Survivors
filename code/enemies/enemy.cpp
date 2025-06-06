@@ -18,18 +18,6 @@ void Enemy::receiveDamage(int amount) {
     // std::cout << "Enemy took " << amount << " damage, " << hp << "/" << maxHp << " HP left." << std::endl; // Debugging
 }
 
-
-void Enemy::hit()
-{
-    if(x == currentTarget->getX() and y == currentTarget->getY())
-    {
-        qDebug()<<currentTarget->getHp();
-        currentTarget->receiveDamage(damage);
-    }
-}
-
-
-
 bool Enemy::isDead() const {
     return hp <= 0;
 }

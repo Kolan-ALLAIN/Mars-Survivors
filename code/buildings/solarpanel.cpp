@@ -5,6 +5,8 @@ SolarPanel::SolarPanel(Game* game,BuildingType type, int buildX, int buildY, int
     : Production(game,type, buildX, buildY, width, height)
 {
     // BD
+    hp = 50;
+    maxHp = 50;
     energyProd = 20;
 }
 

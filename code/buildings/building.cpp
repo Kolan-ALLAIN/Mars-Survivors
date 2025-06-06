@@ -5,8 +5,8 @@ Building::Building(Game* game,BuildingType type,int buildX, int buildY, int widt
     : Obstacle(game, buildX, buildY, width, height )
 {}
 
-void Building::toggleDisabled() {
-    disabled = !disabled;
+void Building::setDisabledState(bool state) {
+    disabled = state;
 }
 
 bool Building::repair() {
@@ -54,7 +54,12 @@ bool Building::isDisabled() {
 }
 
 int Building::getEnergyConsumption() {
-    return energyConsumption;
+    if (disabled || broken) {
+        return 0;
+    }
+    else {
+        return energyConsumption;
+    }
 }
 
 int Building::getBuildingCost() {

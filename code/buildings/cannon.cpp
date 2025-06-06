@@ -10,8 +10,9 @@ Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, 
     atkRange = 150;
     firingCost = 1;
     buildingCost = 50;
-    maxHp = 500;
-    hp = 500;
+    energyConsumption = 3;
+    maxHp = 80;
+    hp = 80;
 
     double cannonCenterX = x + w / 2.0;
     double cannonCenterY = y + h / 2.0;
@@ -34,7 +35,6 @@ Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, 
         }
     }
     targetEnemy = closestEnemy;
-
 }
 
 Cannon::~Cannon() {}
@@ -103,27 +103,18 @@ void Cannon::update(double dt) {
             targetEnemy = closestEnemy;
         }
         // C'est moche mais sa empêche de crash donc pas touche !
-        if (atkDelay - dt <= 0 )
-        {
-            if (targetEnemy != nullptr )
-            {
-                if( targetEnemy->isDead()==false)
-                {
-                    if (getGame()->consumeMatter(firingCost)) {
-                        atkDelay = defaultDelay;
-                        shoot();
-                    }
-                }
+        if (atkDelay - dt <= 0 ) {
+            if (targetEnemy != nullptr && !targetEnemy->isDead() && gameRef->consumeMatter(firingCost)) {
+                atkDelay = defaultDelay;
+                shoot();
             }
         }
         else {
             atkDelay -= dt;
         }
-
     }
-
-
 }
+
 void Cannon::shoot()
 {
     Game* theGame=getGame();
