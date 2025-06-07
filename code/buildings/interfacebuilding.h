@@ -2,6 +2,7 @@
 #define INTERFACEBUILDING_H
 
 #include "obstacle.h"
+#include <vector>
 
 class Game;
 
@@ -18,6 +19,9 @@ public:
     void setButtonRepairRect(const QRect& rect);
     void setButtonSwitchStatusRect(const QRect& rect);
     void setButtonUpgradeRect(const QRect& rect);
+    QString getText(int index);
+    int getMousePointRect();
+    void setMousePointRect(int aRect);
 
 private:
     void setTarget(Obstacle* newTaget);
@@ -26,6 +30,9 @@ private:
     QRect buttonRepairRect;
     QRect buttonSwitchStatusRect;
     QRect buttonUpgradeRect;
+    std::vector <QString> text ;
+    int mousePointRect = -1 ;
+
 };
 
 #endif // INTERFACEBUILDING_H

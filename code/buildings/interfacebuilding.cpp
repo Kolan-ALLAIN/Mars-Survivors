@@ -4,8 +4,29 @@
 interfaceBuilding::interfaceBuilding()
 {
 
+    text.push_back("Resources if sell : %1");
+    text.push_back("Repair Cost: %1");
+    text.push_back("Energy : %1");
+    text.push_back("Upgrade Cost: %1");
+    text.push_back("Level: %1");
 }
 
+QString interfaceBuilding::getText(int index)
+{
+    if (index >= 0 && index < text.size()) {
+        return text[index];
+    }
+    return QString(); // Retourne une chaîne vide si l'index est invalide
+}
+
+int interfaceBuilding::getMousePointRect()
+{
+    return mousePointRect;
+}
+void interfaceBuilding::setMousePointRect(int aRect)
+{
+    mousePointRect=aRect;
+}
 
 void interfaceBuilding::setTarget(Obstacle* newTaget)
 {

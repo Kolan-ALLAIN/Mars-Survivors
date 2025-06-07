@@ -196,6 +196,18 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     int targetW = target->getWidth();
     int targetH = target->getHeight();
 
+    // Dessiner le cercle de portée d'attaque
+    Weapon* WeaponTarget = dynamic_cast<Weapon*>(target);
+    if (WeaponTarget)
+    {
+        int atkRange = WeaponTarget->getAtkRange(); // Supposons que cette méthode existe
+        painter->save();
+        painter->setBrush(QColor(0, 0, 255, 35)); // Bleu transparent
+        painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // Bordure bleue transparente
+        painter->drawEllipse(QPointF(targetX + targetW / 2, targetY + targetH / 2), atkRange, atkRange);
+        painter->restore();
+    }
+
     const int interfaceWidth = 130;
     const int interfaceHeight = 100;
     int interfaceX = targetX + (targetW - interfaceWidth) / 2;
@@ -237,13 +249,41 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
                 default: break;
             }
 
+
                 painter->save();
                 painter->setPen(Qt::white);
                 painter->setFont(QFont("Arial", 10, QFont::Bold));
                 painter->drawText(QRect(interfaceX, textY, interfaceWidth, 15), Qt::AlignCenter, name);
-                painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
-                                  QString("Level : %1").arg(buildingLevel));
-                painter->restore();
+
+                switch (aInterfaceBuilding->getMousePointRect()) {
+                case 0:
+                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                      aInterfaceBuilding->getText(0).arg(buildingLevel));
+                    painter->restore();
+                    break;
+                case 1:
+                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                      aInterfaceBuilding->getText(1).arg(buildingTarget->getRepairCost()));
+                    painter->restore();
+                    break;
+                case 2:
+                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                      aInterfaceBuilding->getText(2).arg(-buildingTarget->getEnergyConsumption()));
+                    painter->restore();
+                    break;
+                case 3:
+                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                      aInterfaceBuilding->getText(3).arg(buildingTarget->getUpgradeCost()));
+                    painter->restore();
+                    break;
+                default:
+                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                      QString("Level : %1").arg(buildingLevel));
+                    painter->restore();
+                    break;
+                }
+
+
 
             double hp = buildingTarget->getHp();
             double maxHp = buildingTarget->getMaxHp();
@@ -460,6 +500,32 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event)
 {
     currentMousePos = event->pos();
     update();
+
+    // Vérifier si la souris est au-dessus d'un des rectangles de l'interface de construction
+    interfaceBuilding *aInterfaceBuilding = game->getInterfaceBuilding();
+    if (aInterfaceBuilding && aInterfaceBuilding->target) {
+        if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos()))
+        {
+            aInterfaceBuilding->setMousePointRect( 0 );
+        }
+        else if (aInterfaceBuilding->getButtonRepairRect().contains(event->pos()))
+        {
+            aInterfaceBuilding->setMousePointRect( 1 );
+        }
+        else if (aInterfaceBuilding->getButtonSwitchStatusRect().contains(event->pos()))
+        {
+            aInterfaceBuilding->setMousePointRect( 2 );
+        }
+        else if (aInterfaceBuilding->getButtonUpgradeRect().contains(event->pos()))
+        {
+            aInterfaceBuilding->setMousePointRect( 3 );
+        }
+        else
+        {
+            aInterfaceBuilding->setMousePointRect( -1 );
+        }
+
+    }
 }
 
 void GameDisplay::drawBuildings(QPainter *painter)
