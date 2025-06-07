@@ -15,6 +15,8 @@ Rocket::Rocket(Game* game,BuildingType type, int buildX, int buildY, int width, 
     buildingCost = 0;
     level = 1;
     repairCost = 100;
+    type=ROCKET;
+    upgradeCost=1000;
 }
 
 Rocket::~Rocket() {}

@@ -209,6 +209,11 @@ int Game::getMaxEnergy() {
     return maxEnergy;
 }
 
+interfaceBuilding* Game::getInterfaceBuilding()
+{
+    return theInterfaceBuilding;
+}
+
 int Game::getAvailableEnergy() {
     return maxEnergy - energyConsumption;
 }
@@ -352,11 +357,19 @@ bool Game::consumeMatter(int matter) {
     currentMatter -= matter;
     return true;
 }
-
+void Game::addMatter(int nb)
+{
+    currentMatter+=nb;
+}
 void Game::addProjectile(Projectile* projectile) {
     if (projectile) {
         projectiles->push_back(projectile);
     }
+}
+
+void Game::resetInterfaceBuilding()
+{
+    theInterfaceBuilding->target=nullptr;
 }
 
 bool Game::isWaveComplete() {

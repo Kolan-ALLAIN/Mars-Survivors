@@ -14,7 +14,7 @@ private:
         void setUpgradeEnergyCost(int cost);
         void update(double dt) override;
         bool upgrade();
-        BuildingType getType() override { return type; }
+        BuildingType getType() override { return ROCKET; }
 
 };
 

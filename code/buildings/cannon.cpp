@@ -13,6 +13,9 @@ Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, 
     energyConsumption = 3;
     maxHp = 80;
     hp = 80;
+    level=1;
+    type=CANNON;
+    upgradeCost=150;
 
     double cannonCenterX = x + w / 2.0;
     double cannonCenterY = y + h / 2.0;
@@ -156,9 +159,8 @@ bool Cannon::upgrade() {
         maxHp = static_cast<int>(maxHp * factor);
         hp += maxHp-temp;
         level += 1;
+        upgradeCost*=factor;
         return true;
     }
     return false;
 }
-
-

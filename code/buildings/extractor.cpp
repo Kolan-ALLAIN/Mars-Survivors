@@ -10,6 +10,9 @@ Extractor::Extractor(Game* game,BuildingType type, int buildX, int buildY, int w
     energyConsumption = 5;
     hp = 40;
     maxHp = 40;
+    level=1;
+    type=EXTRACTOR;
+    upgradeCost=150;
 }
 
 Extractor::~Extractor() {}
@@ -37,9 +40,4 @@ bool Extractor::upgrade() {
         return true;
     }
     return false;
-}
-
-BuildingType Building::getType()
-{
-    return type;
 }

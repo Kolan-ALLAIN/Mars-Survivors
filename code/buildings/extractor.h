@@ -13,7 +13,7 @@ class Extractor: public Production {
         ~Extractor();
         bool upgrade();
         void update(double dt);
-        BuildingType getType() override { return type; }
+        BuildingType getType() override { return EXTRACTOR; }
 
 };
 

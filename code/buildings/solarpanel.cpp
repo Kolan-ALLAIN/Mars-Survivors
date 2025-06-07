@@ -8,6 +8,9 @@ SolarPanel::SolarPanel(Game* game,BuildingType type, int buildX, int buildY, int
     hp = 40;
     maxHp = 40;
     energyProd = 20;
+    level=1;
+    type=SOLAR;
+    upgradeCost=150;
 }
 
 SolarPanel::~SolarPanel() {}
@@ -27,6 +30,4 @@ bool SolarPanel::upgrade() {
     }
     return false;
 }
-
-
 

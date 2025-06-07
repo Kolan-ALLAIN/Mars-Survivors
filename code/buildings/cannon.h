@@ -18,7 +18,7 @@ class Cannon: public Weapon {
         ~Cannon();
         void update(double dt);
         bool upgrade();
-        BuildingType getType() override { return type; }
+        BuildingType getType() override { return CANNON; }
 
 };
 

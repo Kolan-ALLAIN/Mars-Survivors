@@ -30,6 +30,7 @@ void Building::receiveDamage(int amount)
 }
 
 int Building::getUserDestroyResources() {
+    broken=true;
     return (int)(buildingCost * (1-(hp/maxHp)) / 1.75);
 }
 
