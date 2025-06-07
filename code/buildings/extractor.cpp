@@ -1,8 +1,8 @@
 #include "extractor.h"
 #include "game.h"
 
-Extractor::Extractor(Game* game,BuildingType type, int buildX, int buildY, int width, int height)
-    : Production(game,type, buildX, buildY, width, height) {
+Extractor::Extractor(Game* game, int buildX, int buildY)
+    : Production(game, EXTRACTOR, buildX, buildY, 40, 40) {
     // BD
     delay = 1.0;
     defaultDelay = 1.0;

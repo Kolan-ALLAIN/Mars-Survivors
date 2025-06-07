@@ -1,9 +1,11 @@
 #include "production.h"
 
-Production::Production(Game* game,BuildingType type, int buildX, int buildY, int width, int height)
-    : Building(game,type, buildX, buildY, width, height)
+Production::Production(Game* game, BuildingType type, int buildX, int buildY, int width, int height)
+    : Building(game, type, buildX, buildY, width, height)
 {
-
+    energyProd = 0;
+    matterProd = 0;
+    matterStock = 0;
 }
 
 Production::~Production() {}

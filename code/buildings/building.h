@@ -28,13 +28,13 @@ class Building: public Obstacle {
         int maxHp;
         bool broken = false;
         bool disabled = false;
-        int energyConsumption = 0;
+        int energyConsumption = 0;  // Par défaut, à modifier dans les classes filles
         int buildingCost;
         int upgradeCost;
         int level;
 
     public:
-        Building(Game* game,BuildingType type,int buildX, int buildY, int width, int height);
+        Building(Game* game, BuildingType buildType, int buildX, int buildY, int width, int height);
         virtual ~Building() {}
         int getHp();
         int getMaxHp();

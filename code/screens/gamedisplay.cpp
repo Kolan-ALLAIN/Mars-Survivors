@@ -1,5 +1,5 @@
+#include <QEvent>
 #include "gamedisplay.h"
-#include "qevent.h"
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
 
@@ -30,13 +30,13 @@ void GameDisplay::init() {
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
-    game->spawnEnemies(SOLDIER,3);
+    game->spawnEnemies(SOLDIER, 3);
 
     // Build the buildings (type, x, y, width, height)
-    game->build(SOLAR, 200, 200, 30, 30);
-    game->build(EXTRACTOR, 200, 300, 40, 40);
-    game->build(ROCKET, 400, 400, 100, 100);
-    //game->build(CANNON, 50, 50, 40, 40);
+    game->build(SOLAR, 200, 200);
+    game->build(EXTRACTOR, 200, 300);
+    game->build(ROCKET, 400, 400);
+    //game->build(CANNON, 50, 50);
 
     /*
     std::vector<Enemy *> *g = game->getEnemies();
@@ -77,12 +77,15 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     drawInterface(&painter);
 
     // Image qui suit la souris pendant le drag
-    if (isDragging && !draggedPixmap.isNull()) {
+    if (isDragging && !draggedPixmap.isNull())
+    {
         QPoint mousePos = mapFromGlobal(QCursor::pos());
 
         QPoint drawPos = mousePos - QPoint(draggedPixmap.width() / 2, draggedPixmap.height() / 2);
 
         painter.drawPixmap(drawPos, draggedPixmap);
+        painter.setBrush(QColor(0, 0, 0, 128));
+        painter.drawRect(drawPos.x(), drawPos.y(), draggedPixmap.width(), draggedPixmap.height());
     }
 }
 
@@ -113,6 +116,7 @@ void GameDisplay::updateInterfaceText()
     ui->label_attack->setText(qstring);
     ui->label_nextwave->setText(QString::number(game->getWaveCountdown()));
     ui->label_wave->setText(QString::number(game->getWave().getWaveNumber()));
+    ui->label_score->setText("score : "+QString::number(game->getGameScore()));
 }
 
 void GameDisplay::initializeBuildingIcons()
@@ -124,14 +128,14 @@ void GameDisplay::initializeBuildingIcons()
         ":/images/batiments/panneau_solaire.png",
         ":/images/batiments/extracteur.png"
     };
-    QStringList types = { "CANNON", "SOLAR", "EXTRACTOR" };
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
         if (img.isNull()) {
             qDebug() << "Erreur chargement image :" << imagePaths[i];
         }
-        buildingIcons.append({ QRect(), img, types[i] });
+        buildingIcons.append({QRect(), img, types[i]});
     }
 }
 
@@ -393,106 +397,70 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         }
     }
 
+    // Si on clique sur une icône de bâtiment
     for (const BuildingIcon &icon : buildingIcons) {
         if (icon.zone.contains(event->pos())) {
             isDragging = true;
             draggedPixmap = icon.image;
-            BuildingType typetmp;
-            if(icon.type == "CANNON")
-            {
-                typetmp = CANNON;
-            }
-            else if(icon.type == "SOLAR")
-            {
-                typetmp = SOLAR;
-            }
-            else if(icon.type == "EXTRACTOR")
-            {
-                typetmp = EXTRACTOR;
+
+            int scaleX = 40;
+            int scaleY = 40;
+
+            if (icon.type == CANNON) {
+                draggedType = CANNON;
+            } else if (icon.type == SOLAR) {
+                draggedType = SOLAR;
+            } else if (icon.type == EXTRACTOR) {
+                draggedType = EXTRACTOR;
             }
 
+            draggedPixmap = icon.image.scaled(scaleX, scaleY, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 
-            draggedType = typetmp;
-
-            QPoint iconCenter = icon.zone.center();
-            dragOffset = event->pos() - iconCenter;
-            game->getInterfaceBuilding()->target=nullptr;
+            currentMousePos = event->pos();
             update();
-            break;
-
+            game->getInterfaceBuilding()->target=nullptr;
+            return;
         }
     }
-    game->getInterfaceBuilding()->target=nullptr;
 
-}
-
-
-void GameDisplay::mouseMoveEvent(QMouseEvent *event)
-{
+    // Sinon, si on a un bâtiment en main, on essaie de le poser
     if (isDragging) {
-        // update();  // Redessine pendant le déplacement
-    }
-}
-
-void GameDisplay::mouseReleaseEvent(QMouseEvent *event)
-{
-    if (isDragging) {
-        isDragging = false;
         QPoint dropPos = event->pos();
-        bool success;
-        switch(draggedType){
-        // case SPADEFLOOR:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case SHOCKWAVEGRENADELAUNCHER:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case FLAMETHROWER:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case ROCKETLAUNCHER:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case GIGALASER:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case TESLA:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        // case MINIGUN:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        case ROCKET:
-            success = game->build(ROCKET, dropPos.x(), dropPos.y(), 40, 40);
-            break;
-        // case WALL:
-        //     success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-        //     break;
-        case SOLAR:
-            success = game->build(SOLAR, dropPos.x(), dropPos.y(), 40, 40);
-            break;
-        case EXTRACTOR:
-            success = game->build(EXTRACTOR, dropPos.x(), dropPos.y(), 40, 40);
-            break;
-        case CANNON:
-            success = game->build(CANNON, dropPos.x(), dropPos.y(), 40, 40);
-            break;
-        }
+        bool success = false;
 
-
-
+        success = game->build(draggedType, dropPos.x() - 20, dropPos.y() - 20); // centrage
 
         if (!success) {
             qDebug() << "Impossible de placer le bâtiment à la position ("
                      << dropPos.x() << ", " << dropPos.y() << ")";
+        } else {
+            isDragging = false; // On a placé le bâtiment
+            update();
         }
-        //qDebug() <<"batiment placée"<<game->getObstacles()->size();
-        // update();
+    }
+    // si on click n
+    game->getInterfaceBuilding()->target=nullptr;
+}
+
+void GameDisplay::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Escape && isDragging) {
+        isDragging = false;
+        update();
+    }
+    if(event->key() == Qt::Key_R && isDragging)
+    {
+
     }
 }
 
 
 
+void GameDisplay::mouseMoveEvent(QMouseEvent *event)
+{
+    currentMousePos = event->pos();
+    update();
+}
 
 void GameDisplay::drawBuildings(QPainter *painter)
 {
@@ -507,28 +475,28 @@ void GameDisplay::drawBuildings(QPainter *painter)
         if(!dynamic_cast<Building*>(obstacle)->isBroken())
         {
 
-                Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
-                SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
-                Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
+            Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
+            SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
+            Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
 
-                QString path = "";
-                if (rocket_ptr)
-                {
-                    path =":/images/batiments/fusee.png";
-                } else if (solar_ptr)
-                {
-                    path =":/images/batiments/panneau_solaire.png";
-                } else if (extractor_ptr)
-                {
-                    path = ":/images/batiments/extracteur.png";
-                }
-                else {
-                    path = ":/images/batiments/canon.png";
-                }
-                QPixmap buildingImg(path);
-                if (!buildingImg.isNull())
-                {
-                    painter->save();
+            QString path = "";
+            if (rocket_ptr)
+            {
+                path =":/images/batiments/fusee.png";
+            } else if (solar_ptr)
+            {
+                path =":/images/batiments/panneau_solaire.png";
+            } else if (extractor_ptr)
+            {
+                path = ":/images/batiments/extracteur.png";
+            }
+            else {
+                path = ":/images/batiments/canon.png";
+            }
+            QPixmap buildingImg(path);
+            if (!buildingImg.isNull())
+            {
+                painter->save();
 
                     qreal centerX = obstacle->getX() + obstacle->getWidth() / 2.0;
                     qreal centerY = obstacle->getY() + obstacle->getHeight() / 2.0;
@@ -675,9 +643,6 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 painter->drawRect(enemy->getX(), enemy->getY(), enemy->getW(), enemy->getH());
             }
         }
-
-
-
 
     }
 }

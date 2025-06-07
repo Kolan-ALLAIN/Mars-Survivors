@@ -23,7 +23,7 @@ QT_END_NAMESPACE
 struct BuildingIcon {
     QRect zone;
     QPixmap image;
-    QString type;
+    BuildingType type;
 };
 
 
@@ -37,11 +37,12 @@ class GameDisplay: public QWidget {
         // void dragEnterEvent(QDragEnterEvent *event) override;
         void mouseMoveEvent(QMouseEvent *event) override;
         void mousePressEvent(QMouseEvent *event) override;
-        void mouseReleaseEvent(QMouseEvent *event) override;
+        void keyPressEvent(QKeyEvent *event) override;
         void initializeBuildingIcons();
         QTimer *timer;
         QList<BuildingIcon> buildingIcons;
         bool isDragging = false;
+        QPoint currentMousePos;
         QPixmap draggedPixmap;
         QPoint dragOffset;
         BuildingType draggedType;

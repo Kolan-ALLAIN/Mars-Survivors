@@ -9,12 +9,12 @@ class Extractor: public Production {
         double defaultDelay;
 
     public:
-        Extractor(Game* game,BuildingType type, int buildX, int buildY, int width, int height);
+        Extractor(Game* game, int buildX, int buildY);
         ~Extractor();
-        bool upgrade();
-        void update(double dt);
-        BuildingType getType() override { return EXTRACTOR; }
 
+        BuildingType getType() override { return EXTRACTOR; }
+        bool upgrade() override;
+        void update(double dt) override;
 };
 
 #endif // EXTRACTOR_H

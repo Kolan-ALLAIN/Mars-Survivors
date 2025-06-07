@@ -15,7 +15,6 @@ protected:
     int w;
     int h;
     Game* gameRef; // pointeur vers Game
-    bool fuseBreak;
 
 public:
     Obstacle(Game* game, int buildX, int buildY, int width, int height);
@@ -26,7 +25,6 @@ public:
     int getHeight();
     void setGame(Game* g);
     Game* getGame();
-    bool getfuseBreak();
 };
 
 #endif // OBSTACLE_H

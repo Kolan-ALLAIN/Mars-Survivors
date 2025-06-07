@@ -141,6 +141,7 @@ void Game::gameLoop()
     }
     else if (waveCountdown <= 0) {
         wave.increaseWave();
+        score += 50;
         if (wave.getWaveNumber() != WAVE_MAX - 1) {
             waveCountdown = defaultWaveCoutdown ;
             spawnEnemies(SOLDIER, wave.getNumberScout());
@@ -152,6 +153,7 @@ void Game::startGame() {
     emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
+    wave.resetWave();
     currentMatter = 250;
     dtChrono.start();
     gameChrono.start();
@@ -255,30 +257,23 @@ std::vector<Obstacle *> *Game::getObstacles() {
     return obstacles;
 }
 
-bool Game::build(BuildingType type, int buildX, int buildY, int width, int height) {
+bool Game::build(BuildingType type, int buildX, int buildY) {
     Building *newBuilding = nullptr;
 
     switch (type) {
     case CANNON:
-        if (50<= currentMatter)
-        {
-            newBuilding = new Cannon(this,CANNON, buildX, buildY, width, height);
-            currentMatter-=50;
+        if (consumeMatter(50)) {
+            newBuilding = new Cannon(this, buildX, buildY);
         }
-
         break;
     case SOLAR:
-        if (100<= currentMatter)
-        {
-            newBuilding = new SolarPanel(this,SOLAR, buildX, buildY, width, height);
-            currentMatter-=100;
+        if (consumeMatter(100)) {
+            newBuilding = new SolarPanel(this, buildX, buildY);
         }
         break;
     case EXTRACTOR:
-        if (100<= currentMatter)
-        {
-            newBuilding = new Extractor(this,EXTRACTOR, buildX, buildY, width, height );
-            currentMatter-=100;
+        if (consumeMatter(120)) {
+            newBuilding = new Extractor(this, buildX, buildY);
         }
         break; /*
     case SPADEFLOOR:
@@ -303,7 +298,12 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         newBuilding = new Minigun(nullptr, x, y, width, height, this);
         break; */
     case ROCKET:
-        newBuilding = new Rocket(this,type, buildX, buildY, width, height);
+        for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
+            if (dynamic_cast<Rocket *>(*it)) {
+                return false;  // Il existe déjà une fusée
+            }
+        }
+        newBuilding = new Rocket(this, buildX, buildY);
         break; /*
     case WALL:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
@@ -312,11 +312,10 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         return false; // Type inconnu
     }
 
-    if (isLocationAvailable(buildX, buildY, width, height ) && newBuilding!=nullptr )
-    {
-        obstacles->push_back(newBuilding  );
-        for (int i = buildX; i < buildX + width; i++) {
-            for (int j = buildY; j < buildY + height; j++) {
+    if (newBuilding && isLocationAvailable(newBuilding)) {
+        obstacles->push_back(newBuilding);
+        for (int i = buildX; i < buildX + newBuilding->getWidth(); i++) {
+            for (int j = buildY; j < buildY + newBuilding->getHeight(); j++) {
                 cases.insert({{i, j}, newBuilding});
             }
         }
@@ -340,6 +339,10 @@ bool Game::isLocationAvailable(int x, int y, int width, int height) {
         }
     }
     return true;
+}
+
+bool Game::isLocationAvailable(Obstacle *obstacle) {
+    return isLocationAvailable(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
 }
 
 int Game::getGameScore() {
