@@ -151,9 +151,10 @@ bool Cannon::upgrade() {
     if (gameRef->consumeMatter(upgradeCost)) {
         // Coefficient logarithmique décroissant
         double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        atkDmg = static_cast<int>(atkDmg * factor);
+        atkDmg +=5;
+        atkRange+=10;
         int temp = maxHp;
-        maxHp = static_cast<int>(maxHp * factor);
+        maxHp += 20;
         hp += maxHp-temp;
         level += 1;
         upgradeCost*=factor;

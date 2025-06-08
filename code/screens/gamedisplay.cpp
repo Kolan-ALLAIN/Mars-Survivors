@@ -213,6 +213,7 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     int interfaceX = targetX + (targetW - interfaceWidth) / 2;
     int interfaceY = targetY + targetH + 10;
 
+
     // Empêche l'interface de sortir de l'écran à gauche
     if (interfaceX < 0)
         interfaceX = 0;
@@ -545,6 +546,49 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     }
     if(event->key() == Qt::Key_R && isDragging)
     {
+
+    }
+
+    interfaceBuilding* ib = game->getInterfaceBuilding();
+    if (ib && ib->target)
+    {
+        Building* TagetBuilding = dynamic_cast<Building*>(ib->target);
+        if (!TagetBuilding) return;
+
+        switch (event->key())
+        {
+            case Qt::Key_1:
+            case Qt::Key_Ampersand:
+                game->addMatter(TagetBuilding->getUserDestroyResources());
+                game->resetInterfaceBuilding();
+                break;
+            case Qt::Key_2:
+            case Qt::Key_Eacute:
+                TagetBuilding->repair();
+                break;
+            case Qt::Key_3:
+            case Qt::Key_QuoteDbl:
+                if(TagetBuilding->isDisabled())
+                {
+                    TagetBuilding->setDisabledState(false);
+                }
+                else
+                {
+                    TagetBuilding->setDisabledState(true);
+                }
+                break;
+            case Qt::Key_4 :
+            case Qt::Key_Apostrophe:
+                if (TagetBuilding->getUpgradeCost() < game->getCurrentMatter())
+                {
+                    TagetBuilding->upgrade();
+                }
+                break;
+            default:
+                break;
+        }
+
+
 
     }
 }

@@ -399,8 +399,8 @@ double Game::getDefaultWaveCountdown() {
 
 void Game::spawnEnemies(EnemyType type, int nb)
 {
-    const int SCREEN_WIDTH = 1000;
-    const int SCREEN_HEIGHT = 700;
+    const int SCREEN_WIDTH = 1080;
+    const int SCREEN_HEIGHT = 720;
     int x,y;
     random_device rd;
     default_random_engine eng(rd());

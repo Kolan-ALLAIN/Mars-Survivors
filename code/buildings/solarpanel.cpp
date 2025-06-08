@@ -21,12 +21,14 @@ bool SolarPanel::upgrade() {
     if (gameRef->consumeMatter(upgradeCost)) {
         // Coefficient logarithmique décroissant
         double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        energyProd = static_cast<int>(energyProd * factor);
         int temp = maxHp;
-        maxHp = static_cast<int>(maxHp * factor);
+        maxHp += 10;
         hp += maxHp - temp;
         level += 1;
+        upgradeCost*=factor;
+        energyProd += 5;
         return true;
     }
     return false;
 }
+
