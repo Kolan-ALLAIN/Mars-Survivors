@@ -12,5 +12,10 @@
         <file>images/batiments/texturebug.png</file>
         <file>images/batiments/fusee.png</file>
         <file>images/ennemie/soldat.png</file>
+        <file>images/Off.png</file>
+        <file>images/On.png</file>
+        <file>images/Repair.png</file>
+        <file>images/Upgrade.png</file>
+        <file>images/Delete.png</file>
     </qresource>
 </RCC>

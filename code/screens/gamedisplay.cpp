@@ -208,19 +208,69 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
         painter->restore();
     }
 
-    const int interfaceWidth = 130;
+    const int interfaceWidth = 150;
     const int interfaceHeight = 100;
     int interfaceX = targetX + (targetW - interfaceWidth) / 2;
     int interfaceY = targetY + targetH + 10;
+
+    // Empêche l'interface de sortir de l'écran à gauche
+    if (interfaceX < 0)
+        interfaceX = 0;
+
+    // Empêche de dépasser à droite
+    if (interfaceX + interfaceWidth > width())
+        interfaceX = width() - interfaceWidth;
+
+    // Empêche de dépasser en bas de l'écran
+    if (interfaceY + interfaceHeight > height())
+        interfaceY = targetY - interfaceHeight - 10; // s'affiche au-dessus du bâtiment
+
+    // Optionnel : si interfaceY < 0, tu peux aussi forcer à 0
+    if (interfaceY < 0)
+        interfaceY = 0;
+
+    int buildingCenterX = targetX + targetW / 2;
+
+    // Contraint la flèche à rester dans le rectangle de l’interface
+    int arrowCenterX = std::clamp(buildingCenterX, interfaceX + 10, interfaceX + interfaceWidth - 10);
+
+    // Si interface est affichée au-dessus du bâtiment
+    bool isAbove = (interfaceY + interfaceHeight <= targetY);
+
+    // Coordonnées du triangle
+    QPointF arrowTop, arrowLeft, arrowRight;
+
+    if (isAbove) {
+        // Flèche vers le bas (triangle inversé)
+        arrowTop = QPointF(arrowCenterX, interfaceY + interfaceHeight + 10);
+        arrowLeft = QPointF(arrowCenterX - 10, interfaceY + interfaceHeight);
+        arrowRight = QPointF(arrowCenterX + 10, interfaceY + interfaceHeight);
+    } else {
+        // Flèche vers le haut (classique)
+        arrowTop = QPointF(arrowCenterX, interfaceY - 10);
+        arrowLeft = QPointF(arrowCenterX - 10, interfaceY);
+        arrowRight = QPointF(arrowCenterX + 10, interfaceY);
+    }
+
+    QPolygonF arrow;
+    arrow << arrowTop << arrowLeft << arrowRight;
+
+    painter->save();
+    painter->setBrush(QColor(90, 90, 90, 90)); // même couleur que le fond du rectangle
+    painter->setPen(Qt::NoPen);
+    painter->drawPolygon(arrow);
+    painter->restore();
+
     painter->save();
     painter->setBrush(QColor(90, 90, 90, 90)); // Gris transparent
     painter->setPen(Qt::NoPen);
     painter->drawRect(interfaceX, interfaceY, interfaceWidth, interfaceHeight);
     painter->restore();
 
+
     const int textY = interfaceY + 10;
-    const int barY = interfaceY + 50;
-    const int barX = interfaceX + 15;
+    const int barY = interfaceY + 40;
+    const int barX = interfaceX + 25;
     const int barWidth = 100;
     const int barHeight = 10;
 
@@ -309,51 +359,56 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 
     const int buttonSize = 25;
     const int buttonSpacing = 5;
-    const int totalButtonsWidth = 4 * buttonSize + 3 * buttonSpacing;
-    const int buttonsY = barY + barHeight +10   ; // espace entre barre et boutons
+    const int switchW = 51;
+    const int switchH = 22;
+    const int totalButtonsWidth = 3 * buttonSize + 2 * buttonSpacing + switchW;
+    const int buttonsY = barY + barHeight + 10;
     const int buttonsX = interfaceX + (interfaceWidth - totalButtonsWidth) / 2;
 
     painter->save();
-    painter->setPen(Qt::NoPen);
+    QString imagePaths[4];
+    imagePaths[0] = ":/images/Delete.png";
+    imagePaths[1] = ":/images/Repair.png";
+    imagePaths[2] = (buildingTarget && buildingTarget->isDisabled()) ? ":/images/On.png" : ":/images/Off.png";
+    imagePaths[3] = ":/images/Upgrade.png";
 
     for (int i = 0; i < 4; ++i)
     {
-        int bx = buttonsX + i * (buttonSize + buttonSpacing);
-        QRect buttonRect(bx, buttonsY, buttonSize, buttonSize);
-        QColor color;
+        int bx;
+        QRect buttonRect;
 
-        // à changer pour mettre les images !!!
+        if (i == 2)
+        {
+            // switchStatus est un bouton rectangle
+            bx = buttonsX + i * (buttonSize + buttonSpacing);
+            buttonRect = QRect(bx, buttonsY, switchW, switchH);
+        } else
+        {
+            bx = buttonsX + (i > 2 ? (i - 1) * (buttonSize + buttonSpacing) + switchW + buttonSpacing : i * (buttonSize + buttonSpacing));
+            buttonRect = QRect(bx, buttonsY, buttonSize, buttonSize);
+        }
         switch (i)
         {
-        case 0: color = QColor(255, 0, 0); break;
-        case 1: color = QColor(0, 255, 0); break;
-        case 2: color = QColor(0, 0, 255); break;
-        case 3: color = QColor(80, 80, 80); break;
+            case 0: aInterfaceBuilding->setButtonDestroyRect(buttonRect); break;
+            case 1: aInterfaceBuilding->setButtonRepairRect(buttonRect); break;
+            case 2: aInterfaceBuilding->setButtonSwitchStatusRect(buttonRect); break;
+            case 3: aInterfaceBuilding->setButtonUpgradeRect(buttonRect); break;
         }
-        switch (i) {
-        case 0: aInterfaceBuilding->setButtonDestroyRect(buttonRect); break;
-        case 1: aInterfaceBuilding->setButtonRepairRect(buttonRect); break;
-        case 2: aInterfaceBuilding->setButtonSwitchStatusRect(buttonRect); break;
-        case 3: aInterfaceBuilding->setButtonUpgradeRect(buttonRect); break;
-        }
+            QPixmap icon(imagePaths[i]);
+            if (!icon.isNull())
+            {
+                QPixmap scaled = icon.scaled(buttonRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                QPoint center = buttonRect.center() - QPoint(scaled.width()/2, scaled.height()/2);
+                painter->drawPixmap(center, scaled);
+            }
+            else
+            {
+                painter->setBrush(Qt::red);
+                painter->drawRect(buttonRect);
+            }
 
-
-        painter->setBrush(color);
-        painter->drawRect(buttonRect);
+        painter->restore();
     }
-    painter->restore();
-// Triangle flèche
-    QPointF arrowTop(interfaceX + interfaceWidth / 2, interfaceY - 10);                // pointe vers le bâtiment
-    QPointF arrowLeft(interfaceX + interfaceWidth / 2 - 10, interfaceY);               // coin gauche base du triangle
-    QPointF arrowRight(interfaceX + interfaceWidth / 2 + 10, interfaceY);              // coin droit base du triangle
-
-    QPolygonF arrow;
-    arrow << arrowTop << arrowLeft << arrowRight;
-
-    painter->save();
-    painter->setBrush(QColor(90, 90, 90, 90)); // même couleur que le fond du rectangle
-    painter->setPen(Qt::NoPen);
-    painter->drawPolygon(arrow);
     painter->restore();
 }
 
