@@ -19,19 +19,16 @@ bool Building::repair() {
     return false;
 }
 
-
-void Building::receiveDamage(int amount)
-{
+void Building::receiveDamage(int amount) {
     hp -= amount;
-    if (hp < 0)
-    {
+    if (hp <= 0) {
         hp = 0;
         broken = true;
     }
 }
 
 int Building::getUserDestroyResources() {
-    broken=true;
+    broken = true;
     return (int)(buildingCost * (1-(hp/maxHp)) / 1.75);
 }
 

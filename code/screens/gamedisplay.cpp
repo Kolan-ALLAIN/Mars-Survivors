@@ -282,58 +282,54 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             BuildingType buildingName = buildingTarget->getType();
             int buildingLevel = buildingTarget->getLevel();
             QString name;
-            switch (buildingName)
-            {
-                case CANNON:name = "Cannon"; break;
-                case SOLAR: name = "Solar Panel"; break;
-                case EXTRACTOR: name = "Extractor";break;
-                case ROCKET: name = "Rocket";break;
-                case WALL: name="Wall";break;
-                case MINIGUN: name="Minigun";break;
-                case TESLA: name="Tesla";break;
-                case GIGALASER: name="Giga Laser";break;
-                case ROCKETLAUNCHER: name="Rocket Launcher";break;
-                case FLAMETHROWER: name="Flamethrower";break;
-                case SHOCKWAVEGRENADELAUNCHER: name:"Shockwave Grenade Launcher";break;
-                case SPADEFLOOR: name="Space Floor";break;
-                default: break;
+            switch (buildingName) {
+                case CANNON:                    name = "Cannon";                        break;
+                case SOLAR:                     name = "Solar Panel";                   break;
+                case EXTRACTOR:                 name = "Extractor";                     break;
+                case ROCKET:                    name = "Rocket";                        break;
+                case WALL:                      name = "Wall";                          break;
+                case MINIGUN:                   name = "Minigun";                       break;
+                case TESLA:                     name = "Tesla";                         break;
+                case GIGALASER:                 name = "Giga Laser";                    break;
+                case ROCKETLAUNCHER:            name = "Rocket Launcher";               break;
+                case FLAMETHROWER:              name = "Flamethrower";                  break;
+                case SHOCKWAVEGRENADELAUNCHER:  name = "Shockwave Grenade Launcher";    break;
+                case SPADEFLOOR:                name = "Spade Floor";                   break;
+                default:                                                                break;
             }
 
+            painter->save();
+            painter->setPen(Qt::white);
+            painter->setFont(QFont("Arial", 10, QFont::Bold));
+            painter->drawText(QRect(interfaceX, textY, interfaceWidth, 15), Qt::AlignCenter, name);
 
-                painter->save();
-                painter->setPen(Qt::white);
-                painter->setFont(QFont("Arial", 10, QFont::Bold));
-                painter->drawText(QRect(interfaceX, textY, interfaceWidth, 15), Qt::AlignCenter, name);
-
-                switch (aInterfaceBuilding->getMousePointRect()) {
-                case 0:
-                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
-                                      aInterfaceBuilding->getText(0).arg(buildingLevel));
-                    painter->restore();
-                    break;
-                case 1:
-                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
-                                      aInterfaceBuilding->getText(1).arg(buildingTarget->getRepairCost()));
-                    painter->restore();
-                    break;
-                case 2:
-                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
-                                      aInterfaceBuilding->getText(2).arg(-buildingTarget->getEnergyConsumption()));
-                    painter->restore();
-                    break;
-                case 3:
-                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
-                                      aInterfaceBuilding->getText(3).arg(buildingTarget->getUpgradeCost()));
-                    painter->restore();
-                    break;
-                default:
-                    painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
-                                      QString("Level : %1").arg(buildingLevel));
-                    painter->restore();
-                    break;
-                }
-
-
+            switch (aInterfaceBuilding->getMousePointRect()) {
+            case 0:
+                painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                  aInterfaceBuilding->getText(0).arg(buildingLevel));
+                painter->restore();
+                break;
+            case 1:
+                painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                  aInterfaceBuilding->getText(1).arg(buildingTarget->getRepairCost()));
+                painter->restore();
+                break;
+            case 2:
+                painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                  aInterfaceBuilding->getText(2).arg(-buildingTarget->getEnergyConsumption()));
+                painter->restore();
+                break;
+            case 3:
+                painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                  aInterfaceBuilding->getText(3).arg(buildingTarget->getUpgradeCost()));
+                painter->restore();
+                break;
+            default:
+                painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
+                                  QString("Level : %1").arg(buildingLevel));
+                painter->restore();
+                break;
+            }
 
             double hp = buildingTarget->getHp();
             double maxHp = buildingTarget->getMaxHp();
@@ -787,30 +783,30 @@ void GameDisplay::drawEnemy(QPainter *painter)
     {
         if (!enemy->isDead())
         {
-            if(!enemy->getIsAtk())
+            if(!enemy->isAttacking())
             {
                 QPixmap buildingImg(":/images/ennemie/soldat.png");
                 if (!buildingImg.isNull())
                 {
-                    QPixmap scaled = buildingImg.scaled(enemy->getW(), enemy->getH(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                    QPixmap scaled = buildingImg.scaled(enemy->getWidth(), enemy->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                     painter->drawPixmap(enemy->getX(), enemy->getY(), scaled);
                 }
                 else
                 {
                     //dessine un carré si image manquante
                     painter->setBrush(Qt::red);
-                    painter->drawRect(enemy->getX(), enemy->getY(), enemy->getW(), enemy->getH());
+                    painter->drawRect(enemy->getX(), enemy->getY(), enemy->getWidth(), enemy->getHeight());
                 }
             }
             else
             {
                 // animation enemy qui tape
                 painter->setBrush(Qt::red);
-                painter->drawRect(enemy->getX(), enemy->getY(), enemy->getW(), enemy->getH());
+                painter->drawRect(enemy->getX(), enemy->getY(), enemy->getWidth(), enemy->getHeight());
             }
 
-            double enemyCenterX = enemy->getX() + enemy->getW() / 2.0;
-            double enemyCenterY = enemy->getY() + enemy->getH() / 2.0;
+            double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
+            double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
 
             // Calcul de la distance avec la souris
             double dx = currentMousePos.x() - enemyCenterX;
@@ -824,8 +820,8 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 if (ratio <= 0) return;
                 int enemyX = enemy->getX();
                 int enemyY = enemy->getY();
-                int enemyW = enemy->getW();
-                int enemyH = enemy->getH();
+                int enemyW = enemy->getWidth();
+                int enemyH = enemy->getHeight();
 
                 if (std::isnan(ratio) || std::isinf(ratio) || ratio < 0.0)
                     ratio = 0.0;

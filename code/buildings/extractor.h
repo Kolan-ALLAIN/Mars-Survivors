@@ -11,8 +11,6 @@ class Extractor: public Production {
     public:
         Extractor(Game* game, int buildX, int buildY);
         ~Extractor();
-
-        BuildingType getType() override { return EXTRACTOR; }
         bool upgrade() override;
         void update(double dt) override;
 };

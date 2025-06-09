@@ -14,7 +14,6 @@ class Rocket: public Building {
         void setUpgradeEnergyCost(int cost);
         void update(double dt) override;
         bool upgrade() override;
-        BuildingType getType() override { return ROCKET; }
 };
 
 #endif // ROCKET_H
