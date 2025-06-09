@@ -31,7 +31,7 @@ class Building: public Obstacle {
         int energyConsumption = 0;  // Par défaut, à modifier dans les classes filles
         int buildingCost;
         int upgradeCost;
-        int level;
+        int level = 1;
 
     public:
         Building(Game* game, BuildingType buildType, int buildX, int buildY, int width, int height);
@@ -48,7 +48,7 @@ class Building: public Obstacle {
         bool repair();
         void setDisabledState(bool state);
         int getUserDestroyResources();
-        virtual BuildingType getType() = 0;
+        BuildingType getType();
         virtual bool upgrade() = 0;
         virtual void update(double dt) = 0;
         void receiveDamage(int amount);

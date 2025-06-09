@@ -12,7 +12,6 @@ public:
         ~SolarPanel();
         bool upgrade();
         void update(double dt);
-        BuildingType getType() override { return SOLAR; }
 };
 
 #endif // SOLARPANEL_H

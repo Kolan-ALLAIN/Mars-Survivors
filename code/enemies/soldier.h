@@ -11,14 +11,10 @@
 // No, enemy.h forward declares. If Soldier methods here needed Building details,
 // we might need a forward declare here too, but it's fine since it's just in parameter list.
 
-class Soldier : public Enemy {
-public:
-    // Constructeur spécifique pour le Soldat.
-    Soldier(Game *game, int startX, int startY);
-
-    // Implémentation de la méthode de mise à jour pour le Soldat.
-    // Takes a list of potential Building targets.
-    void update(double dt) override;
+class Soldier: public Enemy {
+    public:
+        Soldier(Game *game, int startX, int startY);
+        void update(double dt) override;
 };
 
 #endif // SOLDIER_H
