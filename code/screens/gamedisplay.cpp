@@ -213,7 +213,6 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     int interfaceX = targetX + (targetW - interfaceWidth) / 2;
     int interfaceY = targetY + targetH + 10;
 
-
     // Empêche l'interface de sortir de l'écran à gauche
     if (interfaceX < 0)
         interfaceX = 0;
@@ -419,6 +418,8 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 {
     std::vector<Obstacle*> *obstacles = game->getObstacles();
     interfaceBuilding * aInterfaceBuilding = game->getInterfaceBuilding();
+
+    std::vector<Enemy*>* enemies = game->getEnemies();
 
     if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos()))
     {
@@ -807,6 +808,53 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 painter->setBrush(Qt::red);
                 painter->drawRect(enemy->getX(), enemy->getY(), enemy->getW(), enemy->getH());
             }
+
+            double enemyCenterX = enemy->getX() + enemy->getW() / 2.0;
+            double enemyCenterY = enemy->getY() + enemy->getH() / 2.0;
+
+            // Calcul de la distance avec la souris
+            double dx = currentMousePos.x() - enemyCenterX;
+            double dy = currentMousePos.y() - enemyCenterY;
+            double distance = std::sqrt(dx * dx + dy * dy);
+
+            // Filtre : uniquement si l'ennemi est à 100 unités ou moins
+            if (distance < 100.0)
+            {
+                double ratio = enemy->getPercentHp();
+                if (ratio <= 0) return;
+                int enemyX = enemy->getX();
+                int enemyY = enemy->getY();
+                int enemyW = enemy->getW();
+                int enemyH = enemy->getH();
+
+                if (std::isnan(ratio) || std::isinf(ratio) || ratio < 0.0)
+                    ratio = 0.0;
+                else if (ratio > 1.0)
+                    ratio = 1.0;
+
+                const int barWidth = 100;
+                const int barHeight = 3;
+                int barX = enemyX + (enemyW / 2) - (barWidth / 2);
+                int barY = enemyY + enemyH ;
+
+                int greenWidth = static_cast<int>(ratio * barWidth);
+                int redWidth = barWidth - greenWidth;
+
+                // Barre verte (vie restante)
+                painter->save();
+                painter->setPen(Qt::NoPen);
+                painter->setBrush(Qt::green);
+                painter->drawRect(barX, barY, greenWidth, barHeight);
+                painter->restore();
+
+                // Barre rouge (vie perdue)
+                painter->save();
+                painter->setPen(Qt::NoPen);
+                painter->setBrush(Qt::red);
+                painter->drawRect(barX + greenWidth, barY, redWidth, barHeight);
+                painter->restore();
+            }
+
         }
 
     }

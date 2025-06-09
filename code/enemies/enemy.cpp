@@ -55,3 +55,8 @@ bool Enemy::getIsAtk()
 Building* Enemy::getCurrentTarget() const {
     return currentTarget;
 }
+
+double Enemy::getPercentHp()
+{
+    return static_cast<double>(hp) / maxHp;
+}

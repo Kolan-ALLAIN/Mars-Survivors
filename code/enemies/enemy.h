@@ -46,6 +46,7 @@ class Enemy {
         int getH() const;
         bool getIsAtk();
         Building* getCurrentTarget() const;
+        double getPercentHp();
 };
 
 #endif // ENEMIES_H
