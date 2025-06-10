@@ -1,0 +1,84 @@
+#include "enemies/scout.h"
+#include "buildings/building.h"
+#include "game.h"
+Scout::Scout(Game *game, int startX, int startY)
+    : Enemy(game, startX, startY, 16, 16, 30, 10, 1.5, EnemyCategory::NORMAL) {
+    defaultDelay = 0.6;
+    currentTarget = nullptr;
+}
+
+void Scout::update(double dt) {
+    double sW = getWidth();
+    double sH = getHeight();
+    Building* newClosestTarget = nullptr;
+    double minDistSquared = std::numeric_limits<double>::max();
+
+    std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
+
+    if (obstacles->empty()) {
+        currentTarget = nullptr;
+    } else {
+        for (Obstacle* obs : *obstacles) {
+            Building *b = dynamic_cast<Building *>(obs);
+            if (b && !b->isBroken()) {
+                double dx = b->getX() - x;
+                double dy = b->getY() - y;
+                double distSquared = dx * dx + dy * dy;
+
+                if (distSquared < minDistSquared) {
+                    minDistSquared = distSquared;
+                    newClosestTarget = b;
+                }
+            }
+        }
+        currentTarget = newClosestTarget;
+    }
+
+    if (currentTarget) {
+        if (currentTarget->isBroken()) {
+            currentTarget = nullptr;
+        } else {
+            double bX = currentTarget->getX();
+            double bY = currentTarget->getY();
+            double bW = currentTarget->getWidth();
+            double bH = currentTarget->getHeight();
+
+            double targetX = bX + bW / 2.0;
+            double targetY = bY + bH / 2.0;
+            double dx_move = targetX - x;
+            double dy_move = targetY - y;
+            double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
+
+            bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
+
+            if (!touching && distance > 0.0) {
+                double stepDistance = speed * dt;
+                double normalizedDx = dx_move / distance;
+                double normalizedDy = dy_move / distance;
+
+                x += normalizedDx * stepDistance;
+                y += normalizedDy * stepDistance;
+            }
+        }
+    }
+
+    if (atkDelay <= 0) {
+        if (currentTarget) {
+            double bX = currentTarget->getX();
+            double bY = currentTarget->getY();
+            double bW = currentTarget->getWidth();
+            double bH = currentTarget->getHeight();
+
+            bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
+
+            if (touching) {
+                currentTarget->receiveDamage(damage);
+                atkDelay += defaultAtkDelay;
+                isAtk = true;
+            }
+        }
+    } else {
+        atkDelay -= dt;
+        isAtk = false;
+    }
+}

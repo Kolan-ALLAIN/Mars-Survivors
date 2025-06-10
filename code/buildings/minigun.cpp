@@ -65,7 +65,7 @@ void Minigun::shoot()
     }
 
     // Ajouter au jeu
-    Bullet *bullet = new Bullet(gameRef, bulletX, bulletY, 10, 10, targetEnemy);
+    Bullet *bullet = new Bullet(gameRef, bulletX, bulletY, 10, 10, targetEnemy,level);
     gameRef->addProjectile(bullet);
 }
 

@@ -69,7 +69,7 @@ void GigaLaser::update(double dt)
             }
             // else {
             //     atkDelay -= dt;
-            // }
+            //
         }
     }
 }

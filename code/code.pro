@@ -7,10 +7,13 @@ SOURCES += \
     buildings/interfacebuilding.cpp \
     buildings/minigun.cpp \
     buildings/rocket.cpp \
+    buildings/rocketlauncher.cpp \
     buildings/wall.cpp \
+    enemies/scout.cpp \
     projectiles/buildingprojectile.cpp \
     projectiles/bullet.cpp \
     projectiles/enemyprojectile.cpp \
+    projectiles/missile.cpp \
     projectiles/projectile.cpp \
     buildings/extractor.cpp \
     buildings/production.cpp \
@@ -39,10 +42,13 @@ HEADERS += \
     buildings/interfacebuilding.h \
     buildings/minigun.h \
     buildings/rocket.h \
+    buildings/rocketlauncher.h \
     buildings/wall.h \
+    enemies/scout.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
     projectiles/enemyprojectile.h \
+    projectiles/missile.h \
     projectiles/projectile.h \
     buildings/extractor.h \
     buildings/production.h \
