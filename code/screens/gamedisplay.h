@@ -26,7 +26,6 @@ struct BuildingIcon {
     BuildingType type;
 };
 
-
 class CoordinateSystem {
     private:
         double zoom;
@@ -81,6 +80,12 @@ class GameDisplay: public QWidget {
         interfaceBuilding* getInterfaceBuilding();
         void resetInterfaceBuilding();
 
+
+        QRect hoveredIconZone;
+        BuildingType hoveredBuildingType ;
+        bool isHoveringIcon = false;
+
+
     public slots:
         void init();
         void draw();
@@ -91,6 +96,7 @@ class GameDisplay: public QWidget {
         void drawEnemy(QPainter *painter);
         void drawInterfaceBuilding(QPainter *painter);
         void updateInterfaceText();
+        void drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone);
 };
 
 
