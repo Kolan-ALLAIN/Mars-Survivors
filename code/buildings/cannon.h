@@ -11,7 +11,7 @@ class Cannon: public Weapon {
         void shoot();
 
     public:
-        Cannon(Game* game, int buildX, int buildY);
+        Cannon(Game* game, int buildX, int buildY, Orientation orient);
         ~Cannon();
         void update(double dt) override;
         bool upgrade() override;

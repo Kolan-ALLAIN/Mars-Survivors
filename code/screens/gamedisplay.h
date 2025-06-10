@@ -63,6 +63,8 @@ class GameDisplay: public QWidget {
         QPoint dragOffset;
         BuildingType draggedType;
         CoordinateSystem co;
+        Orientation orientation;
+        interfaceBuilding * theInterfaceBuilding = new interfaceBuilding;
 
     public:
         GameDisplay(QWidget *parent = nullptr);
@@ -70,6 +72,8 @@ class GameDisplay: public QWidget {
         Game *getGame();
         void startDrawing();
         void stopDrawing();
+        interfaceBuilding* getInterfaceBuilding();
+        void resetInterfaceBuilding();
 
     public slots:
         void init();
@@ -80,7 +84,6 @@ class GameDisplay: public QWidget {
         void drawProjectiles(QPainter *painter);
         void drawEnemy(QPainter *painter);
         void drawInterfaceBuilding(QPainter *painter);
-
         void updateInterfaceText();
 };
 

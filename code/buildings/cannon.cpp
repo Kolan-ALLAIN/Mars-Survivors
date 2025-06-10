@@ -1,8 +1,8 @@
 #include "cannon.h"
 #include "game.h"
 
-Cannon::Cannon(Game* game, int buildX, int buildY)
-    : Weapon(game, CANNON, buildX, buildY, 40, 40)
+Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
+    : Weapon(game, CANNON, buildX, buildY, 40, 40, orient)
 {
     // choper les infos de la BD !!!
     defaultDelay = 0.8;

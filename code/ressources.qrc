@@ -17,5 +17,6 @@
         <file>images/Repair.png</file>
         <file>images/Upgrade.png</file>
         <file>images/Delete.png</file>
+        <file>images/batiments/wall.png</file>
     </qresource>
 </RCC>
