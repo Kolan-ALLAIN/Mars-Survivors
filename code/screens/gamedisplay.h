@@ -9,9 +9,8 @@
 #include <QDropEvent>
 #include <QDragEnterEvent>
 #include <QPixmap>
-
+#include <utility>  // std::pair
 #include "game.h"
-
 
 
 QT_BEGIN_NAMESPACE
@@ -20,10 +19,27 @@ namespace Ui {
 }
 QT_END_NAMESPACE
 
+
 struct BuildingIcon {
     QRect zone;
     QPixmap image;
     BuildingType type;
+};
+
+
+class CoordinateSystem {
+    private:
+        double zoom;
+        int offsetX;
+        int offsetY;
+
+    public:
+        CoordinateSystem();
+        void modifyZoom(double modifier);
+        void modifyScrollX(int modifier);
+        void modifyScrollY(int modifier);
+        std::pair<double, double> gameToScreen(double x, double y);
+        std::pair<double, double> screenToGame(double x, double y);
 };
 
 
@@ -46,7 +62,7 @@ class GameDisplay: public QWidget {
         QPixmap draggedPixmap;
         QPoint dragOffset;
         BuildingType draggedType;
-
+        CoordinateSystem co;
 
     public:
         GameDisplay(QWidget *parent = nullptr);

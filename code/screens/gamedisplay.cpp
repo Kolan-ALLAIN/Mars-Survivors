@@ -3,10 +3,35 @@
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
 
+CoordinateSystem::CoordinateSystem() {
+    zoom = 1;
+    offsetX = 0;
+    offsetY = 0;
+}
+
+void CoordinateSystem::modifyZoom(double modifier) {
+    zoom /= modifier;
+}
+
+void CoordinateSystem::modifyScrollX(int modifier) {
+    offsetX += modifier;
+}
+
+void CoordinateSystem::modifyScrollY(int modifier) {
+    offsetY += modifier;
+}
+
+std::pair<double, double> CoordinateSystem::gameToScreen(double x, double y) {
+    return {(x + offsetX) / zoom, (y + offsetY) / zoom};
+}
+
+std::pair<double, double> CoordinateSystem::screenToGame(double x, double y) {
+    return {x * zoom - offsetX, y * zoom - offsetY};
+}
+
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
     game = new Game();
-
     timer = new QTimer(this);
     timer->setInterval(16); // ~60fps
 
@@ -850,8 +875,6 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 painter->drawRect(barX + greenWidth, barY, redWidth, barHeight);
                 painter->restore();
             }
-
         }
-
     }
 }
