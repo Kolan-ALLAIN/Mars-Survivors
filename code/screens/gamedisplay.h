@@ -59,6 +59,7 @@ class GameDisplay: public QWidget {
         void mouseMoveEvent(QMouseEvent *event) override;
         void mousePressEvent(QMouseEvent *event) override;
         void keyPressEvent(QKeyEvent *event) override;
+        void wheelEvent(QWheelEvent *event) override;
         void initializeBuildingIcons();
         QTimer *timer;
         QList<BuildingIcon> buildingIcons;
