@@ -138,6 +138,8 @@ void GameDisplay::initializeBuildingIcons()
     }
 }
 
+
+
 void GameDisplay::drawInterface(QPainter *painter)
 {
     int rectWidth = 400;
@@ -191,14 +193,8 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
             int scaleX = 40;
             int scaleY = 40;
 
-            if (icon.type == CANNON) {
-                draggedType = CANNON;
-            } else if (icon.type == SOLAR) {
-                draggedType = SOLAR;
-            } else if (icon.type == EXTRACTOR) {
-                draggedType = EXTRACTOR;
-            }
 
+            draggedType = icon.type;
             draggedPixmap = icon.image.scaled(scaleX, scaleY, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 
             currentMousePos = event->pos();
@@ -226,16 +222,46 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 
 void GameDisplay::keyPressEvent(QKeyEvent *event)
 {
+    QPainter painter;
     if (event->key() == Qt::Key_Escape && isDragging) {
         isDragging = false;
         update();
-    }
-    if(event->key() == Qt::Key_R && isDragging)
-    {
 
+        if(event->key() == Qt::Key_R && isDragging
+            and (draggedType == CANNON))
+        {
+            QPoint mousePos = mapFromGlobal(QCursor::pos());
+            QPoint drawPos = mousePos - QPoint(draggedPixmap.width() / 2, draggedPixmap.height() / 2);
+
+            switch (orientation) {
+            case UP:
+
+                break;
+            case RIGHT:
+                painter.translate(drawPos.x(), drawPos.y());
+                painter.rotate(90);
+                painter.translate(-drawPos.x(), -drawPos.y());
+                break;
+            case DOWN:
+                painter.translate(drawPos.x(), drawPos.y());
+                painter.rotate(180);
+                painter.translate(-drawPos.x(), -drawPos.y());
+                break;
+            case LEFT:
+                painter.translate(drawPos.x(), drawPos.y());
+                painter.rotate(270);
+                painter.translate(-drawPos.x(), -drawPos.y());
+                break;
+            default:
+                break;
+            }
+
+
+            update();//redessiner
+
+        }
     }
 }
-
 
 
 void GameDisplay::mouseMoveEvent(QMouseEvent *event)
@@ -243,6 +269,7 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event)
     currentMousePos = event->pos();
     update();
 }
+
 
 void GameDisplay::drawBuildings(QPainter *painter)
 {
@@ -280,20 +307,56 @@ void GameDisplay::drawBuildings(QPainter *painter)
             {
                 painter->save();
 
+                qreal centerX = obstacle->getX() + obstacle->getWidth() / 2.0;
+                qreal centerY = obstacle->getY() + obstacle->getHeight() / 2.0;
+
+                Weapon* weapon_ptr = dynamic_cast<Weapon*>(obstacle);
+                if (weapon_ptr)
+                {
+                    switch (dynamic_cast<Weapon*>(obstacle)->getOrientation()) {
+                    case UP:
+
+                        break;
+                    case RIGHT:
+                        painter->translate(centerX, centerY);
+                        painter->rotate(90);
+                        painter->translate(-centerX, -centerY);
+                        break;
+                    case DOWN:
+                        painter->translate(centerX, centerY);
+                        painter->rotate(180);
+                        painter->translate(-centerX, -centerY);
+                        break;
+                    case LEFT:
+                        painter->translate(centerX, centerY);
+                        painter->rotate(270);
+                        painter->translate(-centerX, -centerY);
+                        break;
+                    default:
+                        break;
+                    }
+                }
+
+
                 QPixmap scaled = buildingImg.scaled(obstacle->getWidth(), obstacle->getHeight(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                 painter->setBrush(QColor(0, 0, 0, 128));
                 painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
                 painter->drawPixmap(obstacle->getX(), obstacle->getY(), scaled);
 
+                painter->restore();
+                painter->save();
+
                 if (dynamic_cast<Building*>(obstacle)->isDisabled() )
                 {
+
+
                     painter->setPen(Qt::white); // Set the color of the "!"
                     painter->setFont(QFont("Arial", 24, QFont::Bold)); // Set font and size for "!"
                     // Center the "!" over the obstacle
                     QRectF textRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
                     painter->drawText(textRect, Qt::AlignCenter, "!");
                 }
-                painter->restore();
+
 
             }
             else
@@ -302,10 +365,10 @@ void GameDisplay::drawBuildings(QPainter *painter)
                 painter->setBrush(Qt::blue);
                 painter->drawRect(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
             }
+            painter->restore();
         }
     }
 }
-
 
 void GameDisplay::drawProjectiles(QPainter *painter)
 {
@@ -388,9 +451,5 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 painter->drawRect(enemy->getX(), enemy->getY(), enemy->getW(), enemy->getH());
             }
         }
-
-
-
-
     }
 }

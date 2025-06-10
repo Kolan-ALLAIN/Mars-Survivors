@@ -63,4 +63,3 @@ void Weapon::setRange(int range) {
     atkRange = range;
 }
 
-

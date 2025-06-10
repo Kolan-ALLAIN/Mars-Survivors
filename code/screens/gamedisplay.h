@@ -46,6 +46,8 @@ class GameDisplay: public QWidget {
         QPixmap draggedPixmap;
         QPoint dragOffset;
         BuildingType draggedType;
+        Orientation orientation;
+
 
 
     public:
@@ -63,8 +65,6 @@ class GameDisplay: public QWidget {
         void drawBuildings(QPainter *painter);
         void drawProjectiles(QPainter *painter);
         void drawEnemy(QPainter *painter);
-
-
         void updateInterfaceText();
 };
 
