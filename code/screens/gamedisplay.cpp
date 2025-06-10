@@ -137,10 +137,11 @@ void GameDisplay::initializeBuildingIcons()
         ":/images/batiments/panneau_solaire.png",
         ":/images/batiments/extracteur.png",
         ":/images/batiments/wall.png",
-        ":/images/batiments/minigun.png"
+        ":/images/batiments/minigun.png",
+        ":/images/batiments/rocketLauncher.png"
     };
 
-    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR,WALL,MINIGUN};
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR,WALL,MINIGUN,ROCKETLAUNCHER};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
@@ -220,40 +221,59 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     Weapon* WeaponTarget = dynamic_cast<Weapon*>(target);
     if (WeaponTarget)
     {
-        Orientation WeaponOrientation = WeaponTarget->getOrientation();
-        int atkRange = WeaponTarget->getAtkRange();
-        // Centre du bâtiment
-        QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
-        // Zone du cercle complet
-        QRectF arcRect(center.x() - atkRange, center.y() - atkRange,
-                       atkRange * 2, atkRange * 2);
-        // Définition de l'angle de départ
-        int startAngle = 0;
-
-        switch (WeaponOrientation)
+        Cannon* AngleTargetCannon = dynamic_cast<Cannon*>(target);
+        Minigun* AngleTargetMinigun = dynamic_cast<Minigun*>(target);
+        if (AngleTargetCannon || AngleTargetMinigun)
         {
-        case UP:
-            startAngle = 45 * 16; // en seizièmes de degrés
-            break;
-        case RIGHT:
-            startAngle = -45 * 16;
-            break;
-        case DOWN:
-            startAngle = 225 * 16;
-            break;
-        case LEFT:
-            startAngle = 135 * 16;
-            break;
-        default:
-            break;
+            Orientation WeaponOrientation = WeaponTarget->getOrientation();
+            int atkRange = WeaponTarget->getAtkRange();
+            // Centre du bâtiment
+            QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
+            // Zone du cercle complet
+            QRectF arcRect(center.x() - atkRange, center.y() - atkRange,
+                           atkRange * 2, atkRange * 2);
+            // Définition de l'angle de départ
+            int startAngle = 0;
+
+            switch (WeaponOrientation)
+            {
+            case UP:
+                startAngle = 45 * 16; // en seizièmes de degrés
+                break;
+            case RIGHT:
+                startAngle = -45 * 16;
+                break;
+            case DOWN:
+                startAngle = 225 * 16;
+                break;
+            case LEFT:
+                startAngle = 135 * 16;
+                break;
+            default:
+                break;
+            }
+            // Angle à couvrir (90°)
+            int spanAngle = 90 * 16;
+            painter->save();
+            painter->setBrush(QColor(0, 0, 255, 35)); // bleu transparent
+            painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // bordure bleue
+            painter->drawPie(arcRect, startAngle, spanAngle);
+            painter->restore();
         }
-        // Angle à couvrir (90°)
-        int spanAngle = 90 * 16;
-        painter->save();
-        painter->setBrush(QColor(0, 0, 255, 35)); // bleu transparent
-        painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // bordure bleue
-        painter->drawPie(arcRect, startAngle, spanAngle);
-        painter->restore();
+        RocketLauncher* AngleTargetRocket = dynamic_cast<RocketLauncher*>(target);
+        if (AngleTargetRocket)
+        {
+            int atkRange = WeaponTarget->getAtkRange();
+            QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
+            QRectF circleRect(center.x() - atkRange, center.y() - atkRange,
+                              atkRange * 2, atkRange * 2);
+
+            painter->save();
+            painter->setBrush(QColor(0, 0, 255, 35));
+            painter->setPen(QPen(QColor(0, 0, 255, 35), 2));
+            painter->drawEllipse(circleRect);
+            painter->restore();
+        }
     }
 
     const int interfaceWidth = 150;
@@ -469,8 +489,6 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
     std::vector<Obstacle*> *obstacles = game->getObstacles();
     interfaceBuilding * aInterfaceBuilding = getInterfaceBuilding();
 
-    std::vector<Enemy*>* enemies = game->getEnemies();
-
     if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos()))
     {
         Building* TagetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
@@ -571,7 +589,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         bool success = false;
 
         //choisir l'orientation
-        if(draggedType == CANNON or draggedType==MINIGUN )
+        if(draggedType == CANNON or draggedType==MINIGUN or draggedType==ROCKETLAUNCHER)
         {
             success = game->build(draggedType, dropPos.x() - 20, dropPos.y() - 20, orientation);
         }
@@ -604,7 +622,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     }
 
     if(event->key() == Qt::Key_R && isDragging
-        and (draggedType == CANNON or draggedType == MINIGUN))
+        and (draggedType == CANNON or draggedType == MINIGUN or draggedType==ROCKETLAUNCHER))
     {
         orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
         update();
@@ -707,6 +725,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
             Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
             wall* wall_ptr = dynamic_cast<wall*>(obstacle);
             Minigun* Minigun_ptr = dynamic_cast<Minigun*>(obstacle);
+            RocketLauncher* RocketLauncher_ptr = dynamic_cast<RocketLauncher*>(obstacle);
 
             QString path = "";
             if (rocket_ptr)
@@ -726,6 +745,10 @@ void GameDisplay::drawBuildings(QPainter *painter)
             else if (Minigun_ptr)
             {
                 path = ":/images/batiments/minigun.png";
+            }
+            else if(RocketLauncher_ptr)
+            {
+                path = ":/images/batiments/rocketLauncher.png";
             }
             else {
                 path = ":/images/batiments/canon.png";
@@ -815,17 +838,18 @@ void GameDisplay::drawProjectiles(QPainter *painter)
             // Ici, vous pouvez ajouter des dynamic_cast pour différents types de projectiles
             // Par exemple, si vous aviez une classe "Laser" ou "Missile"
             Bullet* bullet_ptr = dynamic_cast<Bullet*>(projectile);
+            Missile* missile_ptr = dynamic_cast<Missile*>(projectile);
 
             if (bullet_ptr) {
                 // C'est une balle, dessinons-la en vert
                 painter->setPen(Qt::darkGreen);
                 painter->setBrush(Qt::green);
             }
-            // else if (Laser* laser_ptr = dynamic_cast<Laser*>(projectile)) {
-            //     // C'est un laser, dessinons-le en rouge
-            //     painter->setPen(Qt::darkRed);
-            //     painter->setBrush(Qt::red);
-            // }
+            else if (missile_ptr)
+            {
+                painter->setPen(Qt::darkRed);
+                painter->setBrush(Qt::red);
+            }
             else {
                 // Type de projectile par défaut
                 painter->setPen(Qt::darkMagenta);

@@ -2,6 +2,7 @@
 #define ROCKETLAUNCHER_H
 
 #include "weapon.h"
+#include "projectiles/missile.h"
 
 class RocketLauncher : public Weapon
 {
@@ -12,6 +13,8 @@ public:
     bool upgrade() override;
 private:
     void shoot();
+    bool locateNearestEnemy();
+
 };
 
 #endif // ROCKETLAUNCHER_H
