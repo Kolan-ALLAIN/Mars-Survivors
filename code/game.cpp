@@ -15,8 +15,7 @@ Game::Game(QObject *parent): QObject{parent}
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
 }
 
-Game::~Game()
-{
+Game::~Game() {
     delete timer;
     emptyVectors();
     delete enemies;
@@ -24,8 +23,7 @@ Game::~Game()
     delete projectiles;
 }
 
-void Game::emptyVectors()
-{
+void Game::emptyVectors() {
     std::vector<Enemy *>::iterator it1 = enemies->begin();
     while (it1 != enemies->end()) {
         delete *it1;
@@ -46,29 +44,21 @@ void Game::emptyVectors()
 
 bool Game::gameFinished = false;
 
-void Game::gameLoop()
-{
-    if (gameFinished)
-    {
-        qDebug()<<"Game fini";
+void Game::gameLoop() {
+    if (gameFinished) {
+        qDebug() << "Game fini";
         endTimers();
         return;
     }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
-    // for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
-    //     if (!(**it).isDead()) {
-    //         (**it).update(delta);
-    //     }
-    // }
-
-    for(Enemy *e: *enemies) {
-        // qDebug() << "Enemy at x=" << e->getX() << ", y=" << e->getY() << ", isDead=" << e->isDead();
-        if (!e->isDead()) {
-            e->update(delta);
+    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+        if (!(**it).isDead()) {
+            (**it).update(delta);
         }
     }
+
     energyConsumption = 0;
     maxEnergy = 0;
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
@@ -94,16 +84,13 @@ void Game::gameLoop()
 
     // Mise à jour et nettoyage des projectiles
     for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
-        // Appeler update() quel que soit l'état pour permettre au projectile de marquer 'touched'
         (**it).update(delta);
-
-        // Si le projectile a touché (ou est invalide après update), supprimez-le
         if ((**it).hasTouched()) {
-            delete *it; // Libère la mémoire de l'objet
-            it = projectiles->erase(it); // Supprime le pointeur du vecteur et obtient le prochain itérateur
+            delete *it;
+            it = projectiles->erase(it);
         }
         else {
-            ++it; // Passe à l'élément suivant si le projectile n'a pas touché
+            ++it;
         }
     }
     
@@ -128,7 +115,6 @@ void Game::gameLoop()
 
     waveCountdown -= delta;
     if (wave.getWaveNumber() >= WAVE_MAX) {
-        // wave.resetWave();
         gameFinished = true;
         emit playerWon();
         // if (isWaveComplete()) {
@@ -141,6 +127,7 @@ void Game::gameLoop()
     }
     else if (waveCountdown <= 0) {
         wave.increaseWave();
+        score += 50;
         if (wave.getWaveNumber() != WAVE_MAX - 1) {
             waveCountdown = defaultWaveCoutdown ;
             spawnEnemies(SOLDIER, wave.getNumberScout());
@@ -152,6 +139,7 @@ void Game::startGame() {
     emptyVectors();
     gameFinished = false;
     waveCountdown = 20.0;
+    wave.resetWave();
     currentMatter = 250;
     dtChrono.start();
     gameChrono.start();
@@ -209,6 +197,14 @@ int Game::getMaxEnergy() {
     return maxEnergy;
 }
 
+// C'est quoi cette merde ?
+// Jsp ce que c'est mais je suis prêt à parier que ça n'a rien à foutre ici et que ça devrait être dans gamedisplay à la place
+// Je commence à en avoir ras-le-cul donc le prochain fdp qui modifie QUOI QUE CE SOIT dans game IL ME LE DIT
+interfaceBuilding* Game::getInterfaceBuilding()
+{
+    return theInterfaceBuilding;
+}
+
 int Game::getAvailableEnergy() {
     return maxEnergy - energyConsumption;
 }
@@ -228,10 +224,11 @@ std::vector<Projectile *> *Game::getProjectiles() {
 // À tester psk chuis honnêtement pas convaincu que ça marche
 std::vector<Enemy *> *Game::getEnemies(double x, double y, int radius) {
     std::vector<Enemy *> *res = new std::vector<Enemy *>;
-    for (Enemy *e: *enemies) {
-        double dx = e->getX() - x, dy = e->getY() - y;
-        if (sqrt(dx * dx + dy * dy) <= radius) {
-            res->push_back(e);
+    for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
+        double dx = (**it).getX() + (**it).getWidth() - x,
+               dy = (**it).getY() + (**it).getHeight() - y;
+        if (std::sqrt(dx * dx + dy * dy) <= radius) {
+            res->push_back(*it);
         }
     }
     return res;
@@ -250,30 +247,23 @@ std::vector<Obstacle *> *Game::getObstacles() {
     return obstacles;
 }
 
-bool Game::build(BuildingType type, int buildX, int buildY, int width, int height) {
+bool Game::build(BuildingType type, int buildX, int buildY) {
     Building *newBuilding = nullptr;
 
     switch (type) {
     case CANNON:
-        if (50<= currentMatter)
-        {
-            newBuilding = new Cannon(this,CANNON, buildX, buildY, width, height);
-            currentMatter-=50;
+        if (consumeMatter(50)) {
+            newBuilding = new Cannon(this, buildX, buildY);
         }
-
         break;
     case SOLAR:
-        if (100<= currentMatter)
-        {
-            newBuilding = new SolarPanel(this,SOLAR, buildX, buildY, width, height);
-            currentMatter-=100;
+        if (consumeMatter(100)) {
+            newBuilding = new SolarPanel(this, buildX, buildY);
         }
         break;
     case EXTRACTOR:
-        if (100<= currentMatter)
-        {
-            newBuilding = new Extractor(this,EXTRACTOR, buildX, buildY, width, height );
-            currentMatter-=100;
+        if (consumeMatter(120)) {
+            newBuilding = new Extractor(this, buildX, buildY);
         }
         break; /*
     case SPADEFLOOR:
@@ -298,7 +288,12 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         newBuilding = new Minigun(nullptr, x, y, width, height, this);
         break; */
     case ROCKET:
-        newBuilding = new Rocket(this,type, buildX, buildY, width, height);
+        for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
+            if (dynamic_cast<Rocket *>(*it)) {
+                return false;  // Il existe déjà une fusée
+            }
+        }
+        newBuilding = new Rocket(this, buildX, buildY);
         break; /*
     case WALL:
         newBuilding = new Wall(nullptr, x, y, width, height, this);
@@ -307,11 +302,10 @@ bool Game::build(BuildingType type, int buildX, int buildY, int width, int heigh
         return false; // Type inconnu
     }
 
-    if (isLocationAvailable(buildX, buildY, width, height ) && newBuilding!=nullptr )
-    {
-        obstacles->push_back(newBuilding  );
-        for (int i = buildX; i < buildX + width; i++) {
-            for (int j = buildY; j < buildY + height; j++) {
+    if (newBuilding && isLocationAvailable(newBuilding)) {
+        obstacles->push_back(newBuilding);
+        for (int i = buildX; i < buildX + newBuilding->getWidth(); i++) {
+            for (int j = buildY; j < buildY + newBuilding->getHeight(); j++) {
                 cases.insert({{i, j}, newBuilding});
             }
         }
@@ -337,6 +331,10 @@ bool Game::isLocationAvailable(int x, int y, int width, int height) {
     return true;
 }
 
+bool Game::isLocationAvailable(Obstacle *obstacle) {
+    return isLocationAvailable(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
+}
+
 int Game::getGameScore() {
     return score;
 }
@@ -352,11 +350,19 @@ bool Game::consumeMatter(int matter) {
     currentMatter -= matter;
     return true;
 }
-
+void Game::addMatter(int nb)
+{
+    currentMatter+=nb;
+}
 void Game::addProjectile(Projectile* projectile) {
     if (projectile) {
         projectiles->push_back(projectile);
     }
+}
+
+void Game::resetInterfaceBuilding()
+{
+    theInterfaceBuilding->target=nullptr;
 }
 
 bool Game::isWaveComplete() {
@@ -383,8 +389,8 @@ double Game::getDefaultWaveCountdown() {
 
 void Game::spawnEnemies(EnemyType type, int nb)
 {
-    const int SCREEN_WIDTH = 1000;
-    const int SCREEN_HEIGHT = 700;
+    const int SCREEN_WIDTH = 1080;
+    const int SCREEN_HEIGHT = 720;
     int x,y;
     random_device rd;
     default_random_engine eng(rd());
