@@ -40,6 +40,8 @@ void GameDisplay::init()
     game->build(ROCKET, 400, 400);
     //game->build(CANNON, 50, 50);
 
+    game->spawnEnemies(SCOUT,2);
+    game->spawnEnemies(KAMIKAZE,1);
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();

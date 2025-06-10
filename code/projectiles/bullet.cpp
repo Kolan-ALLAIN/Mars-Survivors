@@ -8,7 +8,7 @@ Bullet::Bullet(Game* game, double buildX, double buildY, double width, double he
 {
     // Initialisation des propriétés spécifiques à la balle
     speed = 150.0; // Vitesse de la balle en pixels/seconde
-    dmg = 10 + (level-1)*5;      // Dégâts de la balle
+    dmg = 10 ;      // Dégâts de la balle
     level=itsLevel;
 }
 
