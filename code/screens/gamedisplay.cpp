@@ -133,9 +133,11 @@ void GameDisplay::initializeBuildingIcons()
     QStringList imagePaths = {
         ":/images/batiments/canon.png",
         ":/images/batiments/panneau_solaire.png",
-        ":/images/batiments/extracteur.png"
+        ":/images/batiments/extracteur.png",
+        ":/images/batiments/wall.png"
     };
-    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR};
+
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR,WALL};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
@@ -192,7 +194,7 @@ void GameDisplay::drawInterface(QPainter *painter)
 
 void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 {
-    interfaceBuilding * aInterfaceBuilding = game->getInterfaceBuilding();
+    interfaceBuilding * aInterfaceBuilding = getInterfaceBuilding();
     if (aInterfaceBuilding == nullptr)
     {
         return;
@@ -209,11 +211,39 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     Weapon* WeaponTarget = dynamic_cast<Weapon*>(target);
     if (WeaponTarget)
     {
-        int atkRange = WeaponTarget->getAtkRange(); // Supposons que cette méthode existe
+        Orientation WeaponOrientation = WeaponTarget->getOrientation();
+        int atkRange = WeaponTarget->getAtkRange();
+        // Centre du bâtiment
+        QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
+        // Zone du cercle complet
+        QRectF arcRect(center.x() - atkRange, center.y() - atkRange,
+                       atkRange * 2, atkRange * 2);
+        // Définition de l'angle de départ
+        int startAngle = 0;
+
+        switch (WeaponOrientation)
+        {
+        case UP:
+            startAngle = 45 * 16; // en seizièmes de degrés
+            break;
+        case RIGHT:
+            startAngle = -45 * 16;
+            break;
+        case DOWN:
+            startAngle = 225 * 16;
+            break;
+        case LEFT:
+            startAngle = 135 * 16;
+            break;
+        default:
+            break;
+        }
+        // Angle à couvrir (90°)
+        int spanAngle = 90 * 16;
         painter->save();
-        painter->setBrush(QColor(0, 0, 255, 35)); // Bleu transparent
-        painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // Bordure bleue transparente
-        painter->drawEllipse(QPointF(targetX + targetW / 2, targetY + targetH / 2), atkRange, atkRange);
+        painter->setBrush(QColor(0, 0, 255, 35)); // bleu transparent
+        painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // bordure bleue
+        painter->drawPie(arcRect, startAngle, spanAngle);
         painter->restore();
     }
 
@@ -422,7 +452,7 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 void GameDisplay::mousePressEvent(QMouseEvent *event)
 {
     std::vector<Obstacle*> *obstacles = game->getObstacles();
-    interfaceBuilding * aInterfaceBuilding = game->getInterfaceBuilding();
+    interfaceBuilding * aInterfaceBuilding = getInterfaceBuilding();
 
     std::vector<Enemy*>* enemies = game->getEnemies();
 
@@ -432,7 +462,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         if (TagetBuilding && TagetBuilding->isBroken()==false)
         {
             game->addMatter(TagetBuilding->getUserDestroyResources());
-            game->resetInterfaceBuilding();
+            resetInterfaceBuilding();
         }
         return;
     }
@@ -485,13 +515,13 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 
         if (buildingRect.contains(event->pos()))
         {
-            if(game->getInterfaceBuilding()->target==obstacle)
+            if(getInterfaceBuilding()->target==obstacle)
             {
-                game->getInterfaceBuilding()->target=nullptr;
+                getInterfaceBuilding()->target=nullptr;
             }
             else
             {
-                game->getInterfaceBuilding()->target=obstacle;
+                getInterfaceBuilding()->target=obstacle;
             }
 
 
@@ -508,13 +538,14 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
             int scaleX = 40;
             int scaleY = 40;
 
+            draggedType=icon.type;
 
             draggedType = icon.type;
             draggedPixmap = icon.image.scaled(scaleX, scaleY, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 
             currentMousePos = event->pos();
             update();
-            game->getInterfaceBuilding()->target=nullptr;
+            getInterfaceBuilding()->target=nullptr;
             return;
         }
     }
@@ -543,7 +574,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         }
     }
     // si on click n
-    game->getInterfaceBuilding()->target=nullptr;
+    getInterfaceBuilding()->target=nullptr;
 }
 
 void GameDisplay::keyPressEvent(QKeyEvent *event)
@@ -562,8 +593,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         return;
     }
 
-
-    interfaceBuilding* ib = game->getInterfaceBuilding();
+    interfaceBuilding* ib = getInterfaceBuilding();
     if (ib && ib->target)
     {
         Building* TagetBuilding = dynamic_cast<Building*>(ib->target);
@@ -571,35 +601,35 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
 
         switch (event->key())
         {
-        case Qt::Key_1:
-        case Qt::Key_Ampersand:
-            game->addMatter(TagetBuilding->getUserDestroyResources());
-            game->resetInterfaceBuilding();
-            break;
-        case Qt::Key_2:
-        case Qt::Key_Eacute:
-            TagetBuilding->repair();
-            break;
-        case Qt::Key_3:
-        case Qt::Key_QuoteDbl:
-            if(TagetBuilding->isDisabled())
-            {
-                TagetBuilding->setDisabledState(false);
-            }
-            else
-            {
-                TagetBuilding->setDisabledState(true);
-            }
-            break;
-        case Qt::Key_4 :
-        case Qt::Key_Apostrophe:
-            if (TagetBuilding->getUpgradeCost() < game->getCurrentMatter())
-            {
-                TagetBuilding->upgrade();
-            }
-            break;
-        default:
-            break;
+            case Qt::Key_1:
+            case Qt::Key_Ampersand:
+                game->addMatter(TagetBuilding->getUserDestroyResources());
+                resetInterfaceBuilding();
+                break;
+            case Qt::Key_2:
+            case Qt::Key_Eacute:
+                TagetBuilding->repair();
+                break;
+            case Qt::Key_3:
+            case Qt::Key_QuoteDbl:
+                if(TagetBuilding->isDisabled())
+                {
+                    TagetBuilding->setDisabledState(false);
+                }
+                else
+                {
+                    TagetBuilding->setDisabledState(true);
+                }
+                break;
+            case Qt::Key_4 :
+            case Qt::Key_Apostrophe:
+                if (TagetBuilding->getUpgradeCost() < game->getCurrentMatter())
+                {
+                    TagetBuilding->upgrade();
+                }
+                break;
+            default:
+                break;
         }
 
 
@@ -614,7 +644,7 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event)
     update();
 
     // Vérifier si la souris est au-dessus d'un des rectangles de l'interface de construction
-    interfaceBuilding *aInterfaceBuilding = game->getInterfaceBuilding();
+    interfaceBuilding *aInterfaceBuilding = getInterfaceBuilding();
     if (aInterfaceBuilding && aInterfaceBuilding->target) {
         if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos()))
         {
@@ -657,6 +687,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
             Rocket* rocket_ptr = dynamic_cast<Rocket*>(obstacle);     // Essaie de caster en Rocket
             SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
             Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
+            wall* wall_ptr = dynamic_cast<wall*>(obstacle);
 
             QString path = "";
             if (rocket_ptr)
@@ -668,6 +699,10 @@ void GameDisplay::drawBuildings(QPainter *painter)
             } else if (extractor_ptr)
             {
                 path = ":/images/batiments/extracteur.png";
+            }
+            else if (wall_ptr)
+            {
+                path = ":/images/batiments/wall.png";
             }
             else {
                 path = ":/images/batiments/canon.png";
@@ -829,28 +864,26 @@ void GameDisplay::drawEnemy(QPainter *painter)
             double dy = currentMousePos.y() - enemyCenterY;
             double distance = std::sqrt(dx * dx + dy * dy);
 
-            // Filtre : uniquement si l'ennemi est à 100 unités ou moins
-            if (distance < 100.0)
+            if (distance < 50.0)
             {
                 double ratio = enemy->getPercentHp();
                 if (ratio <= 0) return;
                 int enemyX = enemy->getX();
                 int enemyY = enemy->getY();
                 int enemyW = enemy->getWidth();
-                int enemyH = enemy->getHeight();
 
                 if (std::isnan(ratio) || std::isinf(ratio) || ratio < 0.0)
                     ratio = 0.0;
                 else if (ratio > 1.0)
                     ratio = 1.0;
 
-                const int barWidth = 100;
+                const int barWidth = 50;
                 const int barHeight = 3;
-                int barX = enemyX + (enemyW / 2) - (barWidth / 2);
-                int barY = enemyY + enemyH ;
+                int barX = enemyX + (enemyW - barWidth) / 2 ;
+                int barY = enemyY - 3;
 
                 int greenWidth = static_cast<int>(ratio * barWidth);
-                int redWidth = barWidth - greenWidth;
+                int redWidth = barWidth - greenWidth ;
 
                 // Barre verte (vie restante)
                 painter->save();
@@ -869,4 +902,14 @@ void GameDisplay::drawEnemy(QPainter *painter)
 
         }
     }
+}
+
+interfaceBuilding* GameDisplay::getInterfaceBuilding()
+{
+    return theInterfaceBuilding;
+}
+
+void GameDisplay::resetInterfaceBuilding()
+{
+    theInterfaceBuilding->target=nullptr;
 }

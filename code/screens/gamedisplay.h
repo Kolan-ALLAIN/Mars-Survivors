@@ -48,6 +48,7 @@ class GameDisplay: public QWidget {
         BuildingType draggedType;
         Orientation orientation;
 
+        interfaceBuilding * theInterfaceBuilding = new interfaceBuilding;
 
 
     public:
@@ -56,6 +57,8 @@ class GameDisplay: public QWidget {
         Game *getGame();
         void startDrawing();
         void stopDrawing();
+        interfaceBuilding* getInterfaceBuilding();
+        void resetInterfaceBuilding();
 
     public slots:
         void init();

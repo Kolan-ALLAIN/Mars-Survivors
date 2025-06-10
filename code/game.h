@@ -18,6 +18,7 @@
 #include "buildings/solarpanel.h"
 #include "buildings/extractor.h"
 #include "projectiles/bullet.h"
+#include "buildings/wall.h"
 #include "buildings/interfacebuilding.h"
 
 
@@ -57,7 +58,6 @@ class Game: public QObject {
         QElapsedTimer gameChrono;
         void emptyVectors();
         void disableRandomBuilding();
-        interfaceBuilding * theInterfaceBuilding = new interfaceBuilding;
 
 
     private slots:
@@ -90,8 +90,7 @@ class Game: public QObject {
         void spawnEnemies(EnemyType type, int nb);
         bool isWaveComplete();
         Wave getWave();
-        interfaceBuilding* getInterfaceBuilding();
-        void resetInterfaceBuilding();
+
         double getWaveCountdown();
         double getDefaultWaveCountdown();
         void setScore(int newScore);

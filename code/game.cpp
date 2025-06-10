@@ -197,14 +197,6 @@ int Game::getMaxEnergy() {
     return maxEnergy;
 }
 
-// C'est quoi cette merde ?
-// Jsp ce que c'est mais je suis prêt à parier que ça n'a rien à foutre ici et que ça devrait être dans gamedisplay à la place
-// Je commence à en avoir ras-le-cul donc le prochain fdp qui modifie QUOI QUE CE SOIT dans game IL ME LE DIT
-interfaceBuilding* Game::getInterfaceBuilding()
-{
-    return theInterfaceBuilding;
-}
-
 int Game::getAvailableEnergy() {
     return maxEnergy - energyConsumption;
 }
@@ -265,7 +257,12 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(120)) {
             newBuilding = new Extractor(this, buildX, buildY);
         }
-        break; /*
+        break;
+    case WALL:
+        if (consumeMatter(25)) {
+            newBuilding = new wall(this, buildX, buildY);
+        }
+        break;/*
     case SPADEFLOOR:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
         break;
@@ -294,10 +291,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
             }
         }
         newBuilding = new Rocket(this, buildX, buildY);
-        break; /*
-    case WALL:
-        newBuilding = new Wall(nullptr, x, y, width, height, this);
-        break; */
+        break;
     default:
         return false; // Type inconnu
     }
@@ -360,10 +354,6 @@ void Game::addProjectile(Projectile* projectile) {
     }
 }
 
-void Game::resetInterfaceBuilding()
-{
-    theInterfaceBuilding->target=nullptr;
-}
 
 bool Game::isWaveComplete() {
     //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
