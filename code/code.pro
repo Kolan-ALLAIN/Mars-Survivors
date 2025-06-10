@@ -3,6 +3,7 @@ CONFIG += c++17
 
 
 SOURCES += \
+    buildings/gigalaser.cpp \
     buildings/interfacebuilding.cpp \
     buildings/minigun.cpp \
     buildings/rocket.cpp \
@@ -34,6 +35,7 @@ SOURCES += \
     wave.cpp
 
 HEADERS += \
+    buildings/gigalaser.h \
     buildings/interfacebuilding.h \
     buildings/minigun.h \
     buildings/rocket.h \

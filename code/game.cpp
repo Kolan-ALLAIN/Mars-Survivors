@@ -1,4 +1,5 @@
 #include "game.h"
+#include "buildings/gigalaser.h"
 #include "buildings/rocket.h"
 #include "QDebug"
 using namespace std;
@@ -266,6 +267,11 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
     case MINIGUN:
         if (consumeMatter(200)) {
             newBuilding = new Minigun(this, buildX, buildY,orientation);
+        }
+        break;
+    case GIGALASER:
+        if (consumeMatter(2)) {
+            newBuilding = new GigaLaser(this, buildX, buildY,orientation);
         }
         break;
 

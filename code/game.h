@@ -21,6 +21,8 @@
 #include "buildings/wall.h"
 #include "buildings/interfacebuilding.h"
 #include "buildings/Minigun.h"
+#include "buildings/gigalaser.h"
+
 
 
 
