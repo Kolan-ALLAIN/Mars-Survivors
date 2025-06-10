@@ -1,8 +1,8 @@
 #include "wall.h"
 #include "game.h"
 
-wall::wall(Game* game, BuildingType type, int buildX, int buildY, int width, int height)
-    : Building(game, type, buildX, buildY, width, height)
+wall::wall(Game* game, int buildX, int buildY)
+    : Building(game, WALL, buildX, buildY, 40, 40)
 {
     buildingCost = 25;
     energyConsumption = 0;

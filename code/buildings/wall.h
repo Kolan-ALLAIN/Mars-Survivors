@@ -6,7 +6,7 @@
 class wall : public Building
 {
 public:
-    wall(Game* game, BuildingType type, int buildX, int buildY, int width, int height);
+    wall(Game* game, int buildX, int buildY);
     ~wall();
     void update(double dt) override;
     bool upgrade() override;

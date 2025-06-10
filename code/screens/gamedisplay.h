@@ -46,6 +46,7 @@ class GameDisplay: public QWidget {
         QPixmap draggedPixmap;
         QPoint dragOffset;
         BuildingType draggedType;
+        interfaceBuilding * theInterfaceBuilding = new interfaceBuilding;
 
 
     public:
@@ -54,6 +55,8 @@ class GameDisplay: public QWidget {
         Game *getGame();
         void startDrawing();
         void stopDrawing();
+        interfaceBuilding* getInterfaceBuilding();
+        void resetInterfaceBuilding();
 
     public slots:
         void init();
