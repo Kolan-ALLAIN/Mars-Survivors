@@ -20,6 +20,9 @@ namespace Ui {
 QT_END_NAMESPACE
 
 
+const int GRID_SIZE = 10;
+
+
 struct BuildingIcon {
     QRect zone;
     QPixmap image;
@@ -44,6 +47,10 @@ class CoordinateSystem {
         double screenToGameX(double x);
         double screenToGameY(double y);
         double screenToGameLength(double length);
+        int gameSnapToGridX(double x);
+        int gameSnapToGridY(double y);
+        double screenSnapToGridX(double x);
+        double screenSnapToGridY(double y);
 };
 
 
@@ -90,6 +97,7 @@ class GameDisplay: public QWidget {
         void init();
         void draw();
         void drawGround(QPainter *painter);
+        void drawGrid(QPainter *painter);
         void drawInterface(QPainter *painter);
         void drawBuildings(QPainter *painter);
         void drawProjectiles(QPainter *painter);

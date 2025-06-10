@@ -58,6 +58,29 @@ double CoordinateSystem::gameToScreenLength(double length) {
     return length * zoom;
 }
 
+int CoordinateSystem::gameSnapToGridX(double x) {
+    // Snap game coordinate x to the nearest GRID_SIZE multiple
+    return static_cast<int>(std::round(x / GRID_SIZE) * GRID_SIZE);
+}
+
+int CoordinateSystem::gameSnapToGridY(double y) {
+    // Snap game coordinate y to the nearest GRID_SIZE multiple
+    return static_cast<int>(std::round(y / GRID_SIZE) * GRID_SIZE);
+}
+
+double CoordinateSystem::screenSnapToGridX(double x) {
+    // Convert screen x to game, snap, then convert back to screen
+    double gameX = screenToGameX(x);
+    int snappedGameX = gameSnapToGridX(gameX);
+    return gameToScreenX(snappedGameX);
+}
+
+double CoordinateSystem::screenSnapToGridY(double y) {
+    double gameY = screenToGameY(y);
+    int snappedGameY = gameSnapToGridY(gameY);
+    return gameToScreenY(snappedGameY);
+}
+
 
 // GameDisplay
 
@@ -129,6 +152,7 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     Q_UNUSED(event);
     QPainter painter(this);
     drawGround(&painter);
+    drawGrid(&painter);
     drawBuildings(&painter);
     drawEnemy(&painter);
     drawProjectiles(&painter);
@@ -143,19 +167,20 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     if (isDragging && !draggedPixmap.isNull()) {
         QPixmap toDraw = draggedPixmap.scaled(co.gameToScreenLength(draggedPixmap.width()), co.gameToScreenLength(draggedPixmap.height()));
         QPoint mousePos = mapFromGlobal(QCursor::pos());
-        QPoint center = mousePos;
         QPoint drawPos = mousePos - QPoint(toDraw.width() / 2, toDraw.height() / 2);
+        double snapX = co.screenSnapToGridX(drawPos.x()), snapY = co.screenSnapToGridY(drawPos.y());
+        double snapXcenter = co.screenSnapToGridX(mousePos.x()), snapYcenter = co.screenSnapToGridY(mousePos.y());
 
         painter.save();
-        painter.translate(center);
+        painter.translate(snapXcenter, snapYcenter);
         painter.rotate(orientation * 90);
-        painter.translate(-center);
-        painter.drawPixmap(drawPos, toDraw);
+        painter.translate(-snapXcenter, -snapYcenter);
+        painter.drawPixmap(snapX, snapY, toDraw);
         painter.restore();
 
         // Optionnel : effet de surbrillance
         painter.setBrush(QColor(0, 0, 0, 128));
-        painter.drawRect(drawPos.x(), drawPos.y(), toDraw.width(), toDraw.height());
+        painter.drawRect(snapX, snapY, toDraw.width(), toDraw.height());
     }
 }
 
@@ -172,6 +197,32 @@ void GameDisplay::drawGround(QPainter *painter)
 
     int groundHeight = 720;
     painter->drawRect(0, height() - groundHeight, width(), groundHeight);
+}
+
+void GameDisplay::drawGrid(QPainter *painter)
+{
+    painter->save();
+    painter->setPen(QPen(QColor(100, 100, 100, 50), 1)); // Grille grise transparente
+    
+    // Calculer les limites visibles de la grille
+    int startX = co.gameSnapToGridX(co.screenToGameX(0));
+    int endX = co.gameSnapToGridX(co.screenToGameX(width())) + GRID_SIZE;
+    int startY = co.gameSnapToGridY(co.screenToGameY(0));
+    int endY = co.gameSnapToGridY(co.screenToGameY(height())) + GRID_SIZE;
+    
+    // Dessiner les lignes verticales
+    for (int x = startX; x <= endX; x += GRID_SIZE) {
+        int screenX = co.gameToScreenX(x);
+        painter->drawLine(screenX, 0, screenX, height());
+    }
+    
+    // Dessiner les lignes horizontales
+    for (int y = startY; y <= endY; y += GRID_SIZE) {
+        int screenY = co.gameToScreenY(y);
+        painter->drawLine(0, screenY, width(), screenY);
+    }
+    
+    painter->restore();
 }
 
 void GameDisplay::updateInterfaceText()
@@ -631,16 +682,16 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER) {
             success = game->build(
                 draggedType,
-                (int)co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0),
-                (int)co.screenToGameY(dropPos.y() - co.gameToScreenLength(draggedPixmap.height()) / 2.0),
+                co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
+                co.gameSnapToGridY(co.screenToGameY(dropPos.y() - co.gameToScreenLength(draggedPixmap.height()) / 2.0)),
                 orientation
             );
         }
         else {
             success = game->build(
                 draggedType,
-                (int)co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0),
-                (int)co.screenToGameY(dropPos.y() - co.gameToScreenLength(draggedPixmap.height()) / 2.0)
+                co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
+                co.gameSnapToGridY(co.screenToGameY(dropPos.y() - co.gameToScreenLength(draggedPixmap.height()) / 2.0))
             );
         }
 
