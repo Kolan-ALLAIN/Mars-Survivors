@@ -267,10 +267,10 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
         getInterfaceBuilding()->target=nullptr;
         return;
     }
-    int targetX = target->getX();
-    int targetY = target->getY();
-    int targetW = target->getWidth();
-    int targetH = target->getHeight();
+    int targetX = co.gameToScreenX(target->getX());
+    int targetY = co.gameToScreenY(target->getY());
+    int targetW = co.gameToScreenLength(target->getWidth());
+    int targetH = co.gameToScreenLength(target->getHeight());
 
     // Dessiner le cercle de portée d'attaque
     Weapon* WeaponTarget = dynamic_cast<Weapon*>(target);
@@ -281,7 +281,7 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
         if (AngleTargetCannon || AngleTargetMinigun)
         {
             Orientation WeaponOrientation = WeaponTarget->getOrientation();
-            int atkRange = WeaponTarget->getAtkRange();
+            int atkRange = co.gameToScreenLength(WeaponTarget->getAtkRange());
             // Centre du bâtiment
             QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
             // Zone du cercle complet
@@ -735,8 +735,6 @@ void GameDisplay::wheelEvent(QWheelEvent *event)
     // La différence doit être appliquée en coordonnées monde, pas écran
     co.modifyScrollX(beforeZoomX - afterZoomX);
     co.modifyScrollY(beforeZoomY - afterZoomY);
-
-    qDebug() << "scroll =" << numDegrees << "| zoom =" << co.getZoom();
 
     event->accept();
 }
