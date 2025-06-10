@@ -1,11 +1,10 @@
-// soldier.h
 #ifndef SOLDIER_H
 #define SOLDIER_H
 
 #include "enemies/enemy.h"
-#include <vector> // For std::vector in the update method signature
-#include <cmath>           // For std::sqrt
-#include <limits>          // For std::numeric_limits
+#include <vector>
+#include <cmath>
+#include <limits>
 
 // Forward declaration of Building is handled by enemy.h including it or forward declaring
 // No, enemy.h forward declares. If Soldier methods here needed Building details,
@@ -15,6 +14,13 @@ class Soldier: public Enemy {
     public:
         Soldier(Game *game, int startX, int startY);
         void update(double dt) override;
+    private:
+        Building* currentTarget = nullptr;
+        double atkDelay = 0.5;
+        double defaultAtkDelay = 0.6;
+        double speed = 50; // Par exemple
+        int damage = 2;
+        bool isAtk = false;
 };
 
 #endif // SOLDIER_H
