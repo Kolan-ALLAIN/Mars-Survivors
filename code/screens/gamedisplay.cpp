@@ -852,11 +852,9 @@ void GameDisplay::drawProjectiles(QPainter *painter)
                 painter->setBrush(Qt::magenta);
             }
 
-            QRect rect(projectile->getX(), projectile->getY(),
-                       projectile->getWidth(), projectile->getHeight());
+            QRect rect(co.gameToScreenX(projectile->getX()), co.gameToScreenY(projectile->getY()),
+                       co.gameToScreenLength(projectile->getWidth()), co.gameToScreenLength(projectile->getHeight()));
             painter->drawRect(rect);
-        } else {
-            //qDebug() << "drawProjectiles - Projectile a touché, ne sera pas dessiné. x:" << projectile->getX() << "y:" << projectile->getY();
         }
     }
 }
