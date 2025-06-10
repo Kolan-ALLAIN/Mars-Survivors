@@ -35,11 +35,16 @@ class CoordinateSystem {
 
     public:
         CoordinateSystem();
+        double getZoom();
         void modifyZoom(double modifier);
         void modifyScrollX(int modifier);
         void modifyScrollY(int modifier);
-        std::pair<double, double> gameToScreen(double x, double y);
-        std::pair<double, double> screenToGame(double x, double y);
+        double gameToScreenX(double x);
+        double gameToScreenY(double y);
+        double gameToScreenLength(double length);
+        double screenToGameX(double x);
+        double screenToGameY(double y);
+        double screenToGameLength(double length);
 };
 
 
@@ -63,7 +68,7 @@ class GameDisplay: public QWidget {
         QPoint dragOffset;
         BuildingType draggedType;
         CoordinateSystem co;
-        Orientation orientation;
+        Orientation orientation = UP;
         interfaceBuilding * theInterfaceBuilding = new interfaceBuilding;
 
     public:
