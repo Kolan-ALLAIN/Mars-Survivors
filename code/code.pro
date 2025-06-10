@@ -9,6 +9,7 @@ SOURCES += \
     buildings/rocketlauncher.cpp \
     buildings/wall.cpp \
     enemies/kamikaze.cpp \
+    enemies/sapper.cpp \
     enemies/scout.cpp \
     projectiles/buildingprojectile.cpp \
     projectiles/bullet.cpp \
@@ -44,6 +45,7 @@ HEADERS += \
     buildings/rocketlauncher.h \
     buildings/wall.h \
     enemies/kamikaze.h \
+    enemies/sapper.h \
     enemies/scout.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
