@@ -820,7 +820,6 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 int enemyX = enemy->getX();
                 int enemyY = enemy->getY();
                 int enemyW = enemy->getWidth();
-                int enemyH = enemy->getHeight();
 
                 if (std::isnan(ratio) || std::isinf(ratio) || ratio < 0.0)
                     ratio = 0.0;
