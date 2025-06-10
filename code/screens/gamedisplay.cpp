@@ -397,7 +397,6 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             painter->drawRect(barX + greenWidth, barY, redWidth, barHeight);
             painter->restore();
         }
-
     }
 
     const int buttonSize = 25;
@@ -583,6 +582,9 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
     }
     // si on click n
     getInterfaceBuilding()->target=nullptr;
+
+    //reset de l'orientation
+    orientation = UP;
 }
 
 void GameDisplay::keyPressEvent(QKeyEvent *event)
@@ -766,8 +768,6 @@ void GameDisplay::drawBuildings(QPainter *painter)
 
                 if (dynamic_cast<Building*>(obstacle)->isDisabled() )
                 {
-
-
                     painter->setPen(Qt::white); // Set the color of the "!"
                     painter->setFont(QFont("Arial", 24, QFont::Bold)); // Set font and size for "!"
                     // Center the "!" over the obstacle
@@ -865,8 +865,8 @@ void GameDisplay::drawEnemy(QPainter *painter)
             else
             {
                 // animation enemy qui tape
-                painter->setBrush(Qt::red);
-                painter->drawRect(enemy->getX(), enemy->getY(), enemy->getWidth(), enemy->getHeight());
+                painter->setBrush(QColor(255, 0, 0, 191));
+                painter->drawRect(enemy->getTargetBuilding()->getX(), enemy->getTargetBuilding()->getY(), enemy->getTargetBuilding()->getWidth(), enemy->getTargetBuilding()->getHeight());
             }
 
             double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
