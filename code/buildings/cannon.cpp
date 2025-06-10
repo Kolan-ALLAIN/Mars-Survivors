@@ -22,7 +22,8 @@ Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
 
 Cannon::~Cannon() {}
 
-void Cannon::update(double dt) {
+void Cannon::update(double dt)
+{
     if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
             locateNearestEnemy();
@@ -67,11 +68,12 @@ void Cannon::shoot()
     }
 
     // Ajouter au jeu
-    Bullet *bullet = new Bullet(gameRef, bulletX, bulletY, 10, 10, targetEnemy);
+    Bullet *bullet = new Bullet(gameRef, bulletX, bulletY, 10, 10, targetEnemy,level);
     gameRef->addProjectile(bullet);
 }
 
-bool Cannon::upgrade() {
+bool Cannon::upgrade()
+{
     if (gameRef->consumeMatter(upgradeCost)) {
         // Coefficient logarithmique décroissant
         double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1

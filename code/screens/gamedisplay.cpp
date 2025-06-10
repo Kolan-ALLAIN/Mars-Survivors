@@ -24,7 +24,9 @@ GameDisplay::~GameDisplay() {
     delete timer;
 }
 
-void GameDisplay::init() {
+void GameDisplay::init()
+{
+    theInterfaceBuilding->target=nullptr;
     // =====================================================================
     // PROGRAMME DE TEST !!!
     // =====================================================================
@@ -203,6 +205,12 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     Obstacle* target =aInterfaceBuilding->target;
     if (!target)
         return;
+    Building* BuildingTarget = dynamic_cast<Building*>(target);
+    if(BuildingTarget->isBroken())
+    {
+        getInterfaceBuilding()->target=nullptr;
+        return;
+    }
     int targetX = target->getX();
     int targetY = target->getY();
     int targetW = target->getWidth();

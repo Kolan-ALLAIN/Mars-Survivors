@@ -144,6 +144,7 @@ void Game::startGame() {
     dtChrono.start();
     gameChrono.start();
     timer->start();
+
     emit gameStarted();
 }
 
