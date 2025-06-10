@@ -18,5 +18,6 @@
         <file>images/Upgrade.png</file>
         <file>images/Delete.png</file>
         <file>images/batiments/wall.png</file>
+        <file>images/batiments/minigun.png</file>
     </qresource>
 </RCC>

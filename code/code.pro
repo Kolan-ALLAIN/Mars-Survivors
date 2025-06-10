@@ -4,6 +4,7 @@ CONFIG += c++17
 
 SOURCES += \
     buildings/interfacebuilding.cpp \
+    buildings/minigun.cpp \
     buildings/rocket.cpp \
     buildings/wall.cpp \
     projectiles/buildingprojectile.cpp \
@@ -34,6 +35,7 @@ SOURCES += \
 
 HEADERS += \
     buildings/interfacebuilding.h \
+    buildings/minigun.h \
     buildings/rocket.h \
     buildings/wall.h \
     projectiles/buildingprojectile.h \

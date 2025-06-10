@@ -46,7 +46,7 @@ class GameDisplay: public QWidget {
         QPixmap draggedPixmap;
         QPoint dragOffset;
         BuildingType draggedType;
-        Orientation orientation;
+        Orientation orientation = UP;
 
         interfaceBuilding * theInterfaceBuilding = new interfaceBuilding;
 

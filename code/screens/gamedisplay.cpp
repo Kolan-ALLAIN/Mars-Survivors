@@ -134,10 +134,11 @@ void GameDisplay::initializeBuildingIcons()
         ":/images/batiments/canon.png",
         ":/images/batiments/panneau_solaire.png",
         ":/images/batiments/extracteur.png",
-        ":/images/batiments/wall.png"
+        ":/images/batiments/wall.png",
+        ":/images/batiments/minigun.png"
     };
 
-    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR,WALL};
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR,WALL,MINIGUN};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
@@ -259,12 +260,19 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     // Empêche de dépasser à droite
     if (interfaceX + interfaceWidth > width())
         interfaceX = width() - interfaceWidth;
+    if (WeaponTarget)
+    {
+        Orientation WeaponOrientation = WeaponTarget->getOrientation();
+        // Empêche de dépasser en bas de l'écran
+        if (interfaceY + interfaceHeight > height() or WeaponOrientation==DOWN )
+            interfaceY = targetY - interfaceHeight - 10;
+    }
+    else
+    {
+        if (interfaceY + interfaceHeight > height())
+            interfaceY = targetY - interfaceHeight - 10;
+    }
 
-    // Empêche de dépasser en bas de l'écran
-    if (interfaceY + interfaceHeight > height())
-        interfaceY = targetY - interfaceHeight - 10; // s'affiche au-dessus du bâtiment
-
-    // Optionnel : si interfaceY < 0, tu peux aussi forcer à 0
     if (interfaceY < 0)
         interfaceY = 0;
 
@@ -556,7 +564,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         bool success = false;
 
         //choisir l'orientation
-        if(draggedType == CANNON)
+        if(draggedType == CANNON or draggedType==MINIGUN )
         {
             success = game->build(draggedType, dropPos.x() - 20, dropPos.y() - 20, orientation);
         }
@@ -586,7 +594,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     }
 
     if(event->key() == Qt::Key_R && isDragging
-        and (draggedType == CANNON))
+        and (draggedType == CANNON or draggedType == MINIGUN))
     {
         orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
         update();
@@ -688,6 +696,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
             SolarPanel* solar_ptr = dynamic_cast<SolarPanel*>(obstacle);         // Essaie de caster en Solar
             Extractor* extractor_ptr = dynamic_cast<Extractor*>(obstacle); // Essaie de caster en Extractor
             wall* wall_ptr = dynamic_cast<wall*>(obstacle);
+            Minigun* Minigun_ptr = dynamic_cast<Minigun*>(obstacle);
 
             QString path = "";
             if (rocket_ptr)
@@ -703,6 +712,10 @@ void GameDisplay::drawBuildings(QPainter *painter)
             else if (wall_ptr)
             {
                 path = ":/images/batiments/wall.png";
+            }
+            else if (Minigun_ptr)
+            {
+                path = ":/images/batiments/minigun.png";
             }
             else {
                 path = ":/images/batiments/canon.png";

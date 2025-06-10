@@ -262,7 +262,14 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(25)) {
             newBuilding = new wall(this, buildX, buildY);
         }
-        break;/*
+        break;
+    case MINIGUN:
+        if (consumeMatter(200)) {
+            newBuilding = new Minigun(this, buildX, buildY,orientation);
+        }
+        break;
+
+        /*
     case SPADEFLOOR:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
         break;
