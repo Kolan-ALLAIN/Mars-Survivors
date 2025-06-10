@@ -77,16 +77,23 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     drawInterface(&painter);
 
     // Image qui suit la souris pendant le drag
-    if (isDragging && !draggedPixmap.isNull())
-    {
+    if (isDragging && !draggedPixmap.isNull()) {
         QPoint mousePos = mapFromGlobal(QCursor::pos());
-
+        QPoint center = mousePos;
         QPoint drawPos = mousePos - QPoint(draggedPixmap.width() / 2, draggedPixmap.height() / 2);
 
+        painter.save();
+        painter.translate(center);
+        painter.rotate(orientation * 90);
+        painter.translate(-center);
         painter.drawPixmap(drawPos, draggedPixmap);
+        painter.restore();
+
+        // Optionnel : effet de surbrillance
         painter.setBrush(QColor(0, 0, 0, 128));
         painter.drawRect(drawPos.x(), drawPos.y(), draggedPixmap.width(), draggedPixmap.height());
     }
+
 }
 
 void GameDisplay::draw() {
@@ -285,19 +292,19 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             int buildingLevel = buildingTarget->getLevel();
             QString name;
             switch (buildingName) {
-                case CANNON:                    name = "Cannon";                        break;
-                case SOLAR:                     name = "Solar Panel";                   break;
-                case EXTRACTOR:                 name = "Extractor";                     break;
-                case ROCKET:                    name = "Rocket";                        break;
-                case WALL:                      name = "Wall";                          break;
-                case MINIGUN:                   name = "Minigun";                       break;
-                case TESLA:                     name = "Tesla";                         break;
-                case GIGALASER:                 name = "Giga Laser";                    break;
-                case ROCKETLAUNCHER:            name = "Rocket Launcher";               break;
-                case FLAMETHROWER:              name = "Flamethrower";                  break;
-                case SHOCKWAVEGRENADELAUNCHER:  name = "Shockwave Grenade Launcher";    break;
-                case SPADEFLOOR:                name = "Spade Floor";                   break;
-                default:                                                                break;
+            case CANNON:                    name = "Cannon";                        break;
+            case SOLAR:                     name = "Solar Panel";                   break;
+            case EXTRACTOR:                 name = "Extractor";                     break;
+            case ROCKET:                    name = "Rocket";                        break;
+            case WALL:                      name = "Wall";                          break;
+            case MINIGUN:                   name = "Minigun";                       break;
+            case TESLA:                     name = "Tesla";                         break;
+            case GIGALASER:                 name = "Giga Laser";                    break;
+            case ROCKETLAUNCHER:            name = "Rocket Launcher";               break;
+            case FLAMETHROWER:              name = "Flamethrower";                  break;
+            case SHOCKWAVEGRENADELAUNCHER:  name = "Shockwave Grenade Launcher";    break;
+            case SPADEFLOOR:                name = "Spade Floor";                   break;
+            default:                                                                break;
             }
 
             painter->save();
@@ -387,23 +394,23 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
         }
         switch (i)
         {
-            case 0: aInterfaceBuilding->setButtonDestroyRect(buttonRect); break;
-            case 1: aInterfaceBuilding->setButtonRepairRect(buttonRect); break;
-            case 2: aInterfaceBuilding->setButtonSwitchStatusRect(buttonRect); break;
-            case 3: aInterfaceBuilding->setButtonUpgradeRect(buttonRect); break;
+        case 0: aInterfaceBuilding->setButtonDestroyRect(buttonRect); break;
+        case 1: aInterfaceBuilding->setButtonRepairRect(buttonRect); break;
+        case 2: aInterfaceBuilding->setButtonSwitchStatusRect(buttonRect); break;
+        case 3: aInterfaceBuilding->setButtonUpgradeRect(buttonRect); break;
         }
-            QPixmap icon(imagePaths[i]);
-            if (!icon.isNull())
-            {
-                QPixmap scaled = icon.scaled(buttonRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-                QPoint center = buttonRect.center() - QPoint(scaled.width()/2, scaled.height()/2);
-                painter->drawPixmap(center, scaled);
-            }
-            else
-            {
-                painter->setBrush(Qt::red);
-                painter->drawRect(buttonRect);
-            }
+        QPixmap icon(imagePaths[i]);
+        if (!icon.isNull())
+        {
+            QPixmap scaled = icon.scaled(buttonRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            QPoint center = buttonRect.center() - QPoint(scaled.width()/2, scaled.height()/2);
+            painter->drawPixmap(center, scaled);
+        }
+        else
+        {
+            painter->setBrush(Qt::red);
+            painter->drawRect(buttonRect);
+        }
 
         painter->restore();
     }
@@ -517,7 +524,15 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         QPoint dropPos = event->pos();
         bool success = false;
 
-        success = game->build(draggedType, dropPos.x() - 20, dropPos.y() - 20); // centrage
+        //choisir l'orientation
+        if(draggedType == CANNON)
+        {
+            success = game->build(draggedType, dropPos.x() - 20, dropPos.y() - 20, orientation);
+        }
+        else
+        {
+            success = game->build(draggedType, dropPos.x() - 20, dropPos.y() - 20);
+        }
 
         if (!success) {
             qDebug() << "Impossible de placer le bâtiment à la position ("
@@ -537,41 +552,16 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     if (event->key() == Qt::Key_Escape && isDragging) {
         isDragging = false;
         update();
-
-        if(event->key() == Qt::Key_R && isDragging
-            and (draggedType == CANNON))
-        {
-            QPoint mousePos = mapFromGlobal(QCursor::pos());
-            QPoint drawPos = mousePos - QPoint(draggedPixmap.width() / 2, draggedPixmap.height() / 2);
-
-            switch (orientation) {
-            case UP:
-
-                break;
-            case RIGHT:
-                painter.translate(drawPos.x(), drawPos.y());
-                painter.rotate(90);
-                painter.translate(-drawPos.x(), -drawPos.y());
-                break;
-            case DOWN:
-                painter.translate(drawPos.x(), drawPos.y());
-                painter.rotate(180);
-                painter.translate(-drawPos.x(), -drawPos.y());
-                break;
-            case LEFT:
-                painter.translate(drawPos.x(), drawPos.y());
-                painter.rotate(270);
-                painter.translate(-drawPos.x(), -drawPos.y());
-                break;
-            default:
-                break;
-            }
-
-
-            update();//redessiner
-
-        }
     }
+
+    if(event->key() == Qt::Key_R && isDragging
+        and (draggedType == CANNON))
+    {
+        orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
+        update();
+        return;
+    }
+
 
     interfaceBuilding* ib = game->getInterfaceBuilding();
     if (ib && ib->target)
@@ -581,35 +571,35 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
 
         switch (event->key())
         {
-            case Qt::Key_1:
-            case Qt::Key_Ampersand:
-                game->addMatter(TagetBuilding->getUserDestroyResources());
-                game->resetInterfaceBuilding();
-                break;
-            case Qt::Key_2:
-            case Qt::Key_Eacute:
-                TagetBuilding->repair();
-                break;
-            case Qt::Key_3:
-            case Qt::Key_QuoteDbl:
-                if(TagetBuilding->isDisabled())
-                {
-                    TagetBuilding->setDisabledState(false);
-                }
-                else
-                {
-                    TagetBuilding->setDisabledState(true);
-                }
-                break;
-            case Qt::Key_4 :
-            case Qt::Key_Apostrophe:
-                if (TagetBuilding->getUpgradeCost() < game->getCurrentMatter())
-                {
-                    TagetBuilding->upgrade();
-                }
-                break;
-            default:
-                break;
+        case Qt::Key_1:
+        case Qt::Key_Ampersand:
+            game->addMatter(TagetBuilding->getUserDestroyResources());
+            game->resetInterfaceBuilding();
+            break;
+        case Qt::Key_2:
+        case Qt::Key_Eacute:
+            TagetBuilding->repair();
+            break;
+        case Qt::Key_3:
+        case Qt::Key_QuoteDbl:
+            if(TagetBuilding->isDisabled())
+            {
+                TagetBuilding->setDisabledState(false);
+            }
+            else
+            {
+                TagetBuilding->setDisabledState(true);
+            }
+            break;
+        case Qt::Key_4 :
+        case Qt::Key_Apostrophe:
+            if (TagetBuilding->getUpgradeCost() < game->getCurrentMatter())
+            {
+                TagetBuilding->upgrade();
+            }
+            break;
+        default:
+            break;
         }
 
 

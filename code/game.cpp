@@ -247,13 +247,13 @@ std::vector<Obstacle *> *Game::getObstacles() {
     return obstacles;
 }
 
-bool Game::build(BuildingType type, int buildX, int buildY) {
+bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientation) {
     Building *newBuilding = nullptr;
 
     switch (type) {
     case CANNON:
         if (consumeMatter(50)) {
-            newBuilding = new Cannon(this, buildX, buildY);
+            newBuilding = new Cannon(this, buildX, buildY,orientation);
         }
         break;
     case SOLAR:

@@ -57,7 +57,8 @@ GameOverScreen::GameOverScreen(QWidget *parent): QWidget(parent), ui(new Ui::Gam
     connect(ui->btnAddLeaderboard, &QPushButton::clicked, this, &GameOverScreen::addToLeaderboard);
 }
 
-GameOverScreen::~GameOverScreen() {
+GameOverScreen::~GameOverScreen()
+{
     delete ui;
     delete d;  // Nettoyer la base de données
 }

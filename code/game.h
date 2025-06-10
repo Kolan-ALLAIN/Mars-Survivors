@@ -80,7 +80,7 @@ class Game: public QObject {
         Obstacle *getObstacle(int x, int y);
         std::vector<Obstacle *> *getObstacles();
         std::vector<Projectile *> *getProjectiles();
-        bool build(BuildingType type, int buildX, int buildY);
+        bool build(BuildingType type, int buildX, int buildY,Orientation orientation = UP);
         bool isLocationAvailable(int x, int y, int width = 1, int height = 1);
         bool isLocationAvailable(Obstacle *obstacle);
         void endTimers();

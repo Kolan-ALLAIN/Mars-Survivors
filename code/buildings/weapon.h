@@ -24,7 +24,7 @@ class Weapon: public Building {
         Orientation orientation = UP;
 
     public:
-        explicit Weapon(Game* game, BuildingType type, int buildX, int buildY, int width, int height);
+        explicit Weapon(Game* game, BuildingType type, int buildX, int buildY, int width, int height, Orientation orientation);
         virtual ~Weapon();
         int getAtkDmg() const;
         int getFiringCost() const;
