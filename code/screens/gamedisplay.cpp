@@ -81,7 +81,9 @@ GameDisplay::~GameDisplay() {
     delete timer;
 }
 
-void GameDisplay::init() {
+void GameDisplay::init()
+{
+    theInterfaceBuilding->target=nullptr;
     // =====================================================================
     // PROGRAMME DE TEST !!!
     // =====================================================================
@@ -191,10 +193,12 @@ void GameDisplay::initializeBuildingIcons()
         ":/images/batiments/canon.png",
         ":/images/batiments/panneau_solaire.png",
         ":/images/batiments/extracteur.png",
-        ":/images/batiments/wall.png"
+        ":/images/batiments/wall.png",
+        ":/images/batiments/minigun.png",
+        ":/images/batiments/rocketLauncher.png"
     };
 
-    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL};
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL, MINIGUN, ROCKETLAUNCHER};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
@@ -257,46 +261,74 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     if (!target) {
         return;
     }
-    int targetX = co.gameToScreenX(target->getX());
-    int targetY = co.gameToScreenY(target->getY());
-    int targetW = co.gameToScreenLength(target->getWidth());
-    int targetH = co.gameToScreenLength(target->getHeight());
+    Building* BuildingTarget = dynamic_cast<Building*>(target);
+    if(BuildingTarget->isBroken())
+    {
+        getInterfaceBuilding()->target=nullptr;
+        return;
+    }
+    int targetX = target->getX();
+    int targetY = target->getY();
+    int targetW = target->getWidth();
+    int targetH = target->getHeight();
 
     // Dessiner le cercle de portée d'attaque
-    Weapon* weaponTarget = dynamic_cast<Weapon*>(target);
-    if (weaponTarget) {
-        int atkRange = co.gameToScreenLength(weaponTarget->getAtkRange());
-        // Centre du bâtiment
-        QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
-        // Zone du cercle complet
-        QRectF arcRect(center.x() - atkRange, center.y() - atkRange,
-                       atkRange * 2, atkRange * 2);
-        // Définition de l'angle de départ
-        int startAngle = 0;
+    Weapon* WeaponTarget = dynamic_cast<Weapon*>(target);
+    if (WeaponTarget)
+    {
+        Cannon* AngleTargetCannon = dynamic_cast<Cannon*>(target);
+        Minigun* AngleTargetMinigun = dynamic_cast<Minigun*>(target);
+        if (AngleTargetCannon || AngleTargetMinigun)
+        {
+            Orientation WeaponOrientation = WeaponTarget->getOrientation();
+            int atkRange = WeaponTarget->getAtkRange();
+            // Centre du bâtiment
+            QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
+            // Zone du cercle complet
+            QRectF arcRect(center.x() - atkRange, center.y() - atkRange,
+                           atkRange * 2, atkRange * 2);
+            // Définition de l'angle de départ
+            int startAngle = 0;
 
-        switch (weaponTarget->getOrientation()) {
-        case UP:
-            startAngle = 45 * 16; // en seizièmes de degrés
-            break;
-        case RIGHT:
-            startAngle = -45 * 16;
-            break;
-        case DOWN:
-            startAngle = 225 * 16;
-            break;
-        case LEFT:
-            startAngle = 135 * 16;
-            break;
-        default:
-            break;
+            switch (WeaponOrientation)
+            {
+            case UP:
+                startAngle = 45 * 16; // en seizièmes de degrés
+                break;
+            case RIGHT:
+                startAngle = -45 * 16;
+                break;
+            case DOWN:
+                startAngle = 225 * 16;
+                break;
+            case LEFT:
+                startAngle = 135 * 16;
+                break;
+            default:
+                break;
+            }
+            // Angle à couvrir (90°)
+            int spanAngle = 90 * 16;
+            painter->save();
+            painter->setBrush(QColor(0, 0, 255, 35)); // bleu transparent
+            painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // bordure bleue
+            painter->drawPie(arcRect, startAngle, spanAngle);
+            painter->restore();
         }
-        // Angle à couvrir (90°)
-        int spanAngle = 90 * 16;
-        painter->save();
-        painter->setBrush(QColor(0, 0, 255, 35)); // bleu transparent
-        painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // bordure bleue
-        painter->drawPie(arcRect, startAngle, spanAngle);
-        painter->restore();
+        RocketLauncher* AngleTargetRocket = dynamic_cast<RocketLauncher*>(target);
+        if (AngleTargetRocket)
+        {
+            int atkRange = WeaponTarget->getAtkRange();
+            QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
+            QRectF circleRect(center.x() - atkRange, center.y() - atkRange,
+                              atkRange * 2, atkRange * 2);
+
+            painter->save();
+            painter->setBrush(QColor(0, 0, 255, 35));
+            painter->setPen(QPen(QColor(0, 0, 255, 35), 2));
+            painter->drawEllipse(circleRect);
+            painter->restore();
+        }
     }
 
     const int interfaceWidth = 150;
@@ -311,12 +343,19 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     // Empêche de dépasser à droite
     if (interfaceX + interfaceWidth > width())
         interfaceX = width() - interfaceWidth;
+    if (WeaponTarget)
+    {
+        Orientation WeaponOrientation = WeaponTarget->getOrientation();
+        // Empêche de dépasser en bas de l'écran
+        if (interfaceY + interfaceHeight > height() or WeaponOrientation==DOWN )
+            interfaceY = targetY - interfaceHeight - 10;
+    }
+    else
+    {
+        if (interfaceY + interfaceHeight > height())
+            interfaceY = targetY - interfaceHeight - 10;
+    }
 
-    // Empêche de dépasser en bas de l'écran
-    if (interfaceY + interfaceHeight > height())
-        interfaceY = targetY - interfaceHeight - 10; // s'affiche au-dessus du bâtiment
-
-    // Optionnel : si interfaceY < 0, tu peux aussi forcer à 0
     if (interfaceY < 0)
         interfaceY = 0;
 
@@ -441,7 +480,6 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             painter->drawRect(barX + greenWidth, barY, redWidth, barHeight);
             painter->restore();
         }
-
     }
 
     const int buttonSize = 25;
@@ -502,8 +540,6 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 {
     std::vector<Obstacle*> *obstacles = game->getObstacles();
     interfaceBuilding * aInterfaceBuilding = getInterfaceBuilding();
-
-    std::vector<Enemy*>* enemies = game->getEnemies();
 
     if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos()))
     {
@@ -588,7 +624,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         bool success = false;
 
         //choisir l'orientation
-        if (draggedType == CANNON) {
+        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER) {
             success = game->build(
                 draggedType,
                 (int)co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0),
@@ -615,6 +651,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
     }
     // si on click n
     getInterfaceBuilding()->target = nullptr;
+    orientation = UP; // Réinitialiser l'orientation
 }
 
 void GameDisplay::keyPressEvent(QKeyEvent *event)
@@ -625,7 +662,9 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         update();
     }
 
-    if (event->key() == Qt::Key_R && isDragging && draggedType == CANNON) {
+    if (event->key() == Qt::Key_R && isDragging && (
+            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER
+        )) {
         orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
         update();
         return;
@@ -756,6 +795,15 @@ void GameDisplay::drawBuildings(QPainter *painter)
             else if (dynamic_cast<wall*>(obstacle)) {
                 path = ":/images/batiments/wall.png";
             }
+            else if (dynamic_cast<Cannon*>(obstacle)) {
+                path = ":/images/batiments/canon.png";
+            }
+            else if (dynamic_cast<Minigun*>(obstacle)) {
+                path = ":/images/batiments/minigun.png";
+            }
+            else if (dynamic_cast<RocketLauncher*>(obstacle)) {
+                path = ":/images/batiments/rocketLauncher.png";
+            }
             else {
                 path = ":/images/batiments/canon.png";
             }
@@ -835,17 +883,18 @@ void GameDisplay::drawProjectiles(QPainter *painter)
             // Ici, vous pouvez ajouter des dynamic_cast pour différents types de projectiles
             // Par exemple, si vous aviez une classe "Laser" ou "Missile"
             Bullet* bullet_ptr = dynamic_cast<Bullet*>(projectile);
+            Missile* missile_ptr = dynamic_cast<Missile*>(projectile);
 
             if (bullet_ptr) {
                 // C'est une balle, dessinons-la en vert
                 painter->setPen(Qt::darkGreen);
                 painter->setBrush(Qt::green);
             }
-            // else if (Laser* laser_ptr = dynamic_cast<Laser*>(projectile)) {
-            //     // C'est un laser, dessinons-le en rouge
-            //     painter->setPen(Qt::darkRed);
-            //     painter->setBrush(Qt::red);
-            // }
+            else if (missile_ptr)
+            {
+                painter->setPen(Qt::darkRed);
+                painter->setBrush(Qt::red);
+            }
             else {
                 // Type de projectile par défaut
                 painter->setPen(Qt::darkMagenta);
@@ -884,7 +933,7 @@ void GameDisplay::drawEnemy(QPainter *painter)
             }
             else {
                 // animation enemy qui tape
-                painter->setBrush(Qt::red);
+                painter->setBrush(QColor(255, 0, 0, 191));
                 painter->drawRect(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()),
                                   co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()));
             }

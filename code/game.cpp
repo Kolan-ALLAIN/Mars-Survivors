@@ -1,5 +1,6 @@
 #include "game.h"
 #include "buildings/rocket.h"
+#include "enemies/scout.h"
 #include "QDebug"
 using namespace std;
 
@@ -144,6 +145,7 @@ void Game::startGame() {
     dtChrono.start();
     gameChrono.start();
     timer->start();
+
     emit gameStarted();
 }
 
@@ -262,7 +264,22 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(25)) {
             newBuilding = new wall(this, buildX, buildY);
         }
-        break;/*
+        break;
+    case MINIGUN:
+        if (consumeMatter(200)) {
+            newBuilding = new Minigun(this, buildX, buildY,orientation);
+        }
+        break;
+
+
+
+
+    case ROCKETLAUNCHER:
+        if (consumeMatter(250)) {
+            newBuilding = new RocketLauncher(this, buildX, buildY,orientation);
+        }
+        break;
+        /*
     case SPADEFLOOR:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
         break;
@@ -421,6 +438,35 @@ void Game::spawnEnemies(EnemyType type, int nb)
             enemies->push_back(newSoldier);
         }
 
+        break;
+    case SCOUT:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0:
+                x = -16;
+                y = distrY(eng);
+                break;
+            case 1:
+                x = SCREEN_WIDTH;
+                y = distrY(eng);
+                break;
+            case 2:
+                y = -16;
+                x = distrX(eng);
+                break;
+            case 3:
+                y = SCREEN_HEIGHT;
+                x = distrX(eng);
+                break;
+            }
+
+            Scout* newScout = new Scout(this, x, y);
+            enemies->push_back(newScout);
+        }
         break;
     default:
         break;

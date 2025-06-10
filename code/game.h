@@ -20,6 +20,9 @@
 #include "projectiles/bullet.h"
 #include "buildings/wall.h"
 #include "buildings/interfacebuilding.h"
+#include "buildings/Minigun.h"
+#include "buildings/rocketlauncher.h"
+
 
 
 const int WAVE_MAX = 5;
