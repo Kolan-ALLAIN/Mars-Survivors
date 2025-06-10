@@ -813,8 +813,7 @@ void GameDisplay::drawEnemy(QPainter *painter)
             double dy = currentMousePos.y() - enemyCenterY;
             double distance = std::sqrt(dx * dx + dy * dy);
 
-            // Filtre : uniquement si l'ennemi est à 100 unités ou moins
-            if (distance < 100.0)
+            if (distance < 50.0)
             {
                 double ratio = enemy->getPercentHp();
                 if (ratio <= 0) return;
@@ -828,13 +827,13 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 else if (ratio > 1.0)
                     ratio = 1.0;
 
-                const int barWidth = 100;
+                const int barWidth = 50;
                 const int barHeight = 3;
-                int barX = enemyX + (enemyW / 2) - (barWidth / 2);
-                int barY = enemyY + enemyH ;
+                int barX = enemyX + (enemyW - barWidth) / 2 ;
+                int barY = enemyY - 3;
 
                 int greenWidth = static_cast<int>(ratio * barWidth);
-                int redWidth = barWidth - greenWidth;
+                int redWidth = barWidth - greenWidth ;
 
                 // Barre verte (vie restante)
                 painter->save();
