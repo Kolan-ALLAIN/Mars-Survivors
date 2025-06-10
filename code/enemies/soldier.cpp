@@ -7,7 +7,7 @@
 Soldier::Soldier(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 32, 32, 60, 50, 1, EnemyCategory::NORMAL) { // Default stats
     // std::cout << "A Soldier has spawned at (" << getX() << ", " << getY() << ")!" << std::endl;
-    defaultAtkDelay = 0.6;
+    defaultDelay = 0.6;
 }
 
 // Logique de mise à jour pour le soldat.
@@ -20,7 +20,7 @@ void Soldier::update(double dt) {
     std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
 
     if (gameRef->getObstacles()->empty()) {
-        currentTarget = nullptr; // No targets available
+        targetBuilding = nullptr; // No targets available
     }
     else {
         for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
@@ -36,26 +36,20 @@ void Soldier::update(double dt) {
                 }
             }
         }
-        currentTarget = newClosestTarget; // Update the current target
+        targetBuilding = newClosestTarget; // Update the current target
     }
 
     // 2. Move towards the current target if it exists and is valid
-    if (currentTarget) { // currentTarget could be null if all buildings were broken
+    if (targetBuilding) { // targetBuilding could be null if all buildings were broken
         // Ensure target is still valid (it might have been destroyed/disabled by another source between target acquisition and movement)
-        if (currentTarget->isBroken()) {
-            if(Building *b = dynamic_cast<Rocket *>(currentTarget))
-            {
-
+        if (targetBuilding->isBroken()) {
+            if (!dynamic_cast<Rocket *>(targetBuilding)) {
+                targetBuilding = nullptr; // Invalidate target
             }
-            else
-            {
-                currentTarget = nullptr; // Invalidate target
-            }
-
             // Optionally, re-scan for a new target immediately or wait for next update cycle
         } else {
-            double targetX = currentTarget->getX();
-            double targetY = currentTarget->getY();
+            double targetX = targetBuilding->getX();
+            double targetY = targetBuilding->getY();
 
             double dx_move = targetX - x;
             double dy_move = targetY - y;
@@ -63,7 +57,7 @@ void Soldier::update(double dt) {
             double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
 
             // Check if already at/near target (e.g., within half a step) to prevent jittering or overshooting
-            double stepDistance = speed * dt;
+            double stepDistance = spd * dt;
             if (distance > stepDistance / 2.0) { // Move if not too close
                 // Normalize the direction vector
                 double normalizedDx = dx_move / distance;
@@ -86,15 +80,15 @@ void Soldier::update(double dt) {
     // On pourrait ajouter ici la logique d'attaque, d'animation, etc.
 
     if (atkDelay <= 0) {
-        if (currentTarget && x == currentTarget->getX() && y == currentTarget->getY()) {
-            qDebug() << currentTarget->getHp();
-            currentTarget->receiveDamage(damage);
-            atkDelay += defaultAtkDelay;
-            isAtk=true;
+        if (targetBuilding && x == targetBuilding->getX() && y == targetBuilding->getY()) {
+            qDebug() << targetBuilding->getHp();
+            targetBuilding->receiveDamage(dmg);
+            atkDelay += defaultDelay;
+            attacking = true;
         }
     }
     else {
         atkDelay -= dt;
-        isAtk=false;
+        attacking = false;
     }
 }

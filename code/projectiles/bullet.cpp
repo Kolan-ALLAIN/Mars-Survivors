@@ -51,8 +51,8 @@ void Bullet::update(double dt)
     // Coordonnées de la cible (centre de l'ennemi pour le calcul de direction)
     double targetX = target->getX();
     double targetY = target->getY();
-    double targetW = target->getW();
-    double targetH = target->getH();
+    double targetW = target->getWidth();
+    double targetH = target->getHeight();
 
     // Calcul du centre de la balle
     double centerBulletX = x + w / 2.0;

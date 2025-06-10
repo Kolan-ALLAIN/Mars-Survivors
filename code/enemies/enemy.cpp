@@ -1,12 +1,11 @@
 #include "enemies/enemy.h"
 #include "buildings/building.h" // Include the full Building definition
-#include <iostream>
 #include "game.h"
 // No need for <vector>, <cmath>, <limits> here as they are used in derived class (Soldier) or not directly by base Enemy logic
 
 // Implémentation du constructeur de la classe Enemy.
-Enemy::Enemy(Game *game, int startX, int startY, int w, int h, int health, int spd, int dmg, EnemyCategory cat)
-    : x(startX), y(startY), width(w), height(h), hp(health), maxHp(health), speed(spd), damage(dmg), category(cat), currentTarget(nullptr) {
+Enemy::Enemy(Game *game, int startX, int startY, int width, int height, int health, int speed, int damage, EnemyCategory cat)
+    : x(startX), y(startY), w(width), h(height), hp(health), maxHp(health), spd(speed), dmg(damage), category(cat), targetBuilding(nullptr) {
     gameRef = game;
 }
 
@@ -19,9 +18,8 @@ void Enemy::receiveDamage(int amount) {
 }
 
 bool Enemy::isDead() const {
-    return hp <=0;
+    return hp <= 0;
 }
-
 
 int Enemy::getHp() const {
     return hp;
@@ -39,19 +37,23 @@ double Enemy::getY() const {
     return y;
 }
 
-int Enemy::getW() const {
-    return width;
+int Enemy::getWidth() const {
+    return w;
 }
 
-int Enemy::getH() const {
-    return height;
+int Enemy::getHeight() const {
+    return h;
 }
 
-bool Enemy::getIsAtk()
+bool Enemy::isAttacking() {
+    return attacking;
+}
+
+Building* Enemy::getTargetBuilding() const {
+    return targetBuilding;
+}
+
+double Enemy::getPercentHp()
 {
-    return isAtk;
-}
-
-Building* Enemy::getCurrentTarget() const {
-    return currentTarget;
+    return static_cast<double>(hp) / maxHp;
 }

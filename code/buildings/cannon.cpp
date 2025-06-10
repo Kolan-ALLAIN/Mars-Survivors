@@ -7,103 +7,27 @@ Cannon::Cannon(Game* game, int buildX, int buildY)
     // choper les infos de la BD !!!
     defaultDelay = 0.8;
     atkDelay = 0.8;
+    atkAngle = 90;
     atkRange = 150;
     firingCost = 1;
     buildingCost = 50;
     energyConsumption = 3;
     maxHp = 80;
     hp = 80;
+    upgradeCost = 150;
+    level = 1;
 
-    double cannonCenterX = x + w / 2.0;
-    double cannonCenterY = y + h / 2.0;
-    Enemy* closestEnemy = nullptr;
-    double minDistance = std::numeric_limits<double>::max();
-    for (Enemy* e : *(getGame()->getEnemies()))
-    {
-        if (!e->isDead())
-        {
-            // Coordonnées du centre de l'ennemi
-            double enemyCenterX = e->getX() + e->getW() / 2.0;
-            double enemyCenterY = e->getY() + e->getH() / 2.0;
-
-            // Calcul de la distance
-            double distance = std::sqrt(std::pow(enemyCenterX - cannonCenterX, 2) + std::pow(enemyCenterY - cannonCenterY, 2));
-            if (distance < minDistance && distance < atkRange && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY)) {
-                minDistance = distance;       // Met à jour la distance minimale
-                closestEnemy = e;             // Met à jour l'ennemi le plus proche
-            }
-        }
-    }
-    targetEnemy = closestEnemy;
+    locateNearestEnemy();
 }
 
 Cannon::~Cannon() {}
 
-bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, double cannonY)
-{
-    // Calcul des vecteurs relatifs (ennemi par rapport au canon)
-    double deltaX = enemyX - cannonX;
-    double deltaY = enemyY - cannonY;
-
-    // Déterminez si l'ennemi est dans la "tranche" angulaire de l'orientation du canon
-    // On peut utiliser des seuils ou des vérifications de signes
-
-    // AFAC CAR POUR TESTER !!!
-    return true;
-
-    switch (orientation)
-    {
-    case UP:
-        // L'ennemi doit être au-dessus du canon (deltaY négatif, car Y augmente vers le bas)
-        // On peut ajouter une petite marge (ex: abs(deltaX) < some_threshold) pour un cône
-        return deltaY < 0;
-    case DOWN:
-        // L'ennemi doit être en-dessous du canon
-        return deltaY > 0;
-    case LEFT:
-        // L'ennemi doit être à gauche du canon
-        return deltaX < 0;
-    case RIGHT:
-        // L'ennemi doit être à droite du canon
-        return deltaX > 0;
-    default:
-        return false; // Cas non géré ou orientation invalide
-    }
-}
-
 void Cannon::update(double dt) {
-    if (!broken && !disabled)
-    {
-        // Coordonnées du centre du canon
-        double cannonCenterX = x + w / 2.0;
-        double cannonCenterY = y + h / 2.0;
-
+    if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
-            Enemy* closestEnemy = nullptr;
-            double minDistance = std::numeric_limits<double>::max();
-            for (Enemy* e : *(getGame()->getEnemies()))
-            {
-                if (!e->isDead())
-                {
-                    // Coordonnées du centre de l'ennemi
-                    double enemyCenterX = e->getX() + e->getW() / 2.0;
-                    double enemyCenterY = e->getY() + e->getH() / 2.0;
-
-                    // Calcul de la distance
-                    double distance = std::sqrt(std::pow(enemyCenterX - cannonCenterX, 2) + std::pow(enemyCenterY - cannonCenterY, 2));
-                    if (distance < minDistance && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY) && distance < atkRange  )
-                    {
-
-                        minDistance = distance;
-                        closestEnemy = e;
-
-                    }
-                }
-            }
-            targetEnemy = closestEnemy;
+            locateNearestEnemy();
         }
-        // C'est moche mais sa empêche de crash donc pas touche !
-        if (atkDelay - dt <= 0 ) {
+        if (atkDelay - dt <= 0) {
             if (targetEnemy != nullptr && !targetEnemy->isDead() && gameRef->consumeMatter(firingCost)) {
                 atkDelay = defaultDelay;
                 shoot();
@@ -151,14 +75,14 @@ bool Cannon::upgrade() {
     if (gameRef->consumeMatter(upgradeCost)) {
         // Coefficient logarithmique décroissant
         double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        atkDmg = static_cast<int>(atkDmg * factor);
+        atkDmg +=5;
+        atkRange+=10;
         int temp = maxHp;
-        maxHp = static_cast<int>(maxHp * factor);
+        maxHp += 20;
         hp += maxHp-temp;
         level += 1;
+        upgradeCost*=factor;
         return true;
     }
     return false;
 }
-
-

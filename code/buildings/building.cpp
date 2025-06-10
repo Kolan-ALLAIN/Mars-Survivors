@@ -11,7 +11,7 @@ void Building::setDisabledState(bool state) {
 }
 
 bool Building::repair() {
-    int cost = maxHp - hp;
+    int cost = maxHp - hp ;
     if (gameRef->consumeMatter(cost)) {
         hp = maxHp;
         return true;
@@ -19,23 +19,21 @@ bool Building::repair() {
     return false;
 }
 
-
-void Building::receiveDamage(int amount)
-{
+void Building::receiveDamage(int amount) {
     hp -= amount;
-    if (hp < 0)
-    {
+    if (hp <= 0) {
         hp = 0;
         broken = true;
     }
 }
 
 int Building::getUserDestroyResources() {
+    broken = true;
     return (int)(buildingCost * (1-(hp/maxHp)) / 1.75);
 }
 
 int Building::getRepairCost() {
-    return repairCost;
+    return maxHp - hp;
 }
 
 int Building::getHp() {

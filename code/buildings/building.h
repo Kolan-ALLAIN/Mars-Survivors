@@ -31,7 +31,7 @@ class Building: public Obstacle {
         int energyConsumption = 0;  // Par défaut, à modifier dans les classes filles
         int buildingCost;
         int upgradeCost;
-        int level;
+        int level = 1;
 
     public:
         Building(Game* game, BuildingType buildType, int buildX, int buildY, int width, int height);

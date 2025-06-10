@@ -18,6 +18,8 @@
 #include "buildings/solarpanel.h"
 #include "buildings/extractor.h"
 #include "projectiles/bullet.h"
+#include "buildings/interfacebuilding.h"
+
 
 const int WAVE_MAX = 5;
 
@@ -55,6 +57,8 @@ class Game: public QObject {
         QElapsedTimer gameChrono;
         void emptyVectors();
         void disableRandomBuilding();
+        interfaceBuilding * theInterfaceBuilding = new interfaceBuilding;
+
 
     private slots:
         void gameLoop();
@@ -70,6 +74,7 @@ class Game: public QObject {
         int getMaxEnergy();
         int getCurrentMatter();
         void reduceMatter(int nb);
+        void addMatter(int nb);
         std::vector<Enemy *> *getEnemies();
         std::vector<Enemy *> *getEnemies(double x, double y, int radius);  // Crée un nouveau vector qu'il faudra delete !!!
         Obstacle *getObstacle(int x, int y);
@@ -85,6 +90,8 @@ class Game: public QObject {
         void spawnEnemies(EnemyType type, int nb);
         bool isWaveComplete();
         Wave getWave();
+        interfaceBuilding* getInterfaceBuilding();
+        void resetInterfaceBuilding();
         double getWaveCountdown();
         double getDefaultWaveCountdown();
         void setScore(int newScore);

@@ -4,6 +4,9 @@
 #include "production.h"
 
 class SolarPanel: public Production {
+
+
+public:
     public:
         SolarPanel(Game* game, int buildX, int buildY);
         ~SolarPanel();
