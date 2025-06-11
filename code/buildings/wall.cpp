@@ -4,14 +4,21 @@
 wall::wall(Game* game, int buildX, int buildY)
     : Building(game, WALL, buildX, buildY, 40, 40)
 {
-    buildingCost = 25;
-    energyConsumption = 0;
-    maxHp = 200;
-    hp = 200;
-    upgradeCost = 50;
-    level = 1;
+    buildingCost = DEFAULT_WALL_BUILDING_COST;
+    energyConsumption = DEFAULT_WALL_ENERGY_CONSUMPTION;
+    maxHp = DEFAULT_WALL_MAX_HP;
+    hp = DEFAULT_WALL_HP;
+    upgradeCost = DEFAULT_WALL_UPGRADE_COST;
+    level = DEFAULT_WALL_LEVEL;
 
 }
+
+const int Building::DEFAULT_WALL_BUILDING_COST = 25;
+const int Building::DEFAULT_WALL_ENERGY_CONSUMPTION = 0;
+const int Building::DEFAULT_WALL_MAX_HP = 200;
+const int Building::DEFAULT_WALL_HP = 200;
+const int Building::DEFAULT_WALL_UPGRADE_COST = 50;
+const int Building::DEFAULT_WALL_LEVEL = 1;
 
 wall::~wall() {}
 

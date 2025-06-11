@@ -15,6 +15,7 @@ class Cannon: public Weapon {
         ~Cannon();
         void update(double dt) override;
         bool upgrade() override;
+        const int OrigienAtkDmg = 5;
 };
 
 #endif // CANNON_H

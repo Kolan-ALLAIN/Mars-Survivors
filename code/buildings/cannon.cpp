@@ -5,20 +5,32 @@ Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, CANNON, buildX, buildY, 40, 40, orient)
 {
     // choper les infos de la BD !!!
-    defaultDelay = 0.8;
-    atkDelay = 0.8;
-    atkAngle = 90;
-    atkRange = 150;
-    firingCost = 1;
-    buildingCost = 50;
-    energyConsumption = 3;
-    maxHp = 80;
-    hp = 80;
-    upgradeCost = 150;
-    level = 1;
+    defaultDelay =DEFAULT_CANNON_DELAY;
+    atkDelay = DEFAULT_CANNON_ATK_DELAY;
+    atkAngle = DEFAULT_CANNON_ATK_ANGLE;
+    atkRange = DEFAULT_CANNON_ATK_RANGE;
+    firingCost = DEFAULT_CANNON_FIRING_COST;
+    buildingCost = DEFAULT_CANNON_BUILDING_COST;
+    energyConsumption = DEFAULT_CANNON_ENERGY_CONSUMPTION;
+    maxHp = DEFAULT_CANNON_MAX_HP;
+    hp = DEFAULT_CANNON_MAX_HP;
+    upgradeCost = DEFAULT_CANNON_UPGRADE_COST;
+    level = DEFAULT_CANNON_LEVEL;
 
     locateNearestEnemy();
 }
+
+const double Building::DEFAULT_CANNON_DELAY = 0.8;
+const double Building::DEFAULT_CANNON_ATK_DELAY = 0.8;
+const int Building::DEFAULT_CANNON_ATK_ANGLE = 90;
+const double Building::DEFAULT_CANNON_ATK_RANGE = 150;
+const int Building::DEFAULT_CANNON_FIRING_COST = 1;
+const int Building::DEFAULT_CANNON_BUILDING_COST = 50;
+const int Building::DEFAULT_CANNON_ENERGY_CONSUMPTION = 3;
+const int Building::DEFAULT_CANNON_MAX_HP = 80;
+const int Building::DEFAULT_CANNON_HP = 80;
+const int Building::DEFAULT_CANNON_UPGRADE_COST = 150;
+const int Building::DEFAULT_CANNON_LEVEL = 1;
 
 Cannon::~Cannon() {}
 
