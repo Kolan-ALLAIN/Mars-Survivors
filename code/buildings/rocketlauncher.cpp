@@ -7,8 +7,8 @@ RocketLauncher::RocketLauncher(Game* game, int buildX, int buildY, Orientation o
     d = new Database();
 
     BuildingInfo info = d->getBuildingInfo("rocket_launcher",1);
-    w = info.witdh;
-    h = info.heigt;
+    w = info.width;
+    h = info.height;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;

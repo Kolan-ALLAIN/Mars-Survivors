@@ -7,8 +7,8 @@ Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
     d = new Database();
 
     BuildingInfo info = d->getBuildingInfo("minigun",1);
-    w = info.witdh;
-    h = info.heigt;
+    w = info.width;
+    h = info.height;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;

@@ -206,15 +206,13 @@ BuildingInfo Database::getBuildingInfo(string type, int level)
 
     QSqlQuery query(db);
 
-
     query.prepare("SELECT * FROM \"Building\" WHERE type = :type AND level = :level");
     query.bindValue(":type", QString::fromStdString(type));
     query.bindValue(":level", level);
-    qDebug() << "Requête préparée : " << query.executedQuery();
 
     if (!query.exec())
     {
-        qDebug() << "+++++++Erreur SQL : " << query.lastError().text();
+        qDebug() << "Erreur SQL : " << query.lastError().text();
         close();
         return info;
     }

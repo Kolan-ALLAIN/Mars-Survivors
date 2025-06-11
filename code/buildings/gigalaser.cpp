@@ -9,8 +9,8 @@ GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
 
 
     BuildingInfo info = d->getBuildingInfo("gigalaser",1);
-    w = (orient == LEFT || orient == RIGHT) ? info.witdh : info.heigt;
-    h = (orient == LEFT || orient == RIGHT) ? info.heigt : info.witdh;
+    w = (orient == LEFT || orient == RIGHT) ? info.width : info.height;
+    h = (orient == LEFT || orient == RIGHT) ? info.height : info.width;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;

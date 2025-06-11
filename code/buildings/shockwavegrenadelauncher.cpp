@@ -8,8 +8,8 @@ ShockwaveGrenadeLauncher::ShockwaveGrenadeLauncher(Game* game, int buildX, int b
     d = new Database();
 
     BuildingInfo info = d->getBuildingInfo("shockwave_launcher",1);
-    w = info.witdh;
-    h = info.heigt;
+    w = info.width;
+    h = info.height;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;

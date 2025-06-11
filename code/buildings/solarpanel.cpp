@@ -10,6 +10,8 @@ SolarPanel::SolarPanel(Game* game, int buildX, int buildY)
     BuildingInfo info = d->getBuildingInfo("solar_panel",1);
     matterProd = info.matter_prod;
     energyConsumption = info.energy_consumption;
+    w = info.width;
+    h = info.height;
     hp = info.hp;
     maxHp = info.hp;
     level=info.level;
