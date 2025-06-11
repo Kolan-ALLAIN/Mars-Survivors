@@ -1,4 +1,3 @@
-// soldier.cpp
 #include "enemies/soldier.h"
 #include "buildings/building.h"      // For the definition of Building and its methods like getX(), getY(), isBroken(), isDisabled()
 #include "game.h"
