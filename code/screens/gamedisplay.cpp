@@ -7,7 +7,7 @@
 // CoordinateSystem
 
 CoordinateSystem::CoordinateSystem() {
-    zoom = 1.5;
+    zoom = 1;
     offsetX = 0;
     offsetY = 0;
 }
@@ -120,6 +120,9 @@ void GameDisplay::init()
     game->build(ROCKET, 400, 400);
     //game->build(CANNON, 50, 50);
 
+    // game->spawnEnemies(SCOUT,2);
+    // game->spawnEnemies(KAMIKAZE,1);
+    game->spawnEnemies(SAPPER, 2);
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();

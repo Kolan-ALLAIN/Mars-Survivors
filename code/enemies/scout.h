@@ -13,10 +13,10 @@ public:
     void update(double dt) override;
 private:
     Building* currentTarget = nullptr;
-    double atkDelay = 0.4;
-    double defaultAtkDelay = 0.4;
+    double atkDelay = 1;
+    double defaultAtkDelay = 1;
     double speed = 100; // Par exemple
-    int damage = 2;
+    int damage = 1;
     bool isAtk = false;
 };
 

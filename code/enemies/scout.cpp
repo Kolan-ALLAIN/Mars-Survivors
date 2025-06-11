@@ -2,8 +2,8 @@
 #include "buildings/building.h"
 #include "game.h"
 Scout::Scout(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 30, 10, 1.5, EnemyCategory::NORMAL) {
-    defaultDelay = 0.6;
+    : Enemy(game, startX, startY, 16, 16, 20, 100, 1, EnemyCategory::NORMAL) {
+    defaultDelay = 1;
     currentTarget = nullptr;
 }
 
