@@ -22,6 +22,8 @@
         <file>images/batiments/GigaLaser.png</file>
         <file>images/batiments/rocketLauncher.png</file>
         <file>images/batiments/spadeFloor.png</file>
-        <file>images/batiments/ShockwaveGrenadeLauncher.png</file>
+        <file>images/batiments/lance-flamme.png</file>
+        <file>images/batiments/tesla.png</file>
+        <file>images/batiments/chockwave.png</file>
     </qresource>
 </RCC>
