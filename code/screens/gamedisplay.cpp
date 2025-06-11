@@ -324,7 +324,8 @@ void GameDisplay::drawInterface(QPainter *painter)
 
     // Dessin des images
     painter->setPen(Qt::NoPen);
-    for (const BuildingIcon &icon : buildingIcons) {
+    for (const BuildingIcon &icon : buildingIcons)
+    {
         QPixmap scaled = icon.image.scaled(icon.zone.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
         QPoint topLeft = icon.zone.topLeft();
         QSize size = scaled.size();
@@ -332,7 +333,6 @@ void GameDisplay::drawInterface(QPainter *painter)
         painter->drawPixmap(topLeft + offset, scaled);
     }
 }
-
 
 void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 {
