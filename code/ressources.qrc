@@ -20,5 +20,6 @@
         <file>images/batiments/wall.png</file>
         <file>images/batiments/minigun.png</file>
         <file>images/batiments/rocketLauncher.png</file>
+        <file>images/batiments/spadeFloor.png</file>
     </qresource>
 </RCC>

@@ -7,6 +7,7 @@ SOURCES += \
     buildings/minigun.cpp \
     buildings/rocket.cpp \
     buildings/rocketlauncher.cpp \
+    buildings/spadefloor.cpp \
     buildings/wall.cpp \
     enemies/scout.cpp \
     projectiles/buildingprojectile.cpp \
@@ -41,6 +42,7 @@ HEADERS += \
     buildings/minigun.h \
     buildings/rocket.h \
     buildings/rocketlauncher.h \
+    buildings/spadefloor.h \
     buildings/wall.h \
     enemies/scout.h \
     projectiles/buildingprojectile.h \

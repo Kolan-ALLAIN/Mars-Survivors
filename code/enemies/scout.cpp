@@ -20,7 +20,7 @@ void Scout::update(double dt) {
     } else {
         for (Obstacle* obs : *obstacles) {
             Building *b = dynamic_cast<Building *>(obs);
-            if (b && !b->isBroken()) {
+            if (b && !b->isBroken() && b->getType()!=SPADEFLOOR) {
                 double dx = b->getX() - x;
                 double dy = b->getY() - y;
                 double distSquared = dx * dx + dy * dy;

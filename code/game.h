@@ -22,7 +22,7 @@
 #include "buildings/interfacebuilding.h"
 #include "buildings/Minigun.h"
 #include "buildings/rocketlauncher.h"
-
+#include "buildings/spadefloor.h"
 
 
 const int WAVE_MAX = 5;
