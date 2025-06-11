@@ -1,4 +1,5 @@
 #include "game.h"
+#include "buildings/gigalaser.h"
 #include "buildings/rocket.h"
 #include "enemies/scout.h"
 #include "enemies/kamikaze.h"
@@ -278,6 +279,11 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
     case MINIGUN:
         if (consumeMatter(Building::DEFAULT_MINIGUN_BUILDING_COST)) {
             newBuilding = new Minigun(this, buildX, buildY,orientation);
+        }
+        break;
+    case GIGALASER:
+        if (consumeMatter(2)) {
+            newBuilding = new GigaLaser(this, buildX, buildY,orientation);
         }
         break;
 
