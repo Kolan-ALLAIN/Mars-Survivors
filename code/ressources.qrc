@@ -25,5 +25,9 @@
         <file>images/batiments/lance-flamme.png</file>
         <file>images/batiments/tesla.png</file>
         <file>images/batiments/chockwave.png</file>
+        <file>images/ennemie/eclaireur.png</file>
+        <file>images/ennemie/kamikaze.png</file>
+        <file>images/ennemie/sapeur.png</file>
+        <file>images/ennemie/tank.png</file>
     </qresource>
 </RCC>

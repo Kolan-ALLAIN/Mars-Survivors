@@ -1,5 +1,9 @@
 #include <QEvent>
 #include "gamedisplay.h"
+#include "enemies/kamikaze.h"
+#include "enemies/sapper.h"
+#include "enemies/scout.h"
+#include "enemies/tank.h"
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
 
@@ -175,7 +179,7 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     drawEnemy(&painter);
     drawProjectiles(&painter);
     drawInterfaceBuilding(&painter);
-    drawInterface(&painter);
+
     if (isHoveringIcon)
     {
         drawInformationsBuilding(&painter, hoveredBuildingType, hoveredIconZone);
@@ -211,7 +215,7 @@ void GameDisplay::paintEvent(QPaintEvent *event)
         painter.restore();
     }
 
-
+    drawInterface(&painter);
 
 }
 
@@ -254,6 +258,7 @@ void GameDisplay::drawGrid(QPainter *painter)
     }
     
     painter->restore();
+
 }
 
 void GameDisplay::updateInterfaceText()
@@ -1175,14 +1180,50 @@ void GameDisplay::drawEnemy(QPainter *painter)
 
     painter->setPen(Qt::darkRed);
     painter->setBrush(Qt::red);
-
+    QString path;
     for (Enemy* enemy: *enemies)
     {
         if (!enemy->isDead())
         {
             if(!enemy->isAttacking())
             {
-                QPixmap enemyImg(":/images/ennemie/soldat.png");
+                if(dynamic_cast<Soldier*>(enemy))
+                {
+                    path = ":/images/ennemie/soldat.png";
+                }
+                if(dynamic_cast<Scout*>(enemy))
+                {
+                    path = ":/images/ennemie/soldat.png";
+                }
+                if(dynamic_cast<Sapper*>(enemy))
+                {
+                    path = ":/images/ennemie/soldat.png";
+                }
+                if(dynamic_cast<Kamikaze*>(enemy))
+                {
+                    path = ":/images/ennemie/kamikaze.png";
+                }
+                // if(dynamic_cast<Kraken*>(enemy))
+                // {
+                //     path = ":/images/ennemie/kraken.png";
+                // }
+                // if(dynamic_cast<Tank*>(enemy))
+                // {
+                //     path = ":/images/ennemie/tank.png";
+                // }
+                // if(dynamic_cast<Tank*>(enemy))
+                // {
+                //     path = ":/images/ennemie/tank.png";
+                // }
+                // if(dynamic_cast<Tank*>(enemy))
+                // {
+                //     path = ":/images/ennemie/tank.png";
+                // }
+
+
+
+
+                QPixmap enemyImg(path);
                 if (enemyImg.isNull()) {
                     enemyImg = QPixmap(":/images/batiments/texturebug.png");
                 }
