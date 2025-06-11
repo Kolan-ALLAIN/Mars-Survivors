@@ -1,4 +1,5 @@
 #include "game.h"
+#include "buildings/gigalaser.h"
 #include "buildings/rocket.h"
 #include "enemies/scout.h"
 #include "enemies/kamikaze.h"
@@ -280,6 +281,11 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
             newBuilding = new Minigun(this, buildX, buildY,orientation);
         }
         break;
+    case GIGALASER:
+        if (consumeMatter(2)) {
+            newBuilding = new GigaLaser(this, buildX, buildY,orientation);
+        }
+        break;
 
     case ROCKETLAUNCHER:
         if (consumeMatter(Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST)) {
@@ -289,6 +295,11 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
     case SPADEFLOOR:
         if (consumeMatter(Building::DEFAULT_SPADEFLOOR_BUILDING_COST)) {
             newBuilding = new SpadeFloor(this, buildX, buildY,orientation);
+        }
+        break;
+    case SHOCKWAVEGRENADELAUNCHER:
+        if (consumeMatter(Building::DEFAULT_SPADEFLOOR_BUILDING_COST)) {
+            newBuilding = new ShockwaveGrenadeLauncher(this, buildX, buildY,orientation);
         }
         break;
         /*

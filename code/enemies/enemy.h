@@ -3,6 +3,7 @@
 #define ENEMIES_H
 
 #include <vector>
+#include "Effect/shockwave.h"
 
 // Forward declaration for Building to avoid circular dependencies
 // The full definition of Building will be included in enemy.cpp and soldier.cpp
@@ -31,6 +32,7 @@ class Enemy {
         Building* targetBuilding;
         Game *gameRef;
         bool attacking = false;
+        std::vector<Effect*> effects;
 
     public:
         Enemy(Game *game, int startX, int startY, int width, int height, int health, int speed, int damage, EnemyCategory cat);
@@ -47,6 +49,8 @@ class Enemy {
         double getPercentHp();
         bool isAttacking();
         Building* getTargetBuilding() const;
+        std::vector<Effect*> getEffects();
+        void addEffect(Effect * aEffect);
 };
 
 #endif // ENEMIES_H

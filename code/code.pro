@@ -3,10 +3,14 @@ CONFIG += c++17
 
 
 SOURCES += \
+    Effect/effect.cpp \
+    Effect/shockwave.cpp \
+    buildings/gigalaser.cpp \
     buildings/interfacebuilding.cpp \
     buildings/minigun.cpp \
     buildings/rocket.cpp \
     buildings/rocketlauncher.cpp \
+    buildings/shockwavegrenadelauncher.cpp \
     buildings/spadefloor.cpp \
     buildings/wall.cpp \
     enemies/kamikaze.cpp \
@@ -30,6 +34,7 @@ SOURCES += \
     enemies/soldier.cpp \
     database/database.cpp \
     main.cpp \
+    projectiles/shockwavegrenade.cpp \
     screens/creditsmenu.cpp \
     screens/gamedisplay.cpp \
     screens/gameoverscreen.cpp \
@@ -41,10 +46,14 @@ SOURCES += \
     wave.cpp
 
 HEADERS += \
+    Effect/effect.h \
+    Effect/shockwave.h \
+    buildings/gigalaser.h \
     buildings/interfacebuilding.h \
     buildings/minigun.h \
     buildings/rocket.h \
     buildings/rocketlauncher.h \
+    buildings/shockwavegrenadelauncher.h \
     buildings/spadefloor.h \
     buildings/wall.h \
     enemies/kamikaze.h \
@@ -67,6 +76,7 @@ HEADERS += \
     game.h \
     enemies/soldier.h \
     database/database.h \
+    projectiles/shockwavegrenade.h \
     screens/creditsmenu.h \
     screens/gamedisplay.h \
     screens/gameoverscreen.h \
