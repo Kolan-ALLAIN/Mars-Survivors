@@ -1,6 +1,7 @@
 #ifndef ROCKETLAUNCHER_H
 #define ROCKETLAUNCHER_H
 
+#include "database/database.h"
 #include "weapon.h"
 #include "projectiles/missile.h"
 
@@ -14,6 +15,8 @@ public:
 private:
     void shoot();
     bool locateNearestEnemy();
+    Database *d;
+
 
 };
 

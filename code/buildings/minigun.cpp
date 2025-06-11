@@ -2,22 +2,28 @@
 #include "game.h"
 
 Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
-    : Weapon(game, MINIGUN, buildX, buildY, 40, 40, orient)
+    : Weapon(game, MINIGUN, buildX, buildY,orient)
 {
-    // choper les infos de la BD !!!
-    defaultDelay = DEFAULT_MINIGUN_DELAY;
-    atkDelay = DEFAULT_MINIGUN_ATK_DELAY;
-    atkAngle = DEFAULT_MINIGUN_ATK_ANGLE;
-    atkRange = DEFAULT_MINIGUN_ATK_RANGE;
-    firingCost = DEFAULT_MINIGUN_FIRING_COST;
-    buildingCost = DEFAULT_MINIGUN_BUILDING_COST;
-    energyConsumption = DEFAULT_MINIGUN_ENERGY_CONSUMPTION;
-    maxHp = DEFAULT_MINIGUN_MAX_HP;
-    hp = DEFAULT_MINIGUN_MAX_HP;
-    upgradeCost = DEFAULT_MINIGUN_UPGRADE_COST;
-    level = DEFAULT_MINIGUN_LEVEL;
+    d = new Database();
 
+    BuildingInfo info = d->getBuildingInfo("minigun",1);
+    w = info.width;
+    h = info.height;
+    defaultDelay = info.atk_delay;
+    atkDelay = info.atk_delay;
+    atkAngle = info.atk_angle;
+    atkRange = info.atk_range;
+    firingCost = info.atk_cost;
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+    BuildingInfo info2 = d->getBuildingInfo("minigun",2);
+    upgradeCost = info2.building_cost;
+    level = info.level;
     locateNearestEnemy();
+    path = info.path;
+
 }
 
 const double Building::DEFAULT_MINIGUN_DELAY = 0.2;
@@ -32,7 +38,9 @@ const int Building::DEFAULT_MINIGUN_HP = 150;
 const int Building::DEFAULT_MINIGUN_UPGRADE_COST = 600;
 const int Building::DEFAULT_MINIGUN_LEVEL = 1;
 
-Minigun::~Minigun() {}
+Minigun::~Minigun() {
+    delete d;
+}
 
 void Minigun::update(double dt) {
     if (!broken && !disabled) {

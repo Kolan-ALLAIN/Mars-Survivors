@@ -1,0 +1,130 @@
+#include "enemies/kamikaze.h"
+#include "buildings/building.h"
+#include "game.h"
+
+Kamikaze::Kamikaze(Game *game, int startX, int startY)
+    : Enemy(game, startX, startY, 16, 16, 25, 50, 100, EnemyCategory::NORMAL) {
+    defaultDelay = 0.0;
+    currentTarget = nullptr;
+}
+
+void Kamikaze::update(double dt) {
+    double sW = getWidth();
+    double sH = getHeight();
+    Building* newClosestTarget = nullptr;
+    double minDistSquared = std::numeric_limits<double>::max();
+
+    std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
+
+    if (obstacles->empty()) {
+        currentTarget = nullptr;
+    } else {
+        for (Obstacle* obs : *obstacles) {
+            Building *b = dynamic_cast<Building *>(obs);
+            if (b && !b->isBroken() !=SPADEFLOOR) {
+                double dx = b->getX() - x;
+                double dy = b->getY() - y;
+                double distSquared = dx * dx + dy * dy;
+
+                if (distSquared < minDistSquared) {
+                    minDistSquared = distSquared;
+                    newClosestTarget = b;
+                }
+            }
+        }
+        currentTarget = newClosestTarget;
+    }
+
+    for (auto it = effects.begin(); it != effects.end(); )
+    {
+        Effect* effect = *it;
+
+        effect->update(dt);
+
+        if (effect->getisFinish())
+        {
+            delete effect;
+            it = effects.erase(it);
+        }
+        else
+        {
+            Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            if (shockwaveEffect)
+            {
+
+                double forceMultiplier = 1.0 + effect->getLevel();
+                this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
+                this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
+            }
+            ++it;
+        }
+    }
+
+    if (currentTarget) {
+        double bX = currentTarget->getX();
+        double bY = currentTarget->getY();
+        double bW = currentTarget->getWidth();
+        double bH = currentTarget->getHeight();
+
+        double targetX = bX + bW / 2.0;
+        double targetY = bY + bH / 2.0;
+        double dx_move = targetX - x;
+        double dy_move = targetY - y;
+        double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
+
+        bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
+
+        if (!touching && distance > 0.0) {
+            double stepDistance = speed * dt;
+            double normalizedDx = dx_move / distance;
+            double normalizedDy = dy_move / distance;
+
+            x += normalizedDx * stepDistance;
+            y += normalizedDy * stepDistance;
+        } else if (touching) {
+            // Explosion : dégâts à la cible
+            currentTarget->receiveDamage(damage);
+
+            // Dégâts de zone
+            double impactCenterX = x + sW / 2.0;
+            double impactCenterY = y + sH / 2.0;
+            double explosionRadius = 125.0; // rayon de l'explosion, ajustable
+            int areaDamage = damage / 2;   // dégâts réduits en zone
+
+            std::vector<Enemy*>* allEnemies = gameRef->getEnemies();
+            for (Enemy* enemy : *allEnemies) {
+                if (!enemy || enemy == this || enemy->isDead()) continue;
+
+                double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
+                double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
+
+                double dxImpact = enemyCenterX - impactCenterX;
+                double dyImpact = enemyCenterY - impactCenterY;
+                double distanceImpact = std::sqrt(dxImpact * dxImpact + dyImpact * dyImpact);
+
+                if (distanceImpact <= explosionRadius) {
+                    enemy->receiveDamage(areaDamage);
+                }
+            }
+            std::vector<Obstacle *>* allObstacles = gameRef->getObstacles();
+            for (Obstacle* obs : *allObstacles) {
+                Building* b = dynamic_cast<Building*>(obs);
+                // Ensure it's a building, not the current target (already damaged), and not broken
+                if (b && b != currentTarget && !b->isBroken()) {
+                    double buildingCenterX = b->getX() + b->getWidth() / 2.0;
+                    double buildingCenterY = b->getY() + b->getHeight() / 2.0;
+
+                    double dxImpact = buildingCenterX - impactCenterX;
+                    double dyImpact = buildingCenterY - impactCenterY;
+                    double distanceImpact = std::sqrt(dxImpact * dxImpact + dyImpact * dyImpact);
+
+                    if (distanceImpact <= explosionRadius) {
+                        b->receiveDamage(areaDamage); // Buildings take the same area damage
+                    }
+                }
+            }
+            gameRef->addExplosion(impactCenterX,impactCenterY, explosionRadius, QColor(255, 0, 0, 100) );
+            this->hp = 0; // Meurt après l’explosion
+        }
+    }
+}

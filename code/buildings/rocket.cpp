@@ -4,21 +4,28 @@
 const int MAX_ROCKET_LEVEL = 4;
 
 Rocket::Rocket(Game* game, int buildX, int buildY)
-    : Building(game, ROCKET, buildX, buildY, 100, 100),
+    : Building(game, ROCKET, buildX, buildY),
     upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
 {
-    hp = 150;
-    maxHp = 150;
+    d = new Database();
+
+    BuildingInfo info = d->getBuildingInfo("rocket", 1);
+    hp = info.hp;
+    maxHp = info.hp;
     broken = false;
     disabled = false;
-    energyConsumption = 0;
-    buildingCost = 0;
-    level = 1;
-    type=ROCKET;
-    upgradeCost=1000;
+    energyConsumption = info.energy_consumption;
+    buildingCost = info.building_cost;
+    level = info.level;
+    type = info.type;
+    BuildingInfo info2 = d->getBuildingInfo("rocket", 2);
+    upgradeCost = info2.building_cost;
+    path = info.path;
 }
 
-Rocket::~Rocket() {}
+Rocket::~Rocket() {
+    delete d;
+}
 
 int Rocket::getUpgradeEnergyCost() const {
     return upgradeEnergyCost;

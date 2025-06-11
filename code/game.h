@@ -21,8 +21,11 @@
 #include "buildings/wall.h"
 #include "buildings/interfacebuilding.h"
 #include "buildings/Minigun.h"
+#include "buildings/gigalaser.h"
+#include "buildings/shockwavegrenadelauncher.h"
 #include "buildings/rocketlauncher.h"
 #include "buildings/spadefloor.h"
+#include "Effect/shockwave.h"
 
 
 const int WAVE_MAX = 5;

@@ -1,6 +1,10 @@
 #include "game.h"
+#include "buildings/gigalaser.h"
 #include "buildings/rocket.h"
 #include "enemies/scout.h"
+#include "enemies/kamikaze.h"
+#include "enemies/sapper.h"
+#include "enemies/tank.h"
 #include "QDebug"
 using namespace std;
 
@@ -278,6 +282,11 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
             newBuilding = new Minigun(this, buildX, buildY,orientation);
         }
         break;
+    case GIGALASER:
+        if (consumeMatter(2)) {
+            newBuilding = new GigaLaser(this, buildX, buildY,orientation);
+        }
+        break;
 
     case ROCKETLAUNCHER:
         if (consumeMatter(Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST)) {
@@ -287,6 +296,11 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
     case SPADEFLOOR:
         if (consumeMatter(Building::DEFAULT_SPADEFLOOR_BUILDING_COST)) {
             newBuilding = new SpadeFloor(this, buildX, buildY,orientation);
+        }
+        break;
+    case SHOCKWAVEGRENADELAUNCHER:
+        if (consumeMatter(Building::DEFAULT_SPADEFLOOR_BUILDING_COST)) {
+            newBuilding = new ShockwaveGrenadeLauncher(this, buildX, buildY,orientation);
         }
         break;
         /*
@@ -476,6 +490,93 @@ void Game::spawnEnemies(EnemyType type, int nb)
 
             Scout* newScout = new Scout(this, x, y);
             enemies->push_back(newScout);
+        }
+        break;
+    case KAMIKAZE:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0:
+                x = -16;
+                y = distrY(eng);
+                break;
+            case 1:
+                x = SCREEN_WIDTH;
+                y = distrY(eng);
+                break;
+            case 2:
+                y = -16;
+                x = distrX(eng);
+                break;
+            case 3:
+                y = SCREEN_HEIGHT;
+                x = distrX(eng);
+                break;
+            }
+
+            Kamikaze* newKamikaze = new Kamikaze(this, x, y);
+            enemies->push_back(newKamikaze);
+        }
+        break;
+    case SAPPER:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0:         // Apparition à gauche
+                x = -16;
+                y = distrY(eng);
+                break;
+            case 1:         // Apparition à droite
+                x = SCREEN_WIDTH;
+                y = distrY(eng);
+                break;
+            case 2:         // Apparition en haut
+                y = -16;
+                x = distrX(eng);
+                break;
+            case 3:         // Apparition en bas
+                y = SCREEN_HEIGHT;
+                x = distrX(eng);
+                break;
+            }
+
+            Sapper* newSapper = new Sapper(this, x, y);
+            enemies->push_back(newSapper);
+        }
+        break;
+    case TANK:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0:
+                x = -48;  // hitbox plus grande
+                y = distrY(eng);
+                break;
+            case 1:
+                x = SCREEN_WIDTH;
+                y = distrY(eng);
+                break;
+            case 2:
+                y = -48;
+                x = distrX(eng);
+                break;
+            case 3:
+                y = SCREEN_HEIGHT;
+                x = distrX(eng);
+                break;
+            }
+
+            Tank* newTank = new Tank(this, x, y);
+            enemies->push_back(newTank);
         }
         break;
     default:

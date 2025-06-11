@@ -57,3 +57,13 @@ double Enemy::getPercentHp()
 {
     return static_cast<double>(hp) / maxHp;
 }
+
+std::vector<Effect*> Enemy::getEffects()
+{
+    return effects;
+}
+
+void Enemy::addEffect(Effect * aEffect)
+{
+    effects.push_back(aEffect);
+}

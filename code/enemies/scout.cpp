@@ -2,8 +2,8 @@
 #include "buildings/building.h"
 #include "game.h"
 Scout::Scout(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 30, 10, 1.5, EnemyCategory::NORMAL) {
-    defaultDelay = 0.6;
+    : Enemy(game, startX, startY, 16, 16, 20, 100, 1, EnemyCategory::NORMAL) {
+    defaultDelay = 1;
     currentTarget = nullptr;
 }
 
@@ -32,6 +32,31 @@ void Scout::update(double dt) {
             }
         }
         currentTarget = newClosestTarget;
+    }
+
+    for (auto it = effects.begin(); it != effects.end(); )
+    {
+        Effect* effect = *it;
+
+        effect->update(dt);
+
+        if (effect->getisFinish())
+        {
+            delete effect;
+            it = effects.erase(it);
+        }
+        else
+        {
+            Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            if (shockwaveEffect)
+            {
+
+                double forceMultiplier = 1.0 + effect->getLevel();
+                this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
+                this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
+            }
+            ++it;
+        }
     }
 
     if (currentTarget) {

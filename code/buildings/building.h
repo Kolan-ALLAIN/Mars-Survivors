@@ -31,9 +31,10 @@ class Building: public Obstacle {
         int buildingCost;
         int upgradeCost;
         int level = 1;
+        QString path = ":/images/batiments/TextureBug.png";
 
     public:
-        Building(Game* game, BuildingType buildType, int buildX, int buildY, int width, int height);
+        Building(Game* game, BuildingType buildType, int buildX, int buildY);
         virtual ~Building() {}
         int getHp();
         int getMaxHp();
@@ -51,7 +52,7 @@ class Building: public Obstacle {
         virtual bool upgrade() = 0;
         virtual void update(double dt) = 0;
         void receiveDamage(int amount);
-
+        QString getPath();
         // Static default values for Cannon
         static const double DEFAULT_CANNON_DELAY;
         static const double DEFAULT_CANNON_ATK_DELAY;
@@ -127,6 +128,19 @@ class Building: public Obstacle {
         static const int DEFAULT_SPADEFLOOR_DAMAGE;
         static const int DEFAULT_SPADEFLOOR_BUILDING_COST;
         static const double DEFAULT_SPADEFLOOR_ATKDELAY;
+
+        // Static default values SHOCKWAVE
+        static const double DEFAULT_SHOCKWAVE_DELAY ;
+        static const double DEFAULT_SHOCKWAVE_ATK_DELAY ;
+        static const double DEFAULT_SHOCKWAVE_ATK_RANGE ;
+        static const int DEFAULT_SHOCKWAVE_ATK_ANGLE ;
+        static const int  DEFAULT_SHOCKWAVE_FIRING_COST ;
+        static const int  DEFAULT_SHOCKWAVE_BUILDING_COST;
+        static const int  DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION ;
+        static const int  DEFAULT_SHOCKWAVE_MAX_HP ;
+        static const int  DEFAULT_SHOCKWAVE_HP ;
+        static const int  DEFAULT_SHOCKWAVE_UPGRADE_COST ;
+        static const int  DEFAULT_SHOCKWAVE_LEVEL;
 };
 
 #endif // BUILDING_H
