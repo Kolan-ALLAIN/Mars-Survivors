@@ -20,6 +20,7 @@ SOURCES += \
     enemies/ufo.cpp \
     projectiles/buildingprojectile.cpp \
     projectiles/bullet.cpp \
+    projectiles/enemybullet.cpp \
     projectiles/enemymissile.cpp \
     projectiles/enemyprojectile.cpp \
     projectiles/missile.cpp \
@@ -65,6 +66,7 @@ HEADERS += \
     enemies/ufo.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
+    projectiles/enemybullet.h \
     projectiles/enemymissile.h \
     projectiles/enemyprojectile.h \
     projectiles/missile.h \

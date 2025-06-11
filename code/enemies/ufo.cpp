@@ -1,16 +1,17 @@
 #include "enemies/ufo.h"
 #include "buildings/building.h"
 #include "game.h"
-#include "projectiles/enemymissile.h"
+#include "projectiles/enemybullet.h"
 #include <cmath>
 #include <limits>
 
 Ufo::Ufo(Game* game, int startX, int startY)
-    : Enemy(game, startX, startY, 48, 48, 120, 20, 60, EnemyCategory::FLYING) {
-    defaultAtkDelay = 2.6; // Lente attaque
+    : Enemy(game, startX, startY, 48, 48, 120, 20, dmg, EnemyCategory::FLYING) {
+    defaultAtkDelay = 1.5; // Lente attaque
     atkDelay = defaultAtkDelay;
     currentTarget = nullptr;
-    range = 200; // Portée de tir
+    range = 80; // Portée de tir
+    damage=dmg;
 }
 
 void Ufo::update(double dt) {
@@ -63,7 +64,7 @@ void Ufo::update(double dt) {
                 double missileX = x + w / 2.0 - 8;
                 double missileY = y + h / 2.0 - 8;
 
-                EnemyMissile* missile = new EnemyMissile(gameRef, missileX, missileY, 16, 16, currentTarget, dmg);
+                EnemyBullet* missile = new EnemyBullet(gameRef, missileX, missileY, 16, 16, currentTarget, 15);
                 gameRef->addProjectile(missile);
 
                 atkDelay = defaultAtkDelay;
