@@ -17,6 +17,7 @@ SOURCES += \
     enemies/sapper.cpp \
     enemies/scout.cpp \
     enemies/tank.cpp \
+    enemies/ufo.cpp \
     projectiles/buildingprojectile.cpp \
     projectiles/bullet.cpp \
     projectiles/enemymissile.cpp \
@@ -61,6 +62,7 @@ HEADERS += \
     enemies/sapper.h \
     enemies/scout.h \
     enemies/tank.h \
+    enemies/ufo.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
     projectiles/enemymissile.h \

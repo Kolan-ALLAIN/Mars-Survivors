@@ -18,4 +18,4 @@ private:
     double range;
 };
 
-#endif
+#endif // TANK_H
