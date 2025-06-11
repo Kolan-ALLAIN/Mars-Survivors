@@ -7,6 +7,8 @@ Wall::Wall(Game* game, int buildX, int buildY)
     d = new Database();
 
     BuildingInfo info = d->getBuildingInfo("wall", 1);
+    w = info.width;
+    h = info.height;
     buildingCost = info.building_cost;
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;

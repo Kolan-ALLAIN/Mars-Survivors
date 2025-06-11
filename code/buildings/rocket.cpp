@@ -12,6 +12,8 @@ Rocket::Rocket(Game* game, int buildX, int buildY)
     BuildingInfo info = d->getBuildingInfo("rocket", 1);
     hp = info.hp;
     maxHp = info.hp;
+    w = info.width;
+    h = info.height;
     broken = false;
     disabled = false;
     energyConsumption = info.energy_consumption;

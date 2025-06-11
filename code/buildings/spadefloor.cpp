@@ -8,7 +8,8 @@ SpadeFloor::SpadeFloor(Game* game, int buildX, int buildY, Orientation orient)
     d = new Database();
 
     BuildingInfo info = d->getBuildingInfo("spade_floor",1);
-
+    w = info.width;
+    h = info.height;
     atkDmg=info.atk_dmg;
     maxHp=info.hp;
     hp=info.hp;

@@ -6,6 +6,8 @@ Extractor::Extractor(Game* game, int buildX, int buildY)
     d = new Database();
 
     BuildingInfo info = d->getBuildingInfo("extractor",1);
+    w = info.width;
+    h = info.height;
     delay = 1;
     defaultDelay = 1;
     matterProd = info.matter_prod;
