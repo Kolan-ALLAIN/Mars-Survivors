@@ -8,7 +8,7 @@ GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
     defaultDelay = 3;
     atkDelay = 3;
     atkAngle = 90;
-    atkRange = 150;
+    atkRange = 200;
     firingCost = 1;
     buildingCost = 1;
     energyConsumption = 3;
@@ -37,30 +37,38 @@ void GigaLaser::update(double dt)
 
     if (!broken && !disabled)
     {
+        int targetX = x;
+        int targetY = y;
         // Définir la zone en fonction de l’orientation
         switch (orientation)
         {
+
         case UP:
             addx = 60;
-            addy = -200;
+            addy = -atkRange;
+            targetY += 10;
             break;
         case RIGHT:
-            addx = 200;
+            addx = atkRange;
             addy = 60;
+            targetY +=10;
+            targetX += 60;
             break;
         case DOWN:
             addx = 60;
-            addy = 200;
+            addy = atkRange;
+            targetY += 70;
             break;
         case LEFT:
-            addx = -200;
+            addx = -atkRange;
             addy = 60;
+            targetY += 10;
             break;
         }
-        int x1 = std::min(x, x + addx);
-        int x2 = std::max(x, x + addx);
-        int y1 = std::min(y, y + addy);
-        int y2 = std::max(y, y + addy);
+        int x1 = std::min(targetX, targetX + addx);
+        int x2 = std::max(targetX, targetX + addx);
+        int y1 = std::min(targetY, targetY + addy);
+        int y2 = std::max(targetY, targetY + addy);
 
         // Regarder si un ennemi est dans la zone
         for (auto enemy : *gameRef->getEnemies())
@@ -73,20 +81,20 @@ void GigaLaser::update(double dt)
                 // Si le laser est en train de tirer, infliger des dégâts
                 if (fire)
                 {
-                    enemy->receiveDamage(10); // ou ajuster les dégâts par seconde
+                    enemy->receiveDamage(10);
                 }
             }
         }
 
-        // Si un ennemi est dans la zone, gérer le cycle tir/repos
+        // Si un ennemi est dans la zone, gérer tir/repos
         if (enemyDetected)
         {
             atkDelay -= dt;
 
             if (atkDelay <= 0)
             {
-                fire = !fire; // alterner tir / repos
-                atkDelay = defaultDelay; // recommencer un cycle
+                fire = !fire;
+                atkDelay = defaultDelay;
             }
         }
         else
