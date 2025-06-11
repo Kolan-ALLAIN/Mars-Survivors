@@ -18,8 +18,8 @@ struct BuildingInfo
     BuildingType type;
     int level;
     int hp;
-    int witdh;
-    int heigt;
+    int width;
+    int height;
     int building_cost;
     int energy_consumption;
     int atk_dmg;

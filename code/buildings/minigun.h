@@ -1,6 +1,7 @@
 #ifndef MINIGUN_H
 #define MINIGUN_H
 
+#include "database/database.h"
 #include "weapon.h"
 #include "projectiles/bullet.h"
 
@@ -13,6 +14,7 @@ public:
     bool upgrade() override;
 private:
     void shoot();
+    Database *d;
 };
 
 #endif // MINIGUN_H

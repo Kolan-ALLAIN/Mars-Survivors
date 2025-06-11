@@ -205,13 +205,16 @@ BuildingInfo Database::getBuildingInfo(string type, int level)
     }
 
     QSqlQuery query(db);
-    query.prepare("SELECT * FROM info WHERE type = :type AND level = :level");
+
+
+    query.prepare("SELECT * FROM \"Building\" WHERE type = :type AND level = :level");
     query.bindValue(":type", QString::fromStdString(type));
     query.bindValue(":level", level);
+    qDebug() << "Requête préparée : " << query.executedQuery();
 
     if (!query.exec())
     {
-        qDebug() << "Erreur SQL : " << query.lastError().text();
+        qDebug() << "+++++++Erreur SQL : " << query.lastError().text();
         close();
         return info;
     }
@@ -274,8 +277,8 @@ BuildingInfo Database::getBuildingInfo(string type, int level)
 
         info.level = query.value("level").toInt();
         info.hp = query.value("hp").toInt();
-        info.witdh = query.value("witdh").toInt();
-        info.heigt = query.value("heigt").toInt();
+        info.width = query.value("width").toInt();
+        info.height = query.value("height").toInt();
         info.building_cost = query.value("building_cost").toInt();
         info.energy_consumption = query.value("energy_consumption").toInt();
         info.atk_dmg = query.value("atk_dmg").toInt();

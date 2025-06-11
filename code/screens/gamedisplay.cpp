@@ -5,7 +5,7 @@
 #include "enemies/scout.h"
 #include "enemies/tank.h"
 #include "ui_gamedisplay.h"
-#include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
+#include "buildings/obstacle.h"
 
 QStringList imagePaths = {
     ":/images/batiments/canon.png",
@@ -979,62 +979,12 @@ void GameDisplay::drawBuildings(QPainter *painter)
         if (!dynamic_cast<Building*>(obstacle)->isBroken()) 
         {
             QString path = "";
-            if (Rocket *rckt = dynamic_cast<Rocket*>(obstacle))
+            if (Building *building = dynamic_cast<Building*>(obstacle))
             {
-                QStringList imageRocketPaths = {
-                    ":/images/batiments/fuseeT1.png",
-                    ":/images/batiments/fuseeT2.png",
-                    ":/images/batiments/fuseeT3.png",
-                    ":/images/batiments/fuseeT4.png",
-                };
-                path = imageRocketPaths[rckt->getLevel()-1];
+                path = building->getPath();
             }
-            else if (dynamic_cast<SolarPanel*>(obstacle)) 
-            {
-                path = ":/images/batiments/panneau_solaire.png";
-            }
-            else if (dynamic_cast<Extractor*>(obstacle)) 
-            {
-                path = ":/images/batiments/extracteur.png";
-            }
-            else if (dynamic_cast<wall*>(obstacle)) 
-            {
-                path = ":/images/batiments/wall.png";
-            }
-            else if (dynamic_cast<Cannon*>(obstacle)) 
-            {
-                path = ":/images/batiments/canon.png";
-            }
-            else if (dynamic_cast<Minigun*>(obstacle)) 
-            {
-                path = ":/images/batiments/minigun.png";
-            }
-            else if (dynamic_cast<RocketLauncher*>(obstacle)) 
-            {
-                path = ":/images/batiments/rocketLauncher.png";
-            }
-            else if (dynamic_cast<SpadeFloor*>(obstacle)) 
-            {
-                path = ":/images/batiments/spadeFloor.png";
-            }
-            else if (dynamic_cast<GigaLaser*>(obstacle)) 
-            {
-                path = ":/images/batiments/GigaLaser.png";
-            }
-            else if (dynamic_cast<ShockwaveGrenadeLauncher*>(obstacle))
-            {
-                path = ":/images/batiments/chockwave.png";
-            }
-            // else if (dynamic_cast<Flamethrower*>(obstacle))
-            // {
-            //     path = ":/images/batiments/lance-flamme.png";
-            // }
-            // else if (dynamic_cast<Tesla*>(obstacle))
-            // {
-            //     path = ":/images/batiments/tesla.png";
-            // }
             else {
-                path = ":/images/batiments/canon.png";
+                path = ":/images/batiments/TextureBug.png";
             }
             QPixmap buildingImg(path);
             if (!buildingImg.isNull()) {

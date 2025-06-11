@@ -2,14 +2,19 @@
 #include "game.h"
 
 wall::wall(Game* game, int buildX, int buildY)
-    : Building(game, WALL, buildX, buildY, 40, 40)
+    : Building(game, WALL, buildX, buildY)
 {
-    buildingCost = DEFAULT_WALL_BUILDING_COST;
-    energyConsumption = DEFAULT_WALL_ENERGY_CONSUMPTION;
-    maxHp = DEFAULT_WALL_MAX_HP;
-    hp = DEFAULT_WALL_HP;
+    d = new Database();
+
+    BuildingInfo info = d->getBuildingInfo("wall",1);
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+    BuildingInfo info2 = d->getBuildingInfo("wall",2);
     upgradeCost = DEFAULT_WALL_UPGRADE_COST;
-    level = DEFAULT_WALL_LEVEL;
+    level = info.level;
+    path = info.path;
 
 }
 
@@ -20,7 +25,9 @@ const int Building::DEFAULT_WALL_HP = 200;
 const int Building::DEFAULT_WALL_UPGRADE_COST = 50;
 const int Building::DEFAULT_WALL_LEVEL = 1;
 
-wall::~wall() {}
+wall::~wall() {
+    delete d;
+}
 
 void wall::update(double dt)
 {

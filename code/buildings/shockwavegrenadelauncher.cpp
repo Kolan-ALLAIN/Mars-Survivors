@@ -3,21 +3,27 @@
 
 
 ShockwaveGrenadeLauncher::ShockwaveGrenadeLauncher(Game* game, int buildX, int buildY, Orientation orient)
-    : Weapon(game, SHOCKWAVEGRENADELAUNCHER, buildX, buildY, 50, 50, orient)
+    : Weapon(game, SHOCKWAVEGRENADELAUNCHER, buildX, buildY,orient)
 {
-    defaultDelay = DEFAULT_SHOCKWAVE_DELAY;
-    atkDelay = DEFAULT_SHOCKWAVE_DELAY;
-    atkAngle = DEFAULT_SHOCKWAVE_ATK_ANGLE;
-    atkRange = DEFAULT_SHOCKWAVE_ATK_RANGE;
-    firingCost = DEFAULT_SHOCKWAVE_FIRING_COST;
-    buildingCost = DEFAULT_SHOCKWAVE_BUILDING_COST;
-    energyConsumption = DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-    maxHp = DEFAULT_SHOCKWAVE_MAX_HP;
-    hp = DEFAULT_SHOCKWAVE_HP;
-    upgradeCost = DEFAULT_SHOCKWAVE_UPGRADE_COST;
-    level = DEFAULT_SHOCKWAVE_LEVEL;
+    d = new Database();
 
+    BuildingInfo info = d->getBuildingInfo("shockwave_launcher",1);
+    w = info.witdh;
+    h = info.heigt;
+    defaultDelay = info.atk_delay;
+    atkDelay = info.atk_delay;
+    atkAngle = info.atk_angle;
+    atkRange = info.atk_range;
+    firingCost = info.atk_cost;
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+    BuildingInfo info2 = d->getBuildingInfo("shockwave_launcher",2);
+    upgradeCost=info2.building_cost;
+    level = info.level;
     locateNearestEnemy();
+    path = info.path;
 }
 
 const double Building::DEFAULT_SHOCKWAVE_DELAY = 2.0;
@@ -32,7 +38,9 @@ const int Building::DEFAULT_SHOCKWAVE_HP = 380;
 const int Building::DEFAULT_SHOCKWAVE_UPGRADE_COST = 400;
 const int Building::DEFAULT_SHOCKWAVE_LEVEL = 1;
 
-ShockwaveGrenadeLauncher::~ShockwaveGrenadeLauncher() {}
+ShockwaveGrenadeLauncher::~ShockwaveGrenadeLauncher() {
+    delete d;
+}
 
 void ShockwaveGrenadeLauncher::update(double dt) {
     if (!broken && !disabled) {

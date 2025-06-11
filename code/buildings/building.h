@@ -32,9 +32,10 @@ class Building: public Obstacle {
         int buildingCost;
         int upgradeCost;
         int level = 1;
+        QString path = ":/images/batiments/TextureBug.png";
 
     public:
-        Building(Game* game, BuildingType buildType, int buildX, int buildY, int width, int height);
+        Building(Game* game, BuildingType buildType, int buildX, int buildY);
         virtual ~Building() {}
         int getHp();
         int getMaxHp();
@@ -52,7 +53,7 @@ class Building: public Obstacle {
         virtual bool upgrade() = 0;
         virtual void update(double dt) = 0;
         void receiveDamage(int amount);
-
+        QString getPath();
         // Static default values for Cannon
         static const double DEFAULT_CANNON_DELAY;
         static const double DEFAULT_CANNON_ATK_DELAY;

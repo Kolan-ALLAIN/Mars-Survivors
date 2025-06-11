@@ -2,17 +2,22 @@
 #include "game.h"
 
 Extractor::Extractor(Game* game, int buildX, int buildY)
-    : Production(game, EXTRACTOR, buildX, buildY, 40, 40) {
-    // BD
-    delay = DEFAULT_EXTRACTOR_DELAY;
-    defaultDelay = DEFAULT_EXTRACTOR_ATK_DELAY;
-    matterProd = DEFAULT_EXTRACTOR_MATTER_PROD;
-    energyConsumption = DEFAULT_EXTRACTOR_ENERGY_CONSUMPTION;
-    hp = DEFAULT_EXTRACTOR_HP;
-    maxHp = DEFAULT_EXTRACTOR_MAX_HP;
-    level=DEFAULT_EXTRACTOR_LEVEL;
-    type=EXTRACTOR;
-    upgradeCost=DEFAULT_EXTRACTOR_UPGRADE_COST;
+    : Production(game, EXTRACTOR, buildX, buildY) {
+    d = new Database();
+
+    BuildingInfo info = d->getBuildingInfo("extractor",1);
+    delay = 1;
+    defaultDelay = 1;
+    matterProd = info.matter_prod;
+    energyConsumption = info.energy_consumption;
+    hp = info.hp;
+    maxHp = info.hp;
+    level=info.level;
+    type= info.type;
+    BuildingInfo info2 = d->getBuildingInfo("extractor",2);
+    upgradeCost=info2.building_cost;
+    path = info.path;
+
 }
 
 const double Building::DEFAULT_EXTRACTOR_DELAY = 1.0;
@@ -25,7 +30,9 @@ const int Building::DEFAULT_EXTRACTOR_LEVEL = 1;
 const int Building::DEFAULT_EXTRACTOR_UPGRADE_COST = 150;
 const int Building::DEFAULT_EXTRACTOR_BUILDING_COST = 120;
 
-Extractor::~Extractor() {}
+Extractor::~Extractor() {
+    delete d;
+}
 
 void Extractor::update(double dt) {
     if (broken || disabled) {
