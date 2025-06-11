@@ -979,9 +979,16 @@ void GameDisplay::drawBuildings(QPainter *painter)
         if (!dynamic_cast<Building*>(obstacle)->isBroken()) 
         {
             QString path = "";
-            if (dynamic_cast<Rocket*>(obstacle)) 
+            if (dynamic_cast<Rocket*>(obstacle))
             {
-                path = ":/images/batiments/fusee.png";
+                Rocket rckt = *dynamic_cast<Rocket*>(obstacle);
+                QStringList imageRocketPaths = {
+                    ":/images/batiments/fuseeT1.png",
+                    ":/images/batiments/fuseeT2.png",
+                    ":/images/batiments/fuseeT3.png",
+                    ":/images/batiments/fuseeT4.png",
+                };
+                path = imageRocketPaths[rckt.getLevel()-1];
             }
             else if (dynamic_cast<SolarPanel*>(obstacle)) 
             {
@@ -1193,7 +1200,7 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 }
                 if(dynamic_cast<Scout*>(enemy))
                 {
-                    path = ":/images/ennemie/soldat.png";
+                    path = ":/images/ennemie/scout.png";
                 }
                 if(dynamic_cast<Sapper*>(enemy))
                 {
@@ -1202,31 +1209,47 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 if(dynamic_cast<Kamikaze*>(enemy))
                 {
                     path = ":/images/ennemie/kamikaze.png";
+
                 }
+                if(dynamic_cast<Tank*>(enemy))
+                {
+                    path = ":/images/ennemie/tank.png";
+
+                }
+
                 // if(dynamic_cast<Kraken*>(enemy))
                 // {
                 //     path = ":/images/ennemie/kraken.png";
                 // }
-                // if(dynamic_cast<Tank*>(enemy))
+
+                // if(dynamic_cast<JetPack*>(enemy))
                 // {
-                //     path = ":/images/ennemie/tank.png";
-                // }
-                // if(dynamic_cast<Tank*>(enemy))
-                // {
-                //     path = ":/images/ennemie/tank.png";
-                // }
-                // if(dynamic_cast<Tank*>(enemy))
-                // {
-                //     path = ":/images/ennemie/tank.png";
+                //     path = ":/images/ennemie/jet-pack.png";
                 // }
 
+                // if(dynamic_cast<Robot*>(enemy))
+                // {
+                //     path = ":/images/ennemie/robot.png";
+                // }
+
+                // if(dynamic_cast<UFO*>(enemy))
+                // {
+                //     path = ":/images/ennemie/ovni.png";
+                // }
+
+                // if(dynamic_cast<GeneralOfTheMartianArmies*>(enemy))
+                // {
+                //     path = ":/images/ennemie/general.png";
+                // }
+
+                else
+                {
+                    path = ":/images/batiments/texturebug.png";
+                }
 
 
 
                 QPixmap enemyImg(path);
-                if (enemyImg.isNull()) {
-                    enemyImg = QPixmap(":/images/batiments/texturebug.png");
-                }
                 QPixmap scaled = enemyImg.scaled(co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                 painter->drawPixmap(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()), scaled);
             }

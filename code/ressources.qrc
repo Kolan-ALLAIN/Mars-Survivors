@@ -10,7 +10,6 @@
         <file>images/batiments/panneau_solaire.png</file>
         <file>images/batiments/extracteur.png</file>
         <file>images/batiments/texturebug.png</file>
-        <file>images/batiments/fusee.png</file>
         <file>images/ennemie/soldat.png</file>
         <file>images/Off.png</file>
         <file>images/On.png</file>
@@ -29,5 +28,16 @@
         <file>images/ennemie/kamikaze.png</file>
         <file>images/ennemie/sapeur.png</file>
         <file>images/ennemie/tank.png</file>
+        <file>images/ennemie/drone.png</file>
+        <file>images/ennemie/general.png</file>
+        <file>images/ennemie/jet-pack.png</file>
+        <file>images/ennemie/kamikazeBis.png</file>
+        <file>images/ennemie/kraken.png</file>
+        <file>images/ennemie/ovni.png</file>
+        <file>images/batiments/fuseeT1.png</file>
+        <file>images/batiments/fuseeT2.png</file>
+        <file>images/batiments/fuseeT3.png</file>
+        <file>images/batiments/fuseeT4.png</file>
+        <file>images/ennemie/robot.png</file>
     </qresource>
 </RCC>
