@@ -126,7 +126,7 @@ void GameDisplay::init()
     // =====================================================================
 
     // Spawn a soldier via the Game class instance
-    game->spawnEnemies(SOLDIER, 3);
+    //game->spawnEnemies(SOLDIER, 3);
 
     // Build the buildings (type, x, y, width, height)
     game->build(SOLAR, 200, 200);
@@ -135,8 +135,9 @@ void GameDisplay::init()
     //game->build(CANNON, 50, 50);
 
     // game->spawnEnemies(SCOUT,2);
-    // game->spawnEnemies(KAMIKAZE,1);
-    game->spawnEnemies(SAPPER, 2);
+    //game->spawnEnemies(KAMIKAZE,3);
+    // game->spawnEnemies(SAPPER, 2);
+    game->spawnEnemies(TANK,1);
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
