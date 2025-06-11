@@ -49,7 +49,7 @@ void Drone::update(double dt) {
         double dy_move = targetY - y;
         double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
 
-        if (distance > 32.0) { // trop loin → on s'approche
+        if (distance > 50) { // trop loin → on s'approche
             double stepDistance = speed * dt;
             double normDx = dx_move / distance;
             double normDy = dy_move / distance;
@@ -77,8 +77,8 @@ void Drone::update(double dt) {
 void Drone::onDeath() {
         double impactCenterX = x + w / 2.0;
         double impactCenterY = y + h / 2.0;
-        double explosionRadius = 125.0; // rayon de l'explosion
-        int areaDamage = damage * 5;    // dégâts en zone
+        double explosionRadius = 100.0; // rayon de l'explosion
+        int areaDamage = damage * 3;    // dégâts en zone
 
         // Dégâts aux ennemis
         std::vector<Enemy*>* allEnemies = gameRef->getEnemies();

@@ -14,6 +14,7 @@ SOURCES += \
     buildings/spadefloor.cpp \
     buildings/wall.cpp \
     enemies/drone.cpp \
+    enemies/general.cpp \
     enemies/jetpack.cpp \
     enemies/kamikaze.cpp \
     enemies/sapper.cpp \
@@ -62,6 +63,7 @@ HEADERS += \
     buildings/spadefloor.h \
     buildings/wall.h \
     enemies/drone.h \
+    enemies/general.h \
     enemies/jetpack.h \
     enemies/kamikaze.h \
     enemies/sapper.h \

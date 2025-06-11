@@ -51,6 +51,14 @@ class Enemy {
         std::vector<Effect*> getEffects();
         void addEffect(Effect * aEffect);
         virtual void onDeath();
+        virtual void receiveHealing(double amount) {
+            if (hp < maxHp) {
+                h += amount;
+                if (h > maxHp) h = maxHp;
+            }
+        }
+        EnemyCategory getCategory() const;
+        Building* currentTarget;
 };
 
 #endif // ENEMIES_H

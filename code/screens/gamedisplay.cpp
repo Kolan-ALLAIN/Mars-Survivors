@@ -1,8 +1,8 @@
 #include <QEvent>
 #include "gamedisplay.h"
 #include "ui_gamedisplay.h"
-#include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
-
+#include "buildings/obstacle.h" // For Obstacle* type and its getters (getX, getY, etc.)
+#include "enemies/general.h"
 QStringList imagePaths = {
     ":/images/batiments/canon.png",
     ":/images/batiments/panneau_solaire.png",
@@ -136,11 +136,12 @@ void GameDisplay::init()
 
     // game->spawnEnemies(SCOUT,2);  // fonctionne encore
     // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
-     game->spawnEnemies(SAPPER, 2); // se deplace plus + faire glissement sur colisions
+    // game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
     // game->spawnEnemies(TANK,1); // fonctionne encore
     // game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
     // game->spawnEnemies(JETPACK, 2); // fonctionne encore
     // game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
+    game->spawnEnemies(GENERAL,1);
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -1193,6 +1194,43 @@ void GameDisplay::drawEnemy(QPainter *painter)
 
             double enemyCenterX = co.gameToScreenX(enemy->getX() + enemy->getWidth() / 2.0);
             double enemyCenterY = co.gameToScreenY(enemy->getY() + enemy->getHeight() / 2.0);
+
+
+            // DEBUIT CERCLE DE SOIN
+            General* general = dynamic_cast<General*>(enemy);
+            if (general)
+            {
+                painter->save();
+                painter->setPen(QPen(QColor(0, 255, 0, 40), 1)); // très transparent
+                painter->setBrush(Qt::NoBrush); // Pas de remplissage
+                double centerX = co.gameToScreenX(enemy->getX() + enemy->getWidth() / 2.0);
+                double centerY = co.gameToScreenY(enemy->getY() + enemy->getHeight() / 2.0);
+                double radius = 100;
+                painter->drawEllipse(QPointF(centerX, centerY), radius, radius);
+                painter->restore();
+            }
+
+            // === Ensuite on dessine l’ennemi par-dessus ===
+            if (!enemy->isAttacking())
+            {
+                QPixmap enemyImg(":/images/ennemie/soldat.png");
+                if (enemyImg.isNull()) {
+                    enemyImg = QPixmap(":/images/batiments/texturebug.png");
+                }
+                QPixmap scaled = enemyImg.scaled(
+                    co.gameToScreenLength(enemy->getWidth()),
+                    co.gameToScreenLength(enemy->getHeight()),
+                    Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                painter->drawPixmap(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()), scaled);
+            }
+            else {
+                painter->setBrush(QColor(255, 0, 0, 191));
+                painter->drawRect(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()),
+                                  co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()));
+            }
+            // FIN CERCLE DE SOIN
+
+
 
             // Calcul de la distance avec la souris
             double dx = currentMousePos.x() - enemyCenterX;

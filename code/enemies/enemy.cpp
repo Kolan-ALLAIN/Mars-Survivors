@@ -72,3 +72,9 @@ void Enemy::addEffect(Effect * aEffect)
 void Enemy::onDeath() {
 
 }
+
+EnemyCategory Enemy::getCategory() const {
+    return category;
+}
+
+

@@ -1,0 +1,117 @@
+#include "enemies/general.h"
+#include "enemies/enemy.h"
+#include "game.h"
+#include "buildings/building.h"
+#include <cmath>
+#include <limits>
+
+General::General(Game* game, int startX, int startY)
+    : Enemy(game, startX, startY, 32, 32, 2500, 100, 50, EnemyCategory::BOSS) {
+    defaultDelay = 3;
+    currentTarget = nullptr;
+    healRange = 100.0; // Rayon de soin
+    healAmount = 50.0; // PV restaurés
+    healCooldown = 2.0; // Temps entre deux soins
+    currentHealCooldown = 0.0;
+}
+
+void General::update(double dt) {
+    double sW = getWidth();
+    double sH = getHeight();
+    Building* newClosestTarget = nullptr;
+    double minDistSquared = std::numeric_limits<double>::max();
+
+    std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
+
+    if (obstacles->empty()) {
+        currentTarget = nullptr;
+    } else {
+        for (Obstacle* obs : *obstacles) {
+            Building *b = dynamic_cast<Building *>(obs);
+            if (b && !b->isBroken() && b->getType() != SPADEFLOOR) {
+                double dx = b->getX() - x;
+                double dy = b->getY() - y;
+                double distSquared = dx * dx + dy * dy;
+
+                if (distSquared < minDistSquared) {
+                    minDistSquared = distSquared;
+                    newClosestTarget = b;
+                }
+            }
+        }
+        currentTarget = newClosestTarget;
+    }
+
+    if (currentTarget) {
+        if (currentTarget->isBroken()) {
+            currentTarget = nullptr;
+        } else {
+            double bX = currentTarget->getX();
+            double bY = currentTarget->getY();
+            double bW = currentTarget->getWidth();
+            double bH = currentTarget->getHeight();
+
+            double targetX = bX + bW / 2.0;
+            double targetY = bY + bH / 2.0;
+            double dx_move = targetX - x;
+            double dy_move = targetY - y;
+            double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
+
+            bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
+
+            if (!touching && distance > 0.0) {
+                double stepDistance = speed * dt;
+                double normalizedDx = dx_move / distance;
+                double normalizedDy = dy_move / distance;
+
+                x += normalizedDx * stepDistance;
+                y += normalizedDy * stepDistance;
+            }
+        }
+    }
+
+    // Attaque si en contact
+    if (atkDelay <= 0) {
+        if (currentTarget) {
+            double bX = currentTarget->getX();
+            double bY = currentTarget->getY();
+            double bW = currentTarget->getWidth();
+            double bH = currentTarget->getHeight();
+
+            bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
+
+            if (touching) {
+                currentTarget->receiveDamage(damage);
+                atkDelay += defaultAtkDelay;
+                isAtk = true;
+            }
+        }
+    } else {
+        atkDelay -= dt;
+        isAtk = false;
+    }
+
+    // Capacité spéciale : soin des alliés proches
+    currentHealCooldown -= dt;
+    if (currentHealCooldown <= 0.0) {
+        std::vector<Enemy*>* enemies = gameRef->getEnemies();
+
+        for (Enemy* e : *enemies) {
+            if (e != this && e->getCategory() == EnemyCategory::NORMAL) {
+                double dx = e->getX() - x;
+                double dy = e->getY() - y;
+                double distSquared = dx * dx + dy * dy;
+
+                if (distSquared <= healRange * healRange) {
+                    e->receiveHealing(healAmount);
+                }
+            }
+        }
+        currentHealCooldown = healCooldown;
+    }
+}
+
+
+void General::onDeath() {
+    // Comportement à la mort (effets visuels, sons, etc.)
+}
