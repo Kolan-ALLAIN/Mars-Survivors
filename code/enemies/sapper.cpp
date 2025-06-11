@@ -8,7 +8,7 @@
 #include <limits>
 
 Sapper::Sapper(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 30, 120, 1.2, EnemyCategory::NORMAL) { // Adjusted stats for Sapper
+    : Enemy(game, startX, startY, 16, 16, 30, 120, 1, EnemyCategory::NORMAL) { // Adjusted stats for Sapper
     defaultDelay = 1;
     currentTarget = nullptr;
 }
@@ -59,6 +59,7 @@ void Sapper::update(double dt) {
         }
     }
 
+
     if (currentTarget) {
         if (currentTarget->isBroken()) {
             currentTarget = nullptr;
@@ -77,15 +78,39 @@ void Sapper::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (!touching && distance > 0.0) {
-                double stepDistance = speed * dt;
-                double normalizedDx = dx_move / distance;
-                double normalizedDy = dy_move / distance;
+                double step = speed * dt;
+                double dx = (dx_move / distance) * step;
+                double dy = (dy_move / distance) * step;
 
-                x += normalizedDx * stepDistance;
-                y += normalizedDy * stepDistance;
+                double newX = x + dx;
+                double newY = y + dy;
+
+                auto checkCollision = [&](double testX, double testY) {
+                    for (Obstacle* obs : *obstacles) {
+                        if (obs == currentTarget) continue;
+                        Building* b = dynamic_cast<Building*>(obs);
+                        if (!b || b->isBroken()) continue;
+                        if (!(testX + sW < b->getX() || testX > b->getX() + b->getWidth() ||
+                              testY + sH < b->getY() || testY > b->getY() + b->getHeight())) {
+                            return true;
+                        }
+                    }
+                    return false;
+                };
+
+                if (!checkCollision(newX, newY)) {
+                    x = newX;
+                    y = newY;
+                } else if (!checkCollision(x + dx, y)) {
+                    x += dx;
+                } else if (!checkCollision(x, y + dy)) {
+                    y += dy;
+                }
+            }
+                // Sinon, ne bouge pas pour éviter de traverser un bâtiment
             }
         }
-    }
+
 
     if (atkDelay <= 0) {
         if (currentTarget) {

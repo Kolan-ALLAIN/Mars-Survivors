@@ -17,3 +17,31 @@ private:
 };
 
 #endif // KAMIKAZE_H
+
+
+
+
+
+
+
+
+/*
+
+for (Obstacle* obs : obstacles) {
+    if (obs == currentTarget) continue;
+    Building* b = dynamic_cast<Building*>(obs);
+    if (!b || b->isBroken()) continue;
+
+    double bX = b->getX();
+    double bY = b->getY();
+    double bW = b->getWidth();
+    double bH = b->getHeight();
+
+    bool overlapping = !(newX + sW < bX || newX > bX + bW || newY + sH < bY || newY > bY + bH);
+    if (overlapping) {
+        // Que faire quand ya collision
+    }
+}
+
+
+*/
