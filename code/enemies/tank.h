@@ -1,10 +1,21 @@
 #ifndef TANK_H
 #define TANK_H
 
-class tank
-{
+#include "enemy.h"
+
+class Tank : public Enemy {
 public:
-    tank();
+    Tank(Game *game, int startX, int startY);
+    void update(double dt) override;
+
+private:
+    Building* currentTarget = nullptr;
+    double atkDelay = 0.5;
+    double defaultAtkDelay = 0.6;
+    double speed = 50; // Par exemple
+    int damage = 2;
+    bool isAtk = false;
+    double range;
 };
 
-#endif // TANK_H
+#endif

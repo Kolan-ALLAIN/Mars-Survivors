@@ -15,6 +15,7 @@ SOURCES += \
     enemies/tank.cpp \
     projectiles/buildingprojectile.cpp \
     projectiles/bullet.cpp \
+    projectiles/enemymissile.cpp \
     projectiles/enemyprojectile.cpp \
     projectiles/missile.cpp \
     projectiles/projectile.cpp \
@@ -53,6 +54,7 @@ HEADERS += \
     enemies/tank.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
+    projectiles/enemymissile.h \
     projectiles/enemyprojectile.h \
     projectiles/missile.h \
     projectiles/projectile.h \
