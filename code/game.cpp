@@ -297,6 +297,11 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
             newBuilding = new SpadeFloor(this, buildX, buildY,orientation);
         }
         break;
+    case SHOCKWAVEGRENADELAUNCHER:
+        if (consumeMatter(Building::DEFAULT_SPADEFLOOR_BUILDING_COST)) {
+            newBuilding = new ShockwaveGrenadeLauncher(this, buildX, buildY,orientation);
+        }
+        break;
         /*
     case SPADEFLOOR:
         newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);

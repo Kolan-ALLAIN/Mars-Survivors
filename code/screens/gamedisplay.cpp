@@ -269,9 +269,10 @@ void GameDisplay::initializeBuildingIcons()
         ":/images/batiments/rocketLauncher.png",
         ":/images/batiments/spadeFloor.png",
         ":/images/batiments/GigaLaser.png",
+        ":/images/batiments/ShockwaveGrenadeLauncher.png",
     };
 
-    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL, MINIGUN, ROCKETLAUNCHER, SPADEFLOOR, GIGALASER};
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL, MINIGUN, ROCKETLAUNCHER, SPADEFLOOR, GIGALASER,SHOCKWAVEGRENADELAUNCHER};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
@@ -453,7 +454,8 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
                 painter->restore();
             }
             RocketLauncher* AngleTargetRocket = dynamic_cast<RocketLauncher*>(target);
-            if (AngleTargetRocket)
+            ShockwaveGrenadeLauncher* AngleTargetShock = dynamic_cast<ShockwaveGrenadeLauncher*>(target);
+            if (AngleTargetRocket or AngleTargetShock)
             {
                 int atkRange = WeaponTarget->getAtkRange();
                 QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
@@ -771,7 +773,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         bool success = false;
 
         //choisir l'orientation
-        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==GIGALASER || draggedType==SPADEFLOOR) {
+        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER) {
             success = game->build(
                 draggedType,
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
@@ -812,7 +814,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     }
 
     if (event->key() == Qt::Key_R && isDragging && (
-            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType == GIGALASER || draggedType==SPADEFLOOR
+            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType == GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER
             )) {
         orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
         update();
@@ -1003,6 +1005,10 @@ void GameDisplay::drawBuildings(QPainter *painter)
             else if (dynamic_cast<GigaLaser*>(obstacle)) 
             {
                 path = ":/images/batiments/GigaLaser.png";
+            }
+            else if (dynamic_cast<ShockwaveGrenadeLauncher*>(obstacle))
+            {
+                path = ":/images/batiments/ShockwaveGrenadeLauncher.png";
             }
             else {
                 path = ":/images/batiments/canon.png";
@@ -1301,6 +1307,14 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
         attackCost = 0;
         energyConsumption = 0;
         productionCost = Building::DEFAULT_SPADEFLOOR_BUILDING_COST;
+        break;
+    case SHOCKWAVEGRENADELAUNCHER:
+        name = "Shockwave grenade launcher";
+        damage = 50;
+        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
+        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
+        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
+        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
         break;
     default:
         name = "Unknown Type";

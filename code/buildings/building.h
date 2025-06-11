@@ -128,6 +128,19 @@ class Building: public Obstacle {
         static const int DEFAULT_SPADEFLOOR_DAMAGE;
         static const int DEFAULT_SPADEFLOOR_BUILDING_COST;
         static const double DEFAULT_SPADEFLOOR_ATKDELAY;
+
+        // Static default values SHOCKWAVE
+        static const double DEFAULT_SHOCKWAVE_DELAY ;
+        static const double DEFAULT_SHOCKWAVE_ATK_DELAY ;
+        static const double DEFAULT_SHOCKWAVE_ATK_RANGE ;
+        static const int DEFAULT_SHOCKWAVE_ATK_ANGLE ;
+        static const int  DEFAULT_SHOCKWAVE_FIRING_COST ;
+        static const int  DEFAULT_SHOCKWAVE_BUILDING_COST;
+        static const int  DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION ;
+        static const int  DEFAULT_SHOCKWAVE_MAX_HP ;
+        static const int  DEFAULT_SHOCKWAVE_HP ;
+        static const int  DEFAULT_SHOCKWAVE_UPGRADE_COST ;
+        static const int  DEFAULT_SHOCKWAVE_LEVEL;
 };
 
 #endif // BUILDING_H
