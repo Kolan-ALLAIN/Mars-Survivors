@@ -18,9 +18,9 @@ const int Building::DEFAULT_SPADEFLOOR_MAX_HP=150;
 const int Building::DEFAULT_SPADEFLOOR_HP = 150;
 const int Building::DEFAULT_SPADEFLOOR_UPGRADE_COST = 100;
 const int Building::DEFAULT_SPADEFLOOR_LEVEL = 1;
-const int Building::DEFAULT_SPADEFLOOR_DAMAGE = 25;
+const int Building::DEFAULT_SPADEFLOOR_DAMAGE = 3;
 const int Building::DEFAULT_SPADEFLOOR_BUILDING_COST = 50;
-const double Building::DEFAULT_SPADEFLOOR_ATKDELAY = 0.75;
+const double Building::DEFAULT_SPADEFLOOR_ATKDELAY = 0.1;
 
 SpadeFloor::~SpadeFloor() {}
 

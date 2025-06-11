@@ -59,6 +59,8 @@ void Sapper::update(double dt) {
         }
     }
 
+    // LES EFFETS PS : ajout * factor dans le mouvement !
+    double factor = 1;
     for (auto it = effects.begin(); it != effects.end(); )
     {
         Effect* effect = *it;
@@ -73,6 +75,12 @@ void Sapper::update(double dt) {
         else
         {
             Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            Stun* stunEffect = dynamic_cast<Stun*>(effect);
+            SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            if (stunEffect)
+            {
+                return;
+            }
             if (shockwaveEffect)
             {
 
@@ -80,10 +88,14 @@ void Sapper::update(double dt) {
                 this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
                 this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
             }
+            if (slowDownEffect)
+            {
+                factor = 0.5;
+            }
+
             ++it;
         }
     }
-
     if (currentTarget) {
         if (currentTarget->isBroken()) {
             currentTarget = nullptr;
@@ -128,8 +140,8 @@ void Sapper::update(double dt) {
                 }
 
                 if (!collision) {
-                    x = newX;
-                    y = newY;
+                    x = newX * factor;
+                    y = newY * factor;
                 }
                 // Sinon, ne bouge pas pour éviter de traverser un bâtiment
             }

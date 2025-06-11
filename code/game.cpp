@@ -26,6 +26,16 @@ Game::~Game() {
     delete enemies;
     delete obstacles;
     delete projectiles;
+    for (Zap* zap : zaps)
+    {
+        delete zap;
+    }
+    zaps.clear();
+    for (Explosion* exp : explosions)
+    {
+        delete exp;
+    }
+    explosions.clear();
 }
 
 void Game::emptyVectors() {
@@ -299,32 +309,18 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         }
         break;
     case SHOCKWAVEGRENADELAUNCHER:
-        if (consumeMatter(Building::DEFAULT_SPADEFLOOR_BUILDING_COST)) {
+        if (consumeMatter(Building::DEFAULT_SHOCKWAVE_BUILDING_COST)) {
             newBuilding = new ShockwaveGrenadeLauncher(this, buildX, buildY,orientation);
         }
         break;
-        /*
-    case SPADEFLOOR:
-        newBuilding = new SpadeFloor(nullptr, x, y, width, height, this);
-        break;
-    case SHOCKWAVEGRENADELAUNCHER:
-        newBuilding = new ShockwaveGrenadeLauncher(nullptr, x, y, width, height, this);
-        break;
-    case FLAMETHROWER:
-        newBuilding = new Flamethrower(nullptr, x, y, width, height, this);
-        break;
-    case ROCKETLAUNCHER:
-        newBuilding = new RocketLauncher(nullptr, x, y, width, height, this);
-        break;
-    case GIGALASER:
-        newBuilding = new GigaLaser(nullptr, x, y, width, height, this);
-        break;
     case TESLA:
-        newBuilding = new Tesla(nullptr, x, y, width, height, this);
+        if (consumeMatter(0/*Building::DEFAULT_TESLA_BUILDING_COST*/)) {
+            newBuilding = new Tesla(this, buildX, buildY,orientation);
+        }
         break;
-    case MINIGUN:
-        newBuilding = new Minigun(nullptr, x, y, width, height, this);
-        break; */
+
+
+
     case ROCKET:
         for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
             if (dynamic_cast<Rocket *>(*it)) {
@@ -597,4 +593,19 @@ void Game::addExplosion(double impactCenterX,double impactCenterY, int range, QC
 std::vector<Explosion*>& Game::getExplosions()
 {
     return explosions;
+}
+
+void Game::addZap(double startX, double startY, double endX, double endY, double duration)
+{
+    Zap* newZap = new Zap();
+    newZap->startX = startX;
+    newZap->startY = startY;
+    newZap->endX = endX;
+    newZap->endY = endY;
+    newZap->duration = duration;
+    zaps.push_back(newZap);
+}
+
+std::vector<Zap*>& Game::getZaps() {
+    return zaps;
 }

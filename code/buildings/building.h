@@ -141,6 +141,19 @@ class Building: public Obstacle {
         static const int  DEFAULT_SHOCKWAVE_HP ;
         static const int  DEFAULT_SHOCKWAVE_UPGRADE_COST ;
         static const int  DEFAULT_SHOCKWAVE_LEVEL;
+
+        //Static default values for Tesla
+        static const double DEFAULT_TESLA_DELAY ;
+        static const double DEFAULT_TESLA_ATK_DELAY ;
+        static const int DEFAULT_TESLA_ATK_ANGLE ;
+        static const double DEFAULT_TESLA_ATK_RANGE ;
+        static const int DEFAULT_TESLA_FIRING_COST ;
+        static const int DEFAULT_TESLA_BUILDING_COST ;
+        static const int DEFAULT_TESLA_ENERGY_CONSUMPTION ;
+        static const int DEFAULT_TESLA_MAX_HP ;
+        static const int DEFAULT_TESLA_HP ;
+        static const int DEFAULT_TESLA_UPGRADE_COST ;
+        static const int DEFAULT_TESLA_LEVEL ;
 };
 
 #endif // BUILDING_H

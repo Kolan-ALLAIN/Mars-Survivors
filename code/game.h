@@ -26,6 +26,7 @@
 #include "buildings/rocketlauncher.h"
 #include "buildings/spadefloor.h"
 #include "Effect/shockwave.h"
+#include "buildings/tesla.h"
 
 
 const int WAVE_MAX = 5;
@@ -37,6 +38,15 @@ struct Explosion
     int radius;
     double duration;
     QColor color;
+};
+
+struct Zap
+{
+    double startX;
+    double startY;
+    double endX;
+    double endY;
+    double duration;
 };
 
 class Game: public QObject {
@@ -60,6 +70,7 @@ class Game: public QObject {
         void emptyVectors();
         void disableRandomBuilding();
         std::vector<Explosion*> explosions;
+        std::vector<Zap*> zaps;
 
 
     private slots:
@@ -94,6 +105,8 @@ class Game: public QObject {
         Wave getWave();
         void addExplosion(double impactCenterX,double impactCenterY, int range,QColor color);
         std::vector<Explosion*>& getExplosions();
+        void addZap(double startX, double startY, double endX, double endY, double duration = 0.1);
+        std::vector<Zap*>& getZaps();
         double getWaveCountdown();
         double getDefaultWaveCountdown();
         void setScore(int newScore);

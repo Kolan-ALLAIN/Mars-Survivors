@@ -137,7 +137,7 @@ void GameDisplay::init()
     // game->spawnEnemies(SCOUT,2);
     //game->spawnEnemies(KAMIKAZE,3);
     // game->spawnEnemies(SAPPER, 2);
-    game->spawnEnemies(TANK,1);
+    //game->spawnEnemies(TANK,1);
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -459,7 +459,8 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             }
             RocketLauncher* AngleTargetRocket = dynamic_cast<RocketLauncher*>(target);
             ShockwaveGrenadeLauncher* AngleTargetShock = dynamic_cast<ShockwaveGrenadeLauncher*>(target);
-            if (AngleTargetRocket or AngleTargetShock)
+            Tesla* AngleTesla = dynamic_cast<Tesla*>(target);
+            if (AngleTargetRocket || AngleTargetShock || AngleTesla)
             {
                 int atkRange = WeaponTarget->getAtkRange();
                 QPointF center(targetX + targetW / 2.0, targetY + targetH / 2.0);
@@ -1018,10 +1019,10 @@ void GameDisplay::drawBuildings(QPainter *painter)
             // {
             //     path = ":/images/batiments/lance-flamme.png";
             // }
-            // else if (dynamic_cast<Tesla*>(obstacle))
-            // {
-            //     path = ":/images/batiments/tesla.png";
-            // }
+            else if (dynamic_cast<Tesla*>(obstacle))
+            {
+               path = ":/images/batiments/tesla.png";
+            }
             else {
                 path = ":/images/batiments/canon.png";
             }
@@ -1162,6 +1163,74 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         {
             delete e;
             explosions.erase(explosions.begin() + i);
+        }
+    }
+    std::vector<Zap*>& zaps = game->getZaps();
+
+    for (int i = static_cast<int>(zaps.size()) - 1; i >= 0; --i)
+    {
+        Zap* zap = zaps[i];
+        if (!zap) continue;
+
+        double screenStartX = co.gameToScreenX(zap->startX);
+        double screenStartY = co.gameToScreenY(zap->startY);
+        double screenEndX = co.gameToScreenX(zap->endX);
+        double screenEndY = co.gameToScreenY(zap->endY);
+
+
+        QPen pen(QColor(0,0,200,50));
+        pen.setWidth(3);
+        painter->setPen(pen);
+
+        double dx = screenEndX - screenStartX;
+        double dy = screenEndY - screenStartY;
+        double length = std::sqrt(dx * dx + dy * dy);
+
+        if (length < 1.0)
+        {
+            zap->duration = 0;
+            continue;
+        }
+
+        double unitDx = dx / length;
+        double unitDy = dy / length;
+
+        double perpDx = -unitDy;
+        double perpDy = unitDx;
+
+        QVector<QPointF> points;
+        points.append(QPointF(screenStartX, screenStartY));
+
+        int numSegments = 3;
+        for (int j = 1; j <= numSegments; ++j) {
+            double ratio = static_cast<double>(j) / (numSegments + 1);
+            double currentX = screenStartX + dx * ratio;
+            double currentY = screenStartY + dy * ratio;
+
+            double offsetAmount = 10.0 * (zap->duration / 0.1);
+            if (i % 2 == 1)
+            {
+                currentX += perpDx * offsetAmount;
+                currentY += perpDy * offsetAmount;
+            } else {
+                currentX -= perpDx * offsetAmount;
+                currentY -= perpDy * offsetAmount;
+            }
+            points.append(QPointF(currentX, currentY));
+        }
+
+        points.append(QPointF(screenEndX, screenEndY));
+
+        // Dessiner la polyligne
+        painter->drawPolyline(points);
+        painter->restore();
+
+        double dtDisplay = 0.02;
+        zap->duration -= dtDisplay;
+
+        if (zap->duration <= 0.0) {
+            delete zap;
+            zaps.erase(zaps.begin() + i);
         }
     }
 }
