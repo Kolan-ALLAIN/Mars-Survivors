@@ -267,7 +267,7 @@ void GameDisplay::initializeBuildingIcons()
         ":/images/batiments/wall.png",
         ":/images/batiments/minigun.png",
         ":/images/batiments/rocketLauncher.png",
-        ":/images/batiments/spadeFloor.png"
+        ":/images/batiments/spadeFloor.png",
         ":/images/batiments/GigaLaser.png",
     };
 
