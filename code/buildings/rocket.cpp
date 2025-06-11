@@ -14,7 +14,6 @@ Rocket::Rocket(Game* game, int buildX, int buildY)
     energyConsumption = 0;
     buildingCost = 0;
     level = 1;
-    repairCost = 100;
     type=ROCKET;
     upgradeCost=1000;
 }

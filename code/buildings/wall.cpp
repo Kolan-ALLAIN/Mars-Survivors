@@ -1,7 +1,7 @@
 #include "wall.h"
 #include "game.h"
 
-wall::wall(Game* game, int buildX, int buildY)
+Wall::Wall(Game* game, int buildX, int buildY)
     : Building(game, WALL, buildX, buildY, 40, 40)
 {
     buildingCost = DEFAULT_WALL_BUILDING_COST;
@@ -10,7 +10,6 @@ wall::wall(Game* game, int buildX, int buildY)
     hp = DEFAULT_WALL_HP;
     upgradeCost = DEFAULT_WALL_UPGRADE_COST;
     level = DEFAULT_WALL_LEVEL;
-
 }
 
 const int Building::DEFAULT_WALL_BUILDING_COST = 25;
@@ -20,14 +19,11 @@ const int Building::DEFAULT_WALL_HP = 200;
 const int Building::DEFAULT_WALL_UPGRADE_COST = 50;
 const int Building::DEFAULT_WALL_LEVEL = 1;
 
-wall::~wall() {}
+Wall::~Wall() {}
 
-void wall::update(double dt)
-{
+void Wall::update(double dt) {}
 
-}
-
-bool wall::upgrade()
+bool Wall::upgrade()
 {
     if (gameRef->consumeMatter(upgradeCost))
     {

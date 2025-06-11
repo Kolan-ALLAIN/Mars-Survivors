@@ -28,12 +28,12 @@ void interfaceBuilding::setMousePointRect(int aRect)
     mousePointRect=aRect;
 }
 
-void interfaceBuilding::setTarget(Obstacle* newTaget)
+void interfaceBuilding::setTarget(Building* newTaget)
 {
     target=newTaget;
 }
 
-Obstacle* interfaceBuilding::getTarget()
+Building* interfaceBuilding::getTarget()
 {
     return target;
 }

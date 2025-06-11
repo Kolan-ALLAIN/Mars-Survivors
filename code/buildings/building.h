@@ -23,7 +23,6 @@ enum BuildingType {
 class Building: public Obstacle {
     protected:
         BuildingType type;
-        int repairCost;
         int hp;
         int maxHp;
         bool broken = false;

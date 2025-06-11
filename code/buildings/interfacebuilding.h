@@ -1,7 +1,7 @@
 #ifndef INTERFACEBUILDING_H
 #define INTERFACEBUILDING_H
 
-#include "obstacle.h"
+#include "buildings/building.h"
 #include <vector>
 
 class Game;
@@ -10,7 +10,7 @@ class interfaceBuilding
 {
 public:
     interfaceBuilding();
-    Obstacle * target = nullptr;
+    Building *target = nullptr;
     QRect getButtonDestroyRect() const;
     QRect getButtonRepairRect() const;
     QRect getButtonSwitchStatusRect() const;
@@ -24,15 +24,14 @@ public:
     void setMousePointRect(int aRect);
 
 private:
-    void setTarget(Obstacle* newTaget);
-    Obstacle* getTarget();
+    void setTarget(Building* newTaget);
+    Building* getTarget();
     QRect buttonDestroyRect;
     QRect buttonRepairRect;
     QRect buttonSwitchStatusRect;
     QRect buttonUpgradeRect;
-    std::vector <QString> text ;
-    int mousePointRect = -1 ;
-
+    std::vector<QString> text;
+    int mousePointRect = -1;
 };
 
 #endif // INTERFACEBUILDING_H
