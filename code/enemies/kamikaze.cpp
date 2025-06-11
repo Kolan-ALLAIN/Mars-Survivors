@@ -98,7 +98,7 @@ void Kamikaze::update(double dt) {
                     }
                 }
             }
-
+            gameRef->addExplosion(impactCenterX,impactCenterY, explosionRadius, QColor(255, 0, 0, 100) );
             this->hp = 0; // Meurt après l’explosion
         }
     }

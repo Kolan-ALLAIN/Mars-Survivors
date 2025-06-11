@@ -12,6 +12,7 @@ SOURCES += \
     enemies/kamikaze.cpp \
     enemies/sapper.cpp \
     enemies/scout.cpp \
+    enemies/tank.cpp \
     projectiles/buildingprojectile.cpp \
     projectiles/bullet.cpp \
     projectiles/enemyprojectile.cpp \
@@ -49,6 +50,7 @@ HEADERS += \
     enemies/kamikaze.h \
     enemies/sapper.h \
     enemies/scout.h \
+    enemies/tank.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
     projectiles/enemyprojectile.h \

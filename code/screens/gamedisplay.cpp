@@ -121,8 +121,8 @@ void GameDisplay::init()
     //game->build(CANNON, 50, 50);
 
     // game->spawnEnemies(SCOUT,2);
-    // game->spawnEnemies(KAMIKAZE,1);
-    game->spawnEnemies(SAPPER, 2);
+    game->spawnEnemies(KAMIKAZE,3);
+    // game->spawnEnemies(SAPPER, 2);
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
