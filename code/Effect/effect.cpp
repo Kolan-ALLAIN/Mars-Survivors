@@ -23,3 +23,8 @@ void Effect::update(double dt)
         duration -= dt;
     }
 }
+
+int Effect::getLevel()
+{
+    return level;
+}

@@ -7,6 +7,8 @@ Shockwave::Shockwave(double aDuration,int aLevel,int x, int y)
     ySpeed = y;
 }
 
+Shockwave::~Shockwave() {}
+
 int Shockwave::getSpeedX()
 {
     return xSpeed;
@@ -15,4 +17,9 @@ int Shockwave::getSpeedX()
 int Shockwave::getSpeedY()
 {
     return ySpeed;
+}
+
+void Shockwave::update(double dt)
+{
+    Effect::update(dt);
 }
