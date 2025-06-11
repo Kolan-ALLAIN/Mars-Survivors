@@ -250,10 +250,11 @@ void GameDisplay::initializeBuildingIcons()
         ":/images/batiments/extracteur.png",
         ":/images/batiments/wall.png",
         ":/images/batiments/minigun.png",
-        ":/images/batiments/rocketLauncher.png"
+        ":/images/batiments/rocketLauncher.png",
+        ":/images/batiments/spadeFloor.png"
     };
 
-    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL, MINIGUN, ROCKETLAUNCHER};
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL, MINIGUN, ROCKETLAUNCHER, SPADEFLOOR};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
@@ -679,7 +680,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         bool success = false;
 
         //choisir l'orientation
-        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER) {
+        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==SPADEFLOOR) {
             success = game->build(
                 draggedType,
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
@@ -718,7 +719,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     }
 
     if (event->key() == Qt::Key_R && isDragging && (
-            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER
+            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==SPADEFLOOR
         )) {
         orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
         update();
@@ -869,6 +870,9 @@ void GameDisplay::drawBuildings(QPainter *painter)
             }
             else if (dynamic_cast<RocketLauncher*>(obstacle)) {
                 path = ":/images/batiments/rocketLauncher.png";
+            }
+            else if (dynamic_cast<SpadeFloor*>(obstacle)) {
+                path = ":/images/batiments/spadeFloor.png";
             }
             else {
                 path = ":/images/batiments/canon.png";
@@ -1149,6 +1153,14 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
         energyConsumption = Building::DEFAULT_WALL_ENERGY_CONSUMPTION;
         productionCost = Building::DEFAULT_WALL_BUILDING_COST;
         break;
+    case SPADEFLOOR:
+        name = "Spade Floor";
+        damage = Building::DEFAULT_SPADEFLOOR_DAMAGE;
+        attackDelay = Building::DEFAULT_SPADEFLOOR_ATKDELAY;
+        attackCost = 0;
+        energyConsumption = 0;
+        productionCost = Building::DEFAULT_SPADEFLOOR_BUILDING_COST;
+        break;
     default:
         name = "Unknown Type";
         damage = 0;
@@ -1168,15 +1180,7 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
     painter->setBrush(QColor(90, 90, 90, 90));
     painter->setPen(Qt::NoPen);
     painter->drawRect(infoRect);
-/*
-    QPointF trianglePoints[3];
-    trianglePoints[0] = QPointF(iconZone.center().x(), iconZone.y());
-    trianglePoints[1] = QPointF(iconZone.center().x() - 10, iconZone.y() - 10);
-    trianglePoints[2] = QPointF(iconZone.center().x() + 10, iconZone.y() - 10);
 
-    painter->setBrush(QColor(90, 90, 90, 200));
-    painter->drawPolygon(trianglePoints, 3);
-*/
     painter->setPen(Qt::white);
     painter->setFont(QFont("Arial", 11, QFont::Bold));
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 15, infoRect.width() - 20, 20), Qt::AlignLeft, name);
@@ -1186,7 +1190,7 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 70, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Delay: %1").arg(attackDelay));
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 85, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Cost: %1").arg(attackCost));
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 100, infoRect.width(), 15), Qt::AlignLeft, QString("Energy: %1").arg(-energyConsumption));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 115, infoRect.width(), 15), Qt::AlignLeft, QString("Production Cost: %1").arg(productionCost));
+    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 115, infoRect.width(), 15), Qt::AlignLeft, QString("Building Cost: %1").arg(productionCost));
 
     painter->restore();
 

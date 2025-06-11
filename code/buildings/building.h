@@ -119,6 +119,15 @@ class Building: public Obstacle {
         static const int DEFAULT_WALL_HP;
         static const int DEFAULT_WALL_UPGRADE_COST;
         static const int DEFAULT_WALL_LEVEL;
+
+        // Static default values for SpadeFloor
+        static const int DEFAULT_SPADEFLOOR_MAX_HP;
+        static const int DEFAULT_SPADEFLOOR_HP;
+        static const int DEFAULT_SPADEFLOOR_UPGRADE_COST;
+        static const int DEFAULT_SPADEFLOOR_LEVEL;
+        static const int DEFAULT_SPADEFLOOR_DAMAGE;
+        static const int DEFAULT_SPADEFLOOR_BUILDING_COST;
+        static const double DEFAULT_SPADEFLOOR_ATKDELAY;
 };
 
 #endif // BUILDING_H
