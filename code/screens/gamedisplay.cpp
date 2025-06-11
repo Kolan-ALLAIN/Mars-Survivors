@@ -3,6 +3,20 @@
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h"     // For Obstacle* type and its getters (getX, getY, etc.)
 
+QStringList imagePaths = {
+    ":/images/batiments/canon.png",
+    ":/images/batiments/panneau_solaire.png",
+    ":/images/batiments/extracteur.png",
+    ":/images/batiments/wall.png",
+    ":/images/batiments/minigun.png",
+    ":/images/batiments/rocketLauncher.png",
+    ":/images/batiments/spadeFloor.png",
+    ":/images/batiments/GigaLaser.png",
+    ":/images/batiments/chockwave.png",
+    ":/images/batiments/lance-flamme.png",
+    ":/images/batiments/tesla.png",
+};
+
 
 // CoordinateSystem
 
@@ -260,18 +274,8 @@ void GameDisplay::initializeBuildingIcons()
 {
     if (!buildingIcons.isEmpty()) return;
 
-    QStringList imagePaths = {
-        ":/images/batiments/canon.png",
-        ":/images/batiments/panneau_solaire.png",
-        ":/images/batiments/extracteur.png",
-        ":/images/batiments/wall.png",
-        ":/images/batiments/minigun.png",
-        ":/images/batiments/rocketLauncher.png",
-        ":/images/batiments/spadeFloor.png",
-        ":/images/batiments/GigaLaser.png",
-    };
 
-    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL, MINIGUN, ROCKETLAUNCHER, SPADEFLOOR, GIGALASER};
+    std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL, MINIGUN, ROCKETLAUNCHER, SPADEFLOOR, GIGALASER,SHOCKWAVEGRENADELAUNCHER,FLAMETHROWER,TESLA};
 
     for (int i = 0; i < imagePaths.size(); i++) {
         QPixmap img(imagePaths[i]);
@@ -287,13 +291,14 @@ void GameDisplay::drawInterface(QPainter *painter)
     int barHeight = 80;
     int marginBottom = 20;
     int iconSize = 50;
-    int barWidth = width(); // toute la largeur de la fenêtre
+    int barWidth = imagePaths.size()*iconSize + 20 + 5*imagePaths.size();
     int y = height() - barHeight - marginBottom;
+    int x = width()/2 - barWidth/2;
 
     // Fond semi-transparent pleine largeur
     painter->setBrush(QColor(217, 217, 217, 128));
     painter->setPen(Qt::NoPen);
-    painter->drawRect(0, y, barWidth, barHeight);
+    painter->drawRect(x, y, barWidth, barHeight);
 
     // Initialiser les icônes si nécessaire
     if (buildingIcons.isEmpty()) {
@@ -306,8 +311,7 @@ void GameDisplay::drawInterface(QPainter *painter)
     // Calcul de l'espacement automatique
     int spacing = barWidth / iconCount;
     spacing = std::min(spacing, iconSize + 20); // limite l'écart s'il y a peu d'icônes
-    int totalWidth = (spacing * iconCount);
-    int startX = (barWidth - totalWidth + spacing - iconSize) / 2;
+    int startX = x + 5;
 
     // Mise à jour des zones et affichage
     for (int i = 0; i < iconCount; ++i) {
