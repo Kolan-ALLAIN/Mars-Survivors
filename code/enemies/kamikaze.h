@@ -7,6 +7,7 @@ class Kamikaze : public Enemy {
 public:
     Kamikaze(Game* game, int startX, int startY);
     void update(double dt) override;
+    virtual void onDeath();
 private:
     Building* currentTarget = nullptr;
     double atkDelay = 1;
@@ -17,9 +18,6 @@ private:
 };
 
 #endif // KAMIKAZE_H
-
-
-
 
 
 
@@ -45,3 +43,6 @@ for (Obstacle* obs : obstacles) {
 
 
 */
+
+
+

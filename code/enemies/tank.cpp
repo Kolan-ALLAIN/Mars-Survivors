@@ -74,4 +74,8 @@
         }
     }
 
+    void Tank::onDeath() {
+
+    }
+
 

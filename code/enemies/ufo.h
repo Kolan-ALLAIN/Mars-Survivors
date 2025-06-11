@@ -7,6 +7,7 @@ class Ufo : public Enemy {
 public:
     Ufo(Game *game, int startX, int startY);
     void update(double dt) override;
+    virtual void onDeath();
 
 private:
     Building* currentTarget = nullptr;

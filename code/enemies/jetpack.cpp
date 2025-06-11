@@ -74,12 +74,16 @@ void JetPack::update(double dt) {
             atkDelay = defaultAtkDelay;
             isAtk = true;
         } else {
-            // Rechargement de l'attaque
+            // Rechargement de l'attaque"
             atkDelay -= dt;
             if (atkDelay < 0.0) atkDelay = 0.0;
             isAtk = false;
         }
     }
+}
+
+void JetPack::onDeath() {
+
 }
 
 

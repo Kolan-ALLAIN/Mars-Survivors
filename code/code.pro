@@ -13,6 +13,7 @@ SOURCES += \
     buildings/shockwavegrenadelauncher.cpp \
     buildings/spadefloor.cpp \
     buildings/wall.cpp \
+    enemies/drone.cpp \
     enemies/jetpack.cpp \
     enemies/kamikaze.cpp \
     enemies/sapper.cpp \
@@ -60,6 +61,7 @@ HEADERS += \
     buildings/shockwavegrenadelauncher.h \
     buildings/spadefloor.h \
     buildings/wall.h \
+    enemies/drone.h \
     enemies/jetpack.h \
     enemies/kamikaze.h \
     enemies/sapper.h \

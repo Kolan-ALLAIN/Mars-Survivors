@@ -50,6 +50,7 @@ class Enemy {
         Building* getTargetBuilding() const;
         std::vector<Effect*> getEffects();
         void addEffect(Effect * aEffect);
+        virtual void onDeath();
 };
 
 #endif // ENEMIES_H

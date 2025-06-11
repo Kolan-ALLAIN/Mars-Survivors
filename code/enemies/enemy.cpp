@@ -13,6 +13,7 @@ void Enemy::receiveDamage(int amount) {
     hp -= amount;
     if (hp < 0) {
         hp = 0;
+        onDeath();
     }
     // std::cout << "Enemy took " << amount << " damage, " << hp << "/" << maxHp << " HP left." << std::endl; // Debugging
 }
@@ -66,4 +67,8 @@ std::vector<Effect*> Enemy::getEffects()
 void Enemy::addEffect(Effect * aEffect)
 {
     effects.push_back(aEffect);
+}
+
+void Enemy::onDeath() {
+
 }

@@ -91,3 +91,7 @@ void Soldier::update(double dt) {
         isAtk = false;
     }
 }
+
+void Soldier::onDeath() {
+
+}

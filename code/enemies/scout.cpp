@@ -82,3 +82,7 @@ void Scout::update(double dt) {
         isAtk = false;
     }
 }
+
+void Scout::onDeath() {
+
+}
