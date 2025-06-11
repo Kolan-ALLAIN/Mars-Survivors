@@ -29,18 +29,13 @@
 
 const int WAVE_MAX = 5;
 
-enum EnemyType {
-    SCOUT,
-    SOLDIER,
-    KAMIKAZE,
-    SAPPER,
-    TANK,
-    UFO,
-    JETPACK,
-    DRONE,
-    KRAKEN,
-    ROBOT,
-    GENERALE
+struct Explosion
+{
+    double impactCenterX;
+    double impactCenterY;
+    int radius;
+    double duration;
+    QColor color;
 };
 
 class Game: public QObject {
@@ -63,6 +58,7 @@ class Game: public QObject {
         QElapsedTimer gameChrono;
         void emptyVectors();
         void disableRandomBuilding();
+        std::vector<Explosion*> explosions;
 
 
     private slots:
@@ -95,7 +91,8 @@ class Game: public QObject {
         void spawnEnemies(EnemyType type, int nb);
         bool isWaveComplete();
         Wave getWave();
-
+        void addExplosion(double impactCenterX,double impactCenterY, int range,QColor color);
+        std::vector<Explosion*>& getExplosions();
         double getWaveCountdown();
         double getDefaultWaveCountdown();
         void setScore(int newScore);

@@ -133,6 +133,14 @@ void Game::gameLoop() {
         if (wave.getWaveNumber() != WAVE_MAX - 1) {
             waveCountdown = defaultWaveCoutdown ;
             spawnEnemies(SOLDIER, wave.getNumberScout());
+
+
+
+
+
+
+
+
         }
     }
 }
@@ -247,27 +255,27 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
 
     switch (type) {
     case CANNON:
-        if (consumeMatter(50)) {
+        if (consumeMatter(Building::DEFAULT_CANNON_BUILDING_COST)) {
             newBuilding = new Cannon(this, buildX, buildY,orientation);
         }
         break;
     case SOLAR:
-        if (consumeMatter(100)) {
+        if (consumeMatter(Building::DEFAULT_SOLAR_PANEL_BUILDING_COST)) {
             newBuilding = new SolarPanel(this, buildX, buildY);
         }
         break;
     case EXTRACTOR:
-        if (consumeMatter(120)) {
+        if (consumeMatter(Building::DEFAULT_EXTRACTOR_BUILDING_COST)) {
             newBuilding = new Extractor(this, buildX, buildY);
         }
         break;
     case WALL:
-        if (consumeMatter(25)) {
+        if (consumeMatter(Building::DEFAULT_WALL_BUILDING_COST)) {
             newBuilding = new wall(this, buildX, buildY);
         }
         break;
     case MINIGUN:
-        if (consumeMatter(200)) {
+        if (consumeMatter(Building::DEFAULT_MINIGUN_BUILDING_COST)) {
             newBuilding = new Minigun(this, buildX, buildY,orientation);
         }
         break;
@@ -277,11 +285,8 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         }
         break;
 
-
-
-
     case ROCKETLAUNCHER:
-        if (consumeMatter(250)) {
+        if (consumeMatter(Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST)) {
             newBuilding = new RocketLauncher(this, buildX, buildY,orientation);
         }
         break;
@@ -482,4 +487,14 @@ void Game::spawnEnemies(EnemyType type, int nb)
 void Game::setScore(int NewScore){
     score = NewScore;
     qDebug() << "Score after update:" << score;
+}
+
+void Game::addExplosion(double impactCenterX,double impactCenterY, int range, QColor color)
+{
+    explosions.push_back(new Explosion{impactCenterX,impactCenterY,range,0.75,color});
+}
+
+std::vector<Explosion*>& Game::getExplosions()
+{
+    return explosions;
 }

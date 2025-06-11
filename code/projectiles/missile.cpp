@@ -7,7 +7,7 @@ Missile::Missile(Game* game, double buildX, double buildY, double width, double 
     : BuildingProjectile(game, buildX, buildY, width, height, itsTarget )
 {
     speed = 150.0;
-    dmg = 60 + (level-1)*20;
+    dmg = 50 /* + (level-1)*20*/;
     level=itsLevel;
     range=75;
 }
@@ -91,6 +91,7 @@ void Missile::update(double dt)
             temp +=10;
             gameRef->setScore(temp);
         }
+        gameRef->addExplosion(impactCenterX,impactCenterY, range, QColor(255, 0, 0, 100) );
     }
     else
     {

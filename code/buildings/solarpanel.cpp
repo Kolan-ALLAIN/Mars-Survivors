@@ -4,14 +4,20 @@
 SolarPanel::SolarPanel(Game* game, int buildX, int buildY)
     : Production(game, SOLAR, buildX, buildY, 40, 40)
 {
-    // BD
-    hp = 40;
-    maxHp = 40;
-    energyProd = 20;
-    level=1;
+    hp = DEFAULT_SOLAR_PANEL_HP;
+    maxHp = DEFAULT_SOLAR_PANEL_MAX_HP;
+    energyProd = DEFAULT_SOLAR_PANEL_ENERGY_PROD;
+    level=DEFAULT_SOLAR_PANEL_LEVEL;
     type=SOLAR;
-    upgradeCost=150;
+    upgradeCost=DEFAULT_SOLAR_PANEL_UPGRADE_COST;
 }
+
+const int Building::DEFAULT_SOLAR_PANEL_HP = 40;
+const int Building::DEFAULT_SOLAR_PANEL_MAX_HP = 40;
+const int Building::DEFAULT_SOLAR_PANEL_ENERGY_PROD = 20;
+const int Building::DEFAULT_SOLAR_PANEL_LEVEL = 1;
+const int Building::DEFAULT_SOLAR_PANEL_UPGRADE_COST = 150;
+const int Building::DEFAULT_SOLAR_PANEL_BUILDING_COST = 100;
 
 SolarPanel::~SolarPanel() {}
 

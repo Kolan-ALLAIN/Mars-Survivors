@@ -20,12 +20,14 @@ namespace Ui {
 QT_END_NAMESPACE
 
 
+const int GRID_SIZE = 10;
+
+
 struct BuildingIcon {
     QRect zone;
     QPixmap image;
     BuildingType type;
 };
-
 
 class CoordinateSystem {
     private:
@@ -45,6 +47,10 @@ class CoordinateSystem {
         double screenToGameX(double x);
         double screenToGameY(double y);
         double screenToGameLength(double length);
+        int gameSnapToGridX(double x);
+        int gameSnapToGridY(double y);
+        double screenSnapToGridX(double x);
+        double screenSnapToGridY(double y);
 };
 
 
@@ -81,16 +87,24 @@ class GameDisplay: public QWidget {
         interfaceBuilding* getInterfaceBuilding();
         void resetInterfaceBuilding();
 
+
+        QRect hoveredIconZone;
+        BuildingType hoveredBuildingType ;
+        bool isHoveringIcon = false;
+
+
     public slots:
         void init();
         void draw();
         void drawGround(QPainter *painter);
+        void drawGrid(QPainter *painter);
         void drawInterface(QPainter *painter);
         void drawBuildings(QPainter *painter);
         void drawProjectiles(QPainter *painter);
         void drawEnemy(QPainter *painter);
         void drawInterfaceBuilding(QPainter *painter);
         void updateInterfaceText();
+        void drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone);
 };
 
 

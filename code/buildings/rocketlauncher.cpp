@@ -4,20 +4,33 @@
 RocketLauncher::RocketLauncher(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, ROCKETLAUNCHER, buildX, buildY, 60, 60, orient)
 {
-    defaultDelay = 2.0;
-    atkDelay = 2.0;
-    atkAngle = 90;
-    atkRange = 360;
-    firingCost = 10;
-    buildingCost = 250;
-    energyConsumption = 17;
-    maxHp = 400;
-    hp = 400;
-    upgradeCost = 500;
-    level = 1;
+    defaultDelay = DEFAULT_ROCKET_LAUNCHER_DELAY;
+    atkDelay = DEFAULT_ROCKET_LAUNCHER_ATK_DELAY;
+    atkAngle = DEFAULT_ROCKET_LAUNCHER_ATK_ANGLE;
+    atkRange = DEFAULT_ROCKET_LAUNCHER_ATK_RANGE;
+    firingCost = DEFAULT_ROCKET_LAUNCHER_FIRING_COST;
+    buildingCost = DEFAULT_ROCKET_LAUNCHER_BUILDING_COST;
+    energyConsumption = DEFAULT_ROCKET_LAUNCHER_ENERGY_CONSUMPTION;
+    maxHp = DEFAULT_ROCKET_LAUNCHER_MAX_HP;
+    hp = DEFAULT_ROCKET_LAUNCHER_HP;
+    upgradeCost = DEFAULT_ROCKET_LAUNCHER_UPGRADE_COST;
+    level = DEFAULT_ROCKET_LAUNCHER_LEVEL;
 
     locateNearestEnemy();
 }
+
+const double Building::DEFAULT_ROCKET_LAUNCHER_DELAY = 2.0;
+const double Building::DEFAULT_ROCKET_LAUNCHER_ATK_DELAY = 2.0;
+const int Building::DEFAULT_ROCKET_LAUNCHER_ATK_ANGLE = 90;
+const double Building::DEFAULT_ROCKET_LAUNCHER_ATK_RANGE = 360;
+const int Building::DEFAULT_ROCKET_LAUNCHER_FIRING_COST = 10;
+const int Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST = 250;
+const int Building::DEFAULT_ROCKET_LAUNCHER_ENERGY_CONSUMPTION = 17;
+const int Building::DEFAULT_ROCKET_LAUNCHER_MAX_HP = 400;
+const int Building::DEFAULT_ROCKET_LAUNCHER_HP = 400;
+const int Building::DEFAULT_ROCKET_LAUNCHER_UPGRADE_COST = 500;
+const int Building::DEFAULT_ROCKET_LAUNCHER_LEVEL = 1;
+
 
 RocketLauncher::~RocketLauncher() {}
 
