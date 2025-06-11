@@ -221,18 +221,57 @@ BuildingInfo Database::getBuildingInfo(string type, int level)
         // Remplir la structure avec les données SQL
 
         //change le type de string à BuildingType
-        // switch (query.value("type")) {
-        // case "cannon":
+        QString tmptype = query.value("type").toString();
 
-        //     break;
-        // case "cannon":
+        if(tmptype=="cannon")
+        {
+            info.type = CANNON;
+        }
+        else if(tmptype =="rocket")
+        {
+            info.type = ROCKET;
+        }
+        else if(tmptype =="minigun")
+        {
+            info.type = MINIGUN;
+        }
+        else if(tmptype =="solar_panel")
+        {
+            info.type = SOLAR;
+        }
+        else if(tmptype =="extractor")
+        {
+            info.type = EXTRACTOR;
+        }
+        else if(tmptype =="wall")
+        {
+            info.type = WALL;
+        }
+        else if(tmptype =="spade_floor")
+        {
+            info.type = SPADEFLOOR;
+        }
+        else if(tmptype =="tesla")
+        {
+            info.type = TESLA;
+        }
+        else if(tmptype =="shockwave_launcher")
+        {
+            info.type = SHOCKWAVEGRENADELAUNCHER;
+        }
+        else if(tmptype =="rocket_launcher")
+        {
+            info.type = ROCKETLAUNCHER;
+        }
+        else if(tmptype =="flamethrower")
+        {
+            info.type = FLAMETHROWER;
+        }
+        else if(tmptype =="gigalaser")
+        {
+            info.type = GIGALASER;
+        }
 
-        //     break;
-        // default:
-        //     break;
-        // }
-
-        // info.type = query.value("type").toString();
         info.level = query.value("level").toInt();
         info.hp = query.value("hp").toInt();
         info.witdh = query.value("witdh").toInt();
