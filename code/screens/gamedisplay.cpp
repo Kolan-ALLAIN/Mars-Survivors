@@ -563,7 +563,7 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             case MINIGUN:                   name = "Minigun";                       break;
             case TESLA:                     name = "Tesla";                         break;
             case GIGALASER:                 name = "Giga Laser";                    break;
-            case ROCKETLAUNCHER:            name = "Rocket Launcher";               break;
+            case ROCKETLAUNCHER:             name = "Rocket Launcher";               break;
             case FLAMETHROWER:              name = "Flamethrower";                  break;
             case SHOCKWAVEGRENADELAUNCHER:  name = "Shockwave Grenade Launcher";    break;
             case SPADEFLOOR:                name = "Spade Floor";                   break;
@@ -1012,8 +1012,16 @@ void GameDisplay::drawBuildings(QPainter *painter)
             }
             else if (dynamic_cast<ShockwaveGrenadeLauncher*>(obstacle))
             {
-                path = ":/images/batiments/ShockwaveGrenadeLauncher.png";
+                path = ":/images/batiments/chockwave.png";
             }
+            // else if (dynamic_cast<Flamethrower*>(obstacle))
+            // {
+            //     path = ":/images/batiments/lance-flamme.png";
+            // }
+            // else if (dynamic_cast<Tesla*>(obstacle))
+            // {
+            //     path = ":/images/batiments/tesla.png";
+            // }
             else {
                 path = ":/images/batiments/canon.png";
             }
@@ -1320,6 +1328,30 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
         energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
         productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
         break;
+    case GIGALASER:
+        name = "GigaLaser";
+        damage = 50;
+        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
+        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
+        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
+        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
+        break;
+    case FLAMETHROWER:
+        name = "Lance-Flamme";
+        damage = 50;
+        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
+        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
+        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
+        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
+        break;
+    case TESLA:
+        name = "Tesla";
+        damage = 50;
+        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
+        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
+        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
+        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
+        break;
     default:
         name = "Unknown Type";
         damage = 0;
@@ -1330,27 +1362,44 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
         break;
     }
 
+    // Augmenter la hauteur pour supporter 2 lignes de texte
     int infoRectWidth = 200;
-    int infoRectHeight = 150;
+    int infoRectHeight = 165;
     int infoRectX = iconZone.x() + (iconZone.width() - infoRectWidth) / 2;
-    int infoRectY = iconZone.y() - infoRectHeight - 20 ;
+    int infoRectY = iconZone.y() - infoRectHeight - 20;
 
     QRect infoRect(infoRectX, infoRectY, infoRectWidth, infoRectHeight);
     painter->setBrush(QColor(90, 90, 90, 90));
     painter->setPen(Qt::NoPen);
     painter->drawRect(infoRect);
+    // Triangle en dessous du rectangle
+    QPoint triangleTop(infoRect.center().x(), infoRect.bottom() + 10); // la pointe
+    QPoint triangleLeft(infoRect.center().x() - 10, infoRect.bottom());
+    QPoint triangleRight(infoRect.center().x() + 10, infoRect.bottom());
+    QPolygon triangle;
+    triangle << triangleTop << triangleRight << triangleLeft;
+
+    painter->drawPolygon(triangle);
+
+
+
 
     painter->setPen(Qt::white);
     painter->setFont(QFont("Arial", 11, QFont::Bold));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 15, infoRect.width() - 20, 20), Qt::AlignLeft, name);
+
+    // Permet le retour à la ligne
+    QRect nameRect(infoRect.x() + 10, infoRect.y() + 15, infoRect.width() - 20, 45);
+    painter->drawText(nameRect, Qt::AlignLeft | Qt::TextWordWrap, name);
 
     painter->setFont(QFont("Arial", 10));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 55, infoRect.width(), 15), Qt::AlignLeft, QString("Damage: %1").arg(damage));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 70, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Delay: %1").arg(attackDelay));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 85, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Cost: %1").arg(attackCost));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 100, infoRect.width(), 15), Qt::AlignLeft, QString("Energy: %1").arg(-energyConsumption));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 115, infoRect.width(), 15), Qt::AlignLeft, QString("Building Cost: %1").arg(productionCost));
+
+    // Décalage de toutes les lignes suivantes
+    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 70, infoRect.width(), 15), Qt::AlignLeft, QString("Damage: %1").arg(damage));
+    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 85, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Delay: %1").arg(attackDelay));
+    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 100, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Cost: %1").arg(attackCost));
+    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 115, infoRect.width(), 15), Qt::AlignLeft, QString("Energy: %1").arg(-energyConsumption));
+    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 130, infoRect.width(), 15), Qt::AlignLeft, QString("Building Cost: %1").arg(productionCost));
 
     painter->restore();
-
 }
+
