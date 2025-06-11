@@ -236,7 +236,7 @@ void GameDisplay::drawGround(QPainter *painter)
 
 void GameDisplay::drawGrid(QPainter *painter)
 {
-    painter->save();
+
     painter->setPen(QPen(QColor(100, 100, 100, 50), 1)); // Grille grise transparente
     
     // Calculer les limites visibles de la grille
@@ -257,7 +257,7 @@ void GameDisplay::drawGrid(QPainter *painter)
         painter->drawLine(0, screenY, width(), screenY);
     }
     
-    painter->restore();
+
 
 }
 
@@ -456,11 +456,11 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
                 }
                 // Angle à couvrir (90°)
                 int spanAngle = 90 * 16;
-                painter->save();
+
                 painter->setBrush(QColor(0, 0, 255, 35)); // bleu transparent
                 painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // bordure bleue
                 painter->drawPie(arcRect, startAngle, spanAngle);
-                painter->restore();
+
             }
             RocketLauncher* AngleTargetRocket = dynamic_cast<RocketLauncher*>(target);
             ShockwaveGrenadeLauncher* AngleTargetShock = dynamic_cast<ShockwaveGrenadeLauncher*>(target);
@@ -471,11 +471,11 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
                 QRectF circleRect(center.x() - atkRange, center.y() - atkRange,
                                   atkRange * 2, atkRange * 2);
 
-                painter->save();
+
                 painter->setBrush(QColor(0, 0, 255, 35));
                 painter->setPen(QPen(QColor(0, 0, 255, 35), 2));
                 painter->drawEllipse(circleRect);
-                painter->restore();
+
             }
         }
 
@@ -500,7 +500,7 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
                 interfaceY = targetY - interfaceHeight - 10;
         }
     }
-    painter->restore();
+
 
 
     if (interfaceY < 0)
@@ -532,17 +532,17 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     QPolygonF arrow;
     arrow << arrowTop << arrowLeft << arrowRight;
 
-    painter->save();
+
     painter->setBrush(QColor(90, 90, 90, 90)); // même couleur que le fond du rectangle
     painter->setPen(Qt::NoPen);
     painter->drawPolygon(arrow);
-    painter->restore();
 
-    painter->save();
+
+
     painter->setBrush(QColor(90, 90, 90, 90)); // Gris transparent
     painter->setPen(Qt::NoPen);
     painter->drawRect(interfaceX, interfaceY, interfaceWidth, interfaceHeight);
-    painter->restore();
+
 
 
     const int textY = interfaceY + 10;
@@ -575,7 +575,7 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             default:                                                                break;
             }
 
-            painter->save();
+
             painter->setPen(Qt::white);
             painter->setFont(QFont("Arial", 10, QFont::Bold));
             painter->drawText(QRect(interfaceX, textY, interfaceWidth, 15), Qt::AlignCenter, name);
@@ -584,27 +584,27 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             case 0:
                 painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
                                   aInterfaceBuilding->getText(0).arg(buildingLevel));
-                painter->restore();
+
                 break;
             case 1:
                 painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
                                   aInterfaceBuilding->getText(1).arg(buildingTarget->getRepairCost()));
-                painter->restore();
+
                 break;
             case 2:
                 painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
                                   aInterfaceBuilding->getText(2).arg(-buildingTarget->getEnergyConsumption()));
-                painter->restore();
+
                 break;
             case 3:
                 painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
                                   aInterfaceBuilding->getText(3).arg(buildingTarget->getUpgradeCost()));
-                painter->restore();
+
                 break;
             default:
                 painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
                                   QString("Level : %1").arg(buildingLevel));
-                painter->restore();
+
                 break;
             }
 
@@ -617,15 +617,15 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             int greenWidth = static_cast<int>(ratio * barWidth);
             int redWidth = barWidth - greenWidth;
 
-            painter->save();
+
             painter->setBrush(QColor(0, 255, 0));
             painter->drawRect(barX, barY, greenWidth, barHeight);
-            painter->restore();
 
-            painter->save();
+
+
             painter->setBrush(QColor(255, 0, 0));
             painter->drawRect(barX + greenWidth, barY, redWidth, barHeight);
-            painter->restore();
+
         }
     }
 
@@ -637,7 +637,7 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     const int buttonsY = barY + barHeight + 10;
     const int buttonsX = interfaceX + (interfaceWidth - totalButtonsWidth) / 2;
 
-    painter->save();
+
     QString imagePaths[4];
     imagePaths[0] = ":/images/Delete.png";
     imagePaths[1] = ":/images/Repair.png";
@@ -678,9 +678,9 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             painter->setBrush(Qt::red);
             painter->drawRect(buttonRect);
         }
-        // painter->restore();
+        //
     }
-    painter->restore();
+
 }
 
 void GameDisplay::mousePressEvent(QMouseEvent *event)
@@ -979,16 +979,15 @@ void GameDisplay::drawBuildings(QPainter *painter)
         if (!dynamic_cast<Building*>(obstacle)->isBroken()) 
         {
             QString path = "";
-            if (dynamic_cast<Rocket*>(obstacle))
+            if (Rocket *rckt = dynamic_cast<Rocket*>(obstacle))
             {
-                Rocket rckt = *dynamic_cast<Rocket*>(obstacle);
                 QStringList imageRocketPaths = {
                     ":/images/batiments/fuseeT1.png",
                     ":/images/batiments/fuseeT2.png",
                     ":/images/batiments/fuseeT3.png",
                     ":/images/batiments/fuseeT4.png",
                 };
-                path = imageRocketPaths[rckt.getLevel()-1];
+                path = imageRocketPaths[rckt->getLevel()-1];
             }
             else if (dynamic_cast<SolarPanel*>(obstacle)) 
             {
@@ -1039,7 +1038,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
             }
             QPixmap buildingImg(path);
             if (!buildingImg.isNull()) {
-                painter->save();
+
 
                 // Convertir coordonnées et tailles en écran
                 int scrX = co.gameToScreenX(obstacle->getX());
@@ -1052,7 +1051,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
                 QPixmap buildingImg(path);
 
                 if (!buildingImg.isNull()) {
-                    painter->save();
+
 
                     qreal centerX = scrX + scrW / 2.0;
                     qreal centerY = scrY + scrH / 2.0;
@@ -1081,8 +1080,8 @@ void GameDisplay::drawBuildings(QPainter *painter)
                     // Dessiner l'image
                     painter->drawPixmap(scrX, scrY, scaled);
 
-                    painter->restore();
-                    painter->save();
+
+
 
                     // Si le bâtiment est désactivé, afficher un "!" centré dessus
                     if (dynamic_cast<Building*>(obstacle)->isDisabled()) {
@@ -1092,7 +1091,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
                         painter->drawText(textRect, Qt::AlignCenter, "!");
                     }
 
-                    painter->restore();
+
                 }
                 else {
                     // Image manquante => dessiner un rectangle bleu
@@ -1167,7 +1166,7 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         painter->setBrush(e->color);
         painter->setPen(Qt::NoPen);
         painter->drawEllipse(circleRect);
-        painter->restore();
+
 
         e->duration -= 0.05;
         if (e->duration <= 0.0)
@@ -1198,20 +1197,20 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 {
                     path = ":/images/ennemie/soldat.png";
                 }
-                if(dynamic_cast<Scout*>(enemy))
+                else if(dynamic_cast<Scout*>(enemy))
                 {
                     path = ":/images/ennemie/scout.png";
                 }
-                if(dynamic_cast<Sapper*>(enemy))
+                else if(dynamic_cast<Sapper*>(enemy))
                 {
                     path = ":/images/ennemie/soldat.png";
                 }
-                if(dynamic_cast<Kamikaze*>(enemy))
+                else if(dynamic_cast<Kamikaze*>(enemy))
                 {
                     path = ":/images/ennemie/kamikaze.png";
 
                 }
-                if(dynamic_cast<Tank*>(enemy))
+                else if(dynamic_cast<Tank*>(enemy))
                 {
                     path = ":/images/ennemie/tank.png";
 
@@ -1290,18 +1289,18 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 int redWidth = barWidth - greenWidth ;
 
                 // Barre verte (vie restante)
-                painter->save();
+
                 painter->setPen(Qt::NoPen);
                 painter->setBrush(Qt::green);
                 painter->drawRect(barX, barY, greenWidth, barHeight);
-                painter->restore();
+
 
                 // Barre rouge (vie perdue)
-                painter->save();
+
                 painter->setPen(Qt::NoPen);
                 painter->setBrush(Qt::red);
                 painter->drawRect(barX + greenWidth, barY, redWidth, barHeight);
-                painter->restore();
+
             }
         }
     }
@@ -1317,7 +1316,7 @@ void GameDisplay::resetInterfaceBuilding() {
 
 void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone)
 {
-    painter->save();
+
 
     QString name;
     double damage;
@@ -1464,6 +1463,6 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 115, infoRect.width(), 15), Qt::AlignLeft, QString("Energy: %1").arg(-energyConsumption));
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 130, infoRect.width(), 15), Qt::AlignLeft, QString("Building Cost: %1").arg(productionCost));
 
-    painter->restore();
+
 }
 
