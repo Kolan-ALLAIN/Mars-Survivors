@@ -11,7 +11,7 @@
 #include <QPixmap>
 #include <utility>  // std::pair
 #include "game.h"
-
+#include <QPainterPath>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

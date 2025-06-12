@@ -8,6 +8,7 @@ SOURCES += \
     effects/shockwave.cpp \
     effects/slowdown.cpp \
     effects/stun.cpp \
+    buildings/flamethrower.cpp \
     buildings/gigalaser.cpp \
     buildings/interfacebuilding.cpp \
     buildings/minigun.cpp \
@@ -64,6 +65,7 @@ HEADERS += \
     effects/shockwave.h \
     effects/slowdown.h \
     effects/stun.h \
+    buildings/flamethrower.h \
     buildings/gigalaser.h \
     buildings/interfacebuilding.h \
     buildings/minigun.h \

@@ -323,8 +323,13 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         }
         break;
     case TESLA:
-        if (consumeMatter(0/*Building::DEFAULT_TESLA_BUILDING_COST*/)) {
+        if (consumeMatter(Building::DEFAULT_TESLA_BUILDING_COST)) {
             newBuilding = new Tesla(this, buildX, buildY,orientation);
+        }
+        break;
+    case FLAMETHROWER:
+        if (consumeMatter( 0 )) {
+            newBuilding = new Flamethrower(this, buildX, buildY,orientation);
         }
         break;
 
@@ -794,3 +799,12 @@ std::vector<Zap*>& Game::getZaps() {
     return zaps;
 }
 
+void Game::addFire(double startX, double startY, double endX, double endY, int radius)
+{
+    fires.push_back(new Fire{startX, startY, endX, endY, radius, 0.5});
+}
+
+std::vector<Fire*>& Game::getFires()
+{
+    return fires;
+}
