@@ -9,6 +9,8 @@ class GigaLaser : public Weapon
 private:
     bool fire = false;
     Database* d;
+    double fireDefaultDelay;
+    double fireDelay;
 
 public:
     GigaLaser(Game* game, int buildX, int buildY, Orientation orient);

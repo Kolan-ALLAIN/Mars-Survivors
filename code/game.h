@@ -59,6 +59,11 @@ struct Fire {
     double duration;
 };
 
+struct Laser {
+    QRect rect;
+    double duration;
+};
+
 class Game: public QObject
 {
     Q_OBJECT
@@ -83,6 +88,7 @@ class Game: public QObject
         std::vector<Explosion*> explosions;
         std::vector<Zap*> zaps;
         std::vector<Fire*> fires;
+        std::vector<Laser*> lasers;
 
 
     private slots:
@@ -121,6 +127,8 @@ class Game: public QObject
         std::vector<Zap*>& getZaps();
         void addFire(double startX, double startY, double endX, double endY, int radius);
         std::vector<Fire*>& getFires();
+        void addLaser(QRect rect, double duration);
+        std::vector<Laser*>& getLasers();
         double getWaveCountdown();
         double getDefaultWaveCountdown();
         void setScore(int newScore);

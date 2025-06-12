@@ -11,7 +11,7 @@
 #include "enemies/general.h"
 #include "enemies/kraken.h"
 #include "enemies/robot.h"
-#include "QDebug"
+#include "qDebug"
 using namespace std;
 
 #include <QMessageBox>
@@ -46,6 +46,11 @@ Game::~Game() {
         delete exp;
     }
     explosions.clear();
+    for (Laser* laser : lasers)
+    {
+        delete laser;
+    }
+    lasers.clear();
 }
 
 void Game::emptyVectors() {
@@ -75,8 +80,9 @@ void Game::gameLoop() {
         endTimers();
         return;
     }
-    if (paused) {
-        return;
+    if (paused)
+    {
+        //return;
     }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
@@ -558,4 +564,16 @@ void Game::addFire(double startX, double startY, double endX, double endY, int r
 std::vector<Fire*>& Game::getFires()
 {
     return fires;
+}
+
+void Game::addLaser(QRect rect, double duration)
+{
+    Laser* newLaser = new Laser();
+    newLaser->rect = rect;
+    newLaser->duration = duration;
+    lasers.push_back(newLaser);
+}
+std::vector<Laser*>& Game::getLasers()
+{
+    return lasers;
 }

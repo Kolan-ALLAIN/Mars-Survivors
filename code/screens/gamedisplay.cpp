@@ -491,33 +491,32 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
         else if (dynamic_cast<GigaLaser*>(weaponTarget)) {
             int addx = 0, addy = 0;
             int range = 200;
+            int xRIGHT = 0;
+            int yDOWN = 0;
             switch (weaponTarget->getOrientation()) {
             case UP:
                 addx = 60;
                 addy = -range;
-                targetY += co.gameToScreenLength(10);
                 break;
-            case RIGHT:
+            case RIGHT://
                 addx = range;
                 addy = 60;
-                targetY += co.gameToScreenLength(10);
-                targetX += co.gameToScreenLength(60);
+                xRIGHT=co.gameToScreenLength(80);
                 break;
             case DOWN:
                 addx = 60;
-                addy = range;
-                targetY += co.gameToScreenLength(70);
+                addy = range  ;
+                yDOWN=co.gameToScreenLength(80);
                 break;
             case LEFT:
                 addx = -range;
                 addy = 60;
-                targetY += co.gameToScreenLength(10);
                 break;
             }
 
             painter->setBrush(QColor(0, 0, 255, 35)); // bleu transparent
             painter->setPen(QPen(QColor(0, 0, 255, 35), 2)); // bordure bleue
-            painter->drawRect(targetX, targetY, co.gameToScreenLength(addx), co.gameToScreenLength(addy));
+            painter->drawRect(targetX + xRIGHT , targetY + yDOWN, co.gameToScreenLength(addx), co.gameToScreenLength(addy));
         }
     }
 
@@ -691,9 +690,7 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             painter->setBrush(Qt::red);
             painter->drawRect(buttonRect);
         }
-        //
     }
-
 }
 
 void GameDisplay::mousePressEvent(QMouseEvent *event)
@@ -782,11 +779,26 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         bool success = false;
 
         //choisir l'orientation
-        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER) {
+        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER) {
             success = game->build(
                 draggedType,
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
                 co.gameSnapToGridY(co.screenToGameY(dropPos.y() - co.gameToScreenLength(draggedPixmap.height()) / 2.0)),
+                orientation
+                );
+        }
+        if (draggedType == GIGALASER)
+        {
+            double effectiveWidth = draggedPixmap.width();
+            double effectiveHeight = draggedPixmap.height();
+            {
+                effectiveWidth = draggedPixmap.height();
+                effectiveHeight = draggedPixmap.width();
+            }
+            success = game->build(
+                draggedType,
+                co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(effectiveWidth) / 2.0)),
+                co.gameSnapToGridY(co.screenToGameY(dropPos.y() - co.gameToScreenLength(effectiveHeight) / 2.0)),
                 orientation
                 );
         }
@@ -978,21 +990,31 @@ void GameDisplay::drawBuildings(QPainter *painter)
         int width = obstacle->getWidth();
         int height = obstacle->getHeight();
 
-        // if (weapon_ptr) {
-        //     Orientation orient = weapon_ptr->getOrientation();
-        //     // Si orientation à gauche ou droite, inverser largeur/hauteur pour affichage
-        //     if (orient == LEFT || orient == RIGHT) {
-        //         std::swap(width, height);
-        //     }
-        // }
-        //qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
         Building *building_ptr = dynamic_cast<Building*>(obstacle);
+
+
         if (building_ptr && !building_ptr->isBroken())
         {
             int scrX = co.gameToScreenX(obstacle->getX());
             int scrY = co.gameToScreenY(obstacle->getY());
+
             int scrW = co.gameToScreenLength(buildingInformation[building_ptr->getType()].width);
             int scrH = co.gameToScreenLength(buildingInformation[building_ptr->getType()].height);
+
+            // --- DÉBUT DE LA LOGIQUE POUR LE DÉCALAGE VISUEL DU GIGALASER ---
+            Weapon* weapon_ptr = dynamic_cast<Weapon*>(obstacle);
+            if (weapon_ptr && building_ptr->getType() == GIGALASER)
+            {
+                if (weapon_ptr->getOrientation() == LEFT || weapon_ptr->getOrientation() == RIGHT)
+                {
+                    int oneGridUnitScreenLength = co.gameToScreenLength(10);
+                    scrX += oneGridUnitScreenLength;
+                    scrY -= oneGridUnitScreenLength;
+                }
+            }
+            // --- FIN DE LA LOGIQUE POUR LE DÉCALAGE VISUEL DU GIGALASER ---
+
+
             painter->save();
             QString path = building_ptr->getPath();
             QPixmap buildingImg = getCachedPixmap(path);
@@ -1206,6 +1228,36 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         if (f->duration <= 0.0) {
             delete f;
             fires.erase(fires.begin() + i);
+        }
+    }
+
+    std::vector<Laser*>& lasers = game->getLasers();
+
+    for (int i = static_cast<int>(lasers.size()) - 1; i >= 0; --i)
+    {
+        Laser* l = lasers[i];
+        if (!l) continue;
+        double screenX = co.gameToScreenX(l->rect.x());
+        double screenY = co.gameToScreenY(l->rect.y());
+        double screenWidth = co.gameToScreenLength(l->rect.width());
+        double screenHeight = co.gameToScreenLength(l->rect.height());
+
+        QRectF screenRect(screenX, screenY, screenWidth, screenHeight);
+
+        painter->save();
+
+        painter->setBrush(QColor(0, 255, 0, 100));
+        painter->setPen(QColor(0, 255, 0, 100));
+
+        painter->drawRect(screenRect);
+
+        painter->restore();
+
+        l->duration -= 0.05;
+
+        if (l->duration <= 0.0) {
+            delete l;
+            lasers.erase(lasers.begin() + i);
         }
     }
 }

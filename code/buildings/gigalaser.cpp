@@ -1,4 +1,4 @@
-#include "gigalaser.h"
+ #include "gigalaser.h"
 #include "game.h"
 
 GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
@@ -8,8 +8,19 @@ GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
 
 
     BuildingInfo info = d->getBuildingInfo("gigalaser",1);
-    w = (orient == LEFT || orient == RIGHT) ? info.width : info.height;
-    h = (orient == LEFT || orient == RIGHT) ? info.height : info.width;
+    if (orient == LEFT || orient == RIGHT)
+    {
+        w = 80;
+        h = 60;
+    }
+    else
+    {
+        w = 60;
+        h = 80;
+    }
+    // PENSER à inverser
+    //w = (orient == LEFT || orient == RIGHT) ? info.width : info.height;
+    //h = (orient == LEFT || orient == RIGHT) ? info.height : info.width;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;
@@ -22,8 +33,12 @@ GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
     BuildingInfo info2 = d->getBuildingInfo("gigalaser",2);
     upgradeCost = info2.building_cost;
     level = info.level;
-    locateNearestEnemy();
     path = info.path;
+
+    // PENSER A CHANGER AVEC LA BD
+    fireDefaultDelay = 1.0;
+    fireDelay = 1.0;
+    fire = false;
 }
 
 GigaLaser::~GigaLaser()
@@ -43,78 +58,90 @@ void GigaLaser::setFire(bool state)
 
 void GigaLaser::update(double dt)
 {
-    int addx = 0, addy = 0;
-    bool enemyDetected = false;
-
-    if (!broken && !disabled)
+    // Return early if the building is broken or disabled
+    if (broken || disabled)
     {
-        int targetX = x;
-        int targetY = y;
-        // Définir la zone en fonction de l’orientation
-        switch (orientation)
-        {
+        return;
+    }
 
-        case UP:
-            addx = 60;
-            addy = -atkRange;
-            targetY += 10;
-            break;
-        case RIGHT:
-            addx = atkRange;
-            addy = 60;
-            targetY +=10;
-            targetX += 60;
-            break;
-        case DOWN:
-            addx = 60;
-            addy = atkRange;
-            targetY += 70;
-            break;
-        case LEFT:
-            addx = -atkRange;
-            addy = 60;
-            targetY += 10;
-            break;
-        }
-        int x1 = std::min(targetX, targetX + addx);
-        int x2 = std::max(targetX, targetX + addx);
-        int y1 = std::min(targetY, targetY + addy);
-        int y2 = std::max(targetY, targetY + addy);
+    int laserBeamStartX = 0, laserBeamStartY = 0;
+    int beamExtentX = 0, beamExtentY = 0; // The extent of the beam from its start point
+    bool enemyInArea = false; // Indicates if at least one enemy is within the laser's range
+    int laserRange = 200;
 
-        // Regarder si un ennemi est dans la zone
-        for (auto enemy : *gameRef->getEnemies())
+    switch (orientation)
+    {
+    case UP:
+        laserBeamStartX = x     ;
+        laserBeamStartY = y - laserRange;
+        beamExtentX = 60;
+        beamExtentY = laserRange;
+        break;
+    case RIGHT:
+        laserBeamStartX = x + w;
+        laserBeamStartY = y ;
+        beamExtentX = laserRange;
+        beamExtentY = 60;
+        break;
+    case DOWN:
+        laserBeamStartX = x ;
+        laserBeamStartY = y + h;
+        beamExtentX = 60;
+        beamExtentY = laserRange;
+        break;
+    case LEFT:
+        laserBeamStartX = x - laserRange;
+        laserBeamStartY = y ;
+        beamExtentX = laserRange;
+        beamExtentY = 60;
+        break;
+    }
+
+    QRect laserDetectionRect(laserBeamStartX, laserBeamStartY, beamExtentX, beamExtentY);
+
+    for (auto enemy : *gameRef->getEnemies())
+    {
+        if (!enemy || enemy->isDead()) continue;
+
+        QRect enemyRect(enemy->getX(), enemy->getY(), enemy->getWidth(), enemy->getHeight());
+
+        if (laserDetectionRect.intersects(enemyRect))
         {
-            if (enemy->getX() >= x1 && enemy->getX() <= x2 &&
-                enemy->getY() >= y1 && enemy->getY() <= y2)
+            enemyInArea = true;
+
+            if (fire)
             {
-                enemyDetected = true;
-
-                // Si le laser est en train de tirer, infliger des dégâts
-                if (fire)
-                {
-                    enemy->receiveDamage(10);
-                }
+                enemy->receiveDamage(10);
             }
-        }
-
-        // Si un ennemi est dans la zone, gérer tir/repos
-        if (enemyDetected)
-        {
-            atkDelay -= dt;
-
-            if (atkDelay <= 0)
-            {
-                fire = !fire;
-                atkDelay = defaultDelay;
-            }
-        }
-        else
-        {
-            // Réinitialiser si aucun ennemi n’est là
-            fire = false;
-            atkDelay = defaultDelay;
         }
     }
+    if (fire)
+    {
+        fireDelay -= dt;
+
+        if (fireDelay <= 0.0)
+        {
+            fire = false;
+            fireDelay = fireDefaultDelay;
+        }
+
+    }
+    if(enemyInArea && fire==false)
+    {
+        atkDelay-=dt;
+        if (atkDelay <= 0.0)
+        {
+            atkDelay=defaultDelay;
+            fire=true;
+
+        }
+    }
+    if (fire)
+    {
+        gameRef->addLaser(laserDetectionRect, 0.05);
+    }
+
+
 }
 
 
