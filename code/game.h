@@ -27,7 +27,7 @@
 #include "buildings/spadefloor.h"
 #include "Effect/shockwave.h"
 #include "buildings/tesla.h"
-
+#include "buildings/flamethrower.h"
 
 const int WAVE_MAX = 50;
 
