@@ -7,13 +7,13 @@
 
 JetPack::JetPack(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::FLYING) {
-    w = 32;
-    h = 32;
-    maxHp = 30;
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 10;
-    dmg = 20;
-    defaultDelay = 1.5;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }

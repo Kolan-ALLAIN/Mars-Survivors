@@ -7,16 +7,18 @@
 
 Ufo::Ufo(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::FLYING) {
-    w = 48;
-    h = 48;
-    hp = 120;
-    maxHp = 120;
-    spd = 20;
-    defaultDelay = 1.5; // Lente attaque
+     // Portée de tir
+
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
+    hp = maxHp;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
-    atkRange = 80; // Portée de tir
-    dmg = 15;
     targetBuilding = nullptr;
+    atkRange = info.atk_range;
 }
 
 void Ufo::update(double dt) {

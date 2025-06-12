@@ -4,17 +4,19 @@
 
 Kamikaze::Kamikaze(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
-    w = 16;
-    h = 16;
-    maxHp = 25;
+
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 50;
-    dmg = 5;
-    deathDmg = 100;
-    deathRange = 40;
-    defaultDelay = 0.0;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
+
+    deathDmg = 100;
+    deathRange = 40;
 }
 
 void Kamikaze::update(double dt) {

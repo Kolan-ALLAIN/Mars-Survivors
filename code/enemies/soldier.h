@@ -12,6 +12,9 @@ class Soldier: public Enemy {
         void update(double dt) override;
         void onDeath() override;
         virtual int getScoreValue() override;
+        QString getPath();
+    private:
+        QString path;
 };
 
 #endif // SOLDIER_H

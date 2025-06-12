@@ -12,10 +12,12 @@ public:
     void update(double dt) override;
     void onDeath() override;
     virtual int getScoreValue() override;
+    QString getPath();
 
 private:
     Building* lastDisabledTarget = nullptr;
     int range = 100;
+    QString path;
 };
 
 #endif // ROBOT_H

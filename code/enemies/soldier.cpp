@@ -5,13 +5,13 @@
 // Le constructeur du soldat appelle le constructeur de la classe de base "Enemy".
 Soldier::Soldier(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) { // Default stats
-    w = 32;
-    h = 32;
-    maxHp = 60;
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 50;
-    dmg = 8;
-    defaultDelay = 0.6;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }

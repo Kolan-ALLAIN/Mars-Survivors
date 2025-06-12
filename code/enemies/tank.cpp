@@ -8,16 +8,16 @@
 
 Tank::Tank(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
-    w = 48;
-    h = 48;
-    maxHp = 130;
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 20;
-    dmg = 25;
-    defaultDelay = 2.6; // Attaque lente
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
-    range = 200;
+    range = info.atk_range;
 }
 
     void Tank::update(double dt) {

@@ -7,16 +7,16 @@
 
 Robot::Robot(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
-    w = 16;
-    h = 16;
-    maxHp = 25;
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 50;
-    dmg = 5;
-    spd = 30;
-    defaultDelay = 0.0;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
+    range = info.atk_range;
 
 }
 

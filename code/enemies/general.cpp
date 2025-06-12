@@ -7,15 +7,16 @@
 
 General::General(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::BOSS) {
-    w = 32;
-    h = 32;
-    maxHp = 2500;
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 100;
-    dmg = 50;
-    defaultDelay = 3;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
+
     healRange = 100.0; // Rayon de soin
     healAmount = 15; // PV restaurés
     healCooldown = 2.0; // Temps entre deux soins

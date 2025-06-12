@@ -211,15 +211,8 @@ void GameDisplay::init()
     //game->build(CANNON, 50, 50);
     game->spawnEnemies(SCOUT,2);
 
-/*
 
-     game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
-     game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
-     game->spawnEnemies(TANK,1); // fonctionne encore
-     game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
-     game->spawnEnemies(JETPACK, 2); // fonctionne encore
-     game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
-     game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
+
      // game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
      // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
      // game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
@@ -228,10 +221,9 @@ void GameDisplay::init()
      // game->spawnEnemies(JETPACK, 2); // fonctionne encore
      // game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
      // game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
-     game->spawnEnemies(KRAKEN, 1);
-    //game->spawnEnemies(ROBOT,1);
-    game->spawnEnemies(ROBOT,1);
-*/
+     // game->spawnEnemies(KRAKEN, 1);
+     // game->spawnEnemies(ROBOT,1);
+
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -1066,8 +1058,8 @@ void GameDisplay::drawBuildings(QPainter *painter)
         if (dynamic_cast<Building*>(obstacle)->isBroken()) continue;
 
         // Obtenir largeur/hauteur selon orientation
-        int width = obstacle->getWidth();
-        int height = obstacle->getHeight();
+        // int width = obstacle->getWidth();
+        // int height = obstacle->getHeight();
 
         // if (weapon_ptr) {
         //     Orientation orient = weapon_ptr->getOrientation();

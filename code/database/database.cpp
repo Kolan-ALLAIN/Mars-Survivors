@@ -374,7 +374,6 @@ EnemyInfo Database::getEnemyInfo(string type)
             info.type = ROBOT;
         }
 
-
         info.hp = query.value("hp").toInt();
         info.size = query.value("size").toInt();
         info.speed = query.value("speed").toDouble();

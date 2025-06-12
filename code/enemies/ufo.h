@@ -9,8 +9,10 @@ class Ufo : public Enemy {
         void update(double dt) override;
         virtual void onDeath();
         virtual int getScoreValue() override;
+        QString getPath();
     private:
         int atkRange;
+        QString path;
 };
 
 #endif // UFO_H

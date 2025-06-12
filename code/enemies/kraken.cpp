@@ -8,15 +8,17 @@
 
 Kraken::Kraken(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::BOSS) {
-    w = 96;
-    h = 96;
-    maxHp = 5000;
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 55;
-    dmg = 40;
-    defaultDelay = 2.8; // Attaque lente
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
-    atkRange = 100;
+    atkRange = info.atk_range;
+
 }
 
 void Kraken::update(double dt) {

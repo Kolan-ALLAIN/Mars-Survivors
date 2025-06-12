@@ -8,22 +8,23 @@
 #include <iostream>
 #include <QDebug>
 
+
 Drone::Drone(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::FLYING) {
-    w = 16;
-    h = 16;
-    maxHp = 25;
+
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 30;
-    dmg = 10;
-    defaultDelay = 1.3;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
+    range = info.atk_range;
 }
 
 void Drone::update(double dt) {
-    double sW = getWidth();
-    double sH = getHeight();
     Building* newClosestTarget = nullptr;
     double minDistSquared = std::numeric_limits<double>::max();
 
@@ -99,7 +100,7 @@ void Drone::update(double dt) {
         double dy_move = targetY - y;
         double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
 
-        if (distance > 50) { // trop loin → on s'approche
+        if (distance > range) { // trop loin → on s'approche
             double stepDistance = spd * dt;
             double normDx = dx_move / distance;
             double normDy = dy_move / distance;

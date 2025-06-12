@@ -9,13 +9,13 @@
 
 Sapper::Sapper(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) { // Adjusted stats for Sapper
-    w = 16;
-    h = 16;
-    maxHp = 30;
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 120;
-    dmg = 1;
-    defaultDelay = 1;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }

@@ -3,13 +3,13 @@
 #include "game.h"
 Scout::Scout(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
-    w = 16;
-    h = 16;
-    maxHp = 20;
+    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    path = info.path;
+    maxHp = info.hp;
     hp = maxHp;
-    spd = 100;
-    dmg = 5;
-    defaultDelay = 1;
+    spd = info.speed;
+    dmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }
