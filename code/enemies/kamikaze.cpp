@@ -5,7 +5,7 @@
 Kamikaze::Kamikaze(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 16, 16, 25, 50, 100, EnemyCategory::NORMAL) {
     defaultDelay = 0.0;
-    currentTarget = nullptr;
+    targetBuilding = nullptr;
 }
 
 void Kamikaze::update(double dt) {
@@ -17,7 +17,7 @@ void Kamikaze::update(double dt) {
     std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
 
     if (obstacles->empty()) {
-        currentTarget = nullptr;
+        targetBuilding = nullptr;
     } else {
         for (Obstacle* obs : *obstacles) {
             Building *b = dynamic_cast<Building *>(obs);
@@ -32,7 +32,7 @@ void Kamikaze::update(double dt) {
                 }
             }
         }
-        currentTarget = newClosestTarget;
+        targetBuilding = newClosestTarget;
     }
 
     // LES EFFETS PS : ajout * factor dans le mouvement !
@@ -43,7 +43,7 @@ void Kamikaze::update(double dt) {
 
         effect->update(dt);
 
-        if (effect->getisFinish())
+        if (effect->isDurationOver())
         {
             delete effect;
             it = effects.erase(it);
@@ -73,11 +73,11 @@ void Kamikaze::update(double dt) {
         }
     }
 
-    if (currentTarget) {
-        double bX = currentTarget->getX();
-        double bY = currentTarget->getY();
-        double bW = currentTarget->getWidth();
-        double bH = currentTarget->getHeight();
+    if (targetBuilding) {
+        double bX = targetBuilding->getX();
+        double bY = targetBuilding->getY();
+        double bW = targetBuilding->getWidth();
+        double bH = targetBuilding->getHeight();
 
         double targetX = bX + bW / 2.0;
         double targetY = bY + bH / 2.0;
@@ -96,7 +96,7 @@ void Kamikaze::update(double dt) {
             y += normalizedDy * stepDistance * factor;
         } else if (touching) {
             // Explosion : dégâts à la cible
-            currentTarget->receiveDamage(damage);
+            targetBuilding->receiveDamage(damage);
 
             double impactCenterX = x + sW / 2.0;
             double impactCenterY = y + sH / 2.0;
@@ -122,7 +122,7 @@ void Kamikaze::update(double dt) {
             for (Obstacle* obs : *allObstacles) {
                 Building* b = dynamic_cast<Building*>(obs);
                 // Ensure it's a building, not the current target (already damaged), and not broken
-                if (b && b != currentTarget && !b->isBroken()) {
+                if (b && b != targetBuilding && !b->isBroken()) {
                     double buildingCenterX = b->getX() + b->getWidth() / 2.0;
                     double buildingCenterY = b->getY() + b->getHeight() / 2.0;
 

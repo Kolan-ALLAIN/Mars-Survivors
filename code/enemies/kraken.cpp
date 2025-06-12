@@ -9,7 +9,7 @@
 Kraken::Kraken(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, 96, 96, 5000, 55, 40, EnemyCategory::BOSS) {
     defaultAtkDelay = 2.8; // Attaque lente
-    currentTarget = nullptr;
+    targetBuilding = nullptr;
     range = 100;
 }
 
@@ -33,11 +33,11 @@ void Kraken::update(double dt) {
         }
     }
 
-    currentTarget = bestTarget;
+    targetBuilding = bestTarget;
 
-    if (currentTarget) {
-        double dx = (currentTarget->getX() + currentTarget->getWidth() / 2.0) - (x + w / 2.0);
-        double dy = (currentTarget->getY() + currentTarget->getHeight() / 2.0) - (y + h / 2.0);
+    if (targetBuilding) {
+        double dx = (targetBuilding->getX() + targetBuilding->getWidth() / 2.0) - (x + w / 2.0);
+        double dy = (targetBuilding->getY() + targetBuilding->getHeight() / 2.0) - (y + h / 2.0);
         double distance = std::sqrt(dx * dx + dy * dy);
 
         if (distance > 0.0) {
@@ -53,7 +53,7 @@ void Kraken::update(double dt) {
                 double missileX = x + w / 2.0 - 8;
                 double missileY = y + h / 2.0 - 8;
 
-                EnemyMissile* missile = new EnemyMissile(gameRef, missileX, missileY, 16, 16, currentTarget, damage);
+                EnemyMissile* missile = new EnemyMissile(gameRef, missileX, missileY, 16, 16, targetBuilding, damage);
                 gameRef->addProjectile(missile);
 
                 atkDelay = defaultAtkDelay;

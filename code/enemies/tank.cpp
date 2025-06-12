@@ -9,7 +9,7 @@
     Tank::Tank(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 48, 48, 130, 20, 0.5, EnemyCategory::NORMAL) {
     defaultAtkDelay = 2.6; // Attaque lente
-    currentTarget = nullptr;
+    targetBuilding = nullptr;
     range = 200 ; // 20$ cases de portée (en pixels si 1 case = 10px)
 }
 
@@ -41,7 +41,7 @@
 
             effect->update(dt);
 
-            if (effect->getisFinish())
+            if (effect->isDurationOver())
             {
                 delete effect;
                 it = effects.erase(it);
@@ -71,13 +71,13 @@
             }
         }
 
-        currentTarget = bestTarget;
+        targetBuilding = bestTarget;
 
-        if (currentTarget) {
-            double bX = currentTarget->getX();
-            double bY = currentTarget->getY();
-            double bW = currentTarget->getWidth();
-            double bH = currentTarget->getHeight();
+        if (targetBuilding) {
+            double bX = targetBuilding->getX();
+            double bY = targetBuilding->getY();
+            double bW = targetBuilding->getWidth();
+            double bH = targetBuilding->getHeight();
 
             double targetX = bX + bW / 2.0;
             double targetY = bY + bH / 2.0;
@@ -98,7 +98,7 @@
                     double missileX = x + w / 2.0 - 8;  // Centrage du missile (w = 48, missile = 16)
                     double missileY = y + h / 2.0 - 8;
 
-                    EnemyMissile* missile = new EnemyMissile(gameRef, missileX, missileY, 16, 16, currentTarget,30);
+                    EnemyMissile* missile = new EnemyMissile(gameRef, missileX, missileY, 16, 16, targetBuilding,30);
                     gameRef->addProjectile(missile);
 
 

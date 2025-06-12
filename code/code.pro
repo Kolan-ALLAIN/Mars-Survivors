@@ -3,10 +3,11 @@ CONFIG += c++17
 
 
 SOURCES += \
-    Effect/effect.cpp \
-    Effect/shockwave.cpp \
-    Effect/slowdown.cpp \
-    Effect/stun.cpp \
+    effects/effect.cpp \
+    effects/burn.cpp \
+    effects/shockwave.cpp \
+    effects/slowdown.cpp \
+    effects/stun.cpp \
     buildings/gigalaser.cpp \
     buildings/interfacebuilding.cpp \
     buildings/minigun.cpp \
@@ -58,10 +59,11 @@ SOURCES += \
     wave.cpp
 
 HEADERS += \
-    Effect/effect.h \
-    Effect/shockwave.h \
-    Effect/slowdown.h \
-    Effect/stun.h \
+    effects/effect.h \
+    effects/burn.h \
+    effects/shockwave.h \
+    effects/slowdown.h \
+    effects/stun.h \
     buildings/gigalaser.h \
     buildings/interfacebuilding.h \
     buildings/minigun.h \
