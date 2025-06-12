@@ -10,7 +10,7 @@ General::General(Game* game, int startX, int startY)
     defaultDelay = 3;
     currentTarget = nullptr;
     healRange = 100.0; // Rayon de soin
-    healAmount = 50.0; // PV restaurés
+    healAmount = 15; // PV restaurés
     healCooldown = 2.0; // Temps entre deux soins
     currentHealCooldown = 0.0;
 }

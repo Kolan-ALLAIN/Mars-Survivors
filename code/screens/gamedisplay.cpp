@@ -134,14 +134,14 @@ void GameDisplay::init()
     game->build(ROCKET, 400, 400);
     //game->build(CANNON, 50, 50);
 
-    // game->spawnEnemies(SCOUT,2);  // fonctionne encore
+    game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
     // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
     // game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
     // game->spawnEnemies(TANK,1); // fonctionne encore
     // game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
     // game->spawnEnemies(JETPACK, 2); // fonctionne encore
     // game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
-    game->spawnEnemies(GENERAL,1);
+    // game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -1200,14 +1200,12 @@ void GameDisplay::drawEnemy(QPainter *painter)
             General* general = dynamic_cast<General*>(enemy);
             if (general)
             {
-                painter->save();
-                painter->setPen(QPen(QColor(0, 255, 0, 40), 1)); // très transparent
-                painter->setBrush(Qt::NoBrush); // Pas de remplissage
+                painter->setPen(QPen(QColor(0, 255, 0, 25)));
+                painter->setBrush(QColor(0, 255, 0, 40));
                 double centerX = co.gameToScreenX(enemy->getX() + enemy->getWidth() / 2.0);
                 double centerY = co.gameToScreenY(enemy->getY() + enemy->getHeight() / 2.0);
-                double radius = 100;
+                double radius = co.gameToScreenLength(general->getHealRange());
                 painter->drawEllipse(QPointF(centerX, centerY), radius, radius);
-                painter->restore();
             }
 
             // === Ensuite on dessine l’ennemi par-dessus ===
@@ -1240,6 +1238,7 @@ void GameDisplay::drawEnemy(QPainter *painter)
             if (distance < 50.0)
             {
                 double ratio = enemy->getPercentHp();
+                qDebug() << ratio;
                 if (ratio <= 0) return;
                 int enemyX = co.gameToScreenX(enemy->getX());
                 int enemyY = co.gameToScreenY(enemy->getY());

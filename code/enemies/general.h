@@ -9,6 +9,7 @@ public:
     General(Game* game, int startX, int startY);
     void update(double dt) override;
     void onDeath() override;
+    double getHealRange() const { return healRange; }
 
 private:
     void healNearbyMartians(double dt);

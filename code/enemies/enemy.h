@@ -3,9 +3,7 @@
 
 #include <vector>
 #include "Effect/shockwave.h"
-
-// Forward declaration for Building to avoid circular dependencies
-// The full definition of Building will be included in enemy.cpp and soldier.cpp
+#include <qDebug>
 class Building;
 class Game;
 
@@ -53,8 +51,8 @@ class Enemy {
         virtual void onDeath();
         virtual void receiveHealing(double amount) {
             if (hp < maxHp) {
-                h += amount;
-                if (h > maxHp) h = maxHp;
+                hp += amount;
+                if (hp > maxHp) hp = maxHp;
             }
         }
         EnemyCategory getCategory() const;
