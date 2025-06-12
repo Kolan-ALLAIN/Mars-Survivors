@@ -559,3 +559,10 @@ std::vector<Fire*>& Game::getFires()
 {
     return fires;
 }
+
+void Game::invertepaused(){
+    if (paused){
+        dtChrono.restart();
+    }
+    paused = !paused;
+}
