@@ -77,4 +77,7 @@ EnemyCategory Enemy::getCategory() const {
     return category;
 }
 
+int Enemy::getScoreValue(){
+    return 0;
+}
 

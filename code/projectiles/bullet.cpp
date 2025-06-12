@@ -73,17 +73,14 @@ void Bullet::update(double dt)
     // Utiliser une petite marge (epsilon) pour gérer les imprécisions des flottants
     if (distance <= stepDistance + std::numeric_limits<double>::epsilon())
     {
-        // Collision : la balle touche la cible
         target->receiveDamage(dmg);
-        touched = true; // Marque la balle comme ayant touché
-        if (target->isDead()){
-            int temp = gameRef->getGameScore();
-            temp +=10;
-            gameRef->setScore(temp);
+        touched = true;
+        if (target->isDead()) {
+            int gained = gameRef->getGameScore();
+            gained += target->getScoreValue(); // Score spécifique à l'ennemi
+            gameRef->setScore(gained);
+            std::cout << "Enemy killed: +" << gained << " points\n";
         }
-        // Optionnel: ajustez la position pour qu'elle "frappe" exactement la cible si vous voulez éviter le dépassement
-        // x = centerTargetX - w / 2.0;
-        // y = centerTargetY - h / 2.0;
     }
     else // Sinon, déplacez la balle normalement vers la cible
     {

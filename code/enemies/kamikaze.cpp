@@ -3,7 +3,7 @@
 #include "game.h"
 
 Kamikaze::Kamikaze(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 25, 50, 100, EnemyCategory::NORMAL) {
+    : Enemy(game, startX, startY, 16, 16, 25, 50, 40, EnemyCategory::NORMAL) {
     defaultDelay = 0.0;
     targetBuilding = nullptr;
 }
@@ -53,6 +53,7 @@ void Kamikaze::update(double dt) {
             Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
             Stun* stunEffect = dynamic_cast<Stun*>(effect);
             SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            Burn* burnEffect = dynamic_cast<Burn*>(effect);
             if (stunEffect)
             {
                 return;
@@ -67,6 +68,10 @@ void Kamikaze::update(double dt) {
             if (slowDownEffect)
             {
                 factor = 0.5;
+            }
+            if (burnEffect)
+            {
+                hp -= burnEffect->getDamage();
             }
 
             ++it;
@@ -144,3 +149,5 @@ void Kamikaze::update(double dt) {
 void Kamikaze::onDeath() {
 
 }
+
+int Kamikaze::getScoreValue() { return 20; }

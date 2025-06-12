@@ -5,6 +5,7 @@
 #include "effects/shockwave.h"
 #include "effects/stun.h"
 #include "effects/slowdown.h"
+#include "effects/burn.h"
 
 // Forward declaration for Building to avoid circular dependencies
 // The full definition of Building will be included in enemy.cpp and soldier.cpp
@@ -62,6 +63,7 @@ class Enemy {
         }
         EnemyCategory getCategory() const;
         Building* currentTarget;
+        virtual int getScoreValue();
 };
 
 #endif // ENEMIES_H

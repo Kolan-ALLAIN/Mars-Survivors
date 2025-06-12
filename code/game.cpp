@@ -10,8 +10,13 @@
 #include "enemies/drone.h"
 #include "enemies/general.h"
 #include "enemies/kraken.h"
+#include "enemies/robot.h"
 #include "QDebug"
 using namespace std;
+
+#include <QMessageBox>
+
+
 
 Game::Game(QObject *parent): QObject{parent}
 {
@@ -70,6 +75,9 @@ void Game::gameLoop() {
         endTimers();
         return;
     }
+    if (paused) {
+        return;
+    }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
@@ -78,7 +86,6 @@ void Game::gameLoop() {
             (**it).update(delta);
         }
     }
-
     energyConsumption = 0;
     maxEnergy = 0;
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
@@ -105,7 +112,7 @@ void Game::gameLoop() {
     // Mise à jour et nettoyage des projectiles
     for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
         (**it).update(delta);
-        if ((**it).hasTouched()) {
+        if ((**it).hasTouched() && (**it).isFinished()) {
             delete *it;
             it = projectiles->erase(it);
         }
@@ -155,11 +162,12 @@ void Game::gameLoop() {
             spawnEnemies(SAPPER, wave.getNumberSapper());
             spawnEnemies(TANK, wave.getNumberTank());
             spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
-
-
-
-
-
+            spawnEnemies(DRONE, wave.getNumberDrone());
+            spawnEnemies(UFO, wave.getNumberUFO());
+            spawnEnemies(JETPACK, wave.getNumberJetPack());
+            spawnEnemies(KRAKEN, wave.getNumberKraken());
+            spawnEnemies(GENERAL, wave.getNumberGeneral());
+            spawnEnemies(ROBOT, wave.getNumberRobot());
 
 
 
@@ -323,8 +331,13 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         }
         break;
     case TESLA:
-        if (consumeMatter(0/*Building::DEFAULT_TESLA_BUILDING_COST*/)) {
+        if (consumeMatter(Building::DEFAULT_TESLA_BUILDING_COST)) {
             newBuilding = new Tesla(this, buildX, buildY,orientation);
+        }
+        break;
+    case FLAMETHROWER:
+        if (consumeMatter( 0 )) {
+            newBuilding = new Flamethrower(this, buildX, buildY,orientation);
         }
         break;
 
@@ -427,311 +440,83 @@ void Game::spawnEnemies(EnemyType type, int nb)
 {
     const int SCREEN_WIDTH = 1080;
     const int SCREEN_HEIGHT = 720;
-    int x,y;
+    int x, y;
+
     random_device rd;
     default_random_engine eng(rd());
+    uniform_int_distribution<int> distr(0, 3);
+    uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+    uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
 
+    // Définir une taille de décalage pour chaque type d'ennemi
+    int offset = 16;
     switch (type) {
-    case SOLDIER:
-        for (int i=0; i<nb;i++)
-        {
-            uniform_int_distribution<int> distr(0, 3); //1080 720
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH );
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-            switch (distr(eng))
-            {
-            case 0:
-                x=-32;
-                y=distrY(eng);
-                break;
-
-            case 1:
-                x=SCREEN_WIDTH;
-                y=distrY(eng);
-                break;
-            case 2:
-
-                y=-32;
-                x=distrX(eng);
-                break;
-
-            case 3:
-                y=SCREEN_HEIGHT;
-                x=distrX(eng);
-                break;
-            default:
-                break;
-            }
-
-            Soldier* newSoldier = new Soldier(this,x , y);
-            enemies->push_back(newSoldier);
-        }
-
-        break;
-    case SCOUT:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-            switch (distr(eng)) {
-            case 0:
-                x = -16;
-                y = distrY(eng);
-                break;
-            case 1:
-                x = SCREEN_WIDTH;
-                y = distrY(eng);
-                break;
-            case 2:
-                y = -16;
-                x = distrX(eng);
-                break;
-            case 3:
-                y = SCREEN_HEIGHT;
-                x = distrX(eng);
-                break;
-            }
-
-            Scout* newScout = new Scout(this, x, y);
-            enemies->push_back(newScout);
-        }
-        break;
-    case KAMIKAZE:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-            switch (distr(eng)) {
-            case 0:
-                x = -16;
-                y = distrY(eng);
-                break;
-            case 1:
-                x = SCREEN_WIDTH;
-                y = distrY(eng);
-                break;
-            case 2:
-                y = -16;
-                x = distrX(eng);
-                break;
-            case 3:
-                y = SCREEN_HEIGHT;
-                x = distrX(eng);
-                break;
-            }
-
-            Kamikaze* newKamikaze = new Kamikaze(this, x, y);
-            enemies->push_back(newKamikaze);
-        }
-        break;
-    case SAPPER:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-            switch (distr(eng)) {
-            case 0:         // Apparition à gauche
-                x = -16;
-                y = distrY(eng);
-                break;
-            case 1:         // Apparition à droite
-                x = SCREEN_WIDTH;
-                y = distrY(eng);
-                break;
-            case 2:         // Apparition en haut
-                y = -16;
-                x = distrX(eng);
-                break;
-            case 3:         // Apparition en bas
-                y = SCREEN_HEIGHT;
-                x = distrX(eng);
-                break;
-            }
-
-            Sapper* newSapper = new Sapper(this, x, y);
-            enemies->push_back(newSapper);
-        }
-        break;
+    case SOLDIER: offset = 32; break;
     case TANK:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-            switch (distr(eng)) {
-            case 0:
-                x = -48;  // hitbox plus grande
-                y = distrY(eng);
-                break;
-            case 1:
-                x = SCREEN_WIDTH;
-                y = distrY(eng);
-                break;
-            case 2:
-                y = -48;
-                x = distrX(eng);
-                break;
-            case 3:
-                y = SCREEN_HEIGHT;
-                x = distrX(eng);
-                break;
-            }
-
-            Tank* newTank = new Tank(this, x, y);
-            enemies->push_back(newTank);
-        }
-        break;
-    case UFO:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-            switch (distr(eng)) {
-            case 0:
-                x = -48;
-                y = distrY(eng);
-                break;
-            case 1:
-                x = SCREEN_WIDTH;
-                y = distrY(eng);
-                break;
-            case 2:
-                y = -48;
-                x = distrX(eng);
-                break;
-            case 3:
-                y = SCREEN_HEIGHT;
-                x = distrX(eng);
-                break;
-            }
-
-            Ufo* newUFO = new Ufo(this, x, y);
-            enemies->push_back(newUFO);
-        }
-        break;
-    case JETPACK:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-            switch (distr(eng)) {
-            case 0:
-                x = -32;
-                y = distrY(eng);
-                break;
-            case 1:
-                x = SCREEN_WIDTH;
-                y = distrY(eng);
-                break;
-            case 2:
-                y = -32;
-                x = distrX(eng);
-                break;
-            case 3:
-                y = SCREEN_HEIGHT;
-                x = distrX(eng);
-                break;
-            }
-
-            JetPack* newJetPack = new JetPack(this, x, y);
-            enemies->push_back(newJetPack);
-        }
-        break;
-    case DRONE:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-            switch (distr(eng)) {
-            case 0:
-                x = -16; // entrée gauche
-                y = distrY(eng);
-                break;
-            case 1:
-                x = SCREEN_WIDTH; // entrée droite
-                y = distrY(eng);
-                break;
-            case 2:
-                y = -16; // entrée haut
-                x = distrX(eng);
-                break;
-            case 3:
-                y = SCREEN_HEIGHT; // entrée bas
-                x = distrX(eng);
-                break;
-            }
-
-            Drone* newDrone = new Drone(this, x, y);
-            enemies->push_back(newDrone);
-        }
-        break;
+    case UFO: offset = 48; break;
     case GENERAL:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+    case ROBOT: offset = 64; break;
+    case KRAKEN: offset = 96; break;
+    default: offset = 16; break;
+    }
 
-            switch (distr(eng)) {
-            case 0:
-                x = -64;  // Entrée par la gauche
-                y = distrY(eng);
-                break;
-            case 1:
-                x = SCREEN_WIDTH;  // Entrée par la droite
-                y = distrY(eng);
-                break;
-            case 2:
-                y = -64;  // Entrée par le haut
-                x = distrX(eng);
-                break;
-            case 3:
-                y = SCREEN_HEIGHT;  // Entrée par le bas
-                x = distrX(eng);
-                break;
-            }
-
-            General* newGeneral = new General(this, x, y);
-            enemies->push_back(newGeneral);
+    for (int i = 0; i < nb; i++) {
+        switch (distr(eng)) {
+        case 0: // gauche
+            x = -offset;
+            y = distrY(eng);
+            break;
+        case 1: // droite
+            x = SCREEN_WIDTH;
+            y = distrY(eng);
+            break;
+        case 2: // haut
+            y = -offset;
+            x = distrX(eng);
+            break;
+        case 3: // bas
+            y = SCREEN_HEIGHT;
+            x = distrX(eng);
+            break;
         }
-        break;
-
-    case KRAKEN:
-        for (int i = 0; i < nb; i++) {
-            uniform_int_distribution<int> distr(0, 3);
-            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-            switch (distr(eng)) {
-            case 0: // gauche
-                x = -96;
-                y = distrY(eng);
-                break;
-            case 1: // droite
-                x = SCREEN_WIDTH;
-                y = distrY(eng);
-                break;
-            case 2: // haut
-                y = -96;
-                x = distrX(eng);
-                break;
-            case 3: // bas
-                y = SCREEN_HEIGHT;
-                x = distrX(eng);
-                break;
-            }
-
-            Kraken* newKraken = new Kraken(this, x, y);
-            enemies->push_back(newKraken);
+        // Créer dynamiquement le bon type d'ennemi
+        switch (type) {
+        case SOLDIER:
+            enemies->push_back(new Soldier(this, x, y));
+            break;
+        case SCOUT:
+            enemies->push_back(new Scout(this, x, y));
+            break;
+        case KAMIKAZE:
+            enemies->push_back(new Kamikaze(this, x, y));
+            break;
+        case SAPPER:
+            enemies->push_back(new Sapper(this, x, y));
+            break;
+        case TANK:
+            enemies->push_back(new Tank(this, x, y));
+            break;
+        case UFO:
+            enemies->push_back(new Ufo(this, x, y));
+            break;
+        case JETPACK:
+            enemies->push_back(new JetPack(this, x, y));
+            break;
+        case DRONE:
+            enemies->push_back(new Drone(this, x, y));
+            break;
+        case GENERAL:
+            enemies->push_back(new General(this, x, y));
+            break;
+        case KRAKEN:
+            enemies->push_back(new Kraken(this, x, y));
+            break;
+        case ROBOT:
+            enemies->push_back(new Robot(this, x, y));
+            break;
+        default:
+            break;
         }
-        break;
-    default:
-        break;
     }
 }
 
@@ -763,4 +548,14 @@ void Game::addZap(double startX, double startY, double endX, double endY, double
 
 std::vector<Zap*>& Game::getZaps() {
     return zaps;
+}
+
+void Game::addFire(double startX, double startY, double endX, double endY, int radius)
+{
+    fires.push_back(new Fire{startX, startY, endX, endY, radius, 0.5});
+}
+
+std::vector<Fire*>& Game::getFires()
+{
+    return fires;
 }

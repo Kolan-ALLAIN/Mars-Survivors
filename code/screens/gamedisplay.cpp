@@ -10,9 +10,10 @@
 #include "enemies/soldier.h"
 #include "enemies/kraken.h"
 #include "enemies/general.h"
+#include "enemies/robot.h"
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h" // For Obstacle* type and its getters (getX, getY, etc.)
-
+#include <QMessageBox>
 #include "global.h"
 
 QMap<BuildingType, BuildingInfo> buildingInformation;
@@ -194,6 +195,7 @@ GameDisplay::~GameDisplay() {
 void GameDisplay::init()
 {
     theInterfaceBuilding->target=nullptr;
+    game->build(ROCKET, 400, 400);
     // =====================================================================
     // PROGRAMME DE TEST !!!
     // =====================================================================
@@ -204,9 +206,19 @@ void GameDisplay::init()
     // Build the buildings (type, x, y, width, height)
     game->build(SOLAR, 200, 200);
     game->build(EXTRACTOR, 200, 300);
-    game->build(ROCKET, 400, 400);
-    //game->build(CANNON, 50, 50);
 
+    //game->build(CANNON, 50, 50);
+    game->spawnEnemies(SCOUT,2);
+
+/*
+
+     game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
+     game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
+     game->spawnEnemies(TANK,1); // fonctionne encore
+     game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
+     game->spawnEnemies(JETPACK, 2); // fonctionne encore
+     game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
+     game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
      // game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
      // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
      // game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
@@ -216,6 +228,9 @@ void GameDisplay::init()
      // game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
      // game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
      game->spawnEnemies(KRAKEN, 1);
+    //game->spawnEnemies(ROBOT,1);
+    game->spawnEnemies(ROBOT,1);
+*/
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -401,19 +416,19 @@ void GameDisplay::drawGrid(QPainter *painter)
 {
 
     painter->setPen(QPen(QColor(100, 100, 100, 50), 1)); // Grille grise transparente
-
+    
     // Calculer les limites visibles de la grille
     int startX = co.gameSnapToGridX(co.screenToGameX(0));
     int endX = co.gameSnapToGridX(co.screenToGameX(width())) + GRID_SIZE;
     int startY = co.gameSnapToGridY(co.screenToGameY(0));
     int endY = co.gameSnapToGridY(co.screenToGameY(height())) + GRID_SIZE;
-
+    
     // Dessiner les lignes verticales
     for (int x = startX; x <= endX; x += GRID_SIZE) {
         int screenX = co.gameToScreenX(x);
         painter->drawLine(screenX, 0, screenX, height());
     }
-
+    
     // Dessiner les lignes horizontales
     for (int y = startY; y <= endY; y += GRID_SIZE) {
         int screenY = co.gameToScreenY(y);
@@ -857,7 +872,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         bool success = false;
 
         //choisir l'orientation
-        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER) {
+        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER) {
             success = game->build(
                 draggedType,
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
@@ -898,7 +913,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     }
 
     if (event->key() == Qt::Key_R && isDragging && (
-            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType == GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER
+            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType == GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER
             )) {
         orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
         update();
@@ -962,6 +977,15 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         default:
             break;
         }
+    }
+
+    if (event->key() == Qt::Key_Escape) {
+        int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
+        if (ret == QMessageBox::Yes) {
+            QApplication::quit();
+        }
+    } else {
+        QWidget::keyPressEvent(event);
     }
 }
 
@@ -1121,7 +1145,7 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         if (!projectile) continue; // Sécurité
 
         // Ne dessine que les projectiles qui n'ont pas encore touché
-        if (!projectile->hasTouched()) {
+        if (!projectile->hasTouched() ) {
             //qDebug() << "drawProjectiles - Dessin du projectile à x:" << projectile->getX() << "y:" << projectile->getY();
 
             // Ici, vous pouvez ajouter des dynamic_cast pour différents types de projectiles
@@ -1247,6 +1271,33 @@ void GameDisplay::drawProjectiles(QPainter *painter)
             zaps.erase(zaps.begin() + i);
         }
     }
+
+    std::vector<Fire*>& fires = game->getFires();
+
+    for (int i = static_cast<int>(fires.size()) - 1; i >= 0; --i)
+    {
+        Fire* f = fires[i];
+        if (!f) continue;
+        QPointF start(co.gameToScreenX(f->startX), co.gameToScreenY(f->startY));
+        QPointF end(co.gameToScreenX(f->endX), co.gameToScreenY(f->endY));
+        double screenRadius = co.gameToScreenLength(f->radius);
+        QPainterPath path;
+        path.moveTo(start);
+        path.arcTo(end.x() - screenRadius, end.y() - screenRadius,
+                   screenRadius * 2, screenRadius * 2,
+                   QLineF(end, start).angle(), 30);
+        path.closeSubpath();
+        painter->save();
+        painter->setBrush(QColor(252, 124, 10, 100));
+        painter->setPen(Qt::NoPen);
+        painter->drawPath(path);
+        painter->restore();
+        f->duration -= 0.05;
+        if (f->duration <= 0.0) {
+            delete f;
+            fires.erase(fires.begin() + i);
+        }
+    }
 }
 
 void GameDisplay::drawEnemy(QPainter *painter)
@@ -1302,10 +1353,10 @@ void GameDisplay::drawEnemy(QPainter *painter)
                     path = ":/images/ennemie/jet-pack.png";
                 }
 
-                // if(dynamic_cast<Robot*>(enemy))
-                // {
-                //     path = ":/images/ennemie/robot.png";
-                // }
+                if(dynamic_cast<Robot*>(enemy))
+                {
+                    path = ":/images/ennemie/robot.png";
+                }
 
                 else if(dynamic_cast<Ufo*>(enemy))
                 {
@@ -1364,7 +1415,6 @@ void GameDisplay::drawEnemy(QPainter *painter)
             if (distance < 50.0)
             {
                 double ratio = enemy->getPercentHp();
-                qDebug() << ratio;
                 if (ratio <= 0) return;
                 int enemyX = co.gameToScreenX(enemy->getX());
                 int enemyY = co.gameToScreenY(enemy->getY());
@@ -1411,8 +1461,6 @@ void GameDisplay::resetInterfaceBuilding() {
 
 void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone)
 {
-
-
     QString name;
     double damage;
     double attackDelay;
