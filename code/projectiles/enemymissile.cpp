@@ -99,9 +99,10 @@ void EnemyMissile::update(double dt)
         touched = true;
 
         if (target->isBroken()) {
-            int temp = gameRef->getGameScore();
-            temp += 10;
-            gameRef->setScore(temp);
+            int gained = gameRef->getGameScore();
+            gained += 10;
+            gameRef->setScore(gained);
+            std::cout << "Enemy killed: +" << gained << " points\n";
         }
 
         gameRef->addExplosion(impactCenterX, impactCenterY, range, QColor(255, 0, 0, 100));

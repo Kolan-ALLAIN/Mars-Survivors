@@ -116,4 +116,4 @@
 
     }
 
-
+int Tank::getScoreValue() { return 40; }

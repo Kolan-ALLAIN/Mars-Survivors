@@ -15,6 +15,7 @@ class Soldier: public Enemy {
         Soldier(Game *game, int startX, int startY);
         void update(double dt) override;
         virtual void onDeath();
+        virtual int getScoreValue() override;
     private:
         Building* targetBuilding = nullptr;
         double atkDelay = 0.5;

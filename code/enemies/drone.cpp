@@ -117,3 +117,4 @@ void Drone::onDeath() {
         gameRef->addExplosion(impactCenterX, impactCenterY, explosionRadius, QColor(255, 0, 0, 100));
 }
 
+int Drone::getScoreValue() { return 25; }

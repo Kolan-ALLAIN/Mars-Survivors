@@ -86,4 +86,5 @@ void JetPack::onDeath() {
 
 }
 
+int JetPack::getScoreValue() { return 30; }
 

@@ -69,3 +69,5 @@ void Kraken::update(double dt) {
 void Kraken::onDeath() {
     // Optionnel : effets visuels de destruction
 }
+
+int Kraken::getScoreValue() { return 100; }

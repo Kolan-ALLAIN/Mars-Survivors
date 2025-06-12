@@ -171,3 +171,5 @@ void Sapper::update(double dt) {
 void Sapper::onDeath() {
 
 }
+
+int Sapper::getScoreValue() { return 25; }

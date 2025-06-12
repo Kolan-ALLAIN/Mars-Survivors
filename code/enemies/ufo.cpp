@@ -80,3 +80,5 @@ void Ufo::update(double dt) {
 void Ufo::onDeath() {
 
 }
+
+int Ufo::getScoreValue() { return 35; }
