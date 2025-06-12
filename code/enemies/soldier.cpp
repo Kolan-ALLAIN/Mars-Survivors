@@ -138,3 +138,7 @@ void Soldier::update(double dt) {
 void Soldier::onDeath() {
 
 }
+
+int Soldier::getScoreValue() {
+    return 10;
+}

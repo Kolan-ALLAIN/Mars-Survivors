@@ -76,3 +76,5 @@ void Robot::update(double dt) {
 void Robot::onDeath() {
     // Effets de destruction, animations, etc.
 }
+
+int Robot::getScoreValue() { return 60; }

@@ -10,6 +10,7 @@ public:
     void update(double dt) override;
     void onDeath() override;
     double getHealRange() const { return healRange; }
+    virtual int getScoreValue() override;
 
 private:
     void healNearbyMartians(double dt);

@@ -11,6 +11,7 @@ public:
     Robot(Game* game, int startX, int startY);
     void update(double dt) override;
     void onDeath() override;
+    virtual int getScoreValue() override;
 
 private:
     Building* currentTarget = nullptr;

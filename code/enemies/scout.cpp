@@ -129,3 +129,5 @@ void Scout::update(double dt) {
 void Scout::onDeath() {
 
 }
+
+int Scout::getScoreValue(){ return 15; }

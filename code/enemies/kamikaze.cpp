@@ -3,7 +3,7 @@
 #include "game.h"
 
 Kamikaze::Kamikaze(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 25, 50, 100, EnemyCategory::NORMAL) {
+    : Enemy(game, startX, startY, 16, 16, 25, 50, 40, EnemyCategory::NORMAL) {
     defaultDelay = 0.0;
     targetBuilding = nullptr;
 }
@@ -149,3 +149,5 @@ void Kamikaze::update(double dt) {
 void Kamikaze::onDeath() {
 
 }
+
+int Kamikaze::getScoreValue() { return 20; }

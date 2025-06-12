@@ -63,6 +63,7 @@ class Enemy {
         }
         EnemyCategory getCategory() const;
         Building* currentTarget;
+        virtual int getScoreValue();
 };
 
 #endif // ENEMIES_H
