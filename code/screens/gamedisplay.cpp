@@ -473,9 +473,9 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             painter->drawPie(arcRect, startAngle, spanAngle);
             painter->restore();
         }
-        else if (dynamic_cast<GigaLaser*>(weaponTarget)) {
+        else if (GigaLaser *gl = dynamic_cast<GigaLaser*>(weaponTarget)) {
             int addx = 0, addy = 0;
-            int range = 200;
+            int range = gl->getAtkRange();
             switch (weaponTarget->getOrientation()) {
             case UP:
                 addx = 60;

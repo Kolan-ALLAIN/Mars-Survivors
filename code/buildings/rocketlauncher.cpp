@@ -4,21 +4,21 @@
 RocketLauncher::RocketLauncher(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, ROCKETLAUNCHER, buildX, buildY,orient)
 {
-    d = new Database();
-
-    BuildingInfo info = d->getBuildingInfo("rocket_launcher",1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("rocket_launcher", 1);
     w = info.width;
     h = info.height;
     defaultDelay = info.atk_delay;
+    atkDmg = info.atk_dmg;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;
     atkRange = info.atk_range;
+    atkRadius = info.atk_radius;
     firingCost = info.atk_cost;
     buildingCost = info.building_cost;
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
-    BuildingInfo info2 = d->getBuildingInfo("rocket_launcher",2);
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("rocket_launcher", 2);
     upgradeCost = info2.building_cost;
     level = info.level;
     locateNearestEnemy();
@@ -37,10 +37,7 @@ const int Building::DEFAULT_ROCKET_LAUNCHER_HP = 400;
 const int Building::DEFAULT_ROCKET_LAUNCHER_UPGRADE_COST = 500;
 const int Building::DEFAULT_ROCKET_LAUNCHER_LEVEL = 1;
 
-
-RocketLauncher::~RocketLauncher() {
-    delete d;
-}
+RocketLauncher::~RocketLauncher() {}
 
 void RocketLauncher::update(double dt) {
     if (!broken && !disabled) {
@@ -76,16 +73,23 @@ void RocketLauncher::shoot()
 }
 
 bool RocketLauncher::upgrade() {
-    if (gameRef->consumeMatter(upgradeCost)) {
-        // Coefficient logarithmique décroissant
-        double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        atkDmg +=5;
-        atkRange+=10;
-        int temp = maxHp;
-        maxHp += 20;
-        hp += maxHp-temp;
-        level += 1;
-        upgradeCost*=factor;
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("rocket_launcher", level+1);
+        path = info.path;
+        atkDmg = info.atk_dmg;
+        defaultDelay = info.atk_delay;
+        atkDelay = info.atk_delay;
+        atkAngle = info.atk_angle;
+        atkRange = info.atk_range;
+        atkRadius = info.atk_radius;
+        firingCost = info.atk_cost;
+        buildingCost = info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("rocket_launcher", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
         return true;
     }
     return false;

@@ -4,11 +4,10 @@
 Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, MINIGUN, buildX, buildY,orient)
 {
-    d = new Database();
-
-    BuildingInfo info = d->getBuildingInfo("minigun",1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("minigun", 1);
     w = info.width;
     h = info.height;
+    atkDmg = info.atk_dmg;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;
@@ -18,7 +17,7 @@ Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
-    BuildingInfo info2 = d->getBuildingInfo("minigun",2);
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("minigun", 2);
     upgradeCost = info2.building_cost;
     level = info.level;
     locateNearestEnemy();
@@ -38,9 +37,7 @@ const int Building::DEFAULT_MINIGUN_HP = 150;
 const int Building::DEFAULT_MINIGUN_UPGRADE_COST = 600;
 const int Building::DEFAULT_MINIGUN_LEVEL = 1;
 
-Minigun::~Minigun() {
-    delete d;
-}
+Minigun::~Minigun() {}
 
 void Minigun::update(double dt) {
     if (!broken && !disabled) {
@@ -90,16 +87,22 @@ void Minigun::shoot()
 }
 
 bool Minigun::upgrade() {
-    if (gameRef->consumeMatter(upgradeCost)) {
-        // Coefficient logarithmique décroissant
-        double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        atkDmg +=5;
-        atkRange+=10;
-        int temp = maxHp;
-        maxHp += 20;
-        hp += maxHp-temp;
-        level += 1;
-        upgradeCost*=factor;
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("minigun", level+1);
+        path = info.path;
+        defaultDelay = info.atk_delay;
+        atkDmg = info.atk_dmg;
+        atkDelay = info.atk_delay;
+        atkAngle = info.atk_angle;
+        atkRange = info.atk_range;
+        firingCost = info.atk_cost;
+        buildingCost = info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("minigun", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
         return true;
     }
     return false;

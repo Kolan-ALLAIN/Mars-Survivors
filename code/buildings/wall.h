@@ -2,12 +2,8 @@
 #define WALL_H
 
 #include "building.h"
-#include "database/database.h"
 
 class Wall: public Building {
-    private:
-        Database *d;
-
     public:
         Wall(Game* game, int buildX, int buildY);
         ~Wall();

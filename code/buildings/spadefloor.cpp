@@ -4,22 +4,19 @@
 SpadeFloor::SpadeFloor(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, SPADEFLOOR, buildX, buildY,orient)
 {
-
-    d = new Database();
-
-    BuildingInfo info = d->getBuildingInfo("spade_floor",1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("spade_floor",1);
     w = info.width;
     h = info.height;
-    atkDmg=info.atk_dmg;
-    maxHp=info.hp;
-    hp=info.hp;
-    level=info.level;
-    BuildingInfo info2 = d->getBuildingInfo("spade_floor",2);
-    upgradeCost = info2.building_cost;
-    buildingCost = info.building_cost;
-    atkDelay=info.atk_delay;
+    atkDmg = info.atk_dmg;
+    atkDelay = info.atk_delay;
     defaultDelay=info.atk_delay;
+    maxHp = info.hp;
+    hp = info.hp;
+    level = info.level;
+    buildingCost = info.building_cost;
     path = info.path;
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("spade_floor",2);
+    upgradeCost = info2.building_cost;
 }
 
 const int Building::DEFAULT_SPADEFLOOR_MAX_HP=150;
@@ -30,9 +27,7 @@ const int Building::DEFAULT_SPADEFLOOR_DAMAGE = 3;
 const int Building::DEFAULT_SPADEFLOOR_BUILDING_COST = 50;
 const double Building::DEFAULT_SPADEFLOOR_ATKDELAY = 0.1;
 
-SpadeFloor::~SpadeFloor() {
-    delete d;
-}
+SpadeFloor::~SpadeFloor() {}
 
 void SpadeFloor::update(double dt)
 {
@@ -75,17 +70,20 @@ void SpadeFloor::update(double dt)
     }
 }
 
-bool SpadeFloor::upgrade()
-{
-    if (gameRef->consumeMatter(upgradeCost)) {
-        // Coefficient logarithmique décroissant
-        double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        atkDmg +=10;
-        int temp = maxHp;
-        maxHp += 25;
-        hp += maxHp-temp;
-        level += 1;
-        upgradeCost*=factor;
+bool SpadeFloor::upgrade() {
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("spade_floor", level+1);
+        path = info.path;
+        defaultDelay = info.atk_delay;
+        atkDmg = info.atk_dmg;
+        atkDelay = info.atk_delay;
+        buildingCost = info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("spade_floor", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
         return true;
     }
     return false;

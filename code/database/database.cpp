@@ -1,4 +1,4 @@
-#include "Database.h"
+#include "database.h"
 #include <QCoreApplication>
 #include <QSqlQuery>
 #include <QSqlError>
@@ -21,11 +21,11 @@ Database::Database() {
 }
 
 Database::~Database() {
+    delete modelScore;
+    delete modelTime;
     if (db.isOpen()) {
         db.close();
     }
-    delete modelScore;
-    delete modelTime;
 
     // Supprimer la connexion de la liste des connexions
     QString connectionName = db.connectionName();
@@ -186,6 +186,7 @@ void Database::deleteScoreandTime()
     {
         qDebug() << "Temps Supprimé";
     }
+    close();
     insertScoreandTime("Expert",2000,50.0);
     insertScoreandTime("Intermédiaire",1000,150.0);
     insertScoreandTime("Novice",500,500.0);

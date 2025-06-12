@@ -4,12 +4,11 @@
 Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, CANNON, buildX, buildY,orient)
 {
-    d = new Database();
-
-    BuildingInfo info = d->getBuildingInfo("cannon",1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("cannon", 1);
     path = info.path;
     w = info.width;
     h = info.height;
+    atkDmg = info.atk_dmg;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;
@@ -19,12 +18,11 @@ Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
-    BuildingInfo info2 = d->getBuildingInfo("cannon",2);
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("cannon", 2);
     upgradeCost=info2.building_cost;
     level = info.level;
     locateNearestEnemy();
 }
-
 
 const double Building::DEFAULT_CANNON_DELAY = 0.8;
 const double Building::DEFAULT_CANNON_ATK_DELAY = 0.8;
@@ -38,13 +36,9 @@ const int Building::DEFAULT_CANNON_HP = 80;
 const int Building::DEFAULT_CANNON_UPGRADE_COST = 150;
 const int Building::DEFAULT_CANNON_LEVEL = 1;
 
-Cannon::~Cannon()
-{
-    delete d;
-}
+Cannon::~Cannon() {}
 
-void Cannon::update(double dt)
-{
+void Cannon::update(double dt) {
     if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
             locateNearestEnemy();
@@ -61,8 +55,7 @@ void Cannon::update(double dt)
     }
 }
 
-void Cannon::shoot()
-{
+void Cannon::shoot() {
     if (!targetEnemy || !gameRef)
         return; // Sécurité : pas de cible ou pas de contexte de jeu
 
@@ -93,11 +86,11 @@ void Cannon::shoot()
     gameRef->addProjectile(bullet);
 }
 
-bool Cannon::upgrade()
-{
-    if (gameRef->consumeMatter(upgradeCost) and level < 3) {
-        BuildingInfo info = d->getBuildingInfo("cannon",level+1);
-        //path = info.path;
+bool Cannon::upgrade() {
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("cannon", level+1);
+        path = info.path;
+        atkDmg = info.atk_dmg;
         defaultDelay = info.atk_delay;
         atkDelay = info.atk_delay;
         atkAngle = info.atk_angle;
@@ -107,8 +100,8 @@ bool Cannon::upgrade()
         energyConsumption = info.energy_consumption;
         maxHp = info.hp;
         hp = info.hp;
-        BuildingInfo info2 = d->getBuildingInfo("cannon",level+2);
-        upgradeCost=info2.building_cost;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("cannon", level+2);
+        upgradeCost = info2.building_cost;
         level = info.level;
         return true;
     }

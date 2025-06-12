@@ -5,21 +5,21 @@
 ShockwaveGrenadeLauncher::ShockwaveGrenadeLauncher(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, SHOCKWAVEGRENADELAUNCHER, buildX, buildY,orient)
 {
-    d = new Database();
-
-    BuildingInfo info = d->getBuildingInfo("shockwave_launcher",1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("shockwave_launcher",1);
     w = info.width;
     h = info.height;
     defaultDelay = info.atk_delay;
+    atkDmg = info.atk_dmg;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;
     atkRange = info.atk_range;
+    atkRadius = info.atk_radius;
     firingCost = info.atk_cost;
     buildingCost = info.building_cost;
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
-    BuildingInfo info2 = d->getBuildingInfo("shockwave_launcher",2);
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("shockwave_launcher",2);
     upgradeCost = info2.building_cost;
     level = info.level;
     locateNearestEnemy();
@@ -38,9 +38,7 @@ const int Building::DEFAULT_SHOCKWAVE_HP = 380;
 const int Building::DEFAULT_SHOCKWAVE_UPGRADE_COST = 400;
 const int Building::DEFAULT_SHOCKWAVE_LEVEL = 1;
 
-ShockwaveGrenadeLauncher::~ShockwaveGrenadeLauncher() {
-    delete d;
-}
+ShockwaveGrenadeLauncher::~ShockwaveGrenadeLauncher() {}
 
 void ShockwaveGrenadeLauncher::update(double dt) {
     if (!broken && !disabled) {
@@ -76,16 +74,23 @@ void ShockwaveGrenadeLauncher::shoot()
 }
 
 bool ShockwaveGrenadeLauncher::upgrade() {
-    if (gameRef->consumeMatter(upgradeCost)) {
-        // Coefficient logarithmique décroissant
-        double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        atkDmg +=5;
-        atkRange+=10;
-        int temp = maxHp;
-        maxHp += 20;
-        hp += maxHp-temp;
-        level += 1;
-        upgradeCost*=factor;
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("shockwave_launcher", level+1);
+        path = info.path;
+        defaultDelay = info.atk_delay;
+        atkDmg = info.atk_dmg;
+        atkDelay = info.atk_delay;
+        atkAngle = info.atk_angle;
+        atkRange = info.atk_range;
+        atkRadius = info.atk_radius;
+        firingCost = info.atk_cost;
+        buildingCost = info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("shockwave_launcher", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
         return true;
     }
     return false;

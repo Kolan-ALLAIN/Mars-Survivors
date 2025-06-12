@@ -8,27 +8,25 @@ using namespace std;
 Tesla::Tesla(Game* game, int buildX, int buildY, Orientation orient)
 : Weapon(game, TESLA, buildX, buildY, orient)
 {
-    d = new Database();
-
-    BuildingInfo info = d->getBuildingInfo("tesla",1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("tesla", 1);
     path = info.path;
     w = info.width;
     h = info.height;
+    atkDmg = info.atk_dmg;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;
     atkRange = info.atk_range;
-    atkDmg = info.atk_dmg;
-    firingCost = info.atk_cost;
     buildingCost = info.building_cost;
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
-    BuildingInfo info2 = d->getBuildingInfo("tesla",2);
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("tesla", 2);
     upgradeCost=info2.building_cost;
     level = info.level;
     locateNearestEnemy();
 }
+
 const double Building::DEFAULT_TESLA_DELAY = 1;
 const double Building::DEFAULT_TESLA_ATK_DELAY = 1;
 const int Building::DEFAULT_TESLA_ATK_ANGLE = 360;
@@ -88,16 +86,21 @@ void Tesla::shoot()
 
 bool Tesla::upgrade()
 {
-    if (gameRef->consumeMatter(upgradeCost)) {
-        // Coefficient logarithmique décroissant
-        double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        atkDmg +=5;
-        atkRange+=10;
-        int temp = maxHp;
-        maxHp += 20;
-        hp += maxHp-temp;
-        level += 1;
-        upgradeCost*=factor;
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("tesla", level+1);
+        path = info.path;
+        atkDmg = info.atk_dmg;
+        defaultDelay = info.atk_delay;
+        atkDelay = info.atk_delay;
+        atkAngle = info.atk_angle;
+        firingCost = info.atk_cost;
+        buildingCost = info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("tesla", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
         return true;
     }
     return false;

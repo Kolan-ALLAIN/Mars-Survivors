@@ -13,8 +13,8 @@
 #include "QDebug"
 using namespace std;
 
-Game::Game(QObject *parent): QObject{parent}
-{
+Game::Game(QObject *parent): QObject{parent} {
+    db = new Database;
     timer = new QTimer(this);
     timer->setInterval(20);
 
@@ -26,18 +26,17 @@ Game::Game(QObject *parent): QObject{parent}
 }
 
 Game::~Game() {
-    delete timer;
     emptyVectors();
+    delete timer;
     delete enemies;
     delete obstacles;
     delete projectiles;
-    for (Zap* zap : zaps)
-    {
+    delete db;
+    for (Zap* zap : zaps) {
         delete zap;
     }
     zaps.clear();
-    for (Explosion* exp : explosions)
-    {
+    for (Explosion* exp : explosions) {
         delete exp;
     }
     explosions.clear();
@@ -155,14 +154,6 @@ void Game::gameLoop() {
             spawnEnemies(SAPPER, wave.getNumberSapper());
             spawnEnemies(TANK, wave.getNumberTank());
             spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
-
-
-
-
-
-
-
-
         }
     }
 }
@@ -215,12 +206,9 @@ void Game::startNextWave() {
     }
 }
 
-// ajout kox affichage ennemies
-void Game::spawnSoldier(int x, int y) {
-    Soldier* newSoldier = new Soldier(this, x, y);
-    enemies->push_back(newSoldier);
+Database *Game::getDb() {
+    return db;
 }
-//fin ajout kox affichage ennemies
 
 int Game::getCurrentMatter() {
     return currentMatter;

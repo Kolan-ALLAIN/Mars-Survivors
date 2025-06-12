@@ -4,38 +4,23 @@
 const int MAX_ROCKET_LEVEL = 4;
 
 Rocket::Rocket(Game* game, int buildX, int buildY)
-    : Building(game, ROCKET, buildX, buildY),
-    upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
+    : Building(game, ROCKET, buildX, buildY)
 {
-    d = new Database();
-
-    BuildingInfo info = d->getBuildingInfo("rocket", 1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("rocket", 1);
     hp = info.hp;
     maxHp = info.hp;
     w = info.width;
     h = info.height;
-    broken = false;
-    disabled = false;
     energyConsumption = info.energy_consumption;
     buildingCost = info.building_cost;
     level = info.level;
     type = info.type;
-    BuildingInfo info2 = d->getBuildingInfo("rocket", 2);
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("rocket", 2);
     upgradeCost = info2.building_cost;
     path = info.path;
 }
 
-Rocket::~Rocket() {
-    delete d;
-}
-
-int Rocket::getUpgradeEnergyCost() const {
-    return upgradeEnergyCost;
-}
-
-void Rocket::setUpgradeEnergyCost(int cost) {
-    upgradeEnergyCost = cost;
-}
+Rocket::~Rocket() {}
 
 void Rocket::update(double dt) {
     // Implement Rocket-specific update logic here.
@@ -53,16 +38,17 @@ void Rocket::update(double dt) {
 }
 
 bool Rocket::upgrade() {
-    // Example implementation for leveling up:
-    // (Assuming MAX_ROCKET_LEVEL is defined, e.g., as a global const or static member)
-    if (level < MAX_ROCKET_LEVEL
-        && gameRef->consumeMatter(upgradeCost)
-        && gameRef->getAvailableEnergy() >= getUpgradeEnergyCost())
-    {
-        energyConsumption += upgradeEnergyCost;
-        level++;
-        maxHp += 50;
-        hp = maxHp;
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("rocket", level+1);
+        path = info.path;
+        buildingCost += info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("rocket", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
+        return true;
     }
     return false;
 }

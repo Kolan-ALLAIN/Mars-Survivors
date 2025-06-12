@@ -13,8 +13,7 @@
 using namespace std;
 
 
-struct BuildingInfo
-{
+struct BuildingInfo {
     BuildingType type;
     int level;
     int hp;
@@ -30,6 +29,19 @@ struct BuildingInfo
     int atk_cost;
     int matter_prod;
     int energy_prod;
+    QString path;
+};
+
+struct EnemyInfo {
+    int hp;
+    int size;
+    int atk_dmg;
+    double atk_delay;
+    int atk_range;
+    double atk_radius;
+    int atk_cost;
+    int death_dmg;
+    double death_radius;
     QString path;
 };
 

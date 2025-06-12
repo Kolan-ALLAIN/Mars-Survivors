@@ -27,6 +27,7 @@
 #include "buildings/spadefloor.h"
 #include "buildings/tesla.h"
 #include "effects/shockwave.h"
+#include "database/database.h"
 
 
 const int WAVE_MAX = 50;
@@ -53,6 +54,7 @@ class Game: public QObject {
     Q_OBJECT
 
     private:
+        Database *db;
         Wave wave;
         int currentMatter = 150;
         int maxEnergy = 0;
@@ -81,6 +83,7 @@ class Game: public QObject {
         ~Game();
         void startGame();
         void startNextWave();
+        Database *getDb();
         double getGameTime();
         int getGameScore();
         int getAvailableEnergy();
@@ -99,7 +102,6 @@ class Game: public QObject {
         void endTimers();
         bool consumeMatter(int matter);
         void addProjectile(Projectile* projectile);
-        void spawnSoldier(int x, int y); // ajout kox
         void spawnEnemies(EnemyType type, int nb);
         bool isWaveComplete();
         Wave getWave();

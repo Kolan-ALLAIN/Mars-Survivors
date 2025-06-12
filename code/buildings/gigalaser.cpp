@@ -4,40 +4,32 @@
 GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, GIGALASER, buildX, buildY, orient)
 {
-    d = new Database();
-
-
-    BuildingInfo info = d->getBuildingInfo("gigalaser",1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("gigalaser", 1);
     w = (orient == LEFT || orient == RIGHT) ? info.width : info.height;
     h = (orient == LEFT || orient == RIGHT) ? info.height : info.width;
+    atkDmg = info.atk_dmg;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
-    atkAngle = info.atk_angle;
     atkRange = info.atk_range;
     firingCost = info.atk_cost;
     buildingCost = info.building_cost;
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
-    BuildingInfo info2 = d->getBuildingInfo("gigalaser",2);
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("gigalaser", 2);
     upgradeCost = info2.building_cost;
     level = info.level;
-    locateNearestEnemy();
     path = info.path;
+    locateNearestEnemy();
 }
 
-GigaLaser::~GigaLaser()
-{
-    delete d;
-}
+GigaLaser::~GigaLaser() {}
 
-bool GigaLaser::isfiring()
-{
+bool GigaLaser::isFiring() {
     return fire;
 }
 
-void GigaLaser::setFire(bool state)
-{
+void GigaLaser::setFire(bool state) {
     fire = state;
 }
 
@@ -117,10 +109,23 @@ void GigaLaser::update(double dt)
     }
 }
 
-
-
-bool GigaLaser::upgrade()
-{
-
+bool GigaLaser::upgrade() {
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("gigalaser", level+1);
+        path = info.path;
+        atkDmg = info.atk_dmg;
+        defaultDelay = info.atk_delay;
+        atkDelay = info.atk_delay;
+        atkRange = info.atk_range;
+        firingCost = info.atk_cost;
+        buildingCost = info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("gigalaser", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
+        return true;
+    }
+    return false;
 }
-
