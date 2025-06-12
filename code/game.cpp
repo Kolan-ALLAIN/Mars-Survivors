@@ -5,6 +5,11 @@
 #include "enemies/kamikaze.h"
 #include "enemies/sapper.h"
 #include "enemies/tank.h"
+#include "enemies/ufo.h"
+#include "enemies/jetpack.h"
+#include "enemies/drone.h"
+#include "enemies/general.h"
+#include "enemies/kraken.h"
 #include "QDebug"
 using namespace std;
 
@@ -577,6 +582,152 @@ void Game::spawnEnemies(EnemyType type, int nb)
 
             Tank* newTank = new Tank(this, x, y);
             enemies->push_back(newTank);
+        }
+        break;
+    case UFO:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0:
+                x = -48;
+                y = distrY(eng);
+                break;
+            case 1:
+                x = SCREEN_WIDTH;
+                y = distrY(eng);
+                break;
+            case 2:
+                y = -48;
+                x = distrX(eng);
+                break;
+            case 3:
+                y = SCREEN_HEIGHT;
+                x = distrX(eng);
+                break;
+            }
+
+            Ufo* newUFO = new Ufo(this, x, y);
+            enemies->push_back(newUFO);
+        }
+        break;
+    case JETPACK:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0:
+                x = -32;
+                y = distrY(eng);
+                break;
+            case 1:
+                x = SCREEN_WIDTH;
+                y = distrY(eng);
+                break;
+            case 2:
+                y = -32;
+                x = distrX(eng);
+                break;
+            case 3:
+                y = SCREEN_HEIGHT;
+                x = distrX(eng);
+                break;
+            }
+
+            JetPack* newJetPack = new JetPack(this, x, y);
+            enemies->push_back(newJetPack);
+        }
+        break;
+    case DRONE:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0:
+                x = -16; // entrée gauche
+                y = distrY(eng);
+                break;
+            case 1:
+                x = SCREEN_WIDTH; // entrée droite
+                y = distrY(eng);
+                break;
+            case 2:
+                y = -16; // entrée haut
+                x = distrX(eng);
+                break;
+            case 3:
+                y = SCREEN_HEIGHT; // entrée bas
+                x = distrX(eng);
+                break;
+            }
+
+            Drone* newDrone = new Drone(this, x, y);
+            enemies->push_back(newDrone);
+        }
+        break;
+    case GENERAL:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0:
+                x = -64;  // Entrée par la gauche
+                y = distrY(eng);
+                break;
+            case 1:
+                x = SCREEN_WIDTH;  // Entrée par la droite
+                y = distrY(eng);
+                break;
+            case 2:
+                y = -64;  // Entrée par le haut
+                x = distrX(eng);
+                break;
+            case 3:
+                y = SCREEN_HEIGHT;  // Entrée par le bas
+                x = distrX(eng);
+                break;
+            }
+
+            General* newGeneral = new General(this, x, y);
+            enemies->push_back(newGeneral);
+        }
+        break;
+
+    case KRAKEN:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0: // gauche
+                x = -96;
+                y = distrY(eng);
+                break;
+            case 1: // droite
+                x = SCREEN_WIDTH;
+                y = distrY(eng);
+                break;
+            case 2: // haut
+                y = -96;
+                x = distrX(eng);
+                break;
+            case 3: // bas
+                y = SCREEN_HEIGHT;
+                x = distrX(eng);
+                break;
+            }
+
+            Kraken* newKraken = new Kraken(this, x, y);
+            enemies->push_back(newKraken);
         }
         break;
     default:

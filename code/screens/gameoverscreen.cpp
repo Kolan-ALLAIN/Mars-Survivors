@@ -71,8 +71,6 @@ void GameOverScreen::setValues(int newScore, double newTime) {
 
 }
 
-
-
 void GameOverScreen::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
     QPixmap background(":/images/backgroundDefaite.png");

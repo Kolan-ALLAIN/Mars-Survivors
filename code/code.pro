@@ -3,10 +3,11 @@ CONFIG += c++17
 
 
 SOURCES += \
-    Effect/effect.cpp \
-    Effect/shockwave.cpp \
-    Effect/slowdown.cpp \
-    Effect/stun.cpp \
+    effects/effect.cpp \
+    effects/burn.cpp \
+    effects/shockwave.cpp \
+    effects/slowdown.cpp \
+    effects/stun.cpp \
     buildings/flamethrower.cpp \
     buildings/gigalaser.cpp \
     buildings/interfacebuilding.cpp \
@@ -17,12 +18,18 @@ SOURCES += \
     buildings/spadefloor.cpp \
     buildings/tesla.cpp \
     buildings/wall.cpp \
+    enemies/drone.cpp \
+    enemies/general.cpp \
+    enemies/jetpack.cpp \
     enemies/kamikaze.cpp \
+    enemies/kraken.cpp \
     enemies/sapper.cpp \
     enemies/scout.cpp \
     enemies/tank.cpp \
+    enemies/ufo.cpp \
     projectiles/buildingprojectile.cpp \
     projectiles/bullet.cpp \
+    projectiles/enemybullet.cpp \
     projectiles/enemymissile.cpp \
     projectiles/enemyprojectile.cpp \
     projectiles/missile.cpp \
@@ -51,10 +58,11 @@ SOURCES += \
     wave.cpp
 
 HEADERS += \
-    Effect/effect.h \
-    Effect/shockwave.h \
-    Effect/slowdown.h \
-    Effect/stun.h \
+    effects/effect.h \
+    effects/burn.h \
+    effects/shockwave.h \
+    effects/slowdown.h \
+    effects/stun.h \
     buildings/flamethrower.h \
     buildings/gigalaser.h \
     buildings/interfacebuilding.h \
@@ -65,13 +73,19 @@ HEADERS += \
     buildings/spadefloor.h \
     buildings/tesla.h \
     buildings/wall.h \
+    enemies/drone.h \
+    enemies/general.h \
+    enemies/jetpack.h \
     enemies/kamikaze.h \
+    enemies/kraken.h \
     enemies/sapper.h \
     enemies/scout.h \
     enemies/tank.h \
+    enemies/ufo.h \
     global.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
+    projectiles/enemybullet.h \
     projectiles/enemymissile.h \
     projectiles/enemyprojectile.h \
     projectiles/missile.h \

@@ -4,7 +4,7 @@
 Scout::Scout(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 16, 16, 20, 100, 1, EnemyCategory::NORMAL) {
     defaultDelay = 1;
-    currentTarget = nullptr;
+    targetBuilding = nullptr;
 }
 
 void Scout::update(double dt) {
@@ -16,7 +16,7 @@ void Scout::update(double dt) {
     std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
 
     if (obstacles->empty()) {
-        currentTarget = nullptr;
+        targetBuilding = nullptr;
     } else {
         for (Obstacle* obs : *obstacles) {
             Building *b = dynamic_cast<Building *>(obs);
@@ -31,7 +31,7 @@ void Scout::update(double dt) {
                 }
             }
         }
-        currentTarget = newClosestTarget;
+        targetBuilding = newClosestTarget;
     }
 
     // LES EFFETS PS : ajout * factor dans le mouvement !
@@ -42,7 +42,7 @@ void Scout::update(double dt) {
 
         effect->update(dt);
 
-        if (effect->getisFinish())
+        if (effect->isDurationOver())
         {
             delete effect;
             it = effects.erase(it);
@@ -72,14 +72,14 @@ void Scout::update(double dt) {
         }
     }
 
-    if (currentTarget) {
-        if (currentTarget->isBroken()) {
-            currentTarget = nullptr;
+    if (targetBuilding) {
+        if (targetBuilding->isBroken()) {
+            targetBuilding = nullptr;
         } else {
-            double bX = currentTarget->getX();
-            double bY = currentTarget->getY();
-            double bW = currentTarget->getWidth();
-            double bH = currentTarget->getHeight();
+            double bX = targetBuilding->getX();
+            double bY = targetBuilding->getY();
+            double bW = targetBuilding->getWidth();
+            double bH = targetBuilding->getHeight();
 
             double targetX = bX + bW / 2.0;
             double targetY = bY + bH / 2.0;
@@ -101,16 +101,16 @@ void Scout::update(double dt) {
     }
 
     if (atkDelay <= 0) {
-        if (currentTarget) {
-            double bX = currentTarget->getX();
-            double bY = currentTarget->getY();
-            double bW = currentTarget->getWidth();
-            double bH = currentTarget->getHeight();
+        if (targetBuilding) {
+            double bX = targetBuilding->getX();
+            double bY = targetBuilding->getY();
+            double bW = targetBuilding->getWidth();
+            double bH = targetBuilding->getHeight();
 
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (touching) {
-                currentTarget->receiveDamage(damage);
+                targetBuilding->receiveDamage(damage);
                 atkDelay += defaultAtkDelay;
                 attacking = true;
             }
@@ -119,4 +119,8 @@ void Scout::update(double dt) {
         atkDelay -= dt;
         attacking = false;
     }
+}
+
+void Scout::onDeath() {
+
 }

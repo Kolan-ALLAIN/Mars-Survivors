@@ -1,7 +1,7 @@
 #include "shockwave.h"
 
-Shockwave::Shockwave(double aDuration,int aLevel,int x, int y)
-: Effect(aDuration,aLevel)
+Shockwave::Shockwave(int level, double time, int x, int y)
+: Effect(level, time)
 {
     xSpeed = x;
     ySpeed = y;
@@ -21,5 +21,8 @@ int Shockwave::getSpeedY()
 
 void Shockwave::update(double dt)
 {
-    Effect::update(dt);
+    if (duration <= 0) {
+        return;
+    }
+    duration -= dt;
 }

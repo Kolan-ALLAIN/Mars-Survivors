@@ -1,4 +1,3 @@
-// soldier.cpp
 #include "enemies/soldier.h"
 #include "buildings/building.h"      // For the definition of Building and its methods like getX(), getY(), isBroken(), isDisabled()
 #include "game.h"
@@ -8,7 +7,7 @@ Soldier::Soldier(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 32, 32, 60, 50, 1, EnemyCategory::NORMAL) { // Default stats
     // std::cout << "A Soldier has spawned at (" << getX() << ", " << getY() << ")!" << std::endl;
     defaultDelay = 0.6;
-    currentTarget = nullptr;
+    targetBuilding = nullptr;
 }
 
 void Soldier::update(double dt) {
@@ -20,7 +19,7 @@ void Soldier::update(double dt) {
     std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
 
     if (obstacles->empty()) {
-        currentTarget = nullptr;
+        targetBuilding = nullptr;
     } else {
         for (Obstacle* obs : *obstacles) {
             Building *b = dynamic_cast<Building *>(obs);
@@ -35,7 +34,7 @@ void Soldier::update(double dt) {
                 }
             }
         }
-        currentTarget = newClosestTarget;
+        targetBuilding = newClosestTarget;
     }
 
     // LES EFFETS PS : ajout * factor dans le mouvement !
@@ -46,7 +45,7 @@ void Soldier::update(double dt) {
 
         effect->update(dt);
 
-        if (effect->getisFinish())
+        if (effect->isDurationOver())
         {
             delete effect;
             it = effects.erase(it);
@@ -76,15 +75,15 @@ void Soldier::update(double dt) {
         }
     }
 
-    if (currentTarget) {
-        if (currentTarget->isBroken()) {
-            currentTarget = nullptr;
+    if (targetBuilding) {
+        if (targetBuilding->isBroken()) {
+            targetBuilding = nullptr;
         } else {
             // Coordonnées et taille du bâtiment
-            double bX = currentTarget->getX();
-            double bY = currentTarget->getY();
-            double bW = currentTarget->getWidth();
-            double bH = currentTarget->getHeight();
+            double bX = targetBuilding->getX();
+            double bY = targetBuilding->getY();
+            double bW = targetBuilding->getWidth();
+            double bH = targetBuilding->getHeight();
 
             // Calcul du vecteur vers le centre
             double targetX = bX + bW / 2.0;
@@ -110,17 +109,17 @@ void Soldier::update(double dt) {
 
     // Attaque si en contact
     if (atkDelay <= 0) {
-        if (currentTarget) {
+        if (targetBuilding) {
             // Vérifie encore la collision
-            double bX = currentTarget->getX();
-            double bY = currentTarget->getY();
-            double bW = currentTarget->getWidth();
-            double bH = currentTarget->getHeight();
+            double bX = targetBuilding->getX();
+            double bY = targetBuilding->getY();
+            double bW = targetBuilding->getWidth();
+            double bH = targetBuilding->getHeight();
 
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (touching) {
-                currentTarget->receiveDamage(damage);
+                targetBuilding->receiveDamage(damage);
                 atkDelay += defaultAtkDelay;
                 attacking = true;
             }
@@ -129,4 +128,8 @@ void Soldier::update(double dt) {
         atkDelay -= dt;
         attacking = false;
     }
+}
+
+void Soldier::onDeath() {
+
 }

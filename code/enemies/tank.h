@@ -7,6 +7,7 @@ class Tank : public Enemy {
 public:
     Tank(Game *game, int startX, int startY);
     void update(double dt) override;
+    virtual void onDeath();
 
 private:
     Building* currentTarget = nullptr;
@@ -14,8 +15,8 @@ private:
     double defaultAtkDelay = 0.6;
     double speed = 50; // Par exemple
     int damage = 2;
-    bool isAtk = false;
+
     double range;
 };
 
-#endif
+#endif // TANK_H

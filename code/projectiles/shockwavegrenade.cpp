@@ -98,15 +98,13 @@ void ShockwaveGrenade::update(double dt)
                     pushX = (dxPush / distanceToEnemyCenter) * shockwaveForce;
                     pushY = (dyPush / distanceToEnemyCenter) * shockwaveForce;
                 }
-                Shockwave* newShockwaveEffect = new Shockwave(shockwaveDuration, this->level, pushX, pushY);
+                Shockwave* newShockwaveEffect = new Shockwave(this->level, shockwaveDuration, pushX, pushY);
                 enemy->addEffect(newShockwaveEffect);
             }
         }
         touched = true; // Marque la balle comme ayant touché
         if (target->isDead()){
-            int temp = gameRef->getGameScore();
-            temp +=10;
-            gameRef->setScore(temp);
+            gameRef->setScore(gameRef->getGameScore() + 10);
         }
         gameRef->addExplosion(impactCenterX,impactCenterY, range, QColor(230, 6, 240, 100) );
     }

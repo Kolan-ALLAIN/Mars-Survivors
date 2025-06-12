@@ -1,14 +1,14 @@
-// enemy.h
 #ifndef ENEMIES_H
 #define ENEMIES_H
 
 #include <vector>
-#include "Effect/shockwave.h"
-#include "Effect/stun.h"
-#include "Effect/slowdown.h"
+#include "effects/shockwave.h"
+#include "effects/stun.h"
+#include "effects/slowdown.h"
 
 // Forward declaration for Building to avoid circular dependencies
 // The full definition of Building will be included in enemy.cpp and soldier.cpp
+#include <qDebug>
 class Building;
 class Game;
 
@@ -53,6 +53,15 @@ class Enemy {
         Building* getTargetBuilding() const;
         std::vector<Effect*> getEffects();
         void addEffect(Effect * aEffect);
+        virtual void onDeath();
+        virtual void receiveHealing(double amount) {
+            if (hp < maxHp) {
+                hp += amount;
+                if (hp > maxHp) hp = maxHp;
+            }
+        }
+        EnemyCategory getCategory() const;
+        Building* currentTarget;
 };
 
 #endif // ENEMIES_H
