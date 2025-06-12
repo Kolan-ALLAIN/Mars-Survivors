@@ -1,7 +1,12 @@
 #include "burn.h"
 
-Burn::Burn(int level): Effect(level, 3.0) {
-    // BD
+Burn::Burn(int level): Effect(level, 3.0)
+{
+    // BD 5 est temps
+    dmg = 15;
+    delay = 0.5;
+    defaultDelay = 0.5;
+
 }
 
 Burn::Burn(int level, double time): Effect(level, time) {

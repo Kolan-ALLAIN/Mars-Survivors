@@ -84,6 +84,7 @@ void Sapper::update(double dt) {
             Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
             Stun* stunEffect = dynamic_cast<Stun*>(effect);
             SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            Burn* burnEffect = dynamic_cast<Burn*>(effect);
             if (stunEffect)
             {
                 return;
@@ -98,6 +99,10 @@ void Sapper::update(double dt) {
             if (slowDownEffect)
             {
                 factor = 0.5;
+            }
+            if (burnEffect)
+            {
+                hp -= burnEffect->getDamage();
             }
 
             ++it;
@@ -178,3 +183,5 @@ void Sapper::update(double dt) {
 void Sapper::onDeath() {
 
 }
+
+int Sapper::getScoreValue() { return 25; }

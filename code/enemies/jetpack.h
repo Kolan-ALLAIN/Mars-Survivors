@@ -9,6 +9,7 @@ class JetPack: public Enemy {
         JetPack(Game *game, int startX, int startY);
         void update(double dt) override;
         void onDeath() override;
+        virtual int getScoreValue() override;
 };
 
 #endif // JETPACK_H

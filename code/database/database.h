@@ -2,6 +2,7 @@
 #define DATABASE_H
 
 #include "buildings/building.h"
+#include "wave.h"
 #include <QString>
 #include <QSqlDatabase>
 #include <QSqlQueryModel>
@@ -32,19 +33,21 @@ struct BuildingInfo {
     QString path;
 };
 
-struct EnemyInfo {
+struct EnemyInfo
+{
+    EnemyType type;
     int hp;
     int size;
+    double speed;
     int atk_dmg;
     double atk_delay;
     int atk_range;
+    int atk_angle;
     double atk_radius;
-    int atk_cost;
     int death_dmg;
     double death_radius;
     QString path;
 };
-
 
 class Database
 {
@@ -66,6 +69,8 @@ public:
     void insertScoreandTime(QString player, int score, float time);
     void deleteScoreandTime();
     BuildingInfo getBuildingInfo(string type,int level);
+    EnemyInfo getEnemyInfo(string type);
+
 };
 
 #endif // DATABASE_H

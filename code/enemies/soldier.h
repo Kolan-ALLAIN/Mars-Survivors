@@ -11,6 +11,7 @@ class Soldier: public Enemy {
         Soldier(Game *game, int startX, int startY);
         void update(double dt) override;
         void onDeath() override;
+        virtual int getScoreValue() override;
 };
 
 #endif // SOLDIER_H

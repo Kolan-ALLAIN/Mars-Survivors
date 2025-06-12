@@ -62,6 +62,7 @@ void Kamikaze::update(double dt) {
             Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
             Stun* stunEffect = dynamic_cast<Stun*>(effect);
             SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            Burn* burnEffect = dynamic_cast<Burn*>(effect);
             if (stunEffect)
             {
                 return;
@@ -76,6 +77,10 @@ void Kamikaze::update(double dt) {
             if (slowDownEffect)
             {
                 factor = 0.5;
+            }
+            if (burnEffect)
+            {
+                hp -= burnEffect->getDamage();
             }
 
             ++it;
@@ -162,3 +167,5 @@ void Kamikaze::onDeath() {
         }
     }
 }
+
+int Kamikaze::getScoreValue() { return 20; }

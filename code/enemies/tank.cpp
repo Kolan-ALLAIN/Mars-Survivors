@@ -58,6 +58,7 @@ Tank::Tank(Game *game, int startX, int startY)
                 Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
                 Stun* stunEffect = dynamic_cast<Stun*>(effect);
                 SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+                Burn* burnEffect = dynamic_cast<Burn*>(effect);
                 if (stunEffect)
                 {
                     return;
@@ -72,6 +73,10 @@ Tank::Tank(Game *game, int startX, int startY)
                 if (slowDownEffect)
                 {
                     factor = 0.5;
+                }
+                if (burnEffect)
+                {
+                    hp -= burnEffect->getDamage();
                 }
 
                 ++it;
@@ -123,4 +128,4 @@ Tank::Tank(Game *game, int startX, int startY)
 
     }
 
-
+int Tank::getScoreValue() { return 40; }

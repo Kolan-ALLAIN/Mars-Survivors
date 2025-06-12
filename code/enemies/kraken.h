@@ -11,6 +11,7 @@ class Kraken: public Enemy {
         Kraken(Game* game, int startX, int startY);
         void update(double dt) override;
         void onDeath() override;
+        virtual int getScoreValue() override;
 };
 
 #endif // KRAKEN_H

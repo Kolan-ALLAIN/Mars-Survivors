@@ -77,6 +77,10 @@ EnemyCategory Enemy::getCategory() const {
     return category;
 }
 
+int Enemy::getScoreValue(){
+    return 0;
+}
+
 void Enemy::receiveHealing(double amount) {
     if (hp < maxHp) {
         hp += amount;

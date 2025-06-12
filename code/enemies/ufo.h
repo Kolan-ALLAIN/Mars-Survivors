@@ -4,13 +4,13 @@
 #include "enemy.h"
 
 class Ufo : public Enemy {
-    private:
-        int atkRange;
-
     public:
         Ufo(Game *game, int startX, int startY);
         void update(double dt) override;
-        void onDeath() override;
+        virtual void onDeath();
+        virtual int getScoreValue() override;
+    private:
+        int atkRange;
 };
 
 #endif // UFO_H

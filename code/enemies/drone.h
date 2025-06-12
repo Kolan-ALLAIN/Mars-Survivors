@@ -5,13 +5,13 @@
 #include "buildings/building.h"
 
 class Drone : public Enemy {
-    private:
-        bool deathHandled = false;
-
     public:
         Drone(Game *game, int startX, int startY);
         void update(double dt) override;
-        void onDeath() override;
+        virtual void onDeath();
+        virtual int getScoreValue() override;
+    private:
+        bool deathHandled = false;
 };
 
 #endif // DRONE_H

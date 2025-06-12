@@ -86,10 +86,29 @@ void Missile::update(double dt)
             }
         }
         touched = true; // Marque la balle comme ayant touché
-        if (target->isDead()){
-            int temp = gameRef->getGameScore();
-            temp +=10;
-            gameRef->setScore(temp);
+        for (Enemy* enemy : *allEnemies)
+        {
+            if (!enemy || enemy->isDead())
+                continue;
+
+            double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
+            double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
+
+            double dxImpact = enemyCenterX - impactCenterX;
+            double dyImpact = enemyCenterY - impactCenterY;
+            double distanceImpact = std::sqrt(dxImpact * dxImpact + dyImpact * dyImpact);
+
+            if (distanceImpact <= range)
+            {
+                bool wasAlive = !enemy->isDead();
+                enemy->receiveDamage(dmg);
+                if (wasAlive && enemy->isDead()) {
+                    int gained = gameRef->getGameScore();
+                    gained += enemy->getScoreValue(); // Score basé sur le type de l'ennemi
+                    gameRef->setScore(gained);
+                    std::cout << "Enemy killed: +" << gained << " points\n";
+                }
+            }
         }
         gameRef->addExplosion(impactCenterX,impactCenterY, range, QColor(255, 0, 0, 100) );
     }

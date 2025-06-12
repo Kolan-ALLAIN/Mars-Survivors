@@ -61,6 +61,7 @@ void Soldier::update(double dt) {
             Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
             Stun* stunEffect = dynamic_cast<Stun*>(effect);
             SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            Burn* burnEffect = dynamic_cast<Burn*>(effect);
             if (stunEffect)
             {
                 return;
@@ -75,6 +76,10 @@ void Soldier::update(double dt) {
             if (slowDownEffect)
             {
                 factor = 0.5;
+            }
+            if (burnEffect)
+            {
+                hp -= burnEffect->getDamage();
             }
 
             ++it;
@@ -138,4 +143,8 @@ void Soldier::update(double dt) {
 
 void Soldier::onDeath() {
 
+}
+
+int Soldier::getScoreValue() {
+    return 10;
 }

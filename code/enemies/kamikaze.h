@@ -8,6 +8,7 @@ class Kamikaze: public Enemy {
         Kamikaze(Game* game, int startX, int startY);
         void update(double dt) override;
         void onDeath() override;
+        virtual int getScoreValue() override;
 
     private:
         int deathDmg;

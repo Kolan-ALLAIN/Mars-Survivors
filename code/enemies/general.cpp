@@ -122,3 +122,5 @@ void General::update(double dt) {
 void General::onDeath() {
     // Comportement à la mort (effets visuels, sons, etc.)
 }
+
+int General::getScoreValue() { return 50; }

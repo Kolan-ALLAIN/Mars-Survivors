@@ -64,7 +64,13 @@ void Tesla::shoot()
     if (!targetEnemy || !gameRef)
         return; // Sécurité : pas de cible ou pas de contexte de jeu
 
-    gameRef->addZap(x,y,targetEnemy->getX(),targetEnemy->getY(),0.5 );
+    double startX = getX() + getWidth() / 2.0;
+    double startY = getY() + getHeight() / 2.0;
+
+    double endX = targetEnemy->getX() + targetEnemy->getWidth() / 2.0;
+    double endY = targetEnemy->getY() + targetEnemy->getHeight() / 2.0;
+
+    gameRef->addZap(startX, startY, endX, endY, 0.5);
 
     random_device rd;
     default_random_engine eng(rd());

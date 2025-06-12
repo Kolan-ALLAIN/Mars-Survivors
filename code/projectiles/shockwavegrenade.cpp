@@ -104,7 +104,12 @@ void ShockwaveGrenade::update(double dt)
         }
         touched = true; // Marque la balle comme ayant touché
         if (target->isDead()){
-            gameRef->setScore(gameRef->getGameScore() + 10);
+            if (target->isDead()) {
+                int gained = gameRef->getGameScore();
+                gained += target->getScoreValue(); // Score spécifique à l'ennemi
+                gameRef->setScore(gained);
+                std::cout << "Enemy killed: +" << gained << " points\n";
+            }
         }
         gameRef->addExplosion(impactCenterX,impactCenterY, range, QColor(230, 6, 240, 100) );
     }
