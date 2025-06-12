@@ -103,13 +103,17 @@
 
 
                     atkDelay = defaultAtkDelay;
-                    isAtk = true;
+                    attacking = true;
                 } else {
                     atkDelay -= dt;
-                    isAtk = false;
+                    attacking = false;
                 }
             }
         }
+    }
+
+    void Tank::onDeath() {
+
     }
 
 

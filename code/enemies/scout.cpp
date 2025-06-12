@@ -120,3 +120,7 @@ void Scout::update(double dt) {
         attacking = false;
     }
 }
+
+void Scout::onDeath() {
+
+}

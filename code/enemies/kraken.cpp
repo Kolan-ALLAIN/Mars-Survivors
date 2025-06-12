@@ -1,0 +1,70 @@
+#include "enemies/kraken.h"
+#include "buildings/building.h"
+#include "game.h"
+#include "projectiles/enemymissile.h"
+#include <cmath>
+#include <limits>
+
+Kraken::Kraken(Game* game, int startX, int startY)
+    : Enemy(game, startX, startY, 96, 96, 5000, 55, 40, EnemyCategory::BOSS) {
+    defaultAtkDelay = 2.8; // Attaque lente
+    currentTarget = nullptr;
+    range = 100;
+}
+
+void Kraken::update(double dt) {
+    Building* bestTarget = nullptr;
+    double minDistSquared = std::numeric_limits<double>::max();
+
+    std::vector<Obstacle*>* obstacles = gameRef->getObstacles();
+
+    for (Obstacle* obs : *obstacles) {
+        Building* b = dynamic_cast<Building*>(obs);
+        if (b && !b->isBroken() && b->getType() != SPADEFLOOR) {
+            double dx = b->getX() - x;
+            double dy = b->getY() - y;
+            double distSquared = dx * dx + dy * dy;
+
+            if (distSquared < minDistSquared) {
+                minDistSquared = distSquared;
+                bestTarget = b;
+            }
+        }
+    }
+
+    currentTarget = bestTarget;
+
+    if (currentTarget) {
+        double dx = (currentTarget->getX() + currentTarget->getWidth() / 2.0) - (x + w / 2.0);
+        double dy = (currentTarget->getY() + currentTarget->getHeight() / 2.0) - (y + h / 2.0);
+        double distance = std::sqrt(dx * dx + dy * dy);
+
+        if (distance > 0.0) {
+            if (distance > range) {
+                // Déplacement vers la cible
+                double step = speed * dt;
+                double normDx = dx / distance;
+                double normDy = dy / distance;
+                x += normDx * step;
+                y += normDy * step;
+            } else if (atkDelay <= 0.0) {
+                // En portée → Attaque
+                double missileX = x + w / 2.0 - 8;
+                double missileY = y + h / 2.0 - 8;
+
+                EnemyMissile* missile = new EnemyMissile(gameRef, missileX, missileY, 16, 16, currentTarget, damage);
+                gameRef->addProjectile(missile);
+
+                atkDelay = defaultAtkDelay;
+                attacking = true;
+            } else {
+                atkDelay -= dt;
+                attacking = false;
+            }
+        }
+    }
+}
+
+void Kraken::onDeath() {
+    // Optionnel : effets visuels de destruction
+}

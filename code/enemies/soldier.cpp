@@ -1,4 +1,3 @@
-// soldier.cpp
 #include "enemies/soldier.h"
 #include "buildings/building.h"      // For the definition of Building and its methods like getX(), getY(), isBroken(), isDisabled()
 #include "game.h"
@@ -129,4 +128,8 @@ void Soldier::update(double dt) {
         atkDelay -= dt;
         attacking = false;
     }
+}
+
+void Soldier::onDeath() {
+
 }
