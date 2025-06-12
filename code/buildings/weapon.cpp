@@ -2,7 +2,7 @@
 #include "game.h"
 
 Weapon::Weapon(Game* game, BuildingType type, int buildX, int buildY, Orientation orient)
-    : Building(game, type, buildX, buildY)
+    : Building(game, type, buildX, buildY),orientation(orient)
 {}
 
 Weapon::~Weapon() {}

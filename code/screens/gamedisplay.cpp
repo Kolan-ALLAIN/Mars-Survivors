@@ -932,29 +932,28 @@ void GameDisplay::drawBuildings(QPainter *painter)
     {
         if (!obstacle) continue; // Sécurité
 
-        if (dynamic_cast<Building*>(obstacle)->isBroken()) continue; // Skip cassé
+        if (dynamic_cast<Building*>(obstacle)->isBroken()) continue;
 
         // Obtenir largeur/hauteur selon orientation
         int width = obstacle->getWidth();
         int height = obstacle->getHeight();
 
-        Weapon* weapon_ptr = dynamic_cast<Weapon*>(obstacle);
-        if (weapon_ptr) {
-            Orientation orient = weapon_ptr->getOrientation();
-            // Si orientation à gauche ou droite, inverser largeur/hauteur pour affichage
-            if (orient == LEFT || orient == RIGHT) {
-                std::swap(width, height);
-            }
-        }
+        // if (weapon_ptr) {
+        //     Orientation orient = weapon_ptr->getOrientation();
+        //     // Si orientation à gauche ou droite, inverser largeur/hauteur pour affichage
+        //     if (orient == LEFT || orient == RIGHT) {
+        //         std::swap(width, height);
+        //     }
+        // }
         //qDebug() << "drawBuildings - Dessin de l'obstacle à x:" << obstacle->getX() << "y:" << obstacle->getY();
         Building *building_ptr = dynamic_cast<Building*>(obstacle);
         if (building_ptr && !building_ptr->isBroken())
         {
             int scrX = co.gameToScreenX(obstacle->getX());
             int scrY = co.gameToScreenY(obstacle->getY());
-            int scrW = co.gameToScreenLength(width);
-            int scrH = co.gameToScreenLength(height);
-
+            int scrW = co.gameToScreenLength(buildingInformation[building_ptr->getType()].width);
+            int scrH = co.gameToScreenLength(buildingInformation[building_ptr->getType()].height);
+            painter->save();
             QString path = building_ptr->getPath();
             QPixmap buildingImg = getCachedPixmap(path);
             if (buildingImg.isNull()) {
@@ -963,6 +962,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
             else {
                 qreal centerX = scrX + scrW / 2.0;
                 qreal centerY = scrY + scrH / 2.0;
+                Weapon* weapon_ptr = dynamic_cast<Weapon*>(obstacle);
 
                 // Appliquer rotation si c'est une arme
                 if (weapon_ptr) {
@@ -988,6 +988,7 @@ void GameDisplay::drawBuildings(QPainter *painter)
 
             // Dessiner l'image
             painter->drawPixmap(scrX, scrY, scaled);
+            painter->restore();
 
             // Si le bâtiment est désactivé, afficher un "!" centré dessus
             if (building_ptr->isDisabled()) {
@@ -1100,7 +1101,7 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 }
                 else if(dynamic_cast<Sapper*>(enemy))
                 {
-                    path = ":/images/ennemie/soldat.png";
+                    path = ":/images/ennemie/sapeur.png";
                 }
                 else if(dynamic_cast<Kamikaze*>(enemy))
                 {
