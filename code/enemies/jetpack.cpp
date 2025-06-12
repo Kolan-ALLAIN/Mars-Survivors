@@ -7,7 +7,7 @@
 
 JetPack::JetPack(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::FLYING) {
-    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    EnemyInfo info = game->getDb()->getEnemyInfo("jetpack");
     path = info.path;
     maxHp = info.hp;
     hp = maxHp;

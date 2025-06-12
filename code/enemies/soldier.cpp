@@ -5,7 +5,7 @@
 // Le constructeur du soldat appelle le constructeur de la classe de base "Enemy".
 Soldier::Soldier(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) { // Default stats
-    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    EnemyInfo info = game->getDb()->getEnemyInfo("soldier");
     path = info.path;
     maxHp = info.hp;
     hp = maxHp;

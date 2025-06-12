@@ -8,7 +8,7 @@
 
 Tank::Tank(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
-    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    EnemyInfo info = game->getDb()->getEnemyInfo("tank");
     path = info.path;
     maxHp = info.hp;
     hp = maxHp;

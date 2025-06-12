@@ -7,7 +7,7 @@
 
 Robot::Robot(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
-    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    EnemyInfo info = game->getDb()->getEnemyInfo("giant_robot");
     path = info.path;
     maxHp = info.hp;
     hp = maxHp;

@@ -9,7 +9,7 @@
 
 Sapper::Sapper(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) { // Adjusted stats for Sapper
-    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    EnemyInfo info = game->getDb()->getEnemyInfo("sapper");
     path = info.path;
     maxHp = info.hp;
     hp = maxHp;

@@ -9,7 +9,7 @@ Ufo::Ufo(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::FLYING) {
      // Portée de tir
 
-    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    EnemyInfo info = game->getDb()->getEnemyInfo("ufo");
     path = info.path;
     maxHp = info.hp;
     hp = maxHp;

@@ -8,7 +8,7 @@
 
 Kraken::Kraken(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::BOSS) {
-    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    EnemyInfo info = game->getDb()->getEnemyInfo("kraken");
     path = info.path;
     maxHp = info.hp;
     hp = maxHp;

@@ -7,7 +7,7 @@
 
 General::General(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::BOSS) {
-    EnemyInfo info = game->getDb()->getEnemyInfo("drone");
+    EnemyInfo info = game->getDb()->getEnemyInfo("martian_general");
     path = info.path;
     maxHp = info.hp;
     hp = maxHp;

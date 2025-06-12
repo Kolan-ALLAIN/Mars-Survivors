@@ -211,20 +211,20 @@ void GameDisplay::init()
     game->build(EXTRACTOR, 200, 300);
 
     //game->build(CANNON, 50, 50);
-    game->spawnEnemies(SCOUT,2);
+    // game->spawnEnemies(SCOUT,2);
 
 
 
-     // game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
-     // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
-     // game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
-     // game->spawnEnemies(TANK,1); // fonctionne encore
-     // game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
-     // game->spawnEnemies(JETPACK, 2); // fonctionne encore
-     // game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
-     // game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
-     // game->spawnEnemies(KRAKEN, 1);
-     // game->spawnEnemies(ROBOT,1);
+     game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
+     game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
+     game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
+     game->spawnEnemies(TANK,1); // fonctionne encore
+     game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
+     game->spawnEnemies(JETPACK, 2); // fonctionne encore
+     game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
+     game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
+     game->spawnEnemies(KRAKEN, 1);
+     game->spawnEnemies(ROBOT,1);
 
     /*
     std::vector<Enemy *> *g = game->getEnemies();
@@ -1320,13 +1320,8 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 if (enemyImg.isNull()) {
                     enemyImg = getCachedPixmap(":/images/batiments/texturebug.png");
                 }
-                // qDebug()<<"path"<<path<<
-                //     "\n null ?"<<enemyImg.isNull();
+                // qDebug()<<"path"<<path;
 
-                /////////
-
-
-                ////:////
 
                 QPixmap scaled = enemyImg.scaled(co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                 painter->drawPixmap(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()), scaled);
