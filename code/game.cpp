@@ -250,7 +250,7 @@ std::vector<Enemy *> *Game::getEnemies(double x, double y, int radius) {
     std::vector<Enemy *> *res = new std::vector<Enemy *>;
     for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
         double dx = (**it).getX() + (**it).getWidth() - x,
-               dy = (**it).getY() + (**it).getHeight() - y;
+            dy = (**it).getY() + (**it).getHeight() - y;
         if (std::sqrt(dx * dx + dy * dy) <= radius) {
             res->push_back(*it);
         }
@@ -279,30 +279,54 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_CANNON_BUILDING_COST)) {
             newBuilding = new Cannon(this, buildX, buildY,orientation);
         }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
+        }
         break;
     case SOLAR:
         if (consumeMatter(Building::DEFAULT_SOLAR_PANEL_BUILDING_COST)) {
             newBuilding = new SolarPanel(this, buildX, buildY);
+        }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
         }
         break;
     case EXTRACTOR:
         if (consumeMatter(Building::DEFAULT_EXTRACTOR_BUILDING_COST)) {
             newBuilding = new Extractor(this, buildX, buildY);
         }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
+        }
         break;
     case WALL:
         if (consumeMatter(Building::DEFAULT_WALL_BUILDING_COST)) {
             newBuilding = new Wall(this, buildX, buildY);
+        }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
         }
         break;
     case MINIGUN:
         if (consumeMatter(Building::DEFAULT_MINIGUN_BUILDING_COST)) {
             newBuilding = new Minigun(this, buildX, buildY,orientation);
         }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
+        }
         break;
     case GIGALASER:
         if (consumeMatter(2)) {
             newBuilding = new GigaLaser(this, buildX, buildY,orientation);
+        }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
         }
         break;
 
@@ -310,25 +334,45 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST)) {
             newBuilding = new RocketLauncher(this, buildX, buildY,orientation);
         }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
+        }
         break;
     case SPADEFLOOR:
         if (consumeMatter(Building::DEFAULT_SPADEFLOOR_BUILDING_COST)) {
             newBuilding = new SpadeFloor(this, buildX, buildY,orientation);
+        }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
         }
         break;
     case SHOCKWAVEGRENADELAUNCHER:
         if (consumeMatter(Building::DEFAULT_SHOCKWAVE_BUILDING_COST)) {
             newBuilding = new ShockwaveGrenadeLauncher(this, buildX, buildY,orientation);
         }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
+        }
         break;
     case TESLA:
         if (consumeMatter(Building::DEFAULT_TESLA_BUILDING_COST)) {
             newBuilding = new Tesla(this, buildX, buildY,orientation);
         }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
+        }
         break;
     case FLAMETHROWER:
         if (consumeMatter( 0 )) {
             newBuilding = new Flamethrower(this, buildX, buildY,orientation);
+        }
+        else
+        {
+            lastError = "Vous n'avez pas assez de matière !";
         }
         break;
 
@@ -356,6 +400,14 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         return true;
     }
     else {
+        if(newBuilding && !isLocationAvailable(newBuilding))
+        {
+            lastError = "Il y a un bâtiment en dessous !";
+        }
+        if(!newBuilding)
+        {
+            lastError = "Il y a un bâtiment en dessous et vous n'avez pas assez de matière !";
+        }
         delete newBuilding;
         return false;
     }
@@ -556,4 +608,10 @@ void Game::invertepaused(){
         dtChrono.restart();
     }
     paused = !paused;
+}
+
+
+QString Game::getLastErreur()
+{
+    return lastError;
 }

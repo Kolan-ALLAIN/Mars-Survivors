@@ -86,6 +86,7 @@ class Game: public QObject
         std::vector<Zap*> zaps;
         std::vector<Fire*> fires;
         bool paused = false;
+        QString lastError;
 
 
     private slots:
@@ -129,6 +130,8 @@ class Game: public QObject
         void setScore(int newScore);
         static bool gameFinished;
         void invertepaused();
+        QString getLastErreur();
+
 
     signals:
         void gameStarted();

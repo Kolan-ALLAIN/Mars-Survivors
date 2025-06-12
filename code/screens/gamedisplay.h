@@ -78,6 +78,7 @@ class GameDisplay: public QWidget {
         Orientation orientation = UP;
         interfaceBuilding * theInterfaceBuilding = nullptr;
         QHash<QString, QPixmap> imageCache;
+        QString msg = "";
 
     public:
         GameDisplay(QWidget *parent = nullptr);
@@ -92,6 +93,7 @@ class GameDisplay: public QWidget {
         QRect hoveredIconZone;
         BuildingType hoveredBuildingType ;
         bool isHoveringIcon = false;
+        void setmsg(QString m);
 
     signals:
         void requestGoToHome();

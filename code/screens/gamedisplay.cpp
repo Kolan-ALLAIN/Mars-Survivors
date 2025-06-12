@@ -1,14 +1,14 @@
 #include <QEvent>
 #include "screens/gamedisplay.h"
-#include "enemies/kamikaze.h"
-#include "enemies/sapper.h"
-#include "enemies/scout.h"
-#include "enemies/tank.h"
-#include "enemies/jetpack.h"
-#include "enemies/ufo.h"
-#include "enemies/drone.h"
-#include "enemies/soldier.h"
-#include "enemies/kraken.h"
+// #include "enemies/kamikaze.h"
+// #include "enemies/sapper.h"
+// #include "enemies/scout.h"
+// #include "enemies/tank.h"
+// #include "enemies/jetpack.h"
+// #include "enemies/ufo.h"
+// #include "enemies/drone.h"
+// #include "enemies/soldier.h"
+// #include "enemies/kraken.h"
 #include "enemies/general.h"
 #include "enemies/robot.h"
 #include "ui_gamedisplay.h"
@@ -211,20 +211,20 @@ void GameDisplay::init()
     game->build(EXTRACTOR, 200, 300);
 
     //game->build(CANNON, 50, 50);
-    // game->spawnEnemies(SCOUT,2);
+    game->spawnEnemies(SOLDIER,2);
 
 
 
-     game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
-     game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
-     game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
-     game->spawnEnemies(TANK,1); // fonctionne encore
-     game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
-     game->spawnEnemies(JETPACK, 2); // fonctionne encore
-     game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
-     game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
-     game->spawnEnemies(KRAKEN, 1);
-     game->spawnEnemies(ROBOT,1);
+    // game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
+    // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
+    // game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
+    // game->spawnEnemies(TANK,1); // fonctionne encore
+    // game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
+    // game->spawnEnemies(JETPACK, 2); // fonctionne encore
+    // game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
+    // game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
+    // game->spawnEnemies(KRAKEN, 1);
+    // game->spawnEnemies(ROBOT,1);
 
     /*
     std::vector<Enemy *> *g = game->getEnemies();
@@ -264,6 +264,7 @@ vector<BuildingType> WeaponTypes = {
     MINIGUN,
 };
 
+int cpt = 0;
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
@@ -389,8 +390,36 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     }
 
     drawInterface(&painter);
+
+    if(msg != "")
+    {
+        painter.setPen(Qt::white);
+        painter.setFont(QFont("Arial", 12, QFont::Bold));
+        QFontMetrics metrics(painter.font());
+        int textWidth = metrics.horizontalAdvance(msg);
+        int textHeight = metrics.height();
+
+        int x = (width() - textWidth) / 2;  // Centrage horizontal
+        int y = 570;                        // Position Y fixe (ou modifiable)
+
+        QRect textRect(x, y, textWidth, textHeight);
+        painter.drawText(textRect, Qt::AlignCenter, msg);
+
+        cpt++;
+        if(cpt >= 100)
+        {
+            msg = "";
+            cpt = 0;
+        }
+
+
+    }
 }
 
+void GameDisplay::setmsg(QString m)
+{
+    msg = m;
+}
 
 void GameDisplay::draw() {
     update();
@@ -883,9 +912,11 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
                 );
         }
 
-        if (!success) {
+        if (!success)
+        {
             qDebug() << "Impossible de placer le bâtiment à la position ("
                      << dropPos.x() << ", " << dropPos.y() << ")";
+            setmsg(game->getLastErreur());
         }
         else {
             isDragging = false; // On a placé le bâtiment
@@ -902,18 +933,8 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 void GameDisplay::keyPressEvent(QKeyEvent *event)
 {
     // QPainter painter;
-    if (event->key() == Qt::Key_Escape && isDragging) {
-        isDragging = false;
-        update();
-    }
 
-    if (event->key() == Qt::Key_R && isDragging && (
-            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType == GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER
-            )) {
-        orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
-        update();
-        return;
-    }
+
 
     switch (event->key()) {
     case Qt::Key_Q:
@@ -974,7 +995,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         }
     }
 
-    if (event->key() == Qt::Key_Escape and !isDragging) {
+    if (!isDragging and event->key() == Qt::Key_Escape) {
         game->invertepaused();
         int ret = QMessageBox::question(this, "Retour au menu", "Voulez-vous vraiment retourner au menu principal ?");
         if (ret == QMessageBox::Yes) {
@@ -989,6 +1010,21 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     } else {
         QWidget::keyPressEvent(event);
     }
+
+
+    if (event->key() == Qt::Key_Escape && isDragging) {
+        isDragging = false;
+        update();
+    }
+
+    if (event->key() == Qt::Key_R && isDragging && (
+            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType == GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER
+            )) {
+        orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
+        update();
+        return;
+    }
+
 }
 
 void GameDisplay::wheelEvent(QWheelEvent *event)
@@ -1351,7 +1387,7 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 painter->drawEllipse(QPointF(centerX, centerY), radius, radius);
             }
 
-           // Fin du cercle de soin
+            // Fin du cercle de soin
 
 
             // Calcul de la distance avec la souris
