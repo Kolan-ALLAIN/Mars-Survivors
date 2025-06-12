@@ -35,7 +35,30 @@ int Wave::getWaveNumber()
 
 void Wave::increaseWave()
 {
+    if(waveNumber<=5)
+    {
+        enemyMultiplicator+=0.1;
+    }
+    else
+    {
+        enemyMultiplicator+=0.2;
+    }
+
+
     waveNumber++;
+    numberGeneral = 0;
+    numberKraken = 0;
+    numberRobot = 0;
+
+    if (waveNumber%10==0)
+    {
+        numberKraken = 1;
+    }
+    else if (waveNumber%5==0 )
+    {
+        numberGeneral = 1;
+    }
+
 
     if (waveNumber==1)
     {
@@ -93,23 +116,26 @@ void Wave::increaseWave()
 
     if (waveNumber > 1 && waveNumber%3==0)
     {
-        std::vector<EnemyType> availableEnemies = {
-            SOLDIER, SAPPER, TANK /*, JETPACK*/, KAMIKAZE /*, DRONE*/
-        };
-        for (const auto& enemy : enableEnemy)
-        {
-            availableEnemies.erase(
-                std::remove(availableEnemies.begin(), availableEnemies.end(), enemy),
-                availableEnemies.end());
-        }
-        if (!availableEnemies.empty())
-        {
-            random_device rd;
-            default_random_engine eng(rd());
-            uniform_int_distribution<int> distr(0, availableEnemies.size() - 1);
-            enableEnemy.push_back(availableEnemies[distr(eng)]);
-        }
+        std::vector<EnemyType> availableEnemies =
+    {
+        SOLDIER,SOLDIER,SOLDIER,SOLDIER,SOLDIER,SAPPER,SAPPER,SAPPER,SAPPER, SAPPER, TANK , JETPACK,JETPACK,JETPACK, KAMIKAZE,KAMIKAZE,KAMIKAZE , DRONE,DRONE,DRONE,UFO
+    };
+
+    for (const auto& enemy : enableEnemy)
+    {
+        availableEnemies.erase(
+            std::remove(availableEnemies.begin(), availableEnemies.end(), enemy),
+            availableEnemies.end());
     }
+    if (!availableEnemies.empty())
+    {
+        random_device rd;
+        default_random_engine eng(rd());
+        uniform_int_distribution<int> distr(0, availableEnemies.size() - 1);
+        enableEnemy.push_back(availableEnemies[distr(eng)]);
+    }
+}
+
     if (numberSoldierMin==0 && std::find(enableEnemy.begin(), enableEnemy.end(), SOLDIER) != enableEnemy.end() )
     {
         numberSoldierMin=2;
@@ -233,4 +259,9 @@ int Wave::getNumberRobot() {
 
 int Wave::getNumberGeneral() {
     return numberGeneral;
+}
+
+double Wave::getEnemyMultiplicator()
+{
+    return enemyMultiplicator;
 }

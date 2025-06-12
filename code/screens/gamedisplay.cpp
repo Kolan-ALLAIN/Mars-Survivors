@@ -195,6 +195,7 @@ GameDisplay::~GameDisplay() {
 void GameDisplay::init()
 {
     theInterfaceBuilding->target=nullptr;
+    game->build(ROCKET, 400, 400);
     // =====================================================================
     // PROGRAMME DE TEST !!!
     // =====================================================================
@@ -205,10 +206,12 @@ void GameDisplay::init()
     // Build the buildings (type, x, y, width, height)
     game->build(SOLAR, 200, 200);
     game->build(EXTRACTOR, 200, 300);
-    game->build(ROCKET, 400, 400);
-    //game->build(CANNON, 50, 50);
 
-     game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
+    //game->build(CANNON, 50, 50);
+    game->spawnEnemies(SCOUT,2);
+
+/*
+
      game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
      game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
      game->spawnEnemies(TANK,1); // fonctionne encore
@@ -218,6 +221,7 @@ void GameDisplay::init()
      game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
      game->spawnEnemies(KRAKEN, 1);
     game->spawnEnemies(ROBOT,1);
+*/
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();

@@ -155,11 +155,12 @@ void Game::gameLoop() {
             spawnEnemies(SAPPER, wave.getNumberSapper());
             spawnEnemies(TANK, wave.getNumberTank());
             spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
-
-
-
-
-
+            spawnEnemies(DRONE, wave.getNumberDrone());
+            spawnEnemies(UFO, wave.getNumberUFO());
+            spawnEnemies(JETPACK, wave.getNumberJetPack());
+            spawnEnemies(KRAKEN, wave.getNumberKraken());
+            spawnEnemies(GENERAL, wave.getNumberGeneral());
+            spawnEnemies(ROBOT, wave.getNumberRobot());
 
 
 
