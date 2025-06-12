@@ -26,6 +26,7 @@
 #include "buildings/rocketlauncher.h"
 #include "buildings/spadefloor.h"
 #include "buildings/tesla.h"
+#include "buildings/flamethrower.h"
 #include "effects/shockwave.h"
 
 
@@ -49,7 +50,17 @@ struct Zap
     double duration;
 };
 
-class Game: public QObject {
+struct Fire {
+    double startX;
+    double startY;
+    double endX;
+    double endY;
+    int radius;
+    double duration;
+};
+
+class Game: public QObject
+{
     Q_OBJECT
 
     private:
@@ -71,6 +82,7 @@ class Game: public QObject {
         void disableRandomBuilding();
         std::vector<Explosion*> explosions;
         std::vector<Zap*> zaps;
+        std::vector<Fire*> fires;
 
 
     private slots:
@@ -107,6 +119,8 @@ class Game: public QObject {
         std::vector<Explosion*>& getExplosions();
         void addZap(double startX, double startY, double endX, double endY, double duration = 0.1);
         std::vector<Zap*>& getZaps();
+        void addFire(double startX, double startY, double endX, double endY, int radius);
+        std::vector<Fire*>& getFires();
         double getWaveCountdown();
         double getDefaultWaveCountdown();
         void setScore(int newScore);
