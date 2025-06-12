@@ -46,7 +46,7 @@ private:
     int numberGeneral = 0;
     int getRandomNumber(int min, int max);
     std::vector<EnemyType> enableEnemy;
-
+    double enemyMultiplicator = 1.0 ;
 
 public:
     Wave();
@@ -64,6 +64,7 @@ public:
     int getNumberGeneral();
     void increaseWave();
     void resetWave();
+    double getEnemyMultiplicator();
 
 };
 

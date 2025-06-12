@@ -195,6 +195,7 @@ GameDisplay::~GameDisplay() {
 void GameDisplay::init()
 {
     theInterfaceBuilding->target=nullptr;
+    game->build(ROCKET, 400, 400);
     // =====================================================================
     // PROGRAMME DE TEST !!!
     // =====================================================================
@@ -205,9 +206,19 @@ void GameDisplay::init()
     // Build the buildings (type, x, y, width, height)
     game->build(SOLAR, 200, 200);
     game->build(EXTRACTOR, 200, 300);
-    game->build(ROCKET, 400, 400);
-    //game->build(CANNON, 50, 50);
 
+    //game->build(CANNON, 50, 50);
+    game->spawnEnemies(SCOUT,2);
+
+/*
+
+     game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
+     game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
+     game->spawnEnemies(TANK,1); // fonctionne encore
+     game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
+     game->spawnEnemies(JETPACK, 2); // fonctionne encore
+     game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
+     game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
      // game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
      // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
      // game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
@@ -218,6 +229,8 @@ void GameDisplay::init()
      // game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
      game->spawnEnemies(KRAKEN, 1);
     //game->spawnEnemies(ROBOT,1);
+    game->spawnEnemies(ROBOT,1);
+*/
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -313,19 +326,19 @@ void GameDisplay::drawGrid(QPainter *painter)
 {
 
     painter->setPen(QPen(QColor(100, 100, 100, 50), 1)); // Grille grise transparente
-
+    
     // Calculer les limites visibles de la grille
     int startX = co.gameSnapToGridX(co.screenToGameX(0));
     int endX = co.gameSnapToGridX(co.screenToGameX(width())) + GRID_SIZE;
     int startY = co.gameSnapToGridY(co.screenToGameY(0));
     int endY = co.gameSnapToGridY(co.screenToGameY(height())) + GRID_SIZE;
-
+    
     // Dessiner les lignes verticales
     for (int x = startX; x <= endX; x += GRID_SIZE) {
         int screenX = co.gameToScreenX(x);
         painter->drawLine(screenX, 0, screenX, height());
     }
-
+    
     // Dessiner les lignes horizontales
     for (int y = startY; y <= endY; y += GRID_SIZE) {
         int screenY = co.gameToScreenY(y);

@@ -80,9 +80,22 @@ void Flamethrower::shoot()
 
         if (distanceImpact <= range)
         {
-            // Pensée à changer le temp (5)
-            Burn* newBurnEffect = new Burn(this->level, 5 );
-            enemy->addEffect(newBurnEffect);
+            bool alreadyBurning = false;
+            std::vector<Effect*> enemyEffects = enemy->getEffects();
+            for (Effect* effect : enemyEffects) {
+                if (dynamic_cast<Burn*>(effect)) {
+                    alreadyBurning = true;
+                    break;
+                }
+            }
+
+            if (!alreadyBurning)
+            {
+                // Pensée à changer le temp (5)
+                Burn* newBurnEffect = new Burn(this->level, 5.0);
+                enemy->addEffect(newBurnEffect);
+            }
+
             enemy->receiveDamage(atkDmg);
         }
     }
