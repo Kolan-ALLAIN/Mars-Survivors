@@ -14,6 +14,10 @@
 #include "QDebug"
 using namespace std;
 
+#include <QMessageBox>
+
+
+
 Game::Game(QObject *parent): QObject{parent}
 {
     timer = new QTimer(this);

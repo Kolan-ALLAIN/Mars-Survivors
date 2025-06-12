@@ -13,7 +13,7 @@
 #include "enemies/robot.h"
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h" // For Obstacle* type and its getters (getX, getY, etc.)
-
+#include <QMessageBox>
 #include "global.h"
 
 QMap<BuildingType, BuildingInfo> buildingInformation;
@@ -874,6 +874,15 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         default:
             break;
         }
+    }
+
+    if (event->key() == Qt::Key_Escape) {
+        int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
+        if (ret == QMessageBox::Yes) {
+            QApplication::quit();
+        }
+    } else {
+        QWidget::keyPressEvent(event);
     }
 }
 
