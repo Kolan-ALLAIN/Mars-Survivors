@@ -258,6 +258,17 @@ void GameDisplay::stopDrawing() {
     timer->stop();
 }
 
+
+vector<BuildingType> WeaponTypes = {
+    CANNON,
+    SHOCKWAVEGRENADELAUNCHER,
+    FLAMETHROWER,
+    ROCKETLAUNCHER,
+    GIGALASER,
+    TESLA,
+    MINIGUN,
+};
+
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
@@ -281,31 +292,110 @@ void GameDisplay::paintEvent(QPaintEvent *event)
             );
 
         QPoint mousePos = mapFromGlobal(QCursor::pos());
-        QPoint drawPos = mousePos - QPoint(toDraw.width() / 2, toDraw.height() / 2);
-        double snapX = co.screenSnapToGridX(drawPos.x()), snapY = co.screenSnapToGridY(drawPos.y());
-        double snapXcenter = co.screenSnapToGridX(mousePos.x()), snapYcenter = co.screenSnapToGridY(mousePos.y());
+        double snapXcenter = co.screenSnapToGridX(mousePos.x());
+        double snapYcenter = co.screenSnapToGridY(mousePos.y());
 
-        // Taille du rectangle (zone d’occupation)
         int rectW = toDraw.width();
         int rectH = toDraw.height();
+
+        // Cas particulier du GIGALASER
         if (draggedType == GIGALASER) {
             rectW = co.gameToScreenLength(3 * 20);  // 3 cases
             rectH = co.gameToScreenLength(4 * 20);  // 4 cases
+
+            // Si l'orientation change l'axe, on swap largeur/hauteur
+            if (orientation == RIGHT || orientation == LEFT) {
+                std::swap(rectW, rectH);
+            }
         }
 
+        // Calcule des coordonnées pour centrer l’image
+        double snapX = snapXcenter - rectW / 2.0;
+        double snapY = snapYcenter - rectH / 2.0;
+
+        // --- Affichage de la zone de tir ---
+        if (::find(WeaponTypes.begin(), WeaponTypes.end(), draggedType) != WeaponTypes.end()) {
+            int atkRange = co.gameToScreenLength(buildingInformation[draggedType].atk_range);
+            QPointF center(snapXcenter, snapYcenter);
+            qDebug()<<"witdh"<<buildingInformation[draggedType].width<<"\n height"<<buildingInformation[draggedType].height<<"\n x"<<snapX<<"\n y"<<snapY;
+            if (draggedType == GIGALASER) {
+                int addx = 0, addy = 0;
+                int range = 200;
+
+                switch (orientation) {
+                case UP:
+                    addx = 60;
+                    addy = -range;
+                    break;
+                case RIGHT:
+                    addx = range;
+                    addy = 60;
+                    break;
+                case DOWN:
+                    addx = 60;
+                    addy = range;
+                    break;
+                case LEFT:
+                    addx = -range;
+                    addy = 60;
+                    break;
+                }
+
+                painter.setBrush(QColor(0, 0, 255, 25));
+                painter.setPen(QPen(QColor(0, 0, 255, 25), 2));
+                painter.drawRect(snapXcenter, snapYcenter,
+                                 co.gameToScreenLength(addx), co.gameToScreenLength(addy));
+            }
+            else if (buildingInformation[draggedType].atk_angle == 360) {
+                QRectF circleRect(center.x() - atkRange, center.y() - atkRange,
+                                  atkRange * 2, atkRange * 2);
+                painter.save();
+                painter.setBrush(QColor(0, 0, 255, 25));
+                painter.setPen(QPen(QColor(0, 0, 255, 25), 2));
+                painter.drawEllipse(circleRect);
+                painter.restore();
+            }
+            else if (buildingInformation[draggedType].atk_angle != 0) {
+                QRectF arcRect(center.x() - atkRange, center.y() - atkRange,
+                               atkRange * 2, atkRange * 2);
+                int startAngle = 0, atkAngle2 = buildingInformation[draggedType].atk_angle / 2;
+
+                switch (orientation) {
+                case UP:
+                    startAngle = (90 - atkAngle2) * 16; break;
+                case RIGHT:
+                    startAngle = (360 - atkAngle2) * 16; break;
+                case DOWN:
+                    startAngle = (270 - atkAngle2) * 16; break;
+                case LEFT:
+                    startAngle = (180 - atkAngle2) * 16; break;
+                }
+
+                int spanAngle = buildingInformation[draggedType].atk_angle * 16;
+                painter.save();
+                painter.setBrush(QColor(0, 0, 255, 25));
+                painter.setPen(QPen(QColor(0, 0, 255, 25), 2));
+                painter.drawPie(arcRect, startAngle, spanAngle);
+                painter.restore();
+            }
+        }
+
+        // --- Affichage du bâtiment à poser ---
         painter.save();
         painter.translate(snapXcenter, snapYcenter);
         painter.rotate(orientation * 90);
         painter.translate(-snapXcenter, -snapYcenter);
-        painter.drawPixmap(snapX, snapY, toDraw);
+
+        painter.drawPixmap(snapX, snapY, rectW, rectH,draggedPixmap);
         painter.setBrush(QColor(0, 0, 0, 128));
         painter.drawRect(snapX, snapY, rectW, rectH);
+
         painter.restore();
     }
 
     drawInterface(&painter);
-
 }
+
 
 void GameDisplay::draw() {
     update();
@@ -889,14 +979,14 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         }
     }
 
-    if (event->key() == Qt::Key_Escape) {
-        int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
-        if (ret == QMessageBox::Yes) {
-            QApplication::quit();
-        }
-    } else {
-        QWidget::keyPressEvent(event);
-    }
+    // if (event->key() == Qt::Key_Escape) {
+    //     int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
+    //     if (ret == QMessageBox::Yes) {
+    //         QApplication::quit();
+    //     }
+    // } else {
+    //     QWidget::keyPressEvent(event);
+    // }
 }
 
 void GameDisplay::wheelEvent(QWheelEvent *event)
@@ -958,8 +1048,6 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event)
         }
     }
 }
-
-
 
 void GameDisplay::drawBuildings(QPainter *painter)
 {
@@ -1040,7 +1128,6 @@ void GameDisplay::drawBuildings(QPainter *painter)
         }
     }
 }
-
 
 void GameDisplay::drawProjectiles(QPainter *painter)
 {

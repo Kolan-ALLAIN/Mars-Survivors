@@ -299,3 +299,98 @@ BuildingInfo Database::getBuildingInfo(string type, int level)
 }
 
 
+EnemyInfo Database::getEnemyInfo(string type)
+{
+    EnemyInfo info;
+
+    if (!open())
+    {
+        qDebug() << "Impossible d'ouvrir la base.";
+        return info;
+    }
+
+    QSqlQuery query(db);
+
+    query.prepare("SELECT * FROM \"Enemy\" WHERE type = :type");
+    query.bindValue(":type", QString::fromStdString(type));
+
+    if (!query.exec())
+    {
+        qDebug() << "Erreur SQL : " << query.lastError().text();
+        close();
+        return info;
+    }
+
+    if (query.next())
+    {
+        // Remplir la structure avec les données SQL
+
+        //change le type de string à BuildingType
+        QString tmptype = query.value("type").toString();
+
+        if(tmptype=="scout")
+        {
+            info.type = SCOUT;
+        }
+        else if(tmptype =="soldier")
+        {
+            info.type = SOLDIER;
+        }
+        else if(tmptype =="kamikaze")
+        {
+            info.type = KAMIKAZE;
+        }
+        else if(tmptype =="sapper")
+        {
+            info.type = SAPPER;
+        }
+        else if(tmptype =="tank")
+        {
+            info.type = TANK;
+        }
+        else if(tmptype =="ufo")
+        {
+            info.type = UFO;
+        }
+        else if(tmptype =="jetpack")
+        {
+            info.type = JETPACK;
+        }
+        else if(tmptype =="drone")
+        {
+            info.type = DRONE;
+        }
+        else if(tmptype =="martian_general")
+        {
+            info.type = GENERAL;
+        }
+        else if(tmptype =="kraken")
+        {
+            info.type = KRAKEN;
+        }
+        else if(tmptype =="giant_robot")
+        {
+            info.type = ROBOT;
+        }
+
+
+        info.hp = query.value("hp").toInt();
+        info.size = query.value("size").toInt();
+        info.speed = query.value("speed").toDouble();
+
+        info.atk_dmg = query.value("atk_dmg").toInt();
+        info.atk_delay = query.value("atk_delay").toDouble();
+        info.atk_range = query.value("atk_range").toInt();
+        info.atk_angle = query.value("atk_angle").toInt();
+        info.atk_radius = query.value("atk_radius").toDouble();
+        info.path = query.value("path").toString();
+    }
+    else
+    {
+        qDebug() << "Aucun Ennemie trouvé pour type =" << QString::fromStdString(type);
+    }
+
+    close();
+    return info;
+}
+
