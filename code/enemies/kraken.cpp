@@ -2,6 +2,7 @@
 #include "buildings/building.h"
 #include "game.h"
 #include "projectiles/enemymissile.h"
+#include "projectiles/robotdisablingmissile.h"
 #include <cmath>
 #include <limits>
 

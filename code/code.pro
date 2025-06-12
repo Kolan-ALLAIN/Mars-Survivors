@@ -21,6 +21,7 @@ SOURCES += \
     enemies/jetpack.cpp \
     enemies/kamikaze.cpp \
     enemies/kraken.cpp \
+    enemies/robot.cpp \
     enemies/sapper.cpp \
     enemies/scout.cpp \
     enemies/tank.cpp \
@@ -44,6 +45,7 @@ SOURCES += \
     enemies/soldier.cpp \
     database/database.cpp \
     main.cpp \
+    projectiles/robotdisablingmissile.cpp \
     projectiles/shockwavegrenade.cpp \
     screens/creditsmenu.cpp \
     screens/gamedisplay.cpp \
@@ -74,6 +76,7 @@ HEADERS += \
     enemies/jetpack.h \
     enemies/kamikaze.h \
     enemies/kraken.h \
+    enemies/robot.h \
     enemies/sapper.h \
     enemies/scout.h \
     enemies/tank.h \
@@ -97,6 +100,7 @@ HEADERS += \
     game.h \
     enemies/soldier.h \
     database/database.h \
+    projectiles/robotdisablingmissile.h \
     projectiles/shockwavegrenade.h \
     screens/creditsmenu.h \
     screens/gamedisplay.h \

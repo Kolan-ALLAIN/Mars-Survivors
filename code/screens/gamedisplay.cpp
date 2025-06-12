@@ -10,6 +10,7 @@
 #include "enemies/soldier.h"
 #include "enemies/kraken.h"
 #include "enemies/general.h"
+#include "enemies/robot.h"
 #include "ui_gamedisplay.h"
 #include "buildings/obstacle.h" // For Obstacle* type and its getters (getX, getY, etc.)
 
@@ -211,7 +212,8 @@ void GameDisplay::init()
      // game->spawnEnemies(JETPACK, 2); // fonctionne encore
      // game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
      // game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
-     game->spawnEnemies(KRAKEN, 1);
+     // game->spawnEnemies(KRAKEN, 1);
+    game->spawnEnemies(ROBOT,1);
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -1027,7 +1029,7 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         if (!projectile) continue; // Sécurité
 
         // Ne dessine que les projectiles qui n'ont pas encore touché
-        if (!projectile->hasTouched()) {
+        if (!projectile->hasTouched() ) {
             //qDebug() << "drawProjectiles - Dessin du projectile à x:" << projectile->getX() << "y:" << projectile->getY();
 
             // Ici, vous pouvez ajouter des dynamic_cast pour différents types de projectiles
@@ -1208,10 +1210,10 @@ void GameDisplay::drawEnemy(QPainter *painter)
                     path = ":/images/ennemie/jet-pack.png";
                 }
 
-                // if(dynamic_cast<Robot*>(enemy))
-                // {
-                //     path = ":/images/ennemie/robot.png";
-                // }
+                if(dynamic_cast<Robot*>(enemy))
+                {
+                    path = ":/images/ennemie/robot.png";
+                }
 
                 else if(dynamic_cast<Ufo*>(enemy))
                 {
@@ -1268,7 +1270,6 @@ void GameDisplay::drawEnemy(QPainter *painter)
             if (distance < 50.0)
             {
                 double ratio = enemy->getPercentHp();
-                qDebug() << ratio;
                 if (ratio <= 0) return;
                 int enemyX = co.gameToScreenX(enemy->getX());
                 int enemyY = co.gameToScreenY(enemy->getY());
@@ -1315,8 +1316,6 @@ void GameDisplay::resetInterfaceBuilding() {
 
 void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone)
 {
-
-
     QString name;
     double damage;
     double attackDelay;

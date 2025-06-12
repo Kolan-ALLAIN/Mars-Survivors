@@ -10,6 +10,7 @@
 #include "enemies/drone.h"
 #include "enemies/general.h"
 #include "enemies/kraken.h"
+#include "enemies/robot.h"
 #include "QDebug"
 using namespace std;
 
@@ -78,7 +79,6 @@ void Game::gameLoop() {
             (**it).update(delta);
         }
     }
-
     energyConsumption = 0;
     maxEnergy = 0;
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
@@ -105,7 +105,7 @@ void Game::gameLoop() {
     // Mise à jour et nettoyage des projectiles
     for (std::vector<Projectile *>::iterator it = projectiles->begin(); it != projectiles->end();) {
         (**it).update(delta);
-        if ((**it).hasTouched()) {
+        if ((**it).hasTouched() && (**it).isFinished()) {
             delete *it;
             it = projectiles->erase(it);
         }
@@ -730,6 +730,35 @@ void Game::spawnEnemies(EnemyType type, int nb)
             enemies->push_back(newKraken);
         }
         break;
+    case ROBOT:
+        for (int i = 0; i < nb; i++) {
+            uniform_int_distribution<int> distr(0, 3);
+            uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
+            uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
+
+            switch (distr(eng)) {
+            case 0: // gauche
+                x = -64;
+                y = distrY(eng);
+                break;
+            case 1: // droite
+                x = SCREEN_WIDTH;
+                y = distrY(eng);
+                break;
+            case 2: // haut
+                y = -64;
+                x = distrX(eng);
+                break;
+            case 3: // bas
+                y = SCREEN_HEIGHT;
+                x = distrX(eng);
+                break;
+            }
+
+            Robot* newRobot = new Robot(this, x, y);
+            enemies->push_back(newRobot);
+        }
+        break;
     default:
         break;
     }
@@ -764,3 +793,4 @@ void Game::addZap(double startX, double startY, double endX, double endY, double
 std::vector<Zap*>& Game::getZaps() {
     return zaps;
 }
+
