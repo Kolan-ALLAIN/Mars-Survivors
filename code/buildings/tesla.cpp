@@ -6,21 +6,27 @@
 using namespace std;
 
 Tesla::Tesla(Game* game, int buildX, int buildY, Orientation orient)
-: Weapon(game, TESLA, buildX, buildY, 60, 60, orient)
+: Weapon(game, TESLA, buildX, buildY, orient)
 {
-    defaultDelay =DEFAULT_TESLA_DELAY;
-    atkDelay = DEFAULT_TESLA_ATK_DELAY;
-    atkAngle = DEFAULT_TESLA_ATK_ANGLE;
-    atkRange = DEFAULT_TESLA_ATK_RANGE;
-    firingCost = DEFAULT_TESLA_FIRING_COST;
-    buildingCost = DEFAULT_TESLA_BUILDING_COST;
-    energyConsumption = DEFAULT_TESLA_ENERGY_CONSUMPTION;
-    maxHp = DEFAULT_TESLA_MAX_HP;
-    hp = DEFAULT_TESLA_MAX_HP;
-    upgradeCost = DEFAULT_TESLA_UPGRADE_COST;
-    level = DEFAULT_TESLA_LEVEL;
-    atkDmg = 10;
+    d = new Database();
 
+    BuildingInfo info = d->getBuildingInfo("tesla",1);
+    path = info.path;
+    w = info.width;
+    h = info.height;
+    defaultDelay = info.atk_delay;
+    atkDelay = info.atk_delay;
+    atkAngle = info.atk_angle;
+    atkRange = info.atk_range;
+    atkDmg = info.atk_dmg;
+    firingCost = info.atk_cost;
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+    BuildingInfo info2 = d->getBuildingInfo("tesla",2);
+    upgradeCost=info2.building_cost;
+    level = info.level;
     locateNearestEnemy();
 }
 const double Building::DEFAULT_TESLA_DELAY = 1;

@@ -1,16 +1,24 @@
 #include "wall.h"
 #include "game.h"
+#include "global.h"
 
-wall::wall(Game* game, int buildX, int buildY)
-    : Building(game, WALL, buildX, buildY, 40, 40)
+Wall::Wall(Game* game, int buildX, int buildY)
+    : Building(game, WALL, buildX, buildY)
 {
-    buildingCost = DEFAULT_WALL_BUILDING_COST;
-    energyConsumption = DEFAULT_WALL_ENERGY_CONSUMPTION;
-    maxHp = DEFAULT_WALL_MAX_HP;
-    hp = DEFAULT_WALL_HP;
-    upgradeCost = DEFAULT_WALL_UPGRADE_COST;
-    level = DEFAULT_WALL_LEVEL;
+    d = new Database();
 
+    BuildingInfo info = d->getBuildingInfo("wall", 1);
+    w = info.width;
+    h = info.height;
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+
+    BuildingInfo info2 = d->getBuildingInfo("wall", 2);
+    upgradeCost = DEFAULT_WALL_UPGRADE_COST;
+    level = info.level;
+    path = info.path;
 }
 
 const int Building::DEFAULT_WALL_BUILDING_COST = 25;
@@ -20,14 +28,13 @@ const int Building::DEFAULT_WALL_HP = 200;
 const int Building::DEFAULT_WALL_UPGRADE_COST = 50;
 const int Building::DEFAULT_WALL_LEVEL = 1;
 
-wall::~wall() {}
-
-void wall::update(double dt)
-{
-
+Wall::~Wall() {
+    delete d;
 }
 
-bool wall::upgrade()
+void Wall::update(double dt) {}
+
+bool Wall::upgrade()
 {
     if (gameRef->consumeMatter(upgradeCost))
     {

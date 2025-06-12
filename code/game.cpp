@@ -288,7 +288,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         break;
     case WALL:
         if (consumeMatter(Building::DEFAULT_WALL_BUILDING_COST)) {
-            newBuilding = new wall(this, buildX, buildY);
+            newBuilding = new Wall(this, buildX, buildY);
         }
         break;
     case MINIGUN:

@@ -16,8 +16,7 @@ private:
     double atkDelay = 1;
     double defaultAtkDelay = 1;
     double speed = 100; // Par exemple
-    int damage = 1;
-    bool isAtk = false;
+    int damage = 2;
 };
 
 #endif // SCOUT_H

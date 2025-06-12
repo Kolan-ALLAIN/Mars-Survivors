@@ -2,14 +2,25 @@
 #include "game.h"
 
 SolarPanel::SolarPanel(Game* game, int buildX, int buildY)
-    : Production(game, SOLAR, buildX, buildY, 40, 40)
+    : Production(game, SOLAR, buildX, buildY)
 {
-    hp = DEFAULT_SOLAR_PANEL_HP;
-    maxHp = DEFAULT_SOLAR_PANEL_MAX_HP;
-    energyProd = DEFAULT_SOLAR_PANEL_ENERGY_PROD;
-    level=DEFAULT_SOLAR_PANEL_LEVEL;
-    type=SOLAR;
-    upgradeCost=DEFAULT_SOLAR_PANEL_UPGRADE_COST;
+
+    d = new Database();
+
+    BuildingInfo info = d->getBuildingInfo("solar_panel",1);
+    matterProd = info.matter_prod;
+    energyConsumption = info.energy_consumption;
+    w = info.width;
+    h = info.height;
+    hp = info.hp;
+    maxHp = info.hp;
+    level=info.level;
+    type= info.type;
+    BuildingInfo info2 = d->getBuildingInfo("solar_panel",2);
+    upgradeCost=info2.building_cost;
+    energyProd = info.energy_prod;
+    path = info.path;
+
 }
 
 const int Building::DEFAULT_SOLAR_PANEL_HP = 40;
@@ -19,7 +30,9 @@ const int Building::DEFAULT_SOLAR_PANEL_LEVEL = 1;
 const int Building::DEFAULT_SOLAR_PANEL_UPGRADE_COST = 150;
 const int Building::DEFAULT_SOLAR_PANEL_BUILDING_COST = 100;
 
-SolarPanel::~SolarPanel() {}
+SolarPanel::~SolarPanel() {
+    delete d;
+}
 
 void SolarPanel::update(double dt) {}
 

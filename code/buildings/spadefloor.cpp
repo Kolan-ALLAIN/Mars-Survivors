@@ -2,16 +2,24 @@
 #include "game.h"
 
 SpadeFloor::SpadeFloor(Game* game, int buildX, int buildY, Orientation orient)
-    : Weapon(game, SPADEFLOOR, buildX, buildY, 40, 40, orient)
+    : Weapon(game, SPADEFLOOR, buildX, buildY,orient)
 {
-    atkDmg=Building::DEFAULT_SPADEFLOOR_DAMAGE;
-    maxHp=Building::DEFAULT_SPADEFLOOR_MAX_HP;
-    hp=Building::DEFAULT_SPADEFLOOR_HP;
-    level=Building::DEFAULT_SPADEFLOOR_LEVEL;
-    upgradeCost = Building::DEFAULT_SPADEFLOOR_UPGRADE_COST;
-    buildingCost = Building::DEFAULT_SPADEFLOOR_BUILDING_COST;
-    atkDelay=DEFAULT_SPADEFLOOR_ATKDELAY;
-    defaultDelay=DEFAULT_SPADEFLOOR_ATKDELAY;
+
+    d = new Database();
+
+    BuildingInfo info = d->getBuildingInfo("spade_floor",1);
+    w = info.width;
+    h = info.height;
+    atkDmg=info.atk_dmg;
+    maxHp=info.hp;
+    hp=info.hp;
+    level=info.level;
+    BuildingInfo info2 = d->getBuildingInfo("spade_floor",2);
+    upgradeCost = info2.building_cost;
+    buildingCost = info.building_cost;
+    atkDelay=info.atk_delay;
+    defaultDelay=info.atk_delay;
+    path = info.path;
 }
 
 const int Building::DEFAULT_SPADEFLOOR_MAX_HP=150;
@@ -22,7 +30,9 @@ const int Building::DEFAULT_SPADEFLOOR_DAMAGE = 3;
 const int Building::DEFAULT_SPADEFLOOR_BUILDING_COST = 50;
 const double Building::DEFAULT_SPADEFLOOR_ATKDELAY = 0.1;
 
-SpadeFloor::~SpadeFloor() {}
+SpadeFloor::~SpadeFloor() {
+    delete d;
+}
 
 void SpadeFloor::update(double dt)
 {

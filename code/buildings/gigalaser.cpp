@@ -2,23 +2,34 @@
 #include "game.h"
 
 GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
-    : Weapon(game, GIGALASER, buildX, buildY,(orient == LEFT || orient == RIGHT) ? 80 : 60,
-             (orient == LEFT || orient == RIGHT) ? 60 : 80, orient)
+    : Weapon(game, GIGALASER, buildX, buildY, orient)
 {
-    defaultDelay = 3;
-    atkDelay = 3;
-    atkAngle = 90;
-    atkRange = 200;
-    firingCost = 1;
-    buildingCost = 1;
-    energyConsumption = 3;
-    maxHp = 80;
-    hp = 80;
-    upgradeCost = 150;
-    level = 1;
+    d = new Database();
+
+
+    BuildingInfo info = d->getBuildingInfo("gigalaser",1);
+    w = (orient == LEFT || orient == RIGHT) ? info.width : info.height;
+    h = (orient == LEFT || orient == RIGHT) ? info.height : info.width;
+    defaultDelay = info.atk_delay;
+    atkDelay = info.atk_delay;
+    atkAngle = info.atk_angle;
+    atkRange = info.atk_range;
+    firingCost = info.atk_cost;
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+    BuildingInfo info2 = d->getBuildingInfo("gigalaser",2);
+    upgradeCost = info2.building_cost;
+    level = info.level;
     locateNearestEnemy();
+    path = info.path;
 }
 
+GigaLaser::~GigaLaser()
+{
+    delete d;
+}
 
 bool GigaLaser::isfiring()
 {

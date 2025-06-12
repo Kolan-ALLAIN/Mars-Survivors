@@ -76,7 +76,8 @@ class GameDisplay: public QWidget {
         BuildingType draggedType;
         CoordinateSystem co;
         Orientation orientation = UP;
-        interfaceBuilding * theInterfaceBuilding = new interfaceBuilding;
+        interfaceBuilding * theInterfaceBuilding = nullptr;
+        QHash<QString, QPixmap> imageCache;
 
     public:
         GameDisplay(QWidget *parent = nullptr);
@@ -105,6 +106,7 @@ class GameDisplay: public QWidget {
         void drawInterfaceBuilding(QPainter *painter);
         void updateInterfaceText();
         void drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone);
+        QPixmap getCachedPixmap(QString path);
 };
 
 
