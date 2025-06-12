@@ -6,11 +6,18 @@
 #include <limits>
 
 Robot::Robot(Game* game, int startX, int startY)
-    : Enemy(game, startX, startY, 96, 96, 5000, 55, 40, EnemyCategory::BOSS)
-{
-    currentTarget = nullptr;
-    lastDisabledTarget = nullptr;
-    atkDelay = 0.0;
+    : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
+    w = 16;
+    h = 16;
+    maxHp = 25;
+    hp = maxHp;
+    spd = 50;
+    dmg = 5;
+    spd = 30;
+    defaultDelay = 0.0;
+    atkDelay = defaultDelay;
+    targetBuilding = nullptr;
+
 }
 
 void Robot::update(double dt) {
@@ -44,7 +51,7 @@ void Robot::update(double dt) {
         if (distance > 0.0) {
             if (distance > range) {
                 // Déplacement vers la cible
-                double step = speed * dt;
+                double step = spd * dt;
                 double normDx = dx / distance;
                 double normDy = dy / distance;
                 x += normDx * step;
@@ -60,7 +67,7 @@ void Robot::update(double dt) {
                     gameRef->addProjectile(missile);
 
                     lastDisabledTarget = currentTarget;  // mémorise la cible désactivée
-                    atkDelay = defaultAtkDelay;
+                    atkDelay = defaultDelay;
                     attacking = true;
                 } else {
                     attacking = false;

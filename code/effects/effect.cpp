@@ -5,8 +5,6 @@ Effect::Effect(int level, double time) {
     lvl = level;
 }
 
-Effect::~Effect() {}
-
 bool Effect::isDurationOver() {
     return duration <= 0;
 }

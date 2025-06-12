@@ -30,7 +30,7 @@ class Enemy {
         int spd; // Vitesse de déplacement
         double atkDelay;
         double defaultDelay;
-        int dmg;           // Dégâts infligés par l'ennemi
+        int dmg = 0;           // Dégâts infligés par l'ennemi
         EnemyCategory category; // Catégorie de l'ennemi
         Building* targetBuilding;
         Game *gameRef;
@@ -38,7 +38,7 @@ class Enemy {
         std::vector<Effect*> effects;
 
     public:
-        Enemy(Game *game, int startX, int startY, int width, int height, int health, int speed, int damage, EnemyCategory cat);
+        Enemy(Game *game, int startX, int startY, EnemyCategory cat);
         virtual ~Enemy() {}
         virtual void update(double dt) = 0;
         void receiveDamage(int amount);
@@ -55,12 +55,7 @@ class Enemy {
         std::vector<Effect*> getEffects();
         void addEffect(Effect * aEffect);
         virtual void onDeath();
-        virtual void receiveHealing(double amount) {
-            if (hp < maxHp) {
-                hp += amount;
-                if (hp > maxHp) hp = maxHp;
-            }
-        }
+        virtual void receiveHealing(double amount);
         EnemyCategory getCategory() const;
         Building* currentTarget;
         virtual int getScoreValue();

@@ -83,6 +83,7 @@ class Game: public QObject
         std::vector<Explosion*> explosions;
         std::vector<Zap*> zaps;
         std::vector<Fire*> fires;
+        bool paused = false;
 
 
     private slots:
@@ -125,7 +126,11 @@ class Game: public QObject
         double getDefaultWaveCountdown();
         void setScore(int newScore);
         static bool gameFinished;
+<<<<<<< HEAD
         bool paused = false;
+=======
+        void invertepaused();
+>>>>>>> kolan
 
 
     signals:

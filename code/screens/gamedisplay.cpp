@@ -1,5 +1,5 @@
 #include <QEvent>
-#include "gamedisplay.h"
+#include "screens/gamedisplay.h"
 #include "enemies/kamikaze.h"
 #include "enemies/sapper.h"
 #include "enemies/scout.h"
@@ -15,6 +15,7 @@
 #include "buildings/obstacle.h" // For Obstacle* type and its getters (getX, getY, etc.)
 #include <QMessageBox>
 #include "global.h"
+#include "game.h"
 
 QMap<BuildingType, BuildingInfo> buildingInformation;
 void setbuildingInformation()
@@ -979,6 +980,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         }
     }
 
+<<<<<<< HEAD
     // if (event->key() == Qt::Key_Escape) {
     //     int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
     //     if (ret == QMessageBox::Yes) {
@@ -987,6 +989,18 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     // } else {
     //     QWidget::keyPressEvent(event);
     // }
+=======
+    if (event->key() == Qt::Key_Escape) {
+        int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
+        if (ret == QMessageBox::Yes) {
+            QApplication::quit();
+        }
+    } else if (event->key() == Qt::Key_Space) {
+        game->invertepaused();
+    } else {
+        QWidget::keyPressEvent(event);
+    }
+>>>>>>> kolan
 }
 
 void GameDisplay::wheelEvent(QWheelEvent *event)

@@ -14,12 +14,8 @@ public:
     virtual int getScoreValue() override;
 
 private:
-    Building* currentTarget = nullptr;
-    double atkDelay = 0.0;
-    double defaultAtkDelay = 2.8;
-    double speed = 50.0;
-    double range = 100.0;
     Building* lastDisabledTarget = nullptr;
+    int range = 100;
 };
 
 #endif // ROBOT_H

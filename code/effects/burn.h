@@ -13,6 +13,7 @@ class Burn: public Effect {
     public:
         Burn(int level);
         Burn(int level, double time);
+        ~Burn();
         int getDamage();
         void update(double dt);
 };
