@@ -16,7 +16,6 @@ private:
     double defaultAtkDelay = 1;
     double speed = 50; // Par exemple
     int damage = 10 ;
-    bool isAtk = false;
 
     bool deathHandled = false;
 };

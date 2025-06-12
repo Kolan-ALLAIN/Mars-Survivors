@@ -148,12 +148,12 @@ void Sapper::update(double dt) {
             if (touching) {
                 currentTarget->receiveDamage(damage);
                 atkDelay += defaultAtkDelay;
-                isAtk = true;
+                attacking = true;
             }
         }
     } else {
         atkDelay -= dt;
-        isAtk = false;
+        attacking = false;
     }
 }
 void Sapper::onDeath() {

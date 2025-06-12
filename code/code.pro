@@ -17,6 +17,7 @@ SOURCES += \
     enemies/general.cpp \
     enemies/jetpack.cpp \
     enemies/kamikaze.cpp \
+    enemies/kraken.cpp \
     enemies/sapper.cpp \
     enemies/scout.cpp \
     enemies/tank.cpp \
@@ -66,10 +67,12 @@ HEADERS += \
     enemies/general.h \
     enemies/jetpack.h \
     enemies/kamikaze.h \
+    enemies/kraken.h \
     enemies/sapper.h \
     enemies/scout.h \
     enemies/tank.h \
     enemies/ufo.h \
+    global.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
     projectiles/enemybullet.h \

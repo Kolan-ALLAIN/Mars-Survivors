@@ -62,7 +62,7 @@ void JetPack::update(double dt) {
 
             x += normDx * stepDistance;
             y += normDy * stepDistance;
-            isAtk = false;
+            attacking = false;
         } else if (touching && atkDelay <= 0.0) {
             // En contact → attaque avec projectile
             double missileX = x + w / 2.0 - 8;
@@ -72,12 +72,12 @@ void JetPack::update(double dt) {
             gameRef->addProjectile(bullet);
 
             atkDelay = defaultAtkDelay;
-            isAtk = true;
+            attacking = true;
         } else {
             // Rechargement de l'attaque"
             atkDelay -= dt;
             if (atkDelay < 0.0) atkDelay = 0.0;
-            isAtk = false;
+            attacking = false;
         }
     }
 }

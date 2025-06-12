@@ -17,7 +17,7 @@ private:
     double defaultAtkDelay = 1;
     double speed = 100; // Par exemple
     int damage = 1;
-    bool isAtk = false;
+
 };
 
 #endif // SAPPER_H

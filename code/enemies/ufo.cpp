@@ -50,15 +50,13 @@ void Ufo::update(double dt) {
         if (distance > 0.0) {
             if (distance > range) {
                 // Trop loin → déplacement vers la cible
-                std::cout << "dt=" << dt << ", speed=" << speed << std::endl;
                 double stepDistance = speed * dt;
                 double normDx = dx_move / distance;
                 double normDy = dy_move / distance;
                 x += normDx * stepDistance;
                 y += normDy * stepDistance;
 
-                isAtk = false; // Pas encore en train d'attaquer
-                std::cout << "Ufo moving to target: dx=" << normDx << ", dy=" << normDy << ", x=" << x << ", y=" << y << std::endl;
+                attacking = false; // Pas encore en train d'attaquer
             } else if (atkDelay <= 0.0) {
                 // En portée et prêt à tirer
                 double missileX = x + w / 2.0 - 8;
@@ -68,12 +66,12 @@ void Ufo::update(double dt) {
                 gameRef->addProjectile(missile);
 
                 atkDelay = defaultAtkDelay;
-                isAtk = true;
+                attacking = true;
             } else {
                 // En portée mais rechargement en cours → attendre
                 atkDelay -= dt;
                 if (atkDelay < 0.0) atkDelay = 0.0;
-                isAtk = false;
+                attacking = false;
             }
         }
     }

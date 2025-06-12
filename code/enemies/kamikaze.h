@@ -14,7 +14,7 @@ private:
     double defaultAtkDelay = 1;
     double speed = 75; // Par exemple
     int damage = 50;
-    bool isAtk = false;
+
 };
 
 #endif // KAMIKAZE_H

@@ -1,5 +1,6 @@
 #include "wall.h"
 #include "game.h"
+#include "global.h"
 
 Wall::Wall(Game* game, int buildX, int buildY)
     : Building(game, WALL, buildX, buildY)
@@ -13,6 +14,7 @@ Wall::Wall(Game* game, int buildX, int buildY)
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
+
     BuildingInfo info2 = d->getBuildingInfo("wall", 2);
     upgradeCost = DEFAULT_WALL_UPGRADE_COST;
     level = info.level;
