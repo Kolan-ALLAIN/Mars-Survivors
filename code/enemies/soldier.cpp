@@ -38,7 +38,8 @@ void Soldier::update(double dt) {
         currentTarget = newClosestTarget;
     }
 
-    // applications des effets notament le shockwave
+    // LES EFFETS PS : ajout * factor dans le mouvement !
+    double factor = 1;
     for (auto it = effects.begin(); it != effects.end(); )
     {
         Effect* effect = *it;
@@ -53,6 +54,12 @@ void Soldier::update(double dt) {
         else
         {
             Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            Stun* stunEffect = dynamic_cast<Stun*>(effect);
+            SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            if (stunEffect)
+            {
+                return;
+            }
             if (shockwaveEffect)
             {
 
@@ -60,6 +67,11 @@ void Soldier::update(double dt) {
                 this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
                 this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
             }
+            if (slowDownEffect)
+            {
+                factor = 0.5;
+            }
+
             ++it;
         }
     }
@@ -89,8 +101,8 @@ void Soldier::update(double dt) {
                 double normalizedDx = dx_move / distance;
                 double normalizedDy = dy_move / distance;
 
-                x += normalizedDx * stepDistance;
-                y += normalizedDy * stepDistance;
+                x += normalizedDx * stepDistance * factor;
+                y += normalizedDy * stepDistance * factor;
             }
             // sinon on est en contact, donc on ne bouge pas
         }

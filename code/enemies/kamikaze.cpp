@@ -35,6 +35,8 @@ void Kamikaze::update(double dt) {
         currentTarget = newClosestTarget;
     }
 
+    // LES EFFETS PS : ajout * factor dans le mouvement !
+    double factor = 1;
     for (auto it = effects.begin(); it != effects.end(); )
     {
         Effect* effect = *it;
@@ -49,6 +51,12 @@ void Kamikaze::update(double dt) {
         else
         {
             Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            Stun* stunEffect = dynamic_cast<Stun*>(effect);
+            SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            if (stunEffect)
+            {
+                return;
+            }
             if (shockwaveEffect)
             {
 
@@ -56,6 +64,11 @@ void Kamikaze::update(double dt) {
                 this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
                 this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
             }
+            if (slowDownEffect)
+            {
+                factor = 0.5;
+            }
+
             ++it;
         }
     }
@@ -79,8 +92,8 @@ void Kamikaze::update(double dt) {
             double normalizedDx = dx_move / distance;
             double normalizedDy = dy_move / distance;
 
-            x += normalizedDx * stepDistance;
-            y += normalizedDy * stepDistance;
+            x += normalizedDx * stepDistance * factor;
+            y += normalizedDy * stepDistance * factor;
         } else if (touching) {
             // Explosion : dégâts à la cible
             currentTarget->receiveDamage(damage);

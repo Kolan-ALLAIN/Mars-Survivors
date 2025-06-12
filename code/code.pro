@@ -5,6 +5,8 @@ CONFIG += c++17
 SOURCES += \
     Effect/effect.cpp \
     Effect/shockwave.cpp \
+    Effect/slowdown.cpp \
+    Effect/stun.cpp \
     buildings/gigalaser.cpp \
     buildings/interfacebuilding.cpp \
     buildings/minigun.cpp \
@@ -12,6 +14,7 @@ SOURCES += \
     buildings/rocketlauncher.cpp \
     buildings/shockwavegrenadelauncher.cpp \
     buildings/spadefloor.cpp \
+    buildings/tesla.cpp \
     buildings/wall.cpp \
     enemies/kamikaze.cpp \
     enemies/sapper.cpp \
@@ -49,6 +52,8 @@ SOURCES += \
 HEADERS += \
     Effect/effect.h \
     Effect/shockwave.h \
+    Effect/slowdown.h \
+    Effect/stun.h \
     buildings/gigalaser.h \
     buildings/interfacebuilding.h \
     buildings/minigun.h \
@@ -56,6 +61,7 @@ HEADERS += \
     buildings/rocketlauncher.h \
     buildings/shockwavegrenadelauncher.h \
     buildings/spadefloor.h \
+    buildings/tesla.h \
     buildings/wall.h \
     enemies/kamikaze.h \
     enemies/sapper.h \

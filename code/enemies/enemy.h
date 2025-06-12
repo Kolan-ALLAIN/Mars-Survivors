@@ -4,6 +4,8 @@
 
 #include <vector>
 #include "Effect/shockwave.h"
+#include "Effect/stun.h"
+#include "Effect/slowdown.h"
 
 // Forward declaration for Building to avoid circular dependencies
 // The full definition of Building will be included in enemy.cpp and soldier.cpp
