@@ -1168,7 +1168,7 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 }
                 else if(dynamic_cast<Sapper*>(enemy))
                 {
-                    path = ":/images/ennemie/soldat.png";
+                    path = ":/images/ennemie/sapper.png";
                 }
                 else if(dynamic_cast<Kamikaze*>(enemy))
                 {
