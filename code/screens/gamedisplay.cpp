@@ -769,6 +769,8 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     case Qt::Key_S:
         co.modifyScrollY(20);
         break;
+    case Qt::Key_F10:
+        game->addMatter(100000000);
     default:
         break;
     }
