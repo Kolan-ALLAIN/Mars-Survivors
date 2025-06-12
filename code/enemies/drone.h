@@ -10,9 +10,7 @@ class Drone : public Enemy {
         void update(double dt) override;
         virtual void onDeath();
         virtual int getScoreValue() override;
-        QString getPath();
     private:
-        QString path;
         bool deathHandled = false;
         double range;
 };

@@ -16,6 +16,8 @@ General::General(Game* game, int startX, int startY)
     defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
+    w = info.size;
+    h = w;
 
     healRange = 100.0; // Rayon de soin
     healAmount = 15; // PV restaurés

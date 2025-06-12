@@ -36,7 +36,7 @@ class Enemy {
         Game *gameRef;
         bool attacking = false;
         std::vector<Effect*> effects;
-        QString path;
+        QString path = ":/images/batiments/texturebug.png";
 
     public:
         Enemy(Game *game, int startX, int startY, EnemyCategory cat);

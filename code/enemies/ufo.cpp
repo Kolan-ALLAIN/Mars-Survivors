@@ -19,6 +19,8 @@ Ufo::Ufo(Game* game, int startX, int startY)
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
     atkRange = info.atk_range;
+    w = info.size;
+    h = w;
 }
 
 void Ufo::update(double dt) {

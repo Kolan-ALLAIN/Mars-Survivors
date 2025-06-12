@@ -1316,14 +1316,17 @@ void GameDisplay::drawEnemy(QPainter *painter)
             if(!enemy->isAttacking())
             {
                 QString path = enemy->getPath();
-                 QPixmap enemyImg = getCachedPixmap(path);
+                QPixmap enemyImg = getCachedPixmap(path);
                 if (enemyImg.isNull()) {
-                    enemyImg = getCachedPixmap(":/images/batiments/TextureBug.png");
+                    enemyImg = getCachedPixmap(":/images/batiments/texturebug.png");
                 }
+                // qDebug()<<"path"<<path<<
+                //     "\n null ?"<<enemyImg.isNull();
+
+                /////////
 
 
-
-
+                ////:////
 
                 QPixmap scaled = enemyImg.scaled(co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                 painter->drawPixmap(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()), scaled);

@@ -9,12 +9,10 @@ class Kamikaze: public Enemy {
         void update(double dt) override;
         void onDeath() override;
         virtual int getScoreValue() override;
-        QString getPath();
 
     private:
         int deathDmg;
         int deathRange;
-        QString path;
 };
 
 #endif // KAMIKAZE_H

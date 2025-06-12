@@ -14,9 +14,11 @@ Kamikaze::Kamikaze(Game *game, int startX, int startY)
     defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
+    w = info.size;
+    h = w;
 
-    deathDmg = 100;
-    deathRange = 40;
+    deathDmg = info.death_dmg;
+    deathRange = info.death_radius;
 }
 
 void Kamikaze::update(double dt) {

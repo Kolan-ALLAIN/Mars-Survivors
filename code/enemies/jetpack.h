@@ -10,9 +10,7 @@ class JetPack: public Enemy {
         void update(double dt) override;
         void onDeath() override;
         virtual int getScoreValue() override;
-        QString getPath();
     private:
-        QString path;
 };
 
 #endif // JETPACK_H

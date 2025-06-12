@@ -14,6 +14,8 @@ Soldier::Soldier(Game *game, int startX, int startY)
     defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
+    w = info.size;
+    h = w;
 }
 
 void Soldier::update(double dt) {

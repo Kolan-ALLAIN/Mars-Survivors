@@ -18,6 +18,8 @@ Kraken::Kraken(Game* game, int startX, int startY)
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
     atkRange = info.atk_range;
+    w = info.size;
+    h = w;
 
 }
 

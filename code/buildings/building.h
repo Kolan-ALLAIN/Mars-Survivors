@@ -31,7 +31,7 @@ class Building: public Obstacle {
         int buildingCost;
         int upgradeCost;
         int level = 1;
-        QString path = ":/images/batiments/TextureBug.png";
+        QString path = ":/images/batiments/texturebug.png";
 
     public:
         Building(Game* game, BuildingType buildType, int buildX, int buildY);

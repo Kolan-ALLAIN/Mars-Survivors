@@ -11,7 +11,6 @@ public:
     void onDeath() override;
     double getHealRange() const { return healRange; }
     virtual int getScoreValue() override;
-    QString getPath();
 
 private:
     void healNearbyMartians(double dt);
@@ -19,7 +18,6 @@ private:
     double healAmount;
     double healCooldown;
     double currentHealCooldown;
-    QString path;
 };
 
 #endif

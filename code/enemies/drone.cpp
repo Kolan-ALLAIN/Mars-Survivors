@@ -15,6 +15,8 @@ Drone::Drone(Game *game, int startX, int startY)
     EnemyInfo info = game->getDb()->getEnemyInfo("drone");
     path = info.path;
     maxHp = info.hp;
+    w = info.size;
+    h = w;
     hp = maxHp;
     spd = info.speed;
     dmg = info.atk_dmg;

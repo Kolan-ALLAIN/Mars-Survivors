@@ -17,6 +17,8 @@ Robot::Robot(Game* game, int startX, int startY)
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
     range = info.atk_range;
+    w = info.size;
+    h = w;
 
 }
 
