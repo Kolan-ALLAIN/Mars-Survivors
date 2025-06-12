@@ -295,19 +295,19 @@ void GameDisplay::drawGrid(QPainter *painter)
 {
 
     painter->setPen(QPen(QColor(100, 100, 100, 50), 1)); // Grille grise transparente
-    
+
     // Calculer les limites visibles de la grille
     int startX = co.gameSnapToGridX(co.screenToGameX(0));
     int endX = co.gameSnapToGridX(co.screenToGameX(width())) + GRID_SIZE;
     int startY = co.gameSnapToGridY(co.screenToGameY(0));
     int endY = co.gameSnapToGridY(co.screenToGameY(height())) + GRID_SIZE;
-    
+
     // Dessiner les lignes verticales
     for (int x = startX; x <= endX; x += GRID_SIZE) {
         int screenX = co.gameToScreenX(x);
         painter->drawLine(screenX, 0, screenX, height());
     }
-    
+
     // Dessiner les lignes horizontales
     for (int y = startY; y <= endY; y += GRID_SIZE) {
         int screenY = co.gameToScreenY(y);
@@ -863,7 +863,7 @@ void GameDisplay::wheelEvent(QWheelEvent *event)
 {
     double numDegrees = event->angleDelta().y() / 600.0;
     QPoint mousePos = mapFromGlobal(QCursor::pos());
-    
+
     // Pour zoomer sur la souris, il faut ajuster l'offset pour que le point sous la souris reste fixe
     double beforeZoomX = co.screenToGameX(mousePos.x());
     double beforeZoomY = co.screenToGameY(mousePos.y());
@@ -1150,11 +1150,13 @@ void GameDisplay::drawEnemy(QPainter *painter)
                 QPixmap scaled = enemyImg.scaled(co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                 painter->drawPixmap(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()), scaled);
             }
-            else {
+            else if(enemy->getTargetBuilding() != nullptr)
+            {
                 // animation enemy qui tape
                 painter->setBrush(QColor(255, 0, 0, 191));
                 painter->drawRect(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()),
                                   co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()));
+
             }
 
             double enemyCenterX = co.gameToScreenX(enemy->getX() + enemy->getWidth() / 2.0);
