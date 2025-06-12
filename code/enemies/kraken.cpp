@@ -34,6 +34,49 @@ void Kraken::update(double dt) {
 
     targetBuilding = bestTarget;
 
+    // LES EFFETS PS : ajout * factor dans le mouvement !
+    double factor = 1;
+    for (auto it = effects.begin(); it != effects.end(); )
+    {
+        Effect* effect = *it;
+
+        effect->update(dt);
+
+        if (effect->isDurationOver())
+        {
+            delete effect;
+            it = effects.erase(it);
+        }
+        else
+        {
+            Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            Stun* stunEffect = dynamic_cast<Stun*>(effect);
+            SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            Burn* burnEffect = dynamic_cast<Burn*>(effect);
+            if (stunEffect)
+            {
+                return;
+            }
+            if (shockwaveEffect)
+            {
+
+                double forceMultiplier = 0.25 * effect->getLevel();
+                this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
+                this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
+            }
+            if (slowDownEffect)
+            {
+                factor = 0.5;
+            }
+            if (burnEffect)
+            {
+                hp -= burnEffect->getDamage();
+            }
+
+            ++it;
+        }
+    }
+
     if (targetBuilding) {
         double dx = (targetBuilding->getX() + targetBuilding->getWidth() / 2.0) - (x + w / 2.0);
         double dy = (targetBuilding->getY() + targetBuilding->getHeight() / 2.0) - (y + h / 2.0);
@@ -45,8 +88,8 @@ void Kraken::update(double dt) {
                 double step = speed * dt;
                 double normDx = dx / distance;
                 double normDy = dy / distance;
-                x += normDx * step;
-                y += normDy * step;
+                x += normDx * step * factor;
+                y += normDy * step * factor;
             } else if (atkDelay <= 0.0) {
                 // En portée → Attaque
                 double missileX = x + w / 2.0 - 8;

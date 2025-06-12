@@ -4,6 +4,7 @@
 #include <vector>
 #include "buildings/weapon.h"
 #include "database/database.h"
+#include "effects/burn.h"
 
 class Flamethrower : public Weapon
 {
@@ -13,8 +14,11 @@ public:
     void update(double dt) override;
     bool upgrade() override;
     const int OrigienAtkDmg = 5;
+    bool isfiring();
+    void setFire(bool state);
 private:
     void shoot();
+    bool fire = false;
     Database* d;
 
 };

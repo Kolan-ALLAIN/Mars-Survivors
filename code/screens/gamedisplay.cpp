@@ -767,7 +767,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         bool success = false;
 
         //choisir l'orientation
-        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER) {
+        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER) {
             success = game->build(
                 draggedType,
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
@@ -808,7 +808,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
     }
 
     if (event->key() == Qt::Key_R && isDragging && (
-            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType == GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER
+            draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType == GIGALASER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER
             )) {
         orientation = static_cast<Orientation>((orientation + 1) % 4); // UP → RIGHT → DOWN → LEFT
         update();
@@ -1155,6 +1155,33 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         if (zap->duration <= 0.0) {
             delete zap;
             zaps.erase(zaps.begin() + i);
+        }
+    }
+
+    std::vector<Fire*>& fires = game->getFires();
+
+    for (int i = static_cast<int>(fires.size()) - 1; i >= 0; --i)
+    {
+        Fire* f = fires[i];
+        if (!f) continue;
+        QPointF start(co.gameToScreenX(f->startX), co.gameToScreenY(f->startY));
+        QPointF end(co.gameToScreenX(f->endX), co.gameToScreenY(f->endY));
+        double screenRadius = co.gameToScreenLength(f->radius);
+        QPainterPath path;
+        path.moveTo(start);
+        path.arcTo(end.x() - screenRadius, end.y() - screenRadius,
+                   screenRadius * 2, screenRadius * 2,
+                   QLineF(end, start).angle(), 30);
+        path.closeSubpath();
+        painter->save();
+        painter->setBrush(QColor(252, 124, 10, 100));
+        painter->setPen(Qt::NoPen);
+        painter->drawPath(path);
+        painter->restore();
+        f->duration -= 0.05;
+        if (f->duration <= 0.0) {
+            delete f;
+            fires.erase(fires.begin() + i);
         }
     }
 }

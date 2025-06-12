@@ -35,6 +35,49 @@ void Ufo::update(double dt) {
 
     targetBuilding = bestTarget;
 
+    // LES EFFETS PS : ajout * factor dans le mouvement !
+    double factor = 1;
+    for (auto it = effects.begin(); it != effects.end(); )
+    {
+        Effect* effect = *it;
+
+        effect->update(dt);
+
+        if (effect->isDurationOver())
+        {
+            delete effect;
+            it = effects.erase(it);
+        }
+        else
+        {
+            Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            Stun* stunEffect = dynamic_cast<Stun*>(effect);
+            SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+            Burn* burnEffect = dynamic_cast<Burn*>(effect);
+            if (stunEffect)
+            {
+                return;
+            }
+            if (shockwaveEffect)
+            {
+
+                double forceMultiplier = 1.0 + effect->getLevel();
+                this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
+                this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
+            }
+            if (slowDownEffect)
+            {
+                factor = 0.5;
+            }
+            if (burnEffect)
+            {
+                hp -= burnEffect->getDamage();
+            }
+
+            ++it;
+        }
+    }
+
     if (targetBuilding) {
         double bX = targetBuilding->getX();
         double bY = targetBuilding->getY();
@@ -53,8 +96,8 @@ void Ufo::update(double dt) {
                 double stepDistance = speed * dt;
                 double normDx = dx_move / distance;
                 double normDy = dy_move / distance;
-                x += normDx * stepDistance;
-                y += normDy * stepDistance;
+                x += normDx * stepDistance * factor;
+                y += normDy * stepDistance * factor;
 
                 attacking = false; // Pas encore en train d'attaquer
             } else if (atkDelay <= 0.0) {
