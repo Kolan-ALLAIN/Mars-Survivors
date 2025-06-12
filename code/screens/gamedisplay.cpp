@@ -317,7 +317,7 @@ void GameDisplay::paintEvent(QPaintEvent *event)
         if (::find(WeaponTypes.begin(), WeaponTypes.end(), draggedType) != WeaponTypes.end()) {
             int atkRange = co.gameToScreenLength(buildingInformation[draggedType].atk_range);
             QPointF center(snapXcenter, snapYcenter);
-
+            qDebug()<<"witdh"<<buildingInformation[draggedType].width<<"\n height"<<buildingInformation[draggedType].height<<"\n x"<<snapX<<"\n y"<<snapY;
             if (draggedType == GIGALASER) {
                 int addx = 0, addy = 0;
                 int range = 200;
@@ -979,14 +979,14 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         }
     }
 
-    if (event->key() == Qt::Key_Escape) {
-        int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
-        if (ret == QMessageBox::Yes) {
-            QApplication::quit();
-        }
-    } else {
-        QWidget::keyPressEvent(event);
-    }
+    // if (event->key() == Qt::Key_Escape) {
+    //     int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
+    //     if (ret == QMessageBox::Yes) {
+    //         QApplication::quit();
+    //     }
+    // } else {
+    //     QWidget::keyPressEvent(event);
+    // }
 }
 
 void GameDisplay::wheelEvent(QWheelEvent *event)
@@ -1048,8 +1048,6 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event)
         }
     }
 }
-
-
 
 void GameDisplay::drawBuildings(QPainter *painter)
 {
@@ -1130,7 +1128,6 @@ void GameDisplay::drawBuildings(QPainter *painter)
         }
     }
 }
-
 
 void GameDisplay::drawProjectiles(QPainter *painter)
 {

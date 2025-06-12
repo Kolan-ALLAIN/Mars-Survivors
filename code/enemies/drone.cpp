@@ -10,6 +10,7 @@
 
 Drone::Drone(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 16, 16, 25, 30, 10, EnemyCategory::FLYING) {
+
     defaultDelay = 1.3;
     targetBuilding = nullptr;
 }
