@@ -3,7 +3,7 @@
 #define ENEMIES_H
 
 #include <vector>
-#include "Effect/shockwave.h"
+#include "effects/shockwave.h"
 
 // Forward declaration for Building to avoid circular dependencies
 // The full definition of Building will be included in enemy.cpp and soldier.cpp

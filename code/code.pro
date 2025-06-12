@@ -3,8 +3,8 @@ CONFIG += c++17
 
 
 SOURCES += \
-    Effect/effect.cpp \
-    Effect/shockwave.cpp \
+    effects/effect.cpp \
+    effects/shockwave.cpp \
     buildings/gigalaser.cpp \
     buildings/interfacebuilding.cpp \
     buildings/minigun.cpp \
@@ -47,8 +47,8 @@ SOURCES += \
     wave.cpp
 
 HEADERS += \
-    Effect/effect.h \
-    Effect/shockwave.h \
+    effects/effect.h \
+    effects/shockwave.h \
     buildings/gigalaser.h \
     buildings/interfacebuilding.h \
     buildings/minigun.h \
