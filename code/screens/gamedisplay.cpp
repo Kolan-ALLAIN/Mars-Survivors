@@ -1237,9 +1237,9 @@ void GameDisplay::drawEnemy(QPainter *painter)
             else if(enemy->getTargetBuilding() != nullptr)
             {
                 // animation enemy qui tape
-                painter->setBrush(QColor(255, 0, 0, 191));
-                painter->drawRect(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()),
-                                  co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()));
+                painter->setBrush(QColor(255, 0, 0, 127));
+                painter->drawRect(co.gameToScreenX(enemy->getTargetBuilding()->getX()), co.gameToScreenY(enemy->getTargetBuilding()->getY()),
+                                  co.gameToScreenLength(enemy->getTargetBuilding()->getWidth()), co.gameToScreenLength(enemy->getTargetBuilding()->getHeight()));
 
             }
 

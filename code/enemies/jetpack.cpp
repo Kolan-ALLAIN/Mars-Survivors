@@ -8,7 +8,7 @@
 JetPack::JetPack(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 32, 32, 30, 10, 20, EnemyCategory::FLYING) {
     defaultDelay = 1.5;
-    currentTarget = nullptr;
+    targetBuilding = nullptr;
 
 }
 
@@ -21,7 +21,7 @@ void JetPack::update(double dt) {
     std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
 
     if (obstacles->empty()) {
-        currentTarget = nullptr;
+        targetBuilding = nullptr;
     } else {
         for (Obstacle* obs : *obstacles) {
             Building *b = dynamic_cast<Building *>(obs);
@@ -36,14 +36,14 @@ void JetPack::update(double dt) {
                 }
             }
         }
-        currentTarget = newClosestTarget;
+        targetBuilding = newClosestTarget;
     }
 
-    if (currentTarget && !currentTarget->isBroken()) {
-        double bX = currentTarget->getX();
-        double bY = currentTarget->getY();
-        double bW = currentTarget->getWidth();
-        double bH = currentTarget->getHeight();
+    if (targetBuilding && !targetBuilding->isBroken()) {
+        double bX = targetBuilding->getX();
+        double bY = targetBuilding->getY();
+        double bW = targetBuilding->getWidth();
+        double bH = targetBuilding->getHeight();
 
         double targetX = bX + bW / 2.0;
         double targetY = bY + bH / 2.0;
@@ -68,7 +68,7 @@ void JetPack::update(double dt) {
             double missileX = x + w / 2.0 - 8;
             double missileY = y + h / 2.0 - 8;
 
-            EnemyBullet* bullet = new EnemyBullet(gameRef, missileX, missileY, 16, 16, currentTarget, 10);
+            EnemyBullet* bullet = new EnemyBullet(gameRef, missileX, missileY, 16, 16, targetBuilding, 10);
             gameRef->addProjectile(bullet);
 
             atkDelay = defaultAtkDelay;

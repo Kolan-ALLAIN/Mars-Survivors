@@ -11,7 +11,7 @@
 Drone::Drone(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 16, 16, 25, 30, 10, EnemyCategory::FLYING) {
     defaultDelay = 1.3;
-    currentTarget = nullptr;
+    targetBuilding = nullptr;
 }
 
 void Drone::update(double dt) {
@@ -35,13 +35,13 @@ void Drone::update(double dt) {
             }
         }
     }
-    currentTarget = newClosestTarget;
+    targetBuilding = newClosestTarget;
 
-    if (currentTarget) {
-        double bX = currentTarget->getX();
-        double bY = currentTarget->getY();
-        double bW = currentTarget->getWidth();
-        double bH = currentTarget->getHeight();
+    if (targetBuilding) {
+        double bX = targetBuilding->getX();
+        double bY = targetBuilding->getY();
+        double bW = targetBuilding->getWidth();
+        double bH = targetBuilding->getHeight();
 
         double targetX = bX + bW / 2.0;
         double targetY = bY + bH / 2.0;
@@ -61,7 +61,7 @@ void Drone::update(double dt) {
             double missileX = x + w / 2.0 - 8;
             double missileY = y + h / 2.0 - 8;
 
-            EnemyBullet* missile = new EnemyBullet(gameRef, missileX, missileY, 16, 16, currentTarget, 10);
+            EnemyBullet* missile = new EnemyBullet(gameRef, missileX, missileY, 16, 16, targetBuilding, 10);
             gameRef->addProjectile(missile);
 
             atkDelay = defaultAtkDelay;

@@ -10,7 +10,7 @@
 Sapper::Sapper(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, 16, 16, 30, 120, 1, EnemyCategory::NORMAL) { // Adjusted stats for Sapper
     defaultDelay = 1;
-    currentTarget = nullptr;
+    targetBuilding = nullptr;
 }
 
 void Sapper::update(double dt) {
@@ -24,7 +24,7 @@ void Sapper::update(double dt) {
     std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
 
     if (obstacles->empty()) {
-        currentTarget = nullptr;
+        targetBuilding = nullptr;
     } else {
         for (Obstacle* obs : *obstacles) {
             Building *b = dynamic_cast<Building *>(obs);
@@ -51,11 +51,11 @@ void Sapper::update(double dt) {
             }
         }
 
-        // Set currentTarget based on priority
+        // Set targetBuilding based on priority
         if (newClosestProductionTarget) {
-            currentTarget = newClosestProductionTarget;
+            targetBuilding = newClosestProductionTarget;
         } else {
-            currentTarget = newClosestOtherTarget;
+            targetBuilding = newClosestOtherTarget;
         }
     }
 
@@ -96,14 +96,14 @@ void Sapper::update(double dt) {
             ++it;
         }
     }
-    if (currentTarget) {
-        if (currentTarget->isBroken()) {
-            currentTarget = nullptr;
+    if (targetBuilding) {
+        if (targetBuilding->isBroken()) {
+            targetBuilding = nullptr;
         } else {
-            double bX = currentTarget->getX();
-            double bY = currentTarget->getY();
-            double bW = currentTarget->getWidth();
-            double bH = currentTarget->getHeight();
+            double bX = targetBuilding->getX();
+            double bY = targetBuilding->getY();
+            double bW = targetBuilding->getWidth();
+            double bH = targetBuilding->getHeight();
 
             double targetX = bX + bW / 2.0;
             double targetY = bY + bH / 2.0;
@@ -124,7 +124,7 @@ void Sapper::update(double dt) {
                 // Vérifie s'il y aurait collision avec un autre bâtiment (non cible)
                 bool collision = false;
                 for (Obstacle* obs : *obstacles) {
-                    if (obs == currentTarget) continue;
+                    if (obs == targetBuilding) continue;
                     Building* b = dynamic_cast<Building*>(obs);
                     if (!b || b->isBroken()) continue;
 
@@ -149,16 +149,16 @@ void Sapper::update(double dt) {
     }
 
     if (atkDelay <= 0) {
-        if (currentTarget) {
-            double bX = currentTarget->getX();
-            double bY = currentTarget->getY();
-            double bW = currentTarget->getWidth();
-            double bH = currentTarget->getHeight();
+        if (targetBuilding) {
+            double bX = targetBuilding->getX();
+            double bY = targetBuilding->getY();
+            double bW = targetBuilding->getWidth();
+            double bH = targetBuilding->getHeight();
 
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (touching) {
-                currentTarget->receiveDamage(damage);
+                targetBuilding->receiveDamage(damage);
                 atkDelay += defaultAtkDelay;
                 attacking = true;
             }
