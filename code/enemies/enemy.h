@@ -36,6 +36,7 @@ class Enemy {
         Game *gameRef;
         bool attacking = false;
         std::vector<Effect*> effects;
+        QString path;
 
     public:
         Enemy(Game *game, int startX, int startY, EnemyCategory cat);
@@ -59,6 +60,7 @@ class Enemy {
         EnemyCategory getCategory() const;
         Building* currentTarget;
         virtual int getScoreValue();
+        QString getPath();
 };
 
 #endif // ENEMIES_H

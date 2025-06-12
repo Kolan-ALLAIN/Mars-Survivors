@@ -87,3 +87,9 @@ void Enemy::receiveHealing(double amount) {
         if (hp > maxHp) hp = maxHp;
     }
 }
+
+
+QString Enemy::getPath()
+{
+    return path;
+}

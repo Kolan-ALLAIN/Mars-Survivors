@@ -182,8 +182,10 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
     connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
     connect(game, SIGNAL(gameStarted()), this, SLOT(init()));
+    connect(this, SIGNAL(requestGoToHome()),parent, SLOT(goToHome()));
 
     setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
+
 }
 
 GameDisplay::~GameDisplay() {
@@ -972,10 +974,15 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         }
     }
 
-    if (event->key() == Qt::Key_Escape) {
-        int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
+    if (event->key() == Qt::Key_Escape and !isDragging) {
+        game->invertepaused();
+        int ret = QMessageBox::question(this, "Retour au menu", "Voulez-vous vraiment retourner au menu principal ?");
         if (ret == QMessageBox::Yes) {
-            QApplication::quit();
+            emit requestGoToHome();
+        }
+        else
+        {
+            game->invertepaused();
         }
     } else if (event->key() == Qt::Key_Space) {
         game->invertepaused();
@@ -1308,66 +1315,16 @@ void GameDisplay::drawEnemy(QPainter *painter)
         {
             if(!enemy->isAttacking())
             {
-                if(dynamic_cast<Soldier*>(enemy))
-                {
-                    path = ":/images/ennemie/soldat.png";
-                }
-                else if(dynamic_cast<Scout*>(enemy))
-                {
-                    path = ":/images/ennemie/scout.png";
-                }
-                else if(dynamic_cast<Sapper*>(enemy))
-                {
-                    path = ":/images/ennemie/sapeur.png";
-                }
-                else if(dynamic_cast<Kamikaze*>(enemy))
-                {
-                    path = ":/images/ennemie/kamikaze.png";
-
-                }
-                else if(dynamic_cast<Tank*>(enemy))
-                {
-                    path = ":/images/ennemie/tank.png";
-
-                }
-                else if(dynamic_cast<Drone*>(enemy))
-                {
-                    path = ":/images/ennemie/drone.png";
-                }
-
-                if(dynamic_cast<Kraken*>(enemy))
-                {
-                    path = ":/images/ennemie/kraken.png";
-                }
-
-                else if(dynamic_cast<JetPack*>(enemy))
-                {
-                    path = ":/images/ennemie/jet-pack.png";
-                }
-
-                if(dynamic_cast<Robot*>(enemy))
-                {
-                    path = ":/images/ennemie/robot.png";
-                }
-
-                else if(dynamic_cast<Ufo*>(enemy))
-                {
-                    path = ":/images/ennemie/ovni.png";
-                }
-
-                else if(dynamic_cast<General*>(enemy))
-                {
-                    path = ":/images/ennemie/general.png";
-                }
-
-                else
-                {
-                    path = ":/images/batiments/texturebug.png";
+                QString path = enemy->getPath();
+                 QPixmap enemyImg = getCachedPixmap(path);
+                if (enemyImg.isNull()) {
+                    enemyImg = getCachedPixmap(":/images/batiments/TextureBug.png");
                 }
 
 
 
-                QPixmap enemyImg = getCachedPixmap(path);
+
+
                 QPixmap scaled = enemyImg.scaled(co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                 painter->drawPixmap(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()), scaled);
             }
