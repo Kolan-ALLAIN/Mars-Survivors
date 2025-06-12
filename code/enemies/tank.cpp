@@ -33,6 +33,44 @@
             }
         }
 
+        // LES EFFETS PS : ajout * factor dans le mouvement !
+        double factor = 1;
+        for (auto it = effects.begin(); it != effects.end(); )
+        {
+            Effect* effect = *it;
+
+            effect->update(dt);
+
+            if (effect->getisFinish())
+            {
+                delete effect;
+                it = effects.erase(it);
+            }
+            else
+            {
+                Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+                Stun* stunEffect = dynamic_cast<Stun*>(effect);
+                SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
+                if (stunEffect)
+                {
+                    return;
+                }
+                if (shockwaveEffect)
+                {
+
+                    double forceMultiplier = 1.0 + effect->getLevel();
+                    this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
+                    this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
+                }
+                if (slowDownEffect)
+                {
+                    factor = 0.5;
+                }
+
+                ++it;
+            }
+        }
+
         currentTarget = bestTarget;
 
         if (currentTarget) {
@@ -53,8 +91,8 @@
                     double stepDistance = speed * dt;
                     double normDx = dx_move / distance;
                     double normDy = dy_move / distance;
-                    x += normDx * stepDistance;
-                    y += normDy * stepDistance;
+                    x += normDx * stepDistance * factor;
+                    y += normDy * stepDistance * factor;
                 } else if (atkDelay <= 0.0) {
                     // En portée → tirer un missile
                     double missileX = x + w / 2.0 - 8;  // Centrage du missile (w = 48, missile = 16)
@@ -65,13 +103,17 @@
 
 
                     atkDelay = defaultAtkDelay;
-                    isAtk = true;
+                    attacking = true;
                 } else {
                     atkDelay -= dt;
-                    isAtk = false;
+                    attacking = false;
                 }
             }
         }
+    }
+
+    void Tank::onDeath() {
+
     }
 
 

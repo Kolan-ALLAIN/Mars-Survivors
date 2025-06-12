@@ -1,0 +1,104 @@
+#include "tesla.h"
+#include "Effect/slowdown.h"
+#include "Effect/stun.h"
+#include "game.h"
+
+using namespace std;
+
+Tesla::Tesla(Game* game, int buildX, int buildY, Orientation orient)
+: Weapon(game, TESLA, buildX, buildY, orient)
+{
+    d = new Database();
+
+    BuildingInfo info = d->getBuildingInfo("tesla",1);
+    path = info.path;
+    w = info.width;
+    h = info.height;
+    defaultDelay = info.atk_delay;
+    atkDelay = info.atk_delay;
+    atkAngle = info.atk_angle;
+    atkRange = info.atk_range;
+    atkDmg = info.atk_dmg;
+    firingCost = info.atk_cost;
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+    BuildingInfo info2 = d->getBuildingInfo("tesla",2);
+    upgradeCost=info2.building_cost;
+    level = info.level;
+    locateNearestEnemy();
+}
+const double Building::DEFAULT_TESLA_DELAY = 1;
+const double Building::DEFAULT_TESLA_ATK_DELAY = 1;
+const int Building::DEFAULT_TESLA_ATK_ANGLE = 360;
+const double Building::DEFAULT_TESLA_ATK_RANGE = 130;
+const int Building::DEFAULT_TESLA_FIRING_COST = 0;
+const int Building::DEFAULT_TESLA_BUILDING_COST = 150;
+const int Building::DEFAULT_TESLA_ENERGY_CONSUMPTION = 15;
+const int Building::DEFAULT_TESLA_MAX_HP = 70;
+const int Building::DEFAULT_TESLA_HP = 70;
+const int Building::DEFAULT_TESLA_UPGRADE_COST = 150;
+const int Building::DEFAULT_TESLA_LEVEL = 1;
+
+Tesla::~Tesla() {}
+
+void Tesla::update(double dt)
+{
+    if (!broken && !disabled) {
+        if (targetEnemy == nullptr || targetEnemy->isDead()) {
+            locateNearestEnemy();
+        }
+        if (atkDelay - dt <= 0) {
+            if (targetEnemy != nullptr && !targetEnemy->isDead() && gameRef->consumeMatter(firingCost)) {
+                atkDelay = defaultDelay;
+                shoot();
+            }
+        }
+        else {
+            atkDelay -= dt;
+        }
+    }
+}
+
+void Tesla::shoot()
+{
+    if (!targetEnemy || !gameRef)
+        return; // Sécurité : pas de cible ou pas de contexte de jeu
+
+    gameRef->addZap(x,y,targetEnemy->getX(),targetEnemy->getY(),0.5 );
+
+    random_device rd;
+    default_random_engine eng(rd());
+    uniform_int_distribution<int> distr(1, 10);
+
+    if (distr(eng)==7)
+    {
+        Stun* newStun = new Stun(2,this->level);
+        targetEnemy->addEffect(newStun);
+    }
+    else
+    {
+        SlowDown* newSlowDown = new SlowDown(5,this->level);
+        targetEnemy->addEffect(newSlowDown);
+    }
+
+    targetEnemy->receiveDamage(atkDmg);
+}
+
+bool Tesla::upgrade()
+{
+    if (gameRef->consumeMatter(upgradeCost)) {
+        // Coefficient logarithmique décroissant
+        double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
+        atkDmg +=5;
+        atkRange+=10;
+        int temp = maxHp;
+        maxHp += 20;
+        hp += maxHp-temp;
+        level += 1;
+        upgradeCost*=factor;
+        return true;
+    }
+    return false;
+}
