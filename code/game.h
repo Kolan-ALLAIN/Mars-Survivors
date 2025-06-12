@@ -29,7 +29,7 @@
 #include "buildings/tesla.h"
 
 
-const int WAVE_MAX = 5;
+const int WAVE_MAX = 50;
 
 struct Explosion
 {

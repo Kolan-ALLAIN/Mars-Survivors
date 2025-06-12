@@ -145,7 +145,11 @@ void Game::gameLoop() {
         score += 50;
         if (wave.getWaveNumber() != WAVE_MAX - 1) {
             waveCountdown = defaultWaveCoutdown ;
-            spawnEnemies(SOLDIER, wave.getNumberScout());
+            spawnEnemies(SCOUT, wave.getNumberScout());
+            spawnEnemies(SOLDIER, wave.getNumberSoldier());
+            spawnEnemies(SAPPER, wave.getNumberSapper());
+            spawnEnemies(TANK, wave.getNumberTank());
+            spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
 
 
 
