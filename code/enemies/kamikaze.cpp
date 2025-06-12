@@ -3,8 +3,17 @@
 #include "game.h"
 
 Kamikaze::Kamikaze(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 25, 50, 100, EnemyCategory::NORMAL) {
+    : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
+    w = 16;
+    h = 16;
+    maxHp = 25;
+    hp = maxHp;
+    spd = 50;
+    dmg = 5;
+    deathDmg = 100;
+    deathRange = 40;
     defaultDelay = 0.0;
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }
 
@@ -88,7 +97,7 @@ void Kamikaze::update(double dt) {
         bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
         if (!touching && distance > 0.0) {
-            double stepDistance = speed * dt;
+            double stepDistance = spd * dt;
             double normalizedDx = dx_move / distance;
             double normalizedDy = dy_move / distance;
 
@@ -96,12 +105,12 @@ void Kamikaze::update(double dt) {
             y += normalizedDy * stepDistance * factor;
         } else if (touching) {
             // Explosion : dégâts à la cible
-            targetBuilding->receiveDamage(damage);
+            targetBuilding->receiveDamage(dmg);
 
             double impactCenterX = x + sW / 2.0;
             double impactCenterY = y + sH / 2.0;
             double explosionRadius = 125.0; // rayon de l'explosion, ajustable
-            int areaDamage = damage / 2;   // dégâts réduits en zone
+            int areaDamage = dmg / 2;   // dégâts réduits en zone
 
             std::vector<Enemy*>* allEnemies = gameRef->getEnemies();
             for (Enemy* enemy : *allEnemies) {
@@ -142,5 +151,14 @@ void Kamikaze::update(double dt) {
 }
 
 void Kamikaze::onDeath() {
-
+    std::vector<Obstacle *> *obstacles = gameRef->getObstacles();
+    int deathRangeSquared = deathRange * deathRange, centerX = x + w / 2.0, centerY = y + h / 2;
+    for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
+        if (Building *b = dynamic_cast<Building *>(*it)) {
+            int dx = b->getX() + b->getWidth() / 2 - centerX, dy = b->getY() + b->getHeight() / 2 - centerY;
+            if (dx * dx + dy * dy <= deathRangeSquared) {
+                b->receiveDamage(deathDmg);
+            }
+        }
+    }
 }

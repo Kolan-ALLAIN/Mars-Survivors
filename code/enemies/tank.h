@@ -3,20 +3,14 @@
 
 #include "enemy.h"
 
-class Tank : public Enemy {
-public:
-    Tank(Game *game, int startX, int startY);
-    void update(double dt) override;
-    virtual void onDeath();
+class Tank: public Enemy {
+    private:
+        double range;
 
-private:
-    Building* currentTarget = nullptr;
-    double atkDelay = 0.5;
-    double defaultAtkDelay = 0.6;
-    double speed = 50; // Par exemple
-    int damage = 2;
-
-    double range;
+    public:
+        Tank(Game *game, int startX, int startY);
+        void update(double dt) override;
+        void onDeath() override;
 };
 
 #endif // TANK_H

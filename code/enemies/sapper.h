@@ -6,18 +6,11 @@
 #include <cmath>
 #include <limits>
 
-class Sapper : public Enemy {
-public:
-    Sapper(Game *game, int startX, int startY);
-    void update(double dt) override;
-    virtual void onDeath();
-private:
-    Building* currentTarget = nullptr;
-    double atkDelay = 1;
-    double defaultAtkDelay = 1;
-    double speed = 100; // Par exemple
-    int damage = 1;
-
+class Sapper: public Enemy {
+    public:
+        Sapper(Game *game, int startX, int startY);
+        void update(double dt) override;
+        void onDeath() override;
 };
 
 #endif // SAPPER_H

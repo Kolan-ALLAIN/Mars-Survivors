@@ -8,8 +8,15 @@
 #include <limits>
 
 Sapper::Sapper(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 30, 120, 1, EnemyCategory::NORMAL) { // Adjusted stats for Sapper
+    : Enemy(game, startX, startY, EnemyCategory::NORMAL) { // Adjusted stats for Sapper
+    w = 16;
+    h = 16;
+    maxHp = 30;
+    hp = maxHp;
+    spd = 120;
+    dmg = 1;
     defaultDelay = 1;
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }
 
@@ -114,7 +121,7 @@ void Sapper::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (!touching && distance > 0.0) {
-                double stepDistance = speed * dt;
+                double stepDistance = spd * dt;
                 double normalizedDx = dx_move / distance;
                 double normalizedDy = dy_move / distance;
 
@@ -158,8 +165,8 @@ void Sapper::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (touching) {
-                targetBuilding->receiveDamage(damage);
-                atkDelay += defaultAtkDelay;
+                targetBuilding->receiveDamage(dmg);
+                atkDelay += defaultDelay;
                 attacking = true;
             }
         }

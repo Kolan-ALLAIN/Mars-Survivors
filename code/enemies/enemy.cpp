@@ -4,8 +4,8 @@
 // No need for <vector>, <cmath>, <limits> here as they are used in derived class (Soldier) or not directly by base Enemy logic
 
 // Implémentation du constructeur de la classe Enemy.
-Enemy::Enemy(Game *game, int startX, int startY, int width, int height, int health, int speed, int damage, EnemyCategory cat)
-    : x(startX), y(startY), w(width), h(height), hp(health), maxHp(health), spd(speed), dmg(damage), category(cat), targetBuilding(nullptr) {
+Enemy::Enemy(Game *game, int startX, int startY, EnemyCategory cat)
+    : x(startX), y(startY), category(cat), targetBuilding(nullptr) {
     gameRef = game;
 }
 
@@ -77,4 +77,9 @@ EnemyCategory Enemy::getCategory() const {
     return category;
 }
 
-
+void Enemy::receiveHealing(double amount) {
+    if (hp < maxHp) {
+        hp += amount;
+        if (hp > maxHp) hp = maxHp;
+    }
+}

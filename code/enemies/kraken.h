@@ -3,18 +3,14 @@
 
 #include "enemies/enemy.h"
 
-class Kraken : public Enemy {
-public:
-    Kraken(Game* game, int startX, int startY);
-    void update(double dt) override;
-    void onDeath() override;
-private:
-    Building* currentTarget = nullptr;
-    double atkDelay = 0.5;
-    double defaultAtkDelay = 0.6;
-    double speed = 50; // Par exemple
-    int damage = 40;
-    double range;
+class Kraken: public Enemy {
+    private:
+        double atkRange;
+
+    public:
+        Kraken(Game* game, int startX, int startY);
+        void update(double dt) override;
+        void onDeath() override;
 };
 
 #endif // KRAKEN_H

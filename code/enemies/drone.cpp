@@ -9,8 +9,15 @@
 #include <QDebug>
 
 Drone::Drone(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 25, 30, 10, EnemyCategory::FLYING) {
+    : Enemy(game, startX, startY, EnemyCategory::FLYING) {
+    w = 16;
+    h = 16;
+    maxHp = 25;
+    hp = maxHp;
+    spd = 30;
+    dmg = 10;
     defaultDelay = 1.3;
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }
 
@@ -50,7 +57,7 @@ void Drone::update(double dt) {
         double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
 
         if (distance > 50) { // trop loin → on s'approche
-            double stepDistance = speed * dt;
+            double stepDistance = spd * dt;
             double normDx = dx_move / distance;
             double normDy = dy_move / distance;
             x += normDx * stepDistance;
@@ -64,7 +71,7 @@ void Drone::update(double dt) {
             EnemyBullet* missile = new EnemyBullet(gameRef, missileX, missileY, 16, 16, targetBuilding, 10);
             gameRef->addProjectile(missile);
 
-            atkDelay = defaultAtkDelay;
+            atkDelay = defaultDelay;
             attacking = true;
         } else {
             atkDelay -= dt;
@@ -78,7 +85,7 @@ void Drone::onDeath() {
         double impactCenterX = x + w / 2.0;
         double impactCenterY = y + h / 2.0;
         double explosionRadius = 100.0; // rayon de l'explosion
-        int areaDamage = damage * 3;    // dégâts en zone
+        int areaDamage = dmg * 3;    // dégâts en zone
 
         // Dégâts aux ennemis
         std::vector<Enemy*>* allEnemies = gameRef->getEnemies();

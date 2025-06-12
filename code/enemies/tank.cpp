@@ -6,11 +6,18 @@
 #include <limits>
 
 
-    Tank::Tank(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 48, 48, 130, 20, 0.5, EnemyCategory::NORMAL) {
-    defaultAtkDelay = 2.6; // Attaque lente
+Tank::Tank(Game *game, int startX, int startY)
+    : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
+    w = 48;
+    h = 48;
+    maxHp = 130;
+    hp = maxHp;
+    spd = 20;
+    dmg = 25;
+    defaultDelay = 2.6; // Attaque lente
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
-    range = 200 ; // 20$ cases de portée (en pixels si 1 case = 10px)
+    range = 200;
 }
 
     void Tank::update(double dt) {
@@ -88,7 +95,7 @@
             if (distance > 0.0) {
                 if (distance > range) {
                     // Trop loin → déplacement
-                    double stepDistance = speed * dt;
+                    double stepDistance = spd * dt;
                     double normDx = dx_move / distance;
                     double normDy = dy_move / distance;
                     x += normDx * stepDistance * factor;
@@ -102,7 +109,7 @@
                     gameRef->addProjectile(missile);
 
 
-                    atkDelay = defaultAtkDelay;
+                    atkDelay = defaultDelay;
                     attacking = true;
                 } else {
                     atkDelay -= dt;

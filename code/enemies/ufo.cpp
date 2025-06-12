@@ -6,12 +6,17 @@
 #include <limits>
 
 Ufo::Ufo(Game* game, int startX, int startY)
-    : Enemy(game, startX, startY, 48, 48, 120, 20, dmg, EnemyCategory::FLYING) {
-    defaultAtkDelay = 1.5; // Lente attaque
-    atkDelay = defaultAtkDelay;
+    : Enemy(game, startX, startY, EnemyCategory::FLYING) {
+    w = 48;
+    h = 48;
+    hp = 120;
+    maxHp = 120;
+    spd = 20;
+    defaultDelay = 1.5; // Lente attaque
+    atkDelay = defaultDelay;
+    atkRange = 80; // Portée de tir
+    dmg = 15;
     targetBuilding = nullptr;
-    range = 80; // Portée de tir
-    damage=dmg;
 }
 
 void Ufo::update(double dt) {
@@ -48,9 +53,9 @@ void Ufo::update(double dt) {
         double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
 
         if (distance > 0.0) {
-            if (distance > range) {
+            if (distance > atkRange) {
                 // Trop loin → déplacement vers la cible
-                double stepDistance = speed * dt;
+                double stepDistance = spd * dt;
                 double normDx = dx_move / distance;
                 double normDy = dy_move / distance;
                 x += normDx * stepDistance;
@@ -65,7 +70,7 @@ void Ufo::update(double dt) {
                 EnemyBullet* missile = new EnemyBullet(gameRef, missileX, missileY, 16, 16, targetBuilding, 15);
                 gameRef->addProjectile(missile);
 
-                atkDelay = defaultAtkDelay;
+                atkDelay = defaultDelay;
                 attacking = true;
             } else {
                 // En portée mais rechargement en cours → attendre
@@ -77,6 +82,4 @@ void Ufo::update(double dt) {
     }
 }
 
-void Ufo::onDeath() {
-
-}
+void Ufo::onDeath() {}

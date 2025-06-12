@@ -2,8 +2,15 @@
 #include "buildings/building.h"
 #include "game.h"
 Scout::Scout(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 16, 16, 20, 100, 1, EnemyCategory::NORMAL) {
+    : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
+    w = 16;
+    h = 16;
+    maxHp = 20;
+    hp = maxHp;
+    spd = 100;
+    dmg = 5;
     defaultDelay = 1;
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }
 
@@ -90,7 +97,7 @@ void Scout::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (!touching && distance > 0.0) {
-                double stepDistance = speed * dt;
+                double stepDistance = spd * dt;
                 double normalizedDx = dx_move / distance;
                 double normalizedDy = dy_move / distance;
 
@@ -110,8 +117,8 @@ void Scout::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (touching) {
-                targetBuilding->receiveDamage(damage);
-                atkDelay += defaultAtkDelay;
+                targetBuilding->receiveDamage(dmg);
+                atkDelay += defaultDelay;
                 attacking = true;
             }
         }

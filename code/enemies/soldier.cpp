@@ -4,9 +4,15 @@
 
 // Le constructeur du soldat appelle le constructeur de la classe de base "Enemy".
 Soldier::Soldier(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 32, 32, 60, 50, 1, EnemyCategory::NORMAL) { // Default stats
-    // std::cout << "A Soldier has spawned at (" << getX() << ", " << getY() << ")!" << std::endl;
+    : Enemy(game, startX, startY, EnemyCategory::NORMAL) { // Default stats
+    w = 32;
+    h = 32;
+    maxHp = 60;
+    hp = maxHp;
+    spd = 50;
+    dmg = 8;
     defaultDelay = 0.6;
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
 }
 
@@ -96,7 +102,7 @@ void Soldier::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (!touching && distance > 0.0) {
-                double stepDistance = speed * dt;
+                double stepDistance = spd * dt;
                 double normalizedDx = dx_move / distance;
                 double normalizedDy = dy_move / distance;
 
@@ -119,8 +125,8 @@ void Soldier::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (touching) {
-                targetBuilding->receiveDamage(damage);
-                atkDelay += defaultAtkDelay;
+                targetBuilding->receiveDamage(dmg);
+                atkDelay += defaultDelay;
                 attacking = true;
             }
         }

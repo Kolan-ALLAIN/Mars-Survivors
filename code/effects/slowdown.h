@@ -9,6 +9,7 @@ class SlowDown: public Effect {
     
     public:
         SlowDown(int level, double time);
+        ~SlowDown();
         void update(double dt) override;
         double getSpeedModifier();
 };

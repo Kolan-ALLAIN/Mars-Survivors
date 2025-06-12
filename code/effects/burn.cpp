@@ -8,6 +8,8 @@ Burn::Burn(int level, double time): Effect(level, time) {
     // BD
 }
 
+Burn::~Burn() {}
+
 int Burn::getDamage() {
     if (inflictDmg) {
         return dmg;
