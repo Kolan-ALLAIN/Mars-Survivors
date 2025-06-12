@@ -55,7 +55,6 @@ void RobotDisablingMissile::update(double dt)
     double stepDistance = speed * dt;
 
     if (distance <= stepDistance) {
-        qDebug() << "MISSILE A TOUCHÉ UN BÂTIMENT MAGALLLLLLLLL";
         // Collision → désactive le bâtiment
         target->setDisabledState(true);
         disabledTarget = target;
