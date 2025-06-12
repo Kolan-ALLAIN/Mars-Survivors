@@ -3,6 +3,7 @@ CONFIG += c++17
 
 
 SOURCES += \
+    effects/burn.cpp \
     effects/effect.cpp \
     effects/shockwave.cpp \
     buildings/gigalaser.cpp \
@@ -47,6 +48,7 @@ SOURCES += \
     wave.cpp
 
 HEADERS += \
+    effects/burn.h \
     effects/effect.h \
     effects/shockwave.h \
     buildings/gigalaser.h \

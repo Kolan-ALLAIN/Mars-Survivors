@@ -104,9 +104,7 @@ void ShockwaveGrenade::update(double dt)
         }
         touched = true; // Marque la balle comme ayant touché
         if (target->isDead()){
-            int temp = gameRef->getGameScore();
-            temp +=10;
-            gameRef->setScore(temp);
+            gameRef->setScore(gameRef->getGameScore() + 10);
         }
         gameRef->addExplosion(impactCenterX,impactCenterY, range, QColor(230, 6, 240, 100) );
     }

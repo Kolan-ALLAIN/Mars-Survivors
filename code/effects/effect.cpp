@@ -1,30 +1,14 @@
 #include "effect.h"
 
-Effect::Effect(double aDuration,int aLevel)
-{
-    duration=aDuration;
-    level=aLevel;
+Effect::Effect(double time, int level) {
+    duration = time;
+    lvl = level;
 }
 
-bool Effect::getisFinish()
-{
-    return isFinish;
+bool Effect::isDurationOver() {
+    return duration <= 0;
 }
 
-void Effect::update(double dt)
-{
-    if (duration-dt <= 0)
-    {
-        duration = 0;
-        isFinish = true;
-    }
-    else
-    {
-        duration -= dt;
-    }
-}
-
-int Effect::getLevel()
-{
-    return level;
+int Effect::getLevel() {
+    return lvl;
 }
