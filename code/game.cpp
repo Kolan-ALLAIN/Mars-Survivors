@@ -178,7 +178,7 @@ void Game::startGame() {
     dtChrono.start();
     gameChrono.start();
     timer->start();
-
+    paused = false;
     emit gameStarted();
 }
 

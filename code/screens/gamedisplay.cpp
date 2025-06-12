@@ -182,8 +182,10 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     connect(game, SIGNAL(playerWon()), parent, SLOT(goToVictory()));
     connect(game, SIGNAL(playerLost()), parent, SLOT(goToGameOver()));
     connect(game, SIGNAL(gameStarted()), this, SLOT(init()));
+    connect(this, SIGNAL(requestGoToHome()),parent, SLOT(goToHome()));
 
     setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
+
 }
 
 GameDisplay::~GameDisplay() {
@@ -980,10 +982,15 @@ void GameDisplay::keyPressEvent(QKeyEvent *event)
         }
     }
 
-    if (event->key() == Qt::Key_Escape) {
-        int ret = QMessageBox::question(this, "Quitter", "Voulez-vous vraiment quitter le jeu ?");
+    if (event->key() == Qt::Key_Escape and !isDragging) {
+        game->invertepaused();
+        int ret = QMessageBox::question(this, "Retour au menu", "Voulez-vous vraiment retourner au menu principal ?");
         if (ret == QMessageBox::Yes) {
-            QApplication::quit();
+            emit requestGoToHome();
+        }
+        else
+        {
+            game->invertepaused();
         }
     } else if (event->key() == Qt::Key_Space) {
         game->invertepaused();

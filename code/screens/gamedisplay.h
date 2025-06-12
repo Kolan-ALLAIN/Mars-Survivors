@@ -93,7 +93,8 @@ class GameDisplay: public QWidget {
         BuildingType hoveredBuildingType ;
         bool isHoveringIcon = false;
 
-
+    signals:
+        void requestGoToHome();
     public slots:
         void init();
         void draw();
