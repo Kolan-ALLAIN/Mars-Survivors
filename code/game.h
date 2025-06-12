@@ -125,6 +125,8 @@ class Game: public QObject
         double getDefaultWaveCountdown();
         void setScore(int newScore);
         static bool gameFinished;
+        bool paused;
+
 
     signals:
         void gameStarted();

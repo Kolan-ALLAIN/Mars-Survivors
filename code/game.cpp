@@ -75,6 +75,9 @@ void Game::gameLoop() {
         endTimers();
         return;
     }
+    if (paused) {
+        return;
+    }
     double delta = dtChrono.elapsed() / 1000.0;
     dtChrono.restart();
 
