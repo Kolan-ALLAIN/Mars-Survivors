@@ -61,6 +61,7 @@ HEADERS += \
     enemies/sapper.h \
     enemies/scout.h \
     enemies/tank.h \
+    global.h \
     projectiles/buildingprojectile.h \
     projectiles/bullet.h \
     projectiles/enemymissile.h \
