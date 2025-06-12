@@ -8,7 +8,7 @@ class Effect {
 
     public:
         Effect(int aLevel, double aDuration);
-        ~Effect();
+        virtual ~Effect() {}
         bool isDurationOver();
         int getLevel();
         virtual void update(double dt) = 0;

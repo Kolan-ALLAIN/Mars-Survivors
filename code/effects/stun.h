@@ -6,6 +6,7 @@
 class Stun : public Effect {
     public:
         Stun(int level, double time);
+        ~Stun();
         void update(double dt) override;
 };
 

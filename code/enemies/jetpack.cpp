@@ -6,10 +6,16 @@
 #include <limits>
 
 JetPack::JetPack(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, 32, 32, 30, 10, 20, EnemyCategory::FLYING) {
+    : Enemy(game, startX, startY, EnemyCategory::FLYING) {
+    w = 32;
+    h = 32;
+    maxHp = 30;
+    hp = maxHp;
+    spd = 10;
+    dmg = 20;
     defaultDelay = 1.5;
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
-
 }
 
 void JetPack::update(double dt) {
@@ -99,7 +105,7 @@ void JetPack::update(double dt) {
 
         if (!touching && distance > 0.0) {
             // Se déplace vers la cible
-            double stepDistance = speed * dt;
+            double stepDistance = spd * dt;
             double normDx = dx_move / distance;
             double normDy = dy_move / distance;
 
@@ -114,7 +120,7 @@ void JetPack::update(double dt) {
             EnemyBullet* bullet = new EnemyBullet(gameRef, missileX, missileY, 16, 16, targetBuilding, 10);
             gameRef->addProjectile(bullet);
 
-            atkDelay = defaultAtkDelay;
+            atkDelay = defaultDelay;
             attacking = true;
         } else {
             // Rechargement de l'attaque"

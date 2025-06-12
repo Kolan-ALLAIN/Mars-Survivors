@@ -6,8 +6,15 @@
 #include <limits>
 
 General::General(Game* game, int startX, int startY)
-    : Enemy(game, startX, startY, 32, 32, 2500, 100, 50, EnemyCategory::BOSS) {
+    : Enemy(game, startX, startY, EnemyCategory::BOSS) {
+    w = 32;
+    h = 32;
+    maxHp = 2500;
+    hp = maxHp;
+    spd = 100;
+    dmg = 50;
     defaultDelay = 3;
+    atkDelay = defaultDelay;
     targetBuilding = nullptr;
     healRange = 100.0; // Rayon de soin
     healAmount = 15; // PV restaurés
@@ -60,7 +67,7 @@ void General::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (!touching && distance > 0.0) {
-                double stepDistance = speed * dt;
+                double stepDistance = spd * dt;
                 double normalizedDx = dx_move / distance;
                 double normalizedDy = dy_move / distance;
 
@@ -81,8 +88,8 @@ void General::update(double dt) {
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (touching) {
-                targetBuilding->receiveDamage(damage);
-                atkDelay += defaultAtkDelay;
+                targetBuilding->receiveDamage(dmg);
+                atkDelay += defaultDelay;
                 attacking = true;
             }
         }
