@@ -5,8 +5,10 @@ class Effect
 {
 public:
     Effect( double aDuration,int aLevel);
+    virtual ~Effect() = default;
     bool getisFinish();
-    void update(double dt);
+    int getLevel();
+    virtual void update(double dt);
 private:
     double duration ;
     int level ;

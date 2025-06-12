@@ -17,7 +17,7 @@ protected:
     Game* gameRef; // pointeur vers Game
 
 public:
-    Obstacle(Game* game, int buildX, int buildY, int width, int height);
+    Obstacle(Game* game, int buildX, int buildY);
     virtual ~Obstacle() {}
     int getX();
     int getY();

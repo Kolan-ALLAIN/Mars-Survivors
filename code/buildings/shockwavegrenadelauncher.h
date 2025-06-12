@@ -1,6 +1,7 @@
 #ifndef SHOCKWAVEGRENADELAUNCHER_H
 #define SHOCKWAVEGRENADELAUNCHER_H
 
+#include "database/database.h"
 #include "weapon.h"
 #include "projectiles/shockwavegrenade.h"
 
@@ -14,6 +15,8 @@ public:
 private:
     void shoot();
     bool locateNearestEnemy();
+    Database *d;
+
 };
 
 #endif // SHOCKWAVEGRENADELAUNCHER_H

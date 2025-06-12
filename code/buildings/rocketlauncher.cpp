@@ -2,21 +2,27 @@
 #include "game.h"
 
 RocketLauncher::RocketLauncher(Game* game, int buildX, int buildY, Orientation orient)
-    : Weapon(game, ROCKETLAUNCHER, buildX, buildY, 60, 60, orient)
+    : Weapon(game, ROCKETLAUNCHER, buildX, buildY,orient)
 {
-    defaultDelay = DEFAULT_ROCKET_LAUNCHER_DELAY;
-    atkDelay = DEFAULT_ROCKET_LAUNCHER_ATK_DELAY;
-    atkAngle = DEFAULT_ROCKET_LAUNCHER_ATK_ANGLE;
-    atkRange = DEFAULT_ROCKET_LAUNCHER_ATK_RANGE;
-    firingCost = DEFAULT_ROCKET_LAUNCHER_FIRING_COST;
-    buildingCost = DEFAULT_ROCKET_LAUNCHER_BUILDING_COST;
-    energyConsumption = DEFAULT_ROCKET_LAUNCHER_ENERGY_CONSUMPTION;
-    maxHp = DEFAULT_ROCKET_LAUNCHER_MAX_HP;
-    hp = DEFAULT_ROCKET_LAUNCHER_HP;
-    upgradeCost = DEFAULT_ROCKET_LAUNCHER_UPGRADE_COST;
-    level = DEFAULT_ROCKET_LAUNCHER_LEVEL;
+    d = new Database();
 
+    BuildingInfo info = d->getBuildingInfo("rocket_launcher",1);
+    w = info.width;
+    h = info.height;
+    defaultDelay = info.atk_delay;
+    atkDelay = info.atk_delay;
+    atkAngle = info.atk_angle;
+    atkRange = info.atk_range;
+    firingCost = info.atk_cost;
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+    BuildingInfo info2 = d->getBuildingInfo("rocket_launcher",2);
+    upgradeCost = info2.building_cost;
+    level = info.level;
     locateNearestEnemy();
+    path = info.path;
 }
 
 const double Building::DEFAULT_ROCKET_LAUNCHER_DELAY = 2.0;
@@ -32,7 +38,9 @@ const int Building::DEFAULT_ROCKET_LAUNCHER_UPGRADE_COST = 500;
 const int Building::DEFAULT_ROCKET_LAUNCHER_LEVEL = 1;
 
 
-RocketLauncher::~RocketLauncher() {}
+RocketLauncher::~RocketLauncher() {
+    delete d;
+}
 
 void RocketLauncher::update(double dt) {
     if (!broken && !disabled) {

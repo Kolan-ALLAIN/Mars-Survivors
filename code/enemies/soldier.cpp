@@ -37,6 +37,32 @@ void Soldier::update(double dt) {
         currentTarget = newClosestTarget;
     }
 
+    // applications des effets notament le shockwave
+    for (auto it = effects.begin(); it != effects.end(); )
+    {
+        Effect* effect = *it;
+
+        effect->update(dt);
+
+        if (effect->getisFinish())
+        {
+            delete effect;
+            it = effects.erase(it);
+        }
+        else
+        {
+            Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            if (shockwaveEffect)
+            {
+
+                double forceMultiplier = 1.0 + effect->getLevel();
+                this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
+                this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
+            }
+            ++it;
+        }
+    }
+
     if (currentTarget) {
         if (currentTarget->isBroken()) {
             currentTarget = nullptr;
@@ -83,12 +109,12 @@ void Soldier::update(double dt) {
             if (touching) {
                 currentTarget->receiveDamage(damage);
                 atkDelay += defaultAtkDelay;
-                isAtk = true;
+                attacking = true;
             }
         }
     } else {
         atkDelay -= dt;
-        isAtk = false;
+        attacking = false;
     }
 }
 

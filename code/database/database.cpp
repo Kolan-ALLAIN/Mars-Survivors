@@ -127,7 +127,8 @@ QSqlQueryModel* Database::getQueryModelTime() {
 }
 
 void Database::insertScoreandTime(QString player, int score, float time) {
-    if (!open()) {
+    if (!open())
+    {
         qDebug() << "La base de données ne peut pas être ouverte pour l'insertion.";
         return;
     }
@@ -138,9 +139,12 @@ void Database::insertScoreandTime(QString player, int score, float time) {
     query.prepare("INSERT INTO LeaderBoardScore (Player, Score) VALUES (:player, :score)");
     query.bindValue(":player", player);
     query.bindValue(":score", score);
-    if (!query.exec()) {
+    if (!query.exec())
+    {
         qDebug() << "Erreur d'insertion dans LeaderBoardScore:" << query.lastError().text();
-    } else {
+    }
+    else
+    {
         qDebug() << "Score inséré pour:" << player;
     }
 
@@ -148,9 +152,12 @@ void Database::insertScoreandTime(QString player, int score, float time) {
     query.prepare("INSERT INTO LeaderBoardTime (Player, Time) VALUES (:player, :time)");
     query.bindValue(":player", player);
     query.bindValue(":time", time);
-    if (!query.exec()) {
+    if (!query.exec())
+    {
         qDebug() << "Erreur d'insertion dans LeaderBoardTime:" << query.lastError().text();
-    } else {
+    }
+    else
+    {
         qDebug() << "Temps inséré pour:" << player;
     }
 
@@ -162,18 +169,133 @@ void Database::deleteScoreandTime()
 {
     QSqlQuery query(db);
     query.prepare("delete from leaderboardScore");
-    if (!query.exec()) {
+    if (!query.exec())
+    {
         qDebug() << "Erreur de suppréssion dans LeaderBoardScore:" << query.lastError().text();
-    } else {
+    }
+    else
+    {
         qDebug() << "Score Supprimé";
     }
     query.prepare("delete from leaderboardTime");
-    if (!query.exec()) {
+    if (!query.exec())
+    {
         qDebug() << "Erreur de suppréssion dans LeaderBoardTime:" << query.lastError().text();
-    } else {
+    }
+    else
+    {
         qDebug() << "Temps Supprimé";
     }
     insertScoreandTime("Expert",2000,50.0);
     insertScoreandTime("Intermédiaire",1000,150.0);
     insertScoreandTime("Novice",500,500.0);
 }
+
+
+
+
+BuildingInfo Database::getBuildingInfo(string type, int level)
+{
+    BuildingInfo info;
+
+    if (!open())
+    {
+        qDebug() << "Impossible d'ouvrir la base.";
+        return info;
+    }
+
+    QSqlQuery query(db);
+
+    query.prepare("SELECT * FROM \"Building\" WHERE type = :type AND level = :level");
+    query.bindValue(":type", QString::fromStdString(type));
+    query.bindValue(":level", level);
+
+    if (!query.exec())
+    {
+        qDebug() << "Erreur SQL : " << query.lastError().text();
+        close();
+        return info;
+    }
+
+    if (query.next())
+    {
+        // Remplir la structure avec les données SQL
+
+        //change le type de string à BuildingType
+        QString tmptype = query.value("type").toString();
+
+        if(tmptype=="cannon")
+        {
+            info.type = CANNON;
+        }
+        else if(tmptype =="rocket")
+        {
+            info.type = ROCKET;
+        }
+        else if(tmptype =="minigun")
+        {
+            info.type = MINIGUN;
+        }
+        else if(tmptype =="solar_panel")
+        {
+            info.type = SOLAR;
+        }
+        else if(tmptype =="extractor")
+        {
+            info.type = EXTRACTOR;
+        }
+        else if(tmptype =="wall")
+        {
+            info.type = WALL;
+        }
+        else if(tmptype =="spade_floor")
+        {
+            info.type = SPADEFLOOR;
+        }
+        else if(tmptype =="tesla")
+        {
+            info.type = TESLA;
+        }
+        else if(tmptype =="shockwave_launcher")
+        {
+            info.type = SHOCKWAVEGRENADELAUNCHER;
+        }
+        else if(tmptype =="rocket_launcher")
+        {
+            info.type = ROCKETLAUNCHER;
+        }
+        else if(tmptype =="flamethrower")
+        {
+            info.type = FLAMETHROWER;
+        }
+        else if(tmptype =="gigalaser")
+        {
+            info.type = GIGALASER;
+        }
+
+        info.level = query.value("level").toInt();
+        info.hp = query.value("hp").toInt();
+        info.width = query.value("width").toInt();
+        info.height = query.value("height").toInt();
+        info.building_cost = query.value("building_cost").toInt();
+        info.energy_consumption = query.value("energy_consumption").toInt();
+        info.atk_dmg = query.value("atk_dmg").toInt();
+        info.atk_delay = query.value("atk_delay").toDouble();
+        info.atk_range = query.value("atk_range").toInt();
+        info.atk_angle = query.value("atk_angle").toInt();
+        info.atk_radius = query.value("atk_radius").toDouble();
+        info.atk_cost = query.value("atk_cost").toInt();
+        info.matter_prod = query.value("matter_prod").toInt();
+        info.energy_prod = query.value("energy_prod").toInt();
+        info.path = query.value("path").toString();
+    }
+    else
+    {
+        qDebug() << "Aucun bâtiment trouvé pour type =" << QString::fromStdString(type) << " et level =" << level;
+    }
+
+    close();
+    return info;
+}
+
+

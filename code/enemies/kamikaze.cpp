@@ -35,6 +35,31 @@ void Kamikaze::update(double dt) {
         currentTarget = newClosestTarget;
     }
 
+    for (auto it = effects.begin(); it != effects.end(); )
+    {
+        Effect* effect = *it;
+
+        effect->update(dt);
+
+        if (effect->getisFinish())
+        {
+            delete effect;
+            it = effects.erase(it);
+        }
+        else
+        {
+            Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
+            if (shockwaveEffect)
+            {
+
+                double forceMultiplier = 1.0 + effect->getLevel();
+                this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
+                this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
+            }
+            ++it;
+        }
+    }
+
     if (currentTarget) {
         double bX = currentTarget->getX();
         double bY = currentTarget->getY();

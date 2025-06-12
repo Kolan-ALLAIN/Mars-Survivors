@@ -70,12 +70,8 @@ void ShockwaveGrenade::update(double dt)
         {
             if (!enemy || enemy->isDead())
                 continue;
-
-            // Calcul du centre de l'ennemi
             double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
             double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
-
-            // Distance entre impact et ennemi
             double dxImpact = enemyCenterX - impactCenterX;
             double dyImpact = enemyCenterY - impactCenterY;
             double distanceImpact = std::sqrt(dxImpact * dxImpact + dyImpact * dyImpact);
@@ -83,6 +79,27 @@ void ShockwaveGrenade::update(double dt)
             if (distanceImpact <= range)
             {
                 enemy->receiveDamage(dmg);
+
+                double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
+                double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
+
+                double dxPush = enemyCenterX - impactCenterX;
+                double dyPush = enemyCenterY - impactCenterY;
+                double distanceToEnemyCenter = std::sqrt(dxPush * dxPush + dyPush * dyPush);
+
+                double shockwaveForce = 200.0;
+                double shockwaveDuration = 0.5;
+
+                double pushX = 0.0;
+                double pushY = 0.0;
+
+                if (distanceToEnemyCenter > std::numeric_limits<double>::epsilon())
+                {
+                    pushX = (dxPush / distanceToEnemyCenter) * shockwaveForce;
+                    pushY = (dyPush / distanceToEnemyCenter) * shockwaveForce;
+                }
+                Shockwave* newShockwaveEffect = new Shockwave(shockwaveDuration, this->level, pushX, pushY);
+                enemy->addEffect(newShockwaveEffect);
             }
         }
         touched = true; // Marque la balle comme ayant touché

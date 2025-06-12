@@ -1,12 +1,10 @@
 #include "obstacle.h"
 
-Obstacle::Obstacle(Game* game , int buildX, int buildY, int width, int height )
+Obstacle::Obstacle(Game* game , int buildX, int buildY)
     :  gameRef(game)
 {
     x=buildX;
     y=buildY;
-    w=width;
-    h=height;
 }
 
 

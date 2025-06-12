@@ -21,7 +21,6 @@ class Soldier: public Enemy {
         double defaultAtkDelay = 0.6;
         double speed = 50; // Par exemple
         int damage = 2;
-        bool isAtk = false;
 };
 
 #endif // SOLDIER_H

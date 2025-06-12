@@ -2,10 +2,13 @@
 #define ROCKET_H
 
 #include "building.h"
+#include "database/database.h"
 
 class Rocket: public Building {
     private:
         int upgradeEnergyCost;
+        Database *d;
+
 
     public:
         Rocket(Game* game, int buildX, int buildY);
