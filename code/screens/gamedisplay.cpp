@@ -26,6 +26,7 @@ void setbuildingInformation()
         {
         case CANNON:
             tmptype = "cannon";
+            break;
         case SPADEFLOOR:
             tmptype = "spade_floor";
             break;
@@ -58,6 +59,9 @@ void setbuildingInformation()
             break;
         case EXTRACTOR:
             tmptype = "extractor";
+            break;
+        default:
+            tmptype = "???";
             break;
         }
 

@@ -2,7 +2,7 @@
 #define SHOCKWAVEGRENADE_H
 
 #include "buildingprojectile.h"
-#include "Effect/shockwave.h"
+#include "effects/shockwave.h"
 
 class ShockwaveGrenade : public BuildingProjectile
 {

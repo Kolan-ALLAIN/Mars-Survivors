@@ -1,6 +1,6 @@
 #include "tesla.h"
-#include "Effect/slowdown.h"
-#include "Effect/stun.h"
+#include "effects/slowdown.h"
+#include "effects/stun.h"
 #include "game.h"
 
 using namespace std;

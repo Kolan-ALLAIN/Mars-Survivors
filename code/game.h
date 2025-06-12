@@ -25,8 +25,8 @@
 #include "buildings/shockwavegrenadelauncher.h"
 #include "buildings/rocketlauncher.h"
 #include "buildings/spadefloor.h"
-#include "Effect/shockwave.h"
 #include "buildings/tesla.h"
+#include "effects/shockwave.h"
 
 
 const int WAVE_MAX = 50;

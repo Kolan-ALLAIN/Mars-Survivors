@@ -42,7 +42,7 @@ void Scout::update(double dt) {
 
         effect->update(dt);
 
-        if (effect->getisFinish())
+        if (effect->isDurationOver())
         {
             delete effect;
             it = effects.erase(it);
