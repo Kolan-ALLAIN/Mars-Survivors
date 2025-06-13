@@ -525,12 +525,12 @@ void GameDisplay::initializeBuildingIcons()
 
 void GameDisplay::drawInterface(QPainter *painter)
 {
-    int barHeight = 80;
+    barHeight = 80;
     int marginBottom = 20;
     int iconSize = 50;
-    int barWidth = imagePaths.size()*iconSize + 20 + 5*imagePaths.size();
-    int y = height() - barHeight - marginBottom;
-    int x = width()/2 - barWidth/2;
+    barWidth = imagePaths.size()*iconSize + 20 + 5*imagePaths.size();
+    y = height() - barHeight - marginBottom;
+    x = width()/2 - barWidth/2;
 
     // Fond semi-transparent pleine largeur
     painter->setBrush(QColor(217, 217, 217, 128));
@@ -852,48 +852,39 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 void GameDisplay::mousePressEvent(QMouseEvent *event)
 {
     std::vector<Obstacle*> *obstacles = game->getObstacles();
-    interfaceBuilding * aInterfaceBuilding = getInterfaceBuilding();
+    interfaceBuilding *aInterfaceBuilding = getInterfaceBuilding();
 
-    if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos()))
-    {
+
+    // --- Boutons d'interface bâtiment ---
+    if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos())) {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && !targetBuilding->isBroken())
-        {
+        if (targetBuilding && !targetBuilding->isBroken()) {
             game->addMatter(targetBuilding->getUserDestroyResources());
             resetInterfaceBuilding();
         }
         return;
-    }
-    else if (aInterfaceBuilding->getButtonRepairRect().contains(event->pos()))
-    {
+    } else if (aInterfaceBuilding->getButtonRepairRect().contains(event->pos())) {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && !targetBuilding->isBroken())
-        {
+        if (targetBuilding && !targetBuilding->isBroken()) {
             targetBuilding->repair();
         }
         return;
-    }
-    else if (aInterfaceBuilding->getButtonSwitchStatusRect().contains(event->pos()))
-    {
+    } else if (aInterfaceBuilding->getButtonSwitchStatusRect().contains(event->pos())) {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && targetBuilding->isBroken())
-        {
+        if (targetBuilding && targetBuilding->isBroken()) {
             targetBuilding->setDisabledState(!targetBuilding->isDisabled());
         }
         return;
-    }
-    else if (aInterfaceBuilding->getButtonUpgradeRect().contains(event->pos()))
-    {
+    } else if (aInterfaceBuilding->getButtonUpgradeRect().contains(event->pos())) {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && targetBuilding->isBroken())
-        {
+        if (targetBuilding && targetBuilding->isBroken()) {
             targetBuilding->upgrade();
         }
         return;
     }
 
-    for (Obstacle* obstacle : *obstacles)
-    {
+    // --- Clic sur un bâtiment existant ---
+    for (Obstacle* obstacle : *obstacles) {
         Building* building = dynamic_cast<Building*>(obstacle);
         if (!building || building->isBroken())
             continue;
@@ -904,24 +895,34 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         if (buildingRect.contains(event->pos())) {
             if (getInterfaceBuilding()->target == obstacle) {
                 getInterfaceBuilding()->target = nullptr;
-            }
-            else {
+            } else {
                 getInterfaceBuilding()->target = building;
             }
             return;
         }
     }
 
-    // Si on clique sur une icône de bâtiment
-    for (const BuildingIcon &icon : buildingIcons)
-    {
+    // --- Clic sur une icône de bâtiment ---
+    for (const BuildingIcon &icon : buildingIcons) {
         if (icon.zone.contains(event->pos())) {
-            isDragging = true;
-            draggedPixmap = icon.image;
 
-            // Définir la taille selon le type de bâtiment
+            // Si on a déjà ce bâtiment en main, annule le placement
+            if (isDragging && draggedType == icon.type) {
+                isDragging = false;
+                draggedType = BuildingType::NONE;
+                update();
+                return;
+            }
+
+            // Sinon, on commence à le porter
+            isDragging = true;
             draggedType = icon.type;
-            draggedPixmap = icon.image.scaled(buildingInformation[draggedType].width, buildingInformation[draggedType].height, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            draggedPixmap = icon.image.scaled(
+                buildingInformation[draggedType].width,
+                buildingInformation[draggedType].height,
+                Qt::KeepAspectRatio,
+                Qt::SmoothTransformation
+                );
             currentMousePos = event->pos();
             update();
             getInterfaceBuilding()->target = nullptr;
@@ -929,36 +930,43 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         }
     }
 
-    // Sinon, si on a un bâtiment en main, on essaie de le poser
+    // --- Pose du bâtiment ---
     if (isDragging) {
         QPoint dropPos = event->pos();
         bool success = false;
+        QRect barRect(x, y, barWidth, barHeight);
 
-        //choisir l'orientation
-        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER || draggedType==SPADEFLOOR || draggedType==SHOCKWAVEGRENADELAUNCHER || draggedType==FLAMETHROWER) {
+        // Si clic sur la barre, on ignore le clic (ne rien faire)
+        if (barRect.contains(event->pos()))
+        {
+            msg = "Il est impossible de poser sous la bar !";
+            return;
+        }
+        if (draggedType == CANNON || draggedType == MINIGUN || draggedType == ROCKETLAUNCHER ||
+            draggedType == SPADEFLOOR || draggedType == SHOCKWAVEGRENADELAUNCHER || draggedType == FLAMETHROWER) {
+
             success = game->build(
                 draggedType,
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
                 co.gameSnapToGridY(co.screenToGameY(dropPos.y() - co.gameToScreenLength(draggedPixmap.height()) / 2.0)),
                 orientation
                 );
-        }
-        else if (draggedType == GIGALASER)
-        {
+
+        } else if (draggedType == GIGALASER) {
+
             double effectiveWidth = draggedPixmap.width();
             double effectiveHeight = draggedPixmap.height();
-            {
-                effectiveWidth = draggedPixmap.height();
-                effectiveHeight = draggedPixmap.width();
-            }
+            effectiveWidth = draggedPixmap.height();
+            effectiveHeight = draggedPixmap.width();
+
             success = game->build(
                 draggedType,
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(effectiveWidth) / 2.0)),
                 co.gameSnapToGridY(co.screenToGameY(dropPos.y() - co.gameToScreenLength(effectiveHeight) / 2.0)),
                 orientation
                 );
-        }
-        else {
+
+        } else {
             success = game->build(
                 draggedType,
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
@@ -966,22 +974,21 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
                 );
         }
 
-        if (!success)
-        {
-
-            qDebug() << "Impossible de placer le bâtiment à la position ("
-                     << dropPos.x() << ", " << dropPos.y() << ")";
+        if (!success) {
             setmsg(game->getLastErreur());
-        }
-        else {
-            isDragging = false; // On a placé le bâtiment
+        } else {
+            isDragging = false;
             update();
         }
+
+        return;
     }
-    // si on click n
+
+    // --- Clic nulle part / annulation ---
     getInterfaceBuilding()->target = nullptr;
-    orientation = UP; // Réinitialiser l'orientation
+    orientation = UP;
 }
+
 
 
 

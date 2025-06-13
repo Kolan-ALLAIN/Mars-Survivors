@@ -17,7 +17,8 @@ enum BuildingType {
     ROCKET,
     WALL,
     SOLAR,
-    EXTRACTOR
+    EXTRACTOR,
+    NONE
 };
 
 class Building: public Obstacle {

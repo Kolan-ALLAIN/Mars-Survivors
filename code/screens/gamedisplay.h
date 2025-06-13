@@ -79,6 +79,10 @@ class GameDisplay: public QWidget {
         interfaceBuilding * theInterfaceBuilding = nullptr;
         QHash<QString, QPixmap> imageCache;
         QString msg = "";
+        int barHeight;
+        int barWidth;
+        int x;
+        int y;
 
     public:
         GameDisplay(QWidget *parent = nullptr);
