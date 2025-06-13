@@ -766,9 +766,11 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 
     switch (theInterfaceBuilding->getMousePointRect()) {
     case 0:
-        painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
-                          theInterfaceBuilding->getText(0).arg(buildingLevel));
+    {
+        double healthRatio = static_cast<double>(buildingTarget->getHp()) / buildingTarget->getMaxHp();
+        painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,theInterfaceBuilding->getText(0).arg( healthRatio*0.75*buildingTarget->getBuildingCost()   ));
         break;
+    }
     case 1:
         painter->drawText(QRect(interfaceX, textY + 15, interfaceWidth, 15), Qt::AlignCenter,
                           theInterfaceBuilding->getText(1).arg(buildingTarget->getRepairCost()));

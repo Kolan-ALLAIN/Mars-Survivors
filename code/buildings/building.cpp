@@ -35,7 +35,10 @@ void Building::receiveDamage(int amount) {
 
 int Building::getUserDestroyResources() {
     broken = true;
-    return (int)(buildingCost * (1-(hp/maxHp)) / 1.75);
+    if (maxHp <= 0) return 0;
+    double healthRatio = static_cast<double>(hp) / maxHp;
+    double recoveryRatio = 0.75 * healthRatio;
+    return static_cast<int>(buildingCost * recoveryRatio);
 }
 
 int Building::getRepairCost() {
