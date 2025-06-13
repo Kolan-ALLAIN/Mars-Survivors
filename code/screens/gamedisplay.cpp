@@ -20,7 +20,7 @@
 QMap<BuildingType, BuildingInfo> buildingInformation;
 void setbuildingInformation()
 {
-    for (int i = 0; i < static_cast<int>(BuildingType::EXTRACTOR); ++i) {
+    for (int i = 0; i <= static_cast<int>(BuildingType::EXTRACTOR); ++i) {
         BuildingType type = static_cast<BuildingType>(i);
         Database d = *new Database();
         string tmptype;
@@ -1164,69 +1164,78 @@ void GameDisplay::drawBuildings(QPainter *painter)
 
         if (building_ptr && !building_ptr->isBroken())
         {
-            int scrX = co.gameToScreenX(obstacle->getX());
-            int scrY = co.gameToScreenY(obstacle->getY());
-
-            int scrW = co.gameToScreenLength(buildingInformation[building_ptr->getType()].width);
-            int scrH = co.gameToScreenLength(buildingInformation[building_ptr->getType()].height);
-
-            // --- DÉBUT DE LA LOGIQUE POUR LE DÉCALAGE VISUEL DU GIGALASER ---
-            Weapon* weapon_ptr = dynamic_cast<Weapon*>(obstacle);
-            if (weapon_ptr && building_ptr->getType() == GIGALASER)
+            if (building_ptr && !building_ptr->isBroken())
             {
-                if (weapon_ptr->getOrientation() == LEFT || weapon_ptr->getOrientation() == RIGHT)
-                {
-                    int oneGridUnitScreenLength = co.gameToScreenLength(10);
-                    scrX += oneGridUnitScreenLength;
-                    scrY -= oneGridUnitScreenLength;
-                }
-            }
-            // --- FIN DE LA LOGIQUE POUR LE DÉCALAGE VISUEL DU GIGALASER ---
+                // qDebug() << "Type:" << building_ptr->getType();
+                // qDebug() << "Path:" << building_ptr->getPath();
+                // qDebug() << "Width:" << buildingInformation[building_ptr->getType()].width
+                //          << "Height:" << buildingInformation[building_ptr->getType()].height;
+
+                int scrX = co.gameToScreenX(obstacle->getX());
+                int scrY = co.gameToScreenY(obstacle->getY());
+
+                int scrW = co.gameToScreenLength(buildingInformation[building_ptr->getType()].width);
+                int scrH = co.gameToScreenLength(buildingInformation[building_ptr->getType()].height);
 
 
-            painter->save();
-            QString path = building_ptr->getPath();
-            QPixmap buildingImg = getCachedPixmap(path);
-            if (buildingImg.isNull()) {
-                buildingImg = getCachedPixmap(":/images/batiments/TextureBug.png");
-            }
-            else {
-                qreal centerX = scrX + scrW / 2.0;
-                qreal centerY = scrY + scrH / 2.0;
+                // --- DÉBUT DE LA LOGIQUE POUR LE DÉCALAGE VISUEL DU GIGALASER ---
                 Weapon* weapon_ptr = dynamic_cast<Weapon*>(obstacle);
-
-                // Appliquer rotation si c'est une arme
-                if (weapon_ptr) {
-                    painter->translate(centerX, centerY);
-                    switch (weapon_ptr->getOrientation()) {
-                    case UP:    painter->rotate(0);   break;
-                    case RIGHT: painter->rotate(90);  break;
-                    case DOWN:  painter->rotate(180); break;
-                    case LEFT:  painter->rotate(270); break;
-                    default:    break;
+                if (weapon_ptr && building_ptr->getType() == GIGALASER)
+                {
+                    if (weapon_ptr->getOrientation() == LEFT || weapon_ptr->getOrientation() == RIGHT)
+                    {
+                        int oneGridUnitScreenLength = co.gameToScreenLength(10);
+                        scrX += oneGridUnitScreenLength;
+                        scrY -= oneGridUnitScreenLength;
                     }
-                    painter->translate(-centerX, -centerY);
                 }
-            }
+                // --- FIN DE LA LOGIQUE POUR LE DÉCALAGE VISUEL DU GIGALASER ---
 
-            // Redimensionner pixmap exactement à la taille scrW x scrH sans garder le ratio (pour correspondre à la hitbox)
-            QPixmap scaled = buildingImg.scaled(scrW, scrH, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
 
-            // Dessiner la hitbox semi-transparente à la même place que l'image
-            painter->setBrush(QColor(0, 0, 0, 128));
-            painter->setPen(Qt::NoPen);
-            painter->drawRect(scrX, scrY, scrW, scrH);
+                painter->save();
+                QString path = building_ptr->getPath();
+                QPixmap buildingImg = getCachedPixmap(path);
+                if (buildingImg.isNull()) {
+                    buildingImg = getCachedPixmap(":/images/batiments/TextureBug.png");
+                }
+                else {
+                    qreal centerX = scrX + scrW / 2.0;
+                    qreal centerY = scrY + scrH / 2.0;
+                    Weapon* weapon_ptr = dynamic_cast<Weapon*>(obstacle);
 
-            // Dessiner l'image
-            painter->drawPixmap(scrX, scrY, scaled);
-            painter->restore();
+                    // Appliquer rotation si c'est une arme
+                    if (weapon_ptr) {
+                        painter->translate(centerX, centerY);
+                        switch (weapon_ptr->getOrientation()) {
+                        case UP:    painter->rotate(0);   break;
+                        case RIGHT: painter->rotate(90);  break;
+                        case DOWN:  painter->rotate(180); break;
+                        case LEFT:  painter->rotate(270); break;
+                        default:    break;
+                        }
+                        painter->translate(-centerX, -centerY);
+                    }
+                }
 
-            // Si le bâtiment est désactivé, afficher un "!" centré dessus
-            if (building_ptr->isDisabled()) {
-                painter->setPen(Qt::white);
-                painter->setFont(QFont("Arial", 24, QFont::Bold));
-                QRectF textRect(scrX, scrY, scrW, scrH);
-                painter->drawText(textRect, Qt::AlignCenter, "!");
+                // Redimensionner pixmap exactement à la taille scrW x scrH sans garder le ratio (pour correspondre à la hitbox)
+                QPixmap scaled = buildingImg.scaled(scrW, scrH, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+
+                // Dessiner la hitbox semi-transparente à la même place que l'image
+                painter->setBrush(QColor(0, 0, 0, 128));
+                painter->setPen(Qt::NoPen);
+                painter->drawRect(scrX, scrY, scrW, scrH);
+
+                // Dessiner l'image
+                painter->drawPixmap(scrX, scrY, scaled);
+                painter->restore();
+
+                // Si le bâtiment est désactivé, afficher un "!" centré dessus
+                if (building_ptr->isDisabled()) {
+                    painter->setPen(Qt::white);
+                    painter->setFont(QFont("Arial", 24, QFont::Bold));
+                    QRectF textRect(scrX, scrY, scrW, scrH);
+                    painter->drawText(textRect, Qt::AlignCenter, "!");
+                }
             }
         }
     }
