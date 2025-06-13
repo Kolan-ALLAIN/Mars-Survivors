@@ -943,7 +943,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
                 orientation
                 );
         }
-        if (draggedType == GIGALASER)
+        else if (draggedType == GIGALASER)
         {
             double effectiveWidth = draggedPixmap.width();
             double effectiveHeight = draggedPixmap.height();
@@ -968,6 +968,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 
         if (!success)
         {
+
             qDebug() << "Impossible de placer le bâtiment à la position ("
                      << dropPos.x() << ", " << dropPos.y() << ")";
             setmsg(game->getLastErreur());
@@ -1549,91 +1550,89 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
     {
     case CANNON:
         name = "Cannon";
-        damage = 10;
-        attackDelay = Building::DEFAULT_CANNON_ATK_DELAY;
-        attackCost = Building::DEFAULT_CANNON_FIRING_COST;
-        energyConsumption = Building::DEFAULT_CANNON_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_CANNON_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case MINIGUN:
         name = "Minigun";
-        damage = 10;
-        attackDelay = Building::DEFAULT_MINIGUN_ATK_DELAY;
-        attackCost = Building::DEFAULT_MINIGUN_FIRING_COST;
-        energyConsumption = Building::DEFAULT_MINIGUN_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_MINIGUN_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case ROCKETLAUNCHER:
         name = "Rocket Launcher";
-        damage = 50;
-        attackDelay = Building::DEFAULT_ROCKET_LAUNCHER_ATK_DELAY;
-        attackCost = Building::DEFAULT_ROCKET_LAUNCHER_FIRING_COST;
-        energyConsumption = Building::DEFAULT_ROCKET_LAUNCHER_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case SOLAR:
         name = "Solar Panel";
-        damage = 0;
-        attackDelay = 0;
-        attackCost = 0;
-        energyConsumption = -Building::DEFAULT_SOLAR_PANEL_ENERGY_PROD;
-        productionCost = Building::DEFAULT_SOLAR_PANEL_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case EXTRACTOR:
         name = "Extractor";
-        damage = 0;
-        attackDelay = Building::DEFAULT_EXTRACTOR_DELAY;
-        attackCost = 0;
-        energyConsumption = Building::DEFAULT_EXTRACTOR_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_EXTRACTOR_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case WALL:
-        name = "Wall";
-        damage = 0;
-        attackDelay = 0;
-        attackCost = 0;
-        energyConsumption = Building::DEFAULT_WALL_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_WALL_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case SPADEFLOOR:
-        name = "Spade Floor";
-        damage = Building::DEFAULT_SPADEFLOOR_DAMAGE;
-        attackDelay = Building::DEFAULT_SPADEFLOOR_ATKDELAY;
-        attackCost = 0;
-        energyConsumption = 0;
-        productionCost = Building::DEFAULT_SPADEFLOOR_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case SHOCKWAVEGRENADELAUNCHER:
         name = "Shockwave grenade launcher";
-        damage = 50;
-        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
-        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
-        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case GIGALASER:
         name = "GigaLaser";
-        damage = 50;
-        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
-        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
-        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case FLAMETHROWER:
         name = "Lance-Flamme";
-        damage = 50;
-        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
-        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
-        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     case TESLA:
         name = "Tesla";
-        damage = 50;
-        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
-        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
-        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
+        damage = buildingInformation[type].atk_dmg;
+        attackDelay = buildingInformation[type].atk_delay;
+        attackCost = buildingInformation[type].atk_cost;
+        energyConsumption = buildingInformation[type].energy_consumption;
+        productionCost = buildingInformation[type].building_cost;
         break;
     default:
         name = "Unknown Type";

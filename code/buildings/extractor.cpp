@@ -17,8 +17,13 @@ Extractor::Extractor(Game* game, int buildX, int buildY)
     BuildingInfo info2 = game->getDb()->getBuildingInfo("extractor",2);
     upgradeCost = info2.building_cost;
     path = info.path;
-
 }
+
+
+
+
+
+
 
 const double Building::DEFAULT_EXTRACTOR_DELAY = 1.0;
 const double Building::DEFAULT_EXTRACTOR_ATK_DELAY = 1.0;
