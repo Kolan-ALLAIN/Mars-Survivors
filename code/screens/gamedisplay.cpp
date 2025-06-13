@@ -265,6 +265,7 @@ vector<BuildingType> WeaponTypes = {
 };
 
 int cpt = 0;
+QString lastmsg = "";
 void GameDisplay::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
@@ -276,9 +277,7 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     drawProjectiles(&painter);
     drawInterfaceBuilding(&painter);
 
-    if (isHoveringIcon) {
-        drawInformationsBuilding(&painter, hoveredBuildingType, hoveredIconZone);
-    }
+
 
     // Image qui suit la souris pendant le drag
     if (isDragging && !draggedPixmap.isNull()) {
@@ -423,7 +422,11 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     }
 
     drawInterface(&painter);
-
+    if(msg != lastmsg)
+    {
+        cpt = 0;
+        lastmsg =msg;
+    }
     if(msg != "")
     {
         painter.setPen(Qt::white);
@@ -432,8 +435,8 @@ void GameDisplay::paintEvent(QPaintEvent *event)
         int textWidth = metrics.horizontalAdvance(msg);
         int textHeight = metrics.height();
 
-        int x = (width() - textWidth) / 2;  // Centrage horizontal
-        int y = 570;                        // Position Y fixe (ou modifiable)
+        int x = (width() - textWidth) / 2;
+        int y = 570;
 
         QRect textRect(x, y, textWidth, textHeight);
         painter.drawText(textRect, Qt::AlignCenter, msg);
@@ -444,8 +447,10 @@ void GameDisplay::paintEvent(QPaintEvent *event)
             msg = "";
             cpt = 0;
         }
+    }
 
-
+    if (isHoveringIcon) {
+        drawInformationsBuilding(&painter, hoveredBuildingType, hoveredIconZone);
     }
 }
 
@@ -910,9 +915,11 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
             if (isDragging && draggedType == icon.type) {
                 isDragging = false;
                 draggedType = BuildingType::NONE;
+                msg = "Le bâtiment a été enlevé de votre main";
                 update();
                 return;
             }
+            msg = "Conseil : fais échapper pour annuler la sélection ou reclique sur l'icône";
 
             // Sinon, on commence à le porter
             isDragging = true;
@@ -1553,147 +1560,232 @@ void GameDisplay::resetInterfaceBuilding() {
     theInterfaceBuilding->target = nullptr;
 }
 
+// void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone)
+// {
+//     QString name;
+//     double damage;
+//     double attackDelay;
+//     int attackCost;
+//     int energyConsumption;
+//     int productionCost;
+
+//     switch (type)
+//     {
+//     case CANNON:
+//         name = "Cannon";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case MINIGUN:
+//         name = "Minigun";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case ROCKETLAUNCHER:
+//         name = "Rocket Launcher";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case SOLAR:
+//         name = "Solar Panel";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case EXTRACTOR:
+//         name = "Extractor";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case WALL:
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case SPADEFLOOR:
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case SHOCKWAVEGRENADELAUNCHER:
+//         name = "Shockwave grenade launcher";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case GIGALASER:
+//         name = "GigaLaser";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case FLAMETHROWER:
+//         name = "Lance-Flamme";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     case TESLA:
+//         name = "Tesla";
+//         damage = buildingInformation[type].atk_dmg;
+//         attackDelay = buildingInformation[type].atk_delay;
+//         attackCost = buildingInformation[type].atk_cost;
+//         energyConsumption = buildingInformation[type].energy_consumption;
+//         productionCost = buildingInformation[type].building_cost;
+//         break;
+//     default:
+//         name = "Unknown Type";
+//         damage = 0;
+//         attackDelay = 0;
+//         attackCost = 0;
+//         energyConsumption = 0;
+//         productionCost = 0;
+//         break;
+//     }
+
+//     // Augmenter la hauteur pour supporter 2 lignes de texte
+//     int infoRectWidth = 200;
+//     int infoRectHeight = 165;
+//     int infoRectX = iconZone.x() + (iconZone.width() - infoRectWidth) / 2;
+//     int infoRectY = iconZone.y() - infoRectHeight - 20;
+
+//     QRect infoRect(infoRectX, infoRectY, infoRectWidth, infoRectHeight);
+//     painter->setBrush(QColor(90, 90, 90, 90));
+//     painter->setPen(Qt::NoPen);
+//     painter->drawRect(infoRect);
+//     // Triangle en dessous du rectangle
+//     QPoint triangleTop(infoRect.center().x(), infoRect.bottom() + 10); // la pointe
+//     QPoint triangleLeft(infoRect.center().x() - 10, infoRect.bottom());
+//     QPoint triangleRight(infoRect.center().x() + 10, infoRect.bottom());
+//     QPolygon triangle;
+//     triangle << triangleTop << triangleRight << triangleLeft;
+
+//     painter->drawPolygon(triangle);
+//     painter->setPen(Qt::white);
+//     painter->setFont(QFont("Arial", 11, QFont::Bold));
+
+//     // Permet le retour à la ligne
+//     QRect nameRect(infoRect.x() + 10, infoRect.y() + 15, infoRect.width() - 20, 45);
+//     painter->drawText(nameRect, Qt::AlignLeft | Qt::TextWordWrap, name);
+
+//     painter->setFont(QFont("Arial", 10));
+
+//     // Décalage de toutes les lignes suivantes
+//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 70, infoRect.width(), 15), Qt::AlignLeft, QString("Damage: %1").arg(damage));
+//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 85, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Delay: %1").arg(attackDelay));
+//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 100, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Cost: %1").arg(attackCost));
+//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 115, infoRect.width(), 15), Qt::AlignLeft, QString("Energy: %1").arg(-energyConsumption));
+//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 130, infoRect.width(), 15), Qt::AlignLeft, QString("Building Cost: %1").arg(productionCost));
+// }
+
 void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone)
 {
-    QString name;
-    double damage;
-    double attackDelay;
-    int attackCost;
-    int energyConsumption;
-    int productionCost;
+    static const std::map<BuildingType, QString> buildingNames = {
+        {CANNON, "Cannon"},
+        {MINIGUN, "Minigun"},
+        {ROCKETLAUNCHER, "Rocket Launcher"},
+        {SOLAR, "Solar Panel"},
+        {EXTRACTOR, "Extractor"},
+        {WALL, "Wall"},
+        {SPADEFLOOR, "Spade Floor"},
+        {SHOCKWAVEGRENADELAUNCHER, "Shockwave Grenade Launcher"},
+        {GIGALASER, "GigaLaser"},
+        {FLAMETHROWER, "Flamethrower"},
+        {TESLA, "Tesla"}
+    };
 
-    switch (type)
-    {
-    case CANNON:
-        name = "Cannon";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case MINIGUN:
-        name = "Minigun";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case ROCKETLAUNCHER:
-        name = "Rocket Launcher";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case SOLAR:
-        name = "Solar Panel";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case EXTRACTOR:
-        name = "Extractor";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case WALL:
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case SPADEFLOOR:
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case SHOCKWAVEGRENADELAUNCHER:
-        name = "Shockwave grenade launcher";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case GIGALASER:
-        name = "GigaLaser";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case FLAMETHROWER:
-        name = "Lance-Flamme";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    case TESLA:
-        name = "Tesla";
-        damage = buildingInformation[type].atk_dmg;
-        attackDelay = buildingInformation[type].atk_delay;
-        attackCost = buildingInformation[type].atk_cost;
-        energyConsumption = buildingInformation[type].energy_consumption;
-        productionCost = buildingInformation[type].building_cost;
-        break;
-    default:
-        name = "Unknown Type";
-        damage = 0;
-        attackDelay = 0;
-        attackCost = 0;
-        energyConsumption = 0;
-        productionCost = 0;
-        break;
+    QString name = "Unknown Type";
+    auto it = buildingNames.find(type);
+    if (it != buildingNames.end()) {
+        name = it->second;
     }
 
-    // Augmenter la hauteur pour supporter 2 lignes de texte
-    int infoRectWidth = 200;
-    int infoRectHeight = 165;
-    int infoRectX = iconZone.x() + (iconZone.width() - infoRectWidth) / 2;
-    int infoRectY = iconZone.y() - infoRectHeight - 20;
+    auto& info = buildingInformation[type];
+    double damage = info.atk_dmg;
+    double attackDelay = info.atk_delay;
+    int attackCost = info.atk_cost;
+    int energyConsumption = info.energy_consumption;
+    int productionCost = info.building_cost;
 
-    QRect infoRect(infoRectX, infoRectY, infoRectWidth, infoRectHeight);
-    painter->setBrush(QColor(90, 90, 90, 90));
+    // Position et taille
+    int width = 220;
+    int height = 180;
+    int x = iconZone.x() + (iconZone.width() - width) / 2;
+    int y = iconZone.y() - height - 25;
+
+    QRect infoRect(x, y, width, height);
+
+    // Ombre portée douce
+    painter->setRenderHint(QPainter::Antialiasing, true);
+    QColor shadowColor(0, 0, 0, 80);
+    for (int i = 5; i >= 1; --i) {
+        painter->setBrush(shadowColor);
+        painter->setPen(Qt::NoPen);
+        painter->drawRoundedRect(infoRect.adjusted(i, i, i, i), 10, 10);
+        shadowColor.setAlpha(shadowColor.alpha() - 15);
+    }
+    int transparency = 150;
+    // Fond semi-transparent avec coins arrondis
+    painter->setBrush(QColor(40, 40, 40, transparency));
     painter->setPen(Qt::NoPen);
-    painter->drawRect(infoRect);
-    // Triangle en dessous du rectangle
-    QPoint triangleTop(infoRect.center().x(), infoRect.bottom() + 10); // la pointe
-    QPoint triangleLeft(infoRect.center().x() - 10, infoRect.bottom());
-    QPoint triangleRight(infoRect.center().x() + 10, infoRect.bottom());
+    painter->drawRoundedRect(infoRect, 10, 10);
+
+    // Triangle sous la boite
+    QPoint triangleTop(infoRect.center().x(), infoRect.bottom() + 12);
+    QPoint triangleLeft(infoRect.center().x() - 12, infoRect.bottom());
+    QPoint triangleRight(infoRect.center().x() + 12, infoRect.bottom());
     QPolygon triangle;
     triangle << triangleTop << triangleRight << triangleLeft;
-
+    painter->setBrush(QColor(40, 40, 40, transparency));
     painter->drawPolygon(triangle);
+
+    // Texte du nom avec effet de contour léger
+    painter->setFont(QFont("Segoe UI", 14, QFont::Bold));
+    painter->setPen(QPen(Qt::black, 3));
+    painter->drawText(infoRect.adjusted(15, 20, -15, 0), Qt::AlignTop | Qt::AlignLeft, name);
     painter->setPen(Qt::white);
-    painter->setFont(QFont("Arial", 11, QFont::Bold));
+    painter->drawText(infoRect.adjusted(15, 20, -15, 0), Qt::AlignTop | Qt::AlignLeft, name);
 
-    // Permet le retour à la ligne
-    QRect nameRect(infoRect.x() + 10, infoRect.y() + 15, infoRect.width() - 20, 45);
-    painter->drawText(nameRect, Qt::AlignLeft | Qt::TextWordWrap, name);
+    // Police pour les infos
+    painter->setFont(QFont("Segoe UI", 11));
+    painter->setPen(QColor(200, 200, 200));
 
-    painter->setFont(QFont("Arial", 10));
+    // Positions décalées
+    int lineHeight = 20;
+    int baseY = y + 60;
 
-    // Décalage de toutes les lignes suivantes
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 70, infoRect.width(), 15), Qt::AlignLeft, QString("Damage: %1").arg(damage));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 85, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Delay: %1").arg(attackDelay));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 100, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Cost: %1").arg(attackCost));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 115, infoRect.width(), 15), Qt::AlignLeft, QString("Energy: %1").arg(-energyConsumption));
-    painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 130, infoRect.width(), 15), Qt::AlignLeft, QString("Building Cost: %1").arg(productionCost));
+
+    painter->drawText(x + 20, baseY + lineHeight * 0, " Damage: " + QString::number(damage, 'f', 1));
+    painter->drawText(x + 20, baseY + lineHeight * 1, " Attack Delay: " + QString::number(attackDelay, 'f', 2) + "s");
+    painter->drawText(x + 20, baseY + lineHeight * 2, " Attack Cost: " + QString::number(attackCost));
+    painter->drawText(x + 20, baseY + lineHeight * 3, " Energy: " + QString::number(-energyConsumption));
+    painter->drawText(x + 20, baseY + lineHeight * 4, " Build Cost: " + QString::number(productionCost));
 }
+
 
 QPixmap GameDisplay::getCachedPixmap(QString path) {
     if (!imageCache.contains(path)) {
