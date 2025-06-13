@@ -18,13 +18,6 @@ Wall::Wall(Game* game, int buildX, int buildY)
     path = info.path;
 }
 
-const int Building::DEFAULT_WALL_BUILDING_COST = 25;
-const int Building::DEFAULT_WALL_ENERGY_CONSUMPTION = 0;
-const int Building::DEFAULT_WALL_MAX_HP = 200;
-const int Building::DEFAULT_WALL_HP = 200;
-const int Building::DEFAULT_WALL_UPGRADE_COST = 50;
-const int Building::DEFAULT_WALL_LEVEL = 1;
-
 Wall::~Wall() {}
 
 void Wall::update(double dt) {}

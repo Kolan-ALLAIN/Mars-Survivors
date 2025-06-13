@@ -1538,141 +1538,58 @@ void GameDisplay::resetInterfaceBuilding() {
 
 void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone)
 {
+    if (buildingInformation.find(type) == buildingInformation.end())
+    {
+        return;
+    }
+    const BuildingInfo& info = buildingInformation[type];
     QString name;
-    double damage;
-    double attackDelay;
-    int attackCost;
-    int energyConsumption;
-    int productionCost;
-
     switch (type)
     {
-    case CANNON:
-        name = "Cannon";
-        damage = 10;
-        attackDelay = Building::DEFAULT_CANNON_ATK_DELAY;
-        attackCost = Building::DEFAULT_CANNON_FIRING_COST;
-        energyConsumption = Building::DEFAULT_CANNON_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_CANNON_BUILDING_COST;
-        break;
-    case MINIGUN:
-        name = "Minigun";
-        damage = 10;
-        attackDelay = Building::DEFAULT_MINIGUN_ATK_DELAY;
-        attackCost = Building::DEFAULT_MINIGUN_FIRING_COST;
-        energyConsumption = Building::DEFAULT_MINIGUN_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_MINIGUN_BUILDING_COST;
-        break;
-    case ROCKETLAUNCHER:
-        name = "Rocket Launcher";
-        damage = 50;
-        attackDelay = Building::DEFAULT_ROCKET_LAUNCHER_ATK_DELAY;
-        attackCost = Building::DEFAULT_ROCKET_LAUNCHER_FIRING_COST;
-        energyConsumption = Building::DEFAULT_ROCKET_LAUNCHER_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST;
-        break;
-    case SOLAR:
-        name = "Solar Panel";
-        damage = 0;
-        attackDelay = 0;
-        attackCost = 0;
-        energyConsumption = -Building::DEFAULT_SOLAR_PANEL_ENERGY_PROD;
-        productionCost = Building::DEFAULT_SOLAR_PANEL_BUILDING_COST;
-        break;
-    case EXTRACTOR:
-        name = "Extractor";
-        damage = 0;
-        attackDelay = Building::DEFAULT_EXTRACTOR_DELAY;
-        attackCost = 0;
-        energyConsumption = Building::DEFAULT_EXTRACTOR_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_EXTRACTOR_BUILDING_COST;
-        break;
-    case WALL:
-        name = "Wall";
-        damage = 0;
-        attackDelay = 0;
-        attackCost = 0;
-        energyConsumption = Building::DEFAULT_WALL_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_WALL_BUILDING_COST;
-        break;
-    case SPADEFLOOR:
-        name = "Spade Floor";
-        damage = Building::DEFAULT_SPADEFLOOR_DAMAGE;
-        attackDelay = Building::DEFAULT_SPADEFLOOR_ATKDELAY;
-        attackCost = 0;
-        energyConsumption = 0;
-        productionCost = Building::DEFAULT_SPADEFLOOR_BUILDING_COST;
-        break;
-    case SHOCKWAVEGRENADELAUNCHER:
-        name = "Shockwave grenade launcher";
-        damage = 50;
-        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
-        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
-        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
-        break;
-    case GIGALASER:
-        name = "GigaLaser";
-        damage = 50;
-        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
-        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
-        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
-        break;
-    case FLAMETHROWER:
-        name = "Lance-Flamme";
-        damage = 50;
-        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
-        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
-        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
-        break;
-    case TESLA:
-        name = "Tesla";
-        damage = 50;
-        attackDelay = Building::DEFAULT_SHOCKWAVE_ATK_DELAY;
-        attackCost = Building::DEFAULT_SHOCKWAVE_FIRING_COST;
-        energyConsumption = Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION;
-        productionCost = Building::DEFAULT_SHOCKWAVE_BUILDING_COST;
-        break;
-    default:
-        name = "Unknown Type";
-        damage = 0;
-        attackDelay = 0;
-        attackCost = 0;
-        energyConsumption = 0;
-        productionCost = 0;
-        break;
+        case CANNON:                       name = "Cannon";                        break;
+        case SOLAR:                        name = "Solar Panel";                   break;
+        case EXTRACTOR:                    name = "Extractor";                     break;
+        case ROCKET:                       name = "Rocket";                        break;
+        case WALL:                         name = "Wall";                          break;
+        case MINIGUN:                      name = "Minigun";                       break;
+        case TESLA:                        name = "Tesla";                         break;
+        case GIGALASER:                    name = "Giga Laser";                    break;
+        case ROCKETLAUNCHER:               name = "Rocket Launcher";               break;
+        case FLAMETHROWER:                 name = "Flamethrower";                  break;
+        case SHOCKWAVEGRENADELAUNCHER:     name = "Shockwave Grenade Launcher";    break;
+        case SPADEFLOOR:                   name = "Spade Floor";                   break;
+        default:                           name = "???";                           break;
     }
-
-    // Augmenter la hauteur pour supporter 2 lignes de texte
+    double damage = 0;
+    double attackDelay = 0;
+    int attackCost = 0;
+    if (info.atk_dmg > 0 || info.atk_delay > 0 || info.atk_cost > 0)
+    {
+        damage = info.atk_dmg;
+        attackDelay = info.atk_delay;
+        attackCost = info.atk_cost;
+    }
+    int energyConsumption = info.energy_consumption;
+    int productionCost = info.building_cost;
     int infoRectWidth = 200;
     int infoRectHeight = 165;
     int infoRectX = iconZone.x() + (iconZone.width() - infoRectWidth) / 2;
     int infoRectY = iconZone.y() - infoRectHeight - 20;
-
     QRect infoRect(infoRectX, infoRectY, infoRectWidth, infoRectHeight);
     painter->setBrush(QColor(90, 90, 90, 90));
     painter->setPen(Qt::NoPen);
     painter->drawRect(infoRect);
-    // Triangle en dessous du rectangle
-    QPoint triangleTop(infoRect.center().x(), infoRect.bottom() + 10); // la pointe
+    QPoint triangleTop(infoRect.center().x(), infoRect.bottom() + 10);
     QPoint triangleLeft(infoRect.center().x() - 10, infoRect.bottom());
     QPoint triangleRight(infoRect.center().x() + 10, infoRect.bottom());
     QPolygon triangle;
     triangle << triangleTop << triangleRight << triangleLeft;
-
     painter->drawPolygon(triangle);
     painter->setPen(Qt::white);
     painter->setFont(QFont("Arial", 11, QFont::Bold));
-
-    // Permet le retour à la ligne
     QRect nameRect(infoRect.x() + 10, infoRect.y() + 15, infoRect.width() - 20, 45);
     painter->drawText(nameRect, Qt::AlignLeft | Qt::TextWordWrap, name);
-
     painter->setFont(QFont("Arial", 10));
-
-    // Décalage de toutes les lignes suivantes
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 70, infoRect.width(), 15), Qt::AlignLeft, QString("Damage: %1").arg(damage));
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 85, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Delay: %1").arg(attackDelay));
     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 100, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Cost: %1").arg(attackCost));

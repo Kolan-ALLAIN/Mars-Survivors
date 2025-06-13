@@ -26,18 +26,6 @@ ShockwaveGrenadeLauncher::ShockwaveGrenadeLauncher(Game* game, int buildX, int b
     path = info.path;
 }
 
-const double Building::DEFAULT_SHOCKWAVE_DELAY = 2.0;
-const double Building::DEFAULT_SHOCKWAVE_ATK_DELAY = 2.0;
-const double Building::DEFAULT_SHOCKWAVE_ATK_RANGE = 300;
-const int Building::DEFAULT_SHOCKWAVE_ATK_ANGLE = 90;
-const int Building::DEFAULT_SHOCKWAVE_FIRING_COST = 10;
-const int Building::DEFAULT_SHOCKWAVE_BUILDING_COST = 220;
-const int Building::DEFAULT_SHOCKWAVE_ENERGY_CONSUMPTION = 15;
-const int Building::DEFAULT_SHOCKWAVE_MAX_HP = 380;
-const int Building::DEFAULT_SHOCKWAVE_HP = 380;
-const int Building::DEFAULT_SHOCKWAVE_UPGRADE_COST = 400;
-const int Building::DEFAULT_SHOCKWAVE_LEVEL = 1;
-
 ShockwaveGrenadeLauncher::~ShockwaveGrenadeLauncher() {}
 
 void ShockwaveGrenadeLauncher::update(double dt) {

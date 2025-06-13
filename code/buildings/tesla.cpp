@@ -27,18 +27,6 @@ Tesla::Tesla(Game* game, int buildX, int buildY, Orientation orient)
     locateNearestEnemy();
 }
 
-const double Building::DEFAULT_TESLA_DELAY = 1;
-const double Building::DEFAULT_TESLA_ATK_DELAY = 1;
-const int Building::DEFAULT_TESLA_ATK_ANGLE = 360;
-const double Building::DEFAULT_TESLA_ATK_RANGE = 130;
-const int Building::DEFAULT_TESLA_FIRING_COST = 0;
-const int Building::DEFAULT_TESLA_BUILDING_COST = 150;
-const int Building::DEFAULT_TESLA_ENERGY_CONSUMPTION = 15;
-const int Building::DEFAULT_TESLA_MAX_HP = 70;
-const int Building::DEFAULT_TESLA_HP = 70;
-const int Building::DEFAULT_TESLA_UPGRADE_COST = 150;
-const int Building::DEFAULT_TESLA_LEVEL = 1;
-
 Tesla::~Tesla() {}
 
 void Tesla::update(double dt)

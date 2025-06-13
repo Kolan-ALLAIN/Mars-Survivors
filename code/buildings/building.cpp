@@ -82,3 +82,23 @@ int Building::getLevel() {
 BuildingType Building::getType() {
     return type;
 }
+
+QString Building::getName()
+{
+    switch (type)
+    {
+    case CANNON:                    return "Cannon";                        break;
+    case SOLAR:                     return "Solar Panel";                   break;
+    case EXTRACTOR:                 return "Extractor";                     break;
+    case ROCKET:                    return "Rocket";                        break;
+    case WALL:                      return "Wall";                          break;
+    case MINIGUN:                   return "Minigun";                       break;
+    case TESLA:                     return "Tesla";                         break;
+    case GIGALASER:                 return "Giga Laser";                    break;
+    case ROCKETLAUNCHER:            return "Rocket Launcher";               break;
+    case FLAMETHROWER:              return "Flamethrower";                  break;
+    case SHOCKWAVEGRENADELAUNCHER:  return "Shockwave Grenade Launcher";    break;
+    case SPADEFLOOR:                return "Spade Floor";                   break;
+    default:                        return "???";                           break;
+    }
+}

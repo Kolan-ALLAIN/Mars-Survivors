@@ -62,12 +62,14 @@ void Wave::increaseWave()
 
     if (waveNumber==1)
     {
-        numberScoutMin=2;
-        numberScoutMax=3;
-        enableEnemy.clear();
-        enableEnemy.push_back(SCOUT);
+        numberSoldierMin = 2;
+        numberSoldierMax = 3;
 
-        numberSoldierMin = numberSoldierMax = 0;
+        enableEnemy.clear();
+        enableEnemy.push_back(SOLDIER);
+
+        numberScoutMin=0;
+        numberScoutMax=0;
         numberSapperMin = numberSapperMax = 0;
         numberTankMin = numberTankMax = 0;
         numberKamikazeMin = numberKamikazeMax = 0;
@@ -80,19 +82,8 @@ void Wave::increaseWave()
     }
     else if (waveNumber==2)
     {
-        numberScoutMin=3;
-        numberScoutMax=5;
-
-        numberSoldierMin = numberSoldierMax = 0;
-        numberSapperMin = numberSapperMax = 0;
-        numberTankMin = numberTankMax = 0;
-        numberKamikazeMin = numberKamikazeMax = 0;
-        numberJetPackMin = numberJetPackMax = 0;
-        numberDroneMin = numberDroneMax = 0;
-        numberUFOMin = numberUFOMax = 0;
-        numberKraken = 0;
-        numberRobot = 0;
-        numberGeneral = 0;
+        numberSoldierMin = 3;
+        numberSoldierMax = 5;
     }
     else
     {
@@ -118,7 +109,7 @@ void Wave::increaseWave()
     {
         std::vector<EnemyType> availableEnemies =
     {
-        SOLDIER,SOLDIER,SOLDIER,SOLDIER,SOLDIER,SAPPER,SAPPER,SAPPER,SAPPER, SAPPER, TANK , JETPACK,JETPACK,JETPACK, KAMIKAZE,KAMIKAZE,KAMIKAZE , DRONE,DRONE,DRONE,UFO
+        SCOUT,SCOUT,SCOUT,SCOUT,SCOUT,SAPPER,SAPPER,SAPPER,SAPPER, SAPPER, TANK , JETPACK,JETPACK,JETPACK, KAMIKAZE,KAMIKAZE,KAMIKAZE , DRONE,DRONE,DRONE,UFO
     };
 
     for (const auto& enemy : enableEnemy)
@@ -136,10 +127,10 @@ void Wave::increaseWave()
     }
 }
 
-    if (numberSoldierMin==0 && std::find(enableEnemy.begin(), enableEnemy.end(), SOLDIER) != enableEnemy.end() )
+    if (numberSoldierMin==0 && std::find(enableEnemy.begin(), enableEnemy.end(), SCOUT) != enableEnemy.end() )
     {
-        numberSoldierMin=2;
-        numberSoldierMax=4;
+        numberScoutMax=2;
+        numberScoutMin=4;
     }
 
     if (numberSapperMin == 0 && std::find(enableEnemy.begin(), enableEnemy.end(), SAPPER) != enableEnemy.end())
