@@ -17,7 +17,6 @@ Extractor::Extractor(Game* game, int buildX, int buildY)
     BuildingInfo info2 = game->getDb()->getBuildingInfo("extractor",2);
     upgradeCost = info2.building_cost;
     path = info.path;
-
 }
 
 Extractor::~Extractor() {}
