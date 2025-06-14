@@ -93,7 +93,12 @@ void GigaLaser::update(double dt)
     else {
         fire = !fire;
         atkDelay += defaultDelay;
-        gameRef->addLaser(laserDetectionRect, 0.05);
+        if (orientation == RIGHT || orientation == LEFT) {
+            gameRef->addLaser(laserDetectionRect.translated(-10, 10), atkDelay);
+        }
+        else {
+            gameRef->addLaser(laserDetectionRect, atkDelay);
+        }
     }
 }
 

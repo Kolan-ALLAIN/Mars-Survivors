@@ -899,7 +899,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         else {
             qDebug() << "Impossible de placer le bâtiment à la position ("
                      << dropPos.x() << ", " << dropPos.y() << ")";
-            setmsg(game->getLastErreur());
+            setmsg(game->getLastError());
         }
         return;
     }
@@ -911,6 +911,9 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 
 void GameDisplay::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
+    case Qt::Key_Space:
+        game->setPause(!game->isPaused());
+        break;
     case Qt::Key_Q:
         co.modifyScrollX(-20);
         break;
@@ -935,8 +938,7 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
         Building* targetBuilding = dynamic_cast<Building*>(ib->target);
         if (!targetBuilding) return;
 
-        switch (event->key())
-        {
+        switch (event->key()) {
         case Qt::Key_1:
         case Qt::Key_Ampersand:
             game->addMatter(targetBuilding->getUserDestroyResources());
@@ -948,19 +950,11 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
             break;
         case Qt::Key_3:
         case Qt::Key_QuoteDbl:
-            if(targetBuilding->isDisabled())
-            {
-                targetBuilding->setDisabledState(false);
-            }
-            else
-            {
-                targetBuilding->setDisabledState(true);
-            }
+            targetBuilding->setDisabledState(!targetBuilding->isDisabled());
             break;
         case Qt::Key_4 :
         case Qt::Key_Apostrophe:
-            if (targetBuilding->getUpgradeCost() < game->getCurrentMatter())
-            {
+            if (targetBuilding->getUpgradeCost() < game->getCurrentMatter()) {
                 targetBuilding->upgrade();
             }
             break;
@@ -970,21 +964,18 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
     }
 
     if (!isDragging and event->key() == Qt::Key_Escape) {
-        game->invertepaused();
+        bool paused = game->isPaused();
+        game->setPause(true);
         int ret = QMessageBox::question(this, "Retour au menu", "Voulez-vous vraiment retourner au menu principal ?");
         if (ret == QMessageBox::Yes) {
             emit requestGoToHome();
         }
-        else
-        {
-            game->invertepaused();
+        else {
+            game->setPause(paused);
         }
-    } else if (event->key() == Qt::Key_Space) {
-        game->invertepaused();
     } else {
         QWidget::keyPressEvent(event);
     }
-
 
     if (event->key() == Qt::Key_Escape && isDragging) {
         isDragging = false;
@@ -998,7 +989,6 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
         update();
         return;
     }
-
 }
 
 void GameDisplay::wheelEvent(QWheelEvent *event)
