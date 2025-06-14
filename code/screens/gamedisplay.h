@@ -67,6 +67,7 @@ class GameDisplay: public QWidget {
         void keyPressEvent(QKeyEvent *event) override;
         void wheelEvent(QWheelEvent *event) override;
         void initializeBuildingIcons();
+        void setBuildingInformation();
         QTimer *timer;
         QList<BuildingIcon> buildingIcons;
         bool isDragging = false;
@@ -88,15 +89,11 @@ class GameDisplay: public QWidget {
         void stopDrawing();
         interfaceBuilding* getInterfaceBuilding();
         void resetInterfaceBuilding();
-
-
         QRect hoveredIconZone;
         BuildingType hoveredBuildingType ;
         bool isHoveringIcon = false;
         void setmsg(QString m);
 
-    signals:
-        void requestGoToHome();
     public slots:
         void init();
         void draw();
@@ -110,6 +107,9 @@ class GameDisplay: public QWidget {
         void updateInterfaceText();
         void drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone);
         QPixmap getCachedPixmap(QString path);
+
+    signals:
+        void requestGoToHome();
 };
 
 

@@ -4,32 +4,24 @@
 GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, GIGALASER, buildX, buildY, orient)
 {
-
     BuildingInfo info = game->getDb()->getBuildingInfo("gigalaser", 1);
-    w = (orient == LEFT || orient == RIGHT) ? info.height: info.width ;
-    h = (orient == LEFT || orient == RIGHT) ? info.width : info.height;
+    w = (orient == LEFT || orient == RIGHT) ? info.height: info.width;
+    h = (orient == LEFT || orient == RIGHT) ? info.width: info.height;
     atkDmg = info.atk_dmg;
-    d = new Database();
-
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
-
-    atkAngle = 0;
-    atkRange = 0 ;
-
+    atkRange = info.atk_range;
+    fire = false;
     firingCost = info.atk_cost;
     buildingCost = info.building_cost;
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
+
     BuildingInfo info2 = game->getDb()->getBuildingInfo("gigalaser", 2);
     upgradeCost = info2.building_cost;
     level = info.level;
     path = info.path;
-
-    fireDefaultDelay = 1.0;
-    fireDelay = 1.0;
-    fire = false;
 }
 
 GigaLaser::~GigaLaser() {}
@@ -45,94 +37,68 @@ void GigaLaser::setFire(bool state) {
 void GigaLaser::update(double dt)
 {
     // Return early if the building is broken or disabled
-    if (broken || disabled)
-    {
+    if (broken || disabled) {
         return;
     }
 
     int laserBeamStartX = 0, laserBeamStartY = 0;
     int beamExtentX = 0, beamExtentY = 0; // The extent of the beam from its start point
     bool enemyInArea = false; // Indicates if at least one enemy is within the laser's range
-    int laserRange = 200;
 
-    switch (orientation)
-    {
-    case UP:
-        laserBeamStartX = x     ;
-        laserBeamStartY = y - laserRange;
-        beamExtentX = 60;
-        beamExtentY = laserRange;
-        break;
-    case RIGHT:
-        laserBeamStartX = x + w;
-        laserBeamStartY = y ;
-        beamExtentX = laserRange;
-        beamExtentY = 60;
-        break;
-    case DOWN:
-        laserBeamStartX = x ;
-        laserBeamStartY = y + h;
-        beamExtentX = 60;
-        beamExtentY = laserRange;
-        break;
-    case LEFT:
-        laserBeamStartX = x - laserRange;
-        laserBeamStartY = y ;
-        beamExtentX = laserRange;
-        beamExtentY = 60;
-        break;
+    switch (orientation) {
+        case UP:
+            laserBeamStartX = x;
+            laserBeamStartY = y - atkRange;
+            beamExtentX = w;
+            beamExtentY = atkRange;
+            break;
+        case RIGHT:
+            laserBeamStartX = x + w;
+            laserBeamStartY = y ;
+            beamExtentX = atkRange;
+            beamExtentY = h;
+            break;
+        case DOWN:
+            laserBeamStartX = x ;
+            laserBeamStartY = y + h;
+            beamExtentX = w;
+            beamExtentY = atkRange;
+            break;
+        case LEFT:
+            laserBeamStartX = x - atkRange;
+            laserBeamStartY = y ;
+            beamExtentX = atkRange;
+            beamExtentY = h;
+            break;
     }
 
     QRect laserDetectionRect(laserBeamStartX, laserBeamStartY, beamExtentX, beamExtentY);
-
-    for (auto enemy : *gameRef->getEnemies())
-    {
+    for (auto enemy : *gameRef->getEnemies()) {
         if (!enemy || enemy->isDead()) continue;
 
         QRect enemyRect(enemy->getX(), enemy->getY(), enemy->getWidth(), enemy->getHeight());
-
-        if (laserDetectionRect.intersects(enemyRect))
-        {
+        if (laserDetectionRect.intersects(enemyRect)) {
             enemyInArea = true;
-
-            if (fire)
-            {
+            if (fire) {
                 enemy->receiveDamage(atkDmg);
             }
         }
     }
-    if (fire)
-    {
-        fireDelay -= dt;
-
-        if (fireDelay <= 0.0)
-        {
-            fire = false;
-            fireDelay = fireDefaultDelay;
-        }
-
+    if (atkDelay > 0.0) {
+        atkDelay -= dt;
     }
-    if(enemyInArea && fire==false)
-    {
-        atkDelay-=dt;
-        if (atkDelay <= 0.0)
-        {
-            atkDelay=defaultDelay;
-            fire=true;
-
-        }
+    else if (!enemyInArea) {
+        fire = false;
     }
-    if (fire)
-    {
+    else {
+        fire = !fire;
+        atkDelay += defaultDelay;
         gameRef->addLaser(laserDetectionRect, 0.05);
     }
-
-
 }
 
 bool GigaLaser::upgrade() {
-    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4)
-    {
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("gigalaser", level+1);
         path = info.path;
         atkDmg = info.atk_dmg;

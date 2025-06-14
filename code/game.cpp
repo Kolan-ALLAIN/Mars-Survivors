@@ -288,8 +288,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_CANNON_BUILDING_COST)) {
             newBuilding = new Cannon(this, buildX, buildY,orientation);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -297,8 +296,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_SOLAR_PANEL_BUILDING_COST)) {
             newBuilding = new SolarPanel(this, buildX, buildY);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -306,8 +304,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_EXTRACTOR_BUILDING_COST)) {
             newBuilding = new Extractor(this, buildX, buildY);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -315,8 +312,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_WALL_BUILDING_COST)) {
             newBuilding = new Wall(this, buildX, buildY);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -324,8 +320,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_MINIGUN_BUILDING_COST)) {
             newBuilding = new Minigun(this, buildX, buildY,orientation);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -333,8 +328,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(2)) {
             newBuilding = new GigaLaser(this, buildX, buildY,orientation);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -343,8 +337,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST)) {
             newBuilding = new RocketLauncher(this, buildX, buildY,orientation);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -352,8 +345,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_SPADEFLOOR_BUILDING_COST)) {
             newBuilding = new SpadeFloor(this, buildX, buildY,orientation);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -361,8 +353,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_SHOCKWAVE_BUILDING_COST)) {
             newBuilding = new ShockwaveGrenadeLauncher(this, buildX, buildY,orientation);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -370,8 +361,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter(Building::DEFAULT_TESLA_BUILDING_COST)) {
             newBuilding = new Tesla(this, buildX, buildY,orientation);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
@@ -379,14 +369,10 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         if (consumeMatter( 0 )) {
             newBuilding = new Flamethrower(this, buildX, buildY,orientation);
         }
-        else
-        {
+        else {
             lastError = "Vous n'avez pas assez de matière !";
         }
         break;
-
-
-
     case ROCKET:
         for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
             if (dynamic_cast<Rocket *>(*it)) {
@@ -409,8 +395,7 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         return true;
     }
     else {
-        if(newBuilding && !isLocationAvailable(newBuilding))
-        {
+        if (newBuilding && !isLocationAvailable(newBuilding)) {
             lastError = "Il y a un bâtiment en dessous !";
         }
         if(!newBuilding)

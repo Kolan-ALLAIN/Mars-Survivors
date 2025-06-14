@@ -32,13 +32,13 @@ void Wall::update(double dt) {}
 bool Wall::upgrade()
 {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
-        BuildingInfo info = gameRef->getDb()->getBuildingInfo("rocket_launcher", level+1);
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("wall", level+1);
         path = info.path;
         buildingCost = info.building_cost;
         energyConsumption = info.energy_consumption;
         maxHp = info.hp;
         hp = info.hp;
-        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("rocket_launcher", level+2);
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("wall", level+2);
         upgradeCost = info2.building_cost;
         level = info.level;
         return true;
