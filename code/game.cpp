@@ -90,10 +90,10 @@ void Game::gameLoop() {
     maxEnergy = 0;
     for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
         if (Building *b = dynamic_cast<Building *>(*it)) {
-            if (b->isDisabled()) {
+            if (b->isDisabled() && b->getType()!=ROCKET) {
                 continue; // Ignore les bâtiments désactivés
             }
-            if (!b->isBroken()) {
+            if (!b->isBroken() ) {
                 b->update(delta);
                 energyConsumption += b->getEnergyConsumption();
                 if (Production *prod = dynamic_cast<Production *>(b)) {
@@ -140,7 +140,40 @@ void Game::gameLoop() {
         }
     }
 
-    waveCountdown -= delta;
+    Rocket* theRocket = nullptr;
+    for (auto it = obstacles->begin(); it != obstacles->end(); ++it)
+    {
+        Rocket* isTheRocket = dynamic_cast<Rocket*>(*it);
+        if (isTheRocket) {
+            theRocket = isTheRocket;
+            break;
+        }
+    }
+    if (theRocket && lastWave==false)
+    {
+        if (theRocket->getLevel()==4 && theRocket->isDisabled()==false)
+        {
+            waveCountdown = 0 ;
+            lastWave=true;
+            wave.increaseWave();
+            wave.increaseWave();
+            wave.increaseWave();
+            waveCountdown = defaultWaveCoutdown ;
+            spawnEnemies(SCOUT, wave.getNumberScout());
+            spawnEnemies(SOLDIER, wave.getNumberSoldier());
+            spawnEnemies(SAPPER, wave.getNumberSapper());
+            spawnEnemies(TANK, wave.getNumberTank());
+            spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
+            spawnEnemies(DRONE, wave.getNumberDrone());
+            spawnEnemies(UFO, wave.getNumberUFO());
+            spawnEnemies(JETPACK, wave.getNumberJetPack());
+            spawnEnemies(ROBOT, 1);
+        }
+    }
+    if(!lastWave)
+    {
+        waveCountdown -= delta;
+    }
     if (wave.getWaveNumber() >= WAVE_MAX) {
         gameFinished = true;
         emit playerWon();
@@ -151,8 +184,8 @@ void Game::gameLoop() {
         //     emit playerLost();
         // }
         return;
-    }
-    else if (waveCountdown <= 0) {
+    } 
+    else if (waveCountdown <= 0 && lastWave==false) {
         wave.increaseWave();
         score += 50;
         if (wave.getWaveNumber() != WAVE_MAX - 1) {
@@ -167,8 +200,15 @@ void Game::gameLoop() {
             spawnEnemies(JETPACK, wave.getNumberJetPack());
             spawnEnemies(KRAKEN, wave.getNumberKraken());
             spawnEnemies(GENERAL, wave.getNumberGeneral());
-            spawnEnemies(ROBOT, wave.getNumberRobot());
         }
+    }
+
+    bool allEnemiesDead = std::all_of(enemies->begin(), enemies->end(),
+                                      [](Enemy* e) { return e->isDead(); });
+    if(lastWave && allEnemiesDead)
+    {
+        gameFinished = true;
+        emit playerWon();
     }
 }
 

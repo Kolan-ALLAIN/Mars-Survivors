@@ -1125,8 +1125,6 @@ void GameDisplay::drawProjectiles(QPainter *painter)
         if (!projectile->hasTouched() ) {
             //qDebug() << "drawProjectiles - Dessin du projectile à x:" << projectile->getX() << "y:" << projectile->getY();
 
-            // Ici, vous pouvez ajouter des dynamic_cast pour différents types de projectiles
-            // Par exemple, si vous aviez une classe "Laser" ou "Missile"
             Bullet* bullet_ptr = dynamic_cast<Bullet*>(projectile);
             Missile* missile_ptr = dynamic_cast<Missile*>(projectile);
 
@@ -1145,10 +1143,18 @@ void GameDisplay::drawProjectiles(QPainter *painter)
                 painter->setPen(Qt::darkMagenta);
                 painter->setBrush(Qt::magenta);
             }
-
+            QRectF ellipseRect(
+                co.gameToScreenX(projectile->getX()),
+                co.gameToScreenY(projectile->getY()),
+                co.gameToScreenLength(projectile->getWidth()),
+                co.gameToScreenLength(projectile->getHeight())
+                );
+            painter->drawEllipse(ellipseRect);
+            /*
             QRect rect(co.gameToScreenX(projectile->getX()), co.gameToScreenY(projectile->getY()),
                        co.gameToScreenLength(projectile->getWidth()), co.gameToScreenLength(projectile->getHeight()));
             painter->drawRect(rect);
+*/
         }
     }
 

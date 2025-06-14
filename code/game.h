@@ -91,6 +91,7 @@ class Game: public QObject {
         QString lastError;
         std::vector<Laser*> lasers;
         static bool gameFinished;
+        bool lastWave=false;
 
     private slots:
         void gameLoop();
