@@ -2,7 +2,7 @@
 #include "game.h"
 
 Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
-    : Weapon(game, MINIGUN, buildX, buildY,orient)
+    : Weapon(game, MINIGUN, buildX, buildY, orient)
 {
     BuildingInfo info = game->getDb()->getBuildingInfo("minigun", 1);
     w = info.width;
@@ -20,9 +20,9 @@ Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
     BuildingInfo info2 = game->getDb()->getBuildingInfo("minigun", 2);
     upgradeCost = info2.building_cost;
     level = info.level;
-    locateNearestEnemy();
     path = info.path;
 
+    locateNearestEnemy();
 }
 
 Minigun::~Minigun() {}

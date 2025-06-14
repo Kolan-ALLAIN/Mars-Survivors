@@ -33,8 +33,7 @@
 
 const int WAVE_MAX = 50;
 
-struct Explosion
-{
+struct Explosion {
     double impactCenterX;
     double impactCenterY;
     int radius;
@@ -42,8 +41,7 @@ struct Explosion
     QColor color;
 };
 
-struct Zap
-{
+struct Zap {
     double startX;
     double startY;
     double endX;
@@ -65,8 +63,7 @@ struct Laser {
     double duration;
 };
 
-class Game: public QObject
-{
+class Game: public QObject {
     Q_OBJECT
 
     private:
@@ -93,7 +90,7 @@ class Game: public QObject
         bool paused = false;
         QString lastError;
         std::vector<Laser*> lasers;
-
+        static bool gameFinished;
 
     private slots:
         void gameLoop();
@@ -125,7 +122,7 @@ class Game: public QObject
         void spawnEnemies(EnemyType type, int nb);
         bool isWaveComplete();
         Wave getWave();
-        void addExplosion(double impactCenterX,double impactCenterY, int range,QColor color);
+        void addExplosion(double impactCenterX,double impactCenterY, int range, QColor color);
         std::vector<Explosion*>& getExplosions();
         void addZap(double startX, double startY, double endX, double endY, double duration = 0.1);
         std::vector<Zap*>& getZaps();
@@ -136,9 +133,9 @@ class Game: public QObject
         double getWaveCountdown();
         double getDefaultWaveCountdown();
         void setScore(int newScore);
-        static bool gameFinished;
-        void invertepaused();
-        QString getLastErreur();
+        bool isPaused();
+        void setPause(bool value);
+        QString getLastError();
 
 
     signals:

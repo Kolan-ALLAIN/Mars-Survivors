@@ -12,12 +12,7 @@
 #include "enemies/kraken.h"
 #include "enemies/robot.h"
 #include <QDebug>
-
-using namespace std;
-
 #include <QMessageBox>
-
-using namespace std;
 
 Game::Game(QObject *parent): QObject{parent} {
     db = new Database;
@@ -46,8 +41,7 @@ Game::~Game() {
         delete exp;
     }
     explosions.clear();
-    for (Laser* laser : lasers)
-    {
+    for (Laser* laser : lasers) {
         delete laser;
     }
     lasers.clear();
@@ -330,37 +324,28 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
         return false; // Type inconnu
     }
 
-    if (newBuilding != nullptr) {
-        if (consumeMatter(newBuilding->getBuildingCost())) {
-
-        } else {
+    if (newBuilding) {
+        if (!consumeMatter(newBuilding->getBuildingCost())) {
             lastError = "Vous n'avez pas assez de matière !";
-            delete newBuilding;
-            newBuilding = nullptr;
         }
-    }
-
-    if (newBuilding && isLocationAvailable(newBuilding)) {
-        obstacles->push_back(newBuilding);
-        for (int i = buildX; i < buildX + newBuilding->getWidth(); i++) {
-            for (int j = buildY; j < buildY + newBuilding->getHeight(); j++) {
-                cases.insert({{i, j}, newBuilding});
+        else if (isLocationAvailable(newBuilding)) {
+            obstacles->push_back(newBuilding);
+            for (int i = buildX; i < buildX + newBuilding->getWidth(); i++) {
+                for (int j = buildY; j < buildY + newBuilding->getHeight(); j++) {
+                    cases.insert({{i, j}, newBuilding});
+                }
             }
+            return true;
         }
-        return true;
-    }
-    else {
-        if(newBuilding && !isLocationAvailable(newBuilding))
-        {
+        else {
             lastError = "Il y a un bâtiment en dessous !";
         }
-        if(!newBuilding)
-        {
-            lastError = "Il y a un bâtiment en dessous et vous n'avez pas assez de matière !";
-        }
-        delete newBuilding;
-        return false;
     }
+    else {
+        lastError = "Il y a un bâtiment en dessous et vous n'avez pas assez de matière !";
+    }
+    delete newBuilding;
+    return false;
 }
 
 bool Game::isLocationAvailable(int x, int y, int width, int height) {
@@ -513,23 +498,20 @@ void Game::spawnEnemies(EnemyType type, int nb)
     }
 }
 
-void Game::setScore(int NewScore){
-    score = NewScore;
+void Game::setScore(int newScore){
+    score = newScore;
     qDebug() << "Score after update:" << score;
 }
 
-void Game::addExplosion(double impactCenterX,double impactCenterY, int range, QColor color)
-{
+void Game::addExplosion(double impactCenterX,double impactCenterY, int range, QColor color) {
     explosions.push_back(new Explosion{impactCenterX,impactCenterY,range,0.75,color});
 }
 
-std::vector<Explosion*>& Game::getExplosions()
-{
+std::vector<Explosion*>& Game::getExplosions() {
     return explosions;
 }
 
-void Game::addZap(double startX, double startY, double endX, double endY, double duration)
-{
+void Game::addZap(double startX, double startY, double endX, double endY, double duration) {
     Zap* newZap = new Zap();
     newZap->startX = startX;
     newZap->startY = startY;
@@ -553,28 +535,28 @@ std::vector<Fire*>& Game::getFires()
     return fires;
 }
 
-void Game::invertepaused()
-{
-    if (paused)
-    {
+void Game::setPause(bool value) {
+    if (value) {
         dtChrono.restart();
     }
-    paused = !paused;
+    paused = value;
 }
 
+bool Game::isPaused() {
+    return paused;
+}
 
-QString Game::getLastErreur()
-{
+QString Game::getLastError() {
     return lastError;
 }
-void Game::addLaser(QRect rect, double duration)
-{
+
+void Game::addLaser(QRect rect, double duration) {
     Laser* newLaser = new Laser();
     newLaser->rect = rect;
     newLaser->duration = duration;
     lasers.push_back(newLaser);
 }
-std::vector<Laser*>& Game::getLasers()
-{
+
+std::vector<Laser*>& Game::getLasers() {
     return lasers;
 }

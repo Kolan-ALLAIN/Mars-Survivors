@@ -4,39 +4,32 @@
 Flamethrower::Flamethrower(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, FLAMETHROWER, buildX, buildY,orient)
 {
-    d = new Database();
-
-    BuildingInfo info = d->getBuildingInfo("flamethrower",1);
-    path = info.path;
+    BuildingInfo info = game->getDb()->getBuildingInfo("flamethrower", 1);
     w = info.width;
     h = info.height;
+    atkDmg = info.atk_dmg;
+    atkRadius = info.atk_radius;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
     atkAngle = info.atk_angle;
     atkRange = info.atk_range;
-    atkDmg = info.atk_dmg;
     firingCost = info.atk_cost;
     buildingCost = info.building_cost;
     energyConsumption = info.energy_consumption;
     maxHp = info.hp;
     hp = info.hp;
-    BuildingInfo info2 = d->getBuildingInfo("flamethrower",2);
-    upgradeCost=info2.building_cost;
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("flamethrower", 2);
+    upgradeCost = info2.building_cost;
     level = info.level;
+    path = info.path;
 
     locateNearestEnemy();
-
 }
 
-Flamethrower::~Flamethrower()
-{
-    delete d;
-}
+Flamethrower::~Flamethrower() {}
 
-void Flamethrower::update(double dt)
-{
-    if (!broken && !disabled)
-    {
+void Flamethrower::update(double dt) {
+    if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
             locateNearestEnemy();
         }
@@ -50,9 +43,6 @@ void Flamethrower::update(double dt)
             atkDelay -= dt;
         }
     }
-
-
-
 }
 
 void Flamethrower::shoot()
@@ -101,7 +91,7 @@ void Flamethrower::shoot()
     }
     if (targetEnemy->isDead()){
         int temp = gameRef->getGameScore();
-        temp +=10;
+        temp += 10;
         gameRef->setScore(temp);
     }
     double originX = this->getX() + this->getWidth() / 2.0;
@@ -111,21 +101,33 @@ void Flamethrower::shoot()
 
 }
 
-bool Flamethrower::upgrade()
-{
-    if (gameRef->consumeMatter(upgradeCost) and level <= 3) {
-
+bool Flamethrower::upgrade() {
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("flamethrower", level+1);
+        path = info.path;
+        atkDmg = info.atk_dmg;
+        atkRadius = info.atk_radius;
+        defaultDelay = info.atk_delay;
+        atkDelay = info.atk_delay;
+        atkAngle = info.atk_angle;
+        atkRange = info.atk_range;
+        firingCost = info.atk_cost;
+        buildingCost = info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("flamethrower", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
         return true;
     }
     return false;
 }
-bool Flamethrower::isfiring()
-{
+
+bool Flamethrower::isFiring() {
     return fire;
 }
 
-void Flamethrower::setFire(bool state)
-{
+void Flamethrower::setFire(bool state) {
     fire = state;
 }
-
