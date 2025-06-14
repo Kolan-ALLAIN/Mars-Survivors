@@ -807,19 +807,19 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         return;
     } else if (aInterfaceBuilding->getButtonRepairRect().contains(event->pos())) {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && !targetBuilding->isBroken()) {
+        if (targetBuilding && !targetBuilding->isBroken())  {
             targetBuilding->repair();
         }
         return;
     } else if (aInterfaceBuilding->getButtonSwitchStatusRect().contains(event->pos())) {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && targetBuilding->isBroken()) {
+        if (targetBuilding && !targetBuilding->isBroken()) {
             targetBuilding->setDisabledState(!targetBuilding->isDisabled());
         }
         return;
     } else if (aInterfaceBuilding->getButtonUpgradeRect().contains(event->pos())) {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && targetBuilding->isBroken()) {
+        if (targetBuilding && !targetBuilding->isBroken()) {
             targetBuilding->upgrade();
         }
         return;
