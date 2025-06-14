@@ -37,7 +37,6 @@ OptionsMenu::OptionsMenu(MainDisplay *parent)
     connect(ui->pushButtonQuitte, SIGNAL(clicked(bool)), parent, SLOT(goToPrevious()));
 }
 
-OptionsMenu::~OptionsMenu()
-{
+OptionsMenu::~OptionsMenu() {
     delete ui;
 }

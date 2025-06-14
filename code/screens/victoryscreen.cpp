@@ -63,6 +63,15 @@ VictoryScreen::~VictoryScreen() {
     delete ui;
 }
 
+/**
+ * @brief VictoryScreen::setValues
+ *
+ * Fixe le score et le temps du joueur une fois que la partie terminée.
+ * Ces valeurs seront affichées sur l'écran.
+ *
+ * @param newScore Le score réalisé par le joueur
+ * @param newTime Le temps que le joueur a pris pour terminer le jeu
+ */
 void VictoryScreen::setValues(int newScore, double newTime) {
     score = newScore;
     ui->lcdScore->display(score);
@@ -70,6 +79,15 @@ void VictoryScreen::setValues(int newScore, double newTime) {
     ui->lcdTime->display(time);
     alreadyAdded = false;
 }
+
+/**
+ * @brief GameOverScreen::paintEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * Affiche l'arrière-plan.
+ *
+ * @param event
+ */
 void VictoryScreen::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
     QPixmap background(":/images/backgroundVictoire.png");
@@ -83,6 +101,11 @@ void VictoryScreen::paintEvent(QPaintEvent *event) {
     QWidget::paintEvent(event);
 }
 
+/**
+ * @brief VictoryScreen::addToLeaderboard
+ *
+ * Ajoute le score et le temps du joueur dans leurs classements respectifs.
+ */
 void VictoryScreen::addToLeaderboard() {
     if (!alreadyAdded && !ui->inputName->text().isEmpty()) {
         d->insertScoreandTime(ui->inputName->text(), score, time);
@@ -93,10 +116,12 @@ void VictoryScreen::addToLeaderboard() {
         ui->btnAddLeaderboard->setText("Ajouté !");
 
         qDebug() << "Score ajouté pour:" << ui->inputName->text();
-    } else if (ui->inputName->text().isEmpty()) {
+    }
+    else if (ui->inputName->text().isEmpty()) {
         qDebug() << "Nom vide, impossible d'ajouter au classement";
         // Optionnel : afficher un message à l'utilisateur
-    } else {
+    }
+    else {
         qDebug() << "Déjà ajouté pour cette partie";
     }
 }

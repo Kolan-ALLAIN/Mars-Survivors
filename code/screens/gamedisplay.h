@@ -20,7 +20,7 @@ namespace Ui {
 QT_END_NAMESPACE
 
 
-const int GRID_SIZE = 10;
+const int GRID_SIZE = 10;  ///< La taille des cases de la grille
 
 
 struct BuildingIcon {
@@ -96,7 +96,7 @@ class GameDisplay: public QWidget {
         QRect hoveredIconZone;
         BuildingType hoveredBuildingType ;
         bool isHoveringIcon = false;
-        void setmsg(QString m);
+        void setMsg(QString m);
 
     public slots:
         void init();
@@ -106,7 +106,7 @@ class GameDisplay: public QWidget {
         void drawInterface(QPainter *painter);
         void drawBuildings(QPainter *painter);
         void drawProjectiles(QPainter *painter);
-        void drawEnemy(QPainter *painter);
+        void drawEnemies(QPainter *painter);
         void drawInterfaceBuilding(QPainter *painter);
         void updateInterfaceText();
         void drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone);
