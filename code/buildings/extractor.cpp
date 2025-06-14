@@ -17,18 +17,7 @@ Extractor::Extractor(Game* game, int buildX, int buildY)
     BuildingInfo info2 = game->getDb()->getBuildingInfo("extractor",2);
     upgradeCost = info2.building_cost;
     path = info.path;
-
 }
-
-const double Building::DEFAULT_EXTRACTOR_DELAY = 1.0;
-const double Building::DEFAULT_EXTRACTOR_ATK_DELAY = 1.0;
-const int Building::DEFAULT_EXTRACTOR_MATTER_PROD = 10;
-const int Building::DEFAULT_EXTRACTOR_ENERGY_CONSUMPTION = 5;
-const int Building::DEFAULT_EXTRACTOR_HP = 40;
-const int Building::DEFAULT_EXTRACTOR_MAX_HP = 40;
-const int Building::DEFAULT_EXTRACTOR_LEVEL = 1;
-const int Building::DEFAULT_EXTRACTOR_UPGRADE_COST = 150;
-const int Building::DEFAULT_EXTRACTOR_BUILDING_COST = 120;
 
 Extractor::~Extractor() {}
 

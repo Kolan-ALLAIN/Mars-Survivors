@@ -25,18 +25,6 @@ Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
     locateNearestEnemy();
 }
 
-const double Building::DEFAULT_MINIGUN_DELAY = 0.2;
-const double Building::DEFAULT_MINIGUN_ATK_DELAY = 0.2;
-const int Building::DEFAULT_MINIGUN_ATK_ANGLE = 90;
-const double Building::DEFAULT_MINIGUN_ATK_RANGE = 200;
-const int Building::DEFAULT_MINIGUN_FIRING_COST = 1;
-const int Building::DEFAULT_MINIGUN_BUILDING_COST = 200;
-const int Building::DEFAULT_MINIGUN_ENERGY_CONSUMPTION = 12;
-const int Building::DEFAULT_MINIGUN_MAX_HP = 150;
-const int Building::DEFAULT_MINIGUN_HP = 150;
-const int Building::DEFAULT_MINIGUN_UPGRADE_COST = 600;
-const int Building::DEFAULT_MINIGUN_LEVEL = 1;
-
 Minigun::~Minigun() {}
 
 void Minigun::update(double dt) {

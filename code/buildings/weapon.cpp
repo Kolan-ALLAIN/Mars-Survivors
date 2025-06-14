@@ -112,3 +112,4 @@ bool Weapon::locateNearestEnemy() {
     }
     return false;
 }
+

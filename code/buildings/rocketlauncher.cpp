@@ -25,18 +25,6 @@ RocketLauncher::RocketLauncher(Game* game, int buildX, int buildY, Orientation o
     path = info.path;
 }
 
-const double Building::DEFAULT_ROCKET_LAUNCHER_DELAY = 2.0;
-const double Building::DEFAULT_ROCKET_LAUNCHER_ATK_DELAY = 2.0;
-const int Building::DEFAULT_ROCKET_LAUNCHER_ATK_ANGLE = 90;
-const double Building::DEFAULT_ROCKET_LAUNCHER_ATK_RANGE = 360;
-const int Building::DEFAULT_ROCKET_LAUNCHER_FIRING_COST = 10;
-const int Building::DEFAULT_ROCKET_LAUNCHER_BUILDING_COST = 250;
-const int Building::DEFAULT_ROCKET_LAUNCHER_ENERGY_CONSUMPTION = 17;
-const int Building::DEFAULT_ROCKET_LAUNCHER_MAX_HP = 400;
-const int Building::DEFAULT_ROCKET_LAUNCHER_HP = 400;
-const int Building::DEFAULT_ROCKET_LAUNCHER_UPGRADE_COST = 500;
-const int Building::DEFAULT_ROCKET_LAUNCHER_LEVEL = 1;
-
 RocketLauncher::~RocketLauncher() {}
 
 void RocketLauncher::update(double dt) {

@@ -18,13 +18,6 @@ SolarPanel::SolarPanel(Game* game, int buildX, int buildY)
     path = info.path;
 }
 
-const int Building::DEFAULT_SOLAR_PANEL_HP = 40;
-const int Building::DEFAULT_SOLAR_PANEL_MAX_HP = 40;
-const int Building::DEFAULT_SOLAR_PANEL_ENERGY_PROD = 20;
-const int Building::DEFAULT_SOLAR_PANEL_LEVEL = 1;
-const int Building::DEFAULT_SOLAR_PANEL_UPGRADE_COST = 150;
-const int Building::DEFAULT_SOLAR_PANEL_BUILDING_COST = 100;
-
 SolarPanel::~SolarPanel() {}
 
 void SolarPanel::update(double dt) {}
