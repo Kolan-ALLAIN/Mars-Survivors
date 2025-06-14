@@ -576,7 +576,7 @@ std::vector<Fire*>& Game::getFires()
 }
 
 void Game::setPause(bool value) {
-    if (value) {
+    if (!value) {
         dtChrono.restart();
     }
     paused = value;
