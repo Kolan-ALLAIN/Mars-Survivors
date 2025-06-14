@@ -57,7 +57,7 @@ void ShockwaveGrenadeLauncher::shoot()
     int bulletY = y + h / 2 - bulletH / 2; // Par défaut : centre vertical
 
     // Ajouter au jeu
-    ShockwaveGrenade * aShockwaveGrenade = new ShockwaveGrenade(gameRef, bulletX, bulletY, 10, 10, targetEnemy,level);
+    ShockwaveGrenade * aShockwaveGrenade = new ShockwaveGrenade(gameRef,atkDmg, bulletX, bulletY, 10, 10, targetEnemy,level);
     gameRef->addProjectile(aShockwaveGrenade);
 }
 

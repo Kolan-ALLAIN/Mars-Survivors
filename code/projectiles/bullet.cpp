@@ -3,12 +3,11 @@
 #include <cmath> // Pour std::sqrt
 #include <limits> // Pour std::numeric_limits
 
-Bullet::Bullet(Game* game, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel)
-    : BuildingProjectile(game, buildX, buildY, width, height, itsTarget )
+Bullet::Bullet(Game* game, int damage, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel)
+    : BuildingProjectile(game,damage, buildX, buildY, width, height, itsTarget )
 {
     // Initialisation des propriétés spécifiques à la balle
     speed = 150.0; // Vitesse de la balle en pixels/seconde
-    dmg = 10 /*+ (level-1)*5*/;      // Dégâts de la balle
     level=itsLevel;
 }
 
@@ -16,33 +15,6 @@ Bullet::~Bullet() {}
 
 void Bullet::update(double dt)
 {
-    // 1. Trouver l'ennemi le plus proche si le gameRef est valide
-    // La balle va continuellement chercher l'ennemi le plus proche.
-    Enemy* currentClosestEnemy = nullptr;
-    double minDistanceSq = std::numeric_limits<double>::max();
-
-    if (gameRef && gameRef->getEnemies()) { // Assurez-vous que gameRef et le vecteur d'ennemis sont valides
-        std::vector<Enemy*>* allEnemies = gameRef->getEnemies();
-        if (!allEnemies->empty()) {
-            for (Enemy* enemy : *allEnemies) {
-                if (enemy && !enemy->isDead()) { // Vérifier si l'ennemi est valide et non mort
-                    // Calcul de la distance au carré entre la balle et l'ennemi
-                    double dx_enemy = enemy->getX() - this->getX();
-                    double dy_enemy = enemy->getY() - this->getY();
-                    double distanceSq = dx_enemy * dx_enemy + dy_enemy * dy_enemy;
-
-                    if (distanceSq < minDistanceSq) {
-                        minDistanceSq = distanceSq;
-                        currentClosestEnemy = enemy;
-                    }
-                }
-            }
-        }
-    }
-
-    // Mettre à jour la cible du projectile avec l'ennemi le plus proche trouvé
-    this->target = currentClosestEnemy;
-
     // Sécurité : si la cible est invalide ou morte (après la recherche), marquez le projectile comme touché pour le nettoyage
     if (!target || target->isDead() || touched) {
         touched = true; // Marquez le projectile comme touché pour qu'il soit nettoyé

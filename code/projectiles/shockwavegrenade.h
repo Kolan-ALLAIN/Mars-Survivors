@@ -7,7 +7,7 @@
 class ShockwaveGrenade : public BuildingProjectile
 {
 public:
-    ShockwaveGrenade(Game* game, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel);
+    ShockwaveGrenade(Game* game, int damage, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel);
     ~ShockwaveGrenade();
     void update(double dt);
 private:

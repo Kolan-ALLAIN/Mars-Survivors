@@ -56,7 +56,7 @@ void RocketLauncher::shoot()
     int bulletY = y + h / 2 - bulletH / 2; // Par défaut : centre vertical
 
     // Ajouter au jeu
-    Missile *missile = new Missile(gameRef, bulletX, bulletY, 10, 10, targetEnemy,level);
+    Missile *missile = new Missile(gameRef,atkDmg, bulletX, bulletY, 10, 10, targetEnemy,level);
     gameRef->addProjectile(missile);
 }
 

@@ -8,7 +8,7 @@
 class EnemyBullet : public EnemyProjectile
 {
 public:
-    EnemyBullet(Game* game, double buildX, double buildY, double width, double height, Building* itsTarget, int damage);
+    EnemyBullet(Game* game, int damage, double buildX, double buildY, double width, double height, Building* itsTarget);
     virtual ~EnemyBullet();
 
     virtual void update(double dt) override;

@@ -3,39 +3,16 @@
 #include <cmath> // Pour std::sqrt
 #include <limits> // Pour std::numeric_limits
 
-EnemyMissile::EnemyMissile(Game* game, double buildX, double buildY, int width, int height, Building* itsTarget, int damage)
-    : EnemyProjectile(game, buildX, buildY, width, height, itsTarget )
+EnemyMissile::EnemyMissile(Game* game, int damage, double buildX, double buildY, int width, int height, Building* itsTarget)
+    : EnemyProjectile(game,damage, buildX, buildY, width, height, itsTarget )
 {
     speed = 150.0;
-    dmg = damage;
     range=50;
 }
 EnemyMissile::~EnemyMissile() {}
 
 void EnemyMissile::update(double dt)
 {
-    Building* closestBuilding = nullptr;
-    double minDistanceSq = std::numeric_limits<double>::max();
-
-    if (gameRef && gameRef->getObstacles()) {
-        std::vector<Obstacle*>* obstacles = gameRef->getObstacles();
-        for (Obstacle* obs : *obstacles) {
-            Building* b = dynamic_cast<Building*>(obs);
-            if (b && !b->isBroken() && b->getType() != SPADEFLOOR) {
-                double dx = b->getX() - this->getX();
-                double dy = b->getY() - this->getY();
-                double distanceSq = dx * dx + dy * dy;
-
-                if (distanceSq < minDistanceSq) {
-                    minDistanceSq = distanceSq;
-                    closestBuilding = b;
-                }
-            }
-        }
-    }
-
-    this->target = closestBuilding;
-
     if (!target || target->isBroken() || touched) {
         touched = true;
         return;
