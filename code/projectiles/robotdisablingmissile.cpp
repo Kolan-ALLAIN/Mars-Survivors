@@ -6,8 +6,8 @@
 #include <QDebug>
 
 // Constructeur
-RobotDisablingMissile::RobotDisablingMissile(Game* game, double buildX, double buildY, double width, double height, Building* itsTarget)
-    : EnemyProjectile(game, buildX, buildY, width, height, itsTarget)
+RobotDisablingMissile::RobotDisablingMissile(Game* game, int damage, double buildX, double buildY, double width, double height, Building* itsTarget)
+    : EnemyProjectile(game,damage, buildX, buildY, width, height, itsTarget)
 {
     speed = 100.0;  // Un peu plus lent que EnemyBullet
 }

@@ -7,7 +7,7 @@ class Building;
 
 class EnemyProjectile: public Projectile {
     public:
-        EnemyProjectile(Game* game, double buildX, double buildY, double width, double height, Building* itsTarget);
+        EnemyProjectile(Game* game, int damage, double buildX, double buildY, double width, double height, Building* itsTarget);
         virtual ~EnemyProjectile() {}
         Building *target;
         Game* getGame();

@@ -1,12 +1,13 @@
 #include "projectile.h"
 
-Projectile::Projectile(Game* game, double buildX, double buildY, double width, double height)
+Projectile::Projectile(Game* game, int damage,double buildX, double buildY, double width, double height)
     : gameRef(game)
 {
     x = buildX;
     y = buildY;
     w = width;
     h = height;
+    dmg=damage;
 }
 
 Game* Projectile::getGame()

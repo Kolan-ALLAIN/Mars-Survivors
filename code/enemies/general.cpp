@@ -9,10 +9,10 @@ General::General(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::BOSS) {
     EnemyInfo info = game->getDb()->getEnemyInfo("martian_general");
     path = info.path;
-    maxHp = info.hp;
+    maxHp = info.hp * game->getWave().getEnemyMultiplicator();
     hp = maxHp;
     spd = info.speed;
-    dmg = info.atk_dmg;
+    dmg = info.atk_dmg * game->getWave().getEnemyMultiplicator();
     defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;

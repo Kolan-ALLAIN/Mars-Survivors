@@ -9,7 +9,7 @@ class Building;
 
 class RobotDisablingMissile : public EnemyProjectile {
 public:
-    RobotDisablingMissile(Game* game, double buildX, double buildY, double width, double height, Building* itsTarget);
+    RobotDisablingMissile(Game* game, int damage, double buildX, double buildY, double width, double height, Building* itsTarget);
     virtual ~RobotDisablingMissile();
     bool isFinished() const override;
     void update(double dt) override;

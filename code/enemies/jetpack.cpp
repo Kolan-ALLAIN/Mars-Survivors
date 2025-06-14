@@ -119,7 +119,7 @@ void JetPack::update(double dt) {
             double missileX = x + w / 2.0 - 8;
             double missileY = y + h / 2.0 - 8;
 
-            EnemyBullet* bullet = new EnemyBullet(gameRef, missileX, missileY, 16, 16, targetBuilding, 10);
+            EnemyBullet* bullet = new EnemyBullet(gameRef,dmg, missileX, missileY, 16, 16, targetBuilding);
             gameRef->addProjectile(bullet);
 
             atkDelay = defaultDelay;

@@ -112,7 +112,7 @@ Tank::Tank(Game *game, int startX, int startY)
                     double missileX = x + w / 2.0 - 8;  // Centrage du missile (w = 48, missile = 16)
                     double missileY = y + h / 2.0 - 8;
 
-                    EnemyMissile* missile = new EnemyMissile(gameRef, missileX, missileY, 16, 16, targetBuilding,30);
+                    EnemyMissile* missile = new EnemyMissile(gameRef,dmg, missileX, missileY, 16, 16, targetBuilding);
                     gameRef->addProjectile(missile);
 
 

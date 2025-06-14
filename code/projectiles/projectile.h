@@ -16,7 +16,7 @@ class Projectile {
         bool finished = false;
 
     public:
-        Projectile(Game* game, double buildX, double buildY, double width, double height);
+        Projectile(Game* game,int damage, double buildX, double buildY, double width, double height);
         virtual ~Projectile() {}
         Game* getGame();
         int getX();

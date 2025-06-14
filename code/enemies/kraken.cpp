@@ -10,10 +10,10 @@ Kraken::Kraken(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::BOSS) {
     EnemyInfo info = game->getDb()->getEnemyInfo("kraken");
     path = info.path;
-    maxHp = info.hp;
-    hp = maxHp;
+    maxHp = info.hp * game->getWave().getEnemyMultiplicator();
+    hp = maxHp ;
     spd = info.speed;
-    dmg = info.atk_dmg;
+    dmg = info.atk_dmg * game->getWave().getEnemyMultiplicator();
     defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
@@ -106,7 +106,7 @@ void Kraken::update(double dt) {
                 double missileX = x + w / 2.0 - 8;
                 double missileY = y + h / 2.0 - 8;
 
-                EnemyMissile* missile = new EnemyMissile(gameRef, missileX, missileY, 16, 16, targetBuilding, dmg);
+                EnemyMissile* missile = new EnemyMissile(gameRef,dmg, missileX, missileY, 16, 16, targetBuilding);
                 gameRef->addProjectile(missile);
 
                 atkDelay = defaultDelay;

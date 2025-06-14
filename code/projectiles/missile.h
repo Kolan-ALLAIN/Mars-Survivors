@@ -6,7 +6,7 @@
 class Missile : public BuildingProjectile
 {
 public:
-    Missile(Game* game, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel);
+    Missile(Game* game, int damage, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel);
     ~Missile();
     void update(double dt);
 private:

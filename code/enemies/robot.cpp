@@ -9,10 +9,10 @@ Robot::Robot(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
     EnemyInfo info = game->getDb()->getEnemyInfo("giant_robot");
     path = info.path;
-    maxHp = info.hp;
+    maxHp = info.hp * game->getWave().getEnemyMultiplicator();
     hp = maxHp;
     spd = info.speed;
-    dmg = info.atk_dmg;
+    dmg = info.atk_dmg * game->getWave().getEnemyMultiplicator();
     defaultDelay = info.atk_delay;
     atkDelay = defaultDelay;
     targetBuilding = nullptr;
@@ -65,7 +65,7 @@ void Robot::update(double dt) {
                     double missileX = x + w / 2.0 - 8;
                     double missileY = y + h / 2.0 - 8;
 
-                    RobotDisablingMissile* missile = new RobotDisablingMissile(gameRef, missileX, missileY, 16, 16, currentTarget);
+                    RobotDisablingMissile* missile = new RobotDisablingMissile(gameRef,dmg, missileX, missileY, 16, 16, currentTarget);
                     gameRef->addProjectile(missile);
 
                     lastDisabledTarget = currentTarget;  // mémorise la cible désactivée

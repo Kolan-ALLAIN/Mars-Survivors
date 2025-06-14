@@ -3,11 +3,10 @@
 #include <cmath> // Pour std::sqrt
 #include <limits> // Pour std::numeric_limits
 
-ShockwaveGrenade::ShockwaveGrenade(Game* game, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel)
-    : BuildingProjectile(game, buildX, buildY, width, height, itsTarget )
+ShockwaveGrenade::ShockwaveGrenade(Game* game, int damage, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel)
+    : BuildingProjectile(game,damage, buildX, buildY, width, height, itsTarget )
 {
     speed = 150.0;
-    dmg = 5 ;
     level=itsLevel;
     range=50;
 }
@@ -15,28 +14,6 @@ ShockwaveGrenade::~ShockwaveGrenade() {}
 
 void ShockwaveGrenade::update(double dt)
 {
-    Enemy* currentClosestEnemy = nullptr;
-    double minDistanceSq = std::numeric_limits<double>::max();
-
-    if (gameRef && gameRef->getEnemies()) {
-        std::vector<Enemy*>* allEnemies = gameRef->getEnemies();
-        if (!allEnemies->empty()) {
-            for (Enemy* enemy : *allEnemies) {
-                if (enemy && !enemy->isDead())
-                {
-                    double dx_enemy = enemy->getX() - this->getX();
-                    double dy_enemy = enemy->getY() - this->getY();
-                    double distanceSq = dx_enemy * dx_enemy + dy_enemy * dy_enemy;
-
-                    if (distanceSq < minDistanceSq) {
-                        minDistanceSq = distanceSq;
-                        currentClosestEnemy = enemy;
-                    }
-                }
-            }
-        }
-    }
-    this->target = currentClosestEnemy;
     if (!target || target->isDead() || touched)
     {
         touched = true;

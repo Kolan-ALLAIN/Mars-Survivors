@@ -5,8 +5,8 @@
 #include <limits>
 
 // Constructeur
-EnemyBullet::EnemyBullet(Game* game, double buildX, double buildY, double width, double height, Building* itsTarget, int damage)
-    : EnemyProjectile(game, buildX, buildY, width, height, itsTarget), dmg(damage)
+EnemyBullet::EnemyBullet(Game* game, int damage, double buildX, double buildY, double width, double height, Building* itsTarget)
+    : EnemyProjectile(game,damage, buildX, buildY, width, height, itsTarget)
 {
     speed = 150.0;
 }
@@ -16,30 +16,6 @@ EnemyBullet::~EnemyBullet() {}
 
 void EnemyBullet::update(double dt)
 {
-    // Recherche du bâtiment le plus proche
-    Building* currentClosestBuilding = nullptr;
-    double minDistanceSq = std::numeric_limits<double>::max();
-
-    if (gameRef && gameRef->getObstacles()) {
-        std::vector<Obstacle*>* allObstacles = gameRef->getObstacles();
-        for (Obstacle* obs : *allObstacles) {
-            Building* building = dynamic_cast<Building*>(obs);
-            if (building && !building->isBroken() && building->getType() != SPADEFLOOR) {
-                double dx = building->getX() - this->getX();
-                double dy = building->getY() - this->getY();
-                double distanceSq = dx * dx + dy * dy;
-
-                if (distanceSq < minDistanceSq) {
-                    minDistanceSq = distanceSq;
-                    currentClosestBuilding = building;
-                }
-            }
-        }
-    }
-
-    // Mise à jour de la cible
-    this->target = currentClosestBuilding;
-
     // Si aucune cible valide ou déjà touché
     if (!target || target->isBroken() || touched) {
         touched = true;

@@ -71,7 +71,7 @@ void Cannon::shoot() {
     }
 
     // Ajouter au jeu
-    Bullet *bullet = new Bullet(gameRef, bulletX, bulletY, bulletW, bulletH, targetEnemy, level);
+    Bullet *bullet = new Bullet(gameRef,atkDmg, bulletX, bulletY, bulletW, bulletH, targetEnemy, level);
     gameRef->addProjectile(bullet);
 }
 

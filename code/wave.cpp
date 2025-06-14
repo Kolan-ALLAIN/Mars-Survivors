@@ -5,6 +5,8 @@ using namespace std;
 
 Wave::Wave()
 {
+    enemyMultiplicator=1;
+
     waveNumber = 0;
     numberScoutMin=0;
     numberScoutMax=0;
@@ -37,11 +39,11 @@ void Wave::increaseWave()
 {
     if(waveNumber<=5)
     {
-        enemyMultiplicator+=0.1;
+        enemyMultiplicator+=0.05;
     }
     else
     {
-        enemyMultiplicator+=0.2;
+        enemyMultiplicator+=0.1;
     }
 
 
@@ -173,6 +175,7 @@ void Wave::increaseWave()
 
 void Wave::resetWave()
 {
+    enemyMultiplicator=1;
     waveNumber=0;
     numberScoutMin=0;
     numberScoutMax=0;
