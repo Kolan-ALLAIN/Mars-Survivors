@@ -8,7 +8,7 @@ class SlowDown: public Effect {
         double speedModifier;
     
     public:
-        SlowDown(int level, double time);
+        SlowDown(Game* game, int level);
         ~SlowDown();
         void update(double dt) override;
         double getSpeedModifier();

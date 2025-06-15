@@ -5,6 +5,12 @@
 #include <QFile>
 #include <QDebug>
 
+
+
+/**
+ * @brief Constructeur de la classe Database.
+ * Initialise une connexion unique à une base SQLite.
+ */
 Database::Database() {
     // Créer une connexion unique avec un nom spécifique
     static int connectionCounter = 0;
@@ -15,11 +21,12 @@ Database::Database() {
     modelTime = nullptr;
     QString path = QCoreApplication::applicationDirPath() + "/../../../database/database_of_all.db";
     db.setDatabaseName(path);
-
-    // Debug : vérifier les drivers disponibles
-    qDebug() << "Drivers disponibles:" << QSqlDatabase::drivers();
 }
 
+/**
+ * @brief Destructeur de la classe Database.
+ * Ferme et supprime la connexion à la base.
+ */
 Database::~Database() {
     delete modelScore;
     delete modelTime;
@@ -32,6 +39,10 @@ Database::~Database() {
     QSqlDatabase::removeDatabase(connectionName);
 }
 
+/**
+ * @brief Ouvre la base de données si elle est disponible.
+ * @return true si la connexion est réussie, false sinon.
+ */
 bool Database::open() {
     // Vérifier si SQLite est disponible
     if (!QSqlDatabase::drivers().contains("QSQLITE")) {
@@ -55,6 +66,9 @@ bool Database::open() {
     return true;
 }
 
+/**
+ * @brief Ferme la base de données si elle est ouverte.
+ */
 void Database::close() {
     if (db.isOpen()) {
         db.close();
@@ -62,36 +76,18 @@ void Database::close() {
     }
 }
 
-void Database::selecttest() {
-    if (!open()) {
-        qDebug() << "Impossible d'ouvrir la base de données.";
-        return;
-    }
-
-    QSqlQuery query(db);
-    query.prepare("SELECT Player, Score FROM LeaderBoardScore ORDER BY Score DESC");
-
-    if (!query.exec()) {
-        qDebug() << "Erreur SELECT :" << query.lastError().text();
-        close();
-        return;
-    }
-
-    qDebug() << "Classement des Scores :";
-
-    while (query.next()) {
-        QString Player = query.value("Player").toString();
-        int Score = query.value("Score").toInt();
-        qDebug() << " - " << Player << ":" << Score;
-    }
-
-    close();
-}
-
+/**
+ * @brief Récupère le dernier message d'erreur SQL.
+ * @return Une chaîne contenant l'erreur.
+ */
 QString Database::lastError() const {
     return db.lastError().text();
 }
 
+/**
+ * @brief Récupère le modèle de données trié par score décroissant.
+ * @return Un pointeur vers QSqlQueryModel.
+ */
 QSqlQueryModel* Database::getQueryModelScore() {
     if (!open()) {
         qDebug() << "Impossible d'ouvrir la base pour le modèle Score";
@@ -109,6 +105,10 @@ QSqlQueryModel* Database::getQueryModelScore() {
     return modelScore;
 }
 
+/**
+ * @brief Récupère le modèle de données trié par temps croissant.
+ * @return Un pointeur vers QSqlQueryModel.
+ */
 QSqlQueryModel* Database::getQueryModelTime() {
     if (!open()) {
         qDebug() << "Impossible d'ouvrir la base pour le modèle Time";
@@ -126,6 +126,12 @@ QSqlQueryModel* Database::getQueryModelTime() {
     return modelTime;
 }
 
+/**
+ * @brief Insère un score et un temps pour un joueur dans les deux tableaux LeaderBoard.
+ * @param player Le nom du joueur.
+ * @param score Le score obtenu.
+ * @param time Le temps mis.
+ */
 void Database::insertScoreandTime(QString player, int score, float time) {
     if (!open())
     {
@@ -164,7 +170,9 @@ void Database::insertScoreandTime(QString player, int score, float time) {
     close();
 }
 
-
+/**
+ * @brief Supprime tous les scores et temps des tableaux puis insère des entrées par défaut.
+ */
 void Database::deleteScoreandTime()
 {
     QSqlQuery query(db);
@@ -192,9 +200,12 @@ void Database::deleteScoreandTime()
     insertScoreandTime("Novice",500,500.0);
 }
 
-
-
-
+/**
+ * @brief Récupère les informations d'un bâtiment selon son type et son niveau.
+ * @param type Le type du bâtiment.
+ * @param level Le niveau du bâtiment.
+ * @return Une structure BuildingInfo remplie avec les données SQL.
+ */
 BuildingInfo Database::getBuildingInfo(string type, int level)
 {
     BuildingInfo info;
@@ -299,7 +310,11 @@ BuildingInfo Database::getBuildingInfo(string type, int level)
     return info;
 }
 
-
+/**
+ * @brief Récupère les informations d’un ennemi selon son type.
+ * @param type Le type de l’ennemi.
+ * @return Une structure EnemyInfo remplie.
+ */
 EnemyInfo Database::getEnemyInfo(string type)
 {
     EnemyInfo info;
@@ -381,13 +396,62 @@ EnemyInfo Database::getEnemyInfo(string type)
         info.atk_dmg = query.value("atk_dmg").toInt();
         info.atk_delay = query.value("atk_delay").toDouble();
         info.atk_range = query.value("atk_range").toInt();
-        info.atk_angle = query.value("atk_angle").toInt();
         info.atk_radius = query.value("atk_radius").toDouble();
         info.path = query.value("path").toString();
     }
     else
     {
         qDebug() << "Aucun Ennemie trouvé pour type =" << QString::fromStdString(type);
+    }
+
+    close();
+    return info;
+}
+
+/**
+ * @brief Récupère les informations d’un effet (buff, debuff) selon son type et niveau.
+ * @param type Le type de l’effet.
+ * @param level Le niveau de l’effet.
+ * @return Une structure EffectInfo remplie.
+ */
+EffectInfo Database::getEffectInfo(string type,int level)
+{
+    EffectInfo info;
+
+    if (!open())
+    {
+        qDebug() << "Impossible d'ouvrir la base.";
+        return info;
+    }
+
+    QSqlQuery query(db);
+
+    query.prepare("SELECT * FROM \"Effect\" WHERE type = :type and level = :level");
+    query.bindValue(":type", QString::fromStdString(type));
+    query.bindValue(":level", level);
+
+
+    if (!query.exec())
+    {
+        qDebug() << "Erreur SQL : " << query.lastError().text();
+        close();
+        return info;
+    }
+
+    if (query.next())
+    {
+        // Remplir la structure avec les données SQL
+        info.type = query.value("type").toString().toStdString();
+        info.level = query.value("level").toInt();
+        info.default_duration = query.value("default_duration").toDouble();
+        info.modifier = query.value("modifier").toDouble();
+        info.dmg = query.value("dmg").toInt();
+        info.delay = query.value("delay").toDouble();
+
+    }
+    else
+    {
+        qDebug() << "Aucun Effect trouvé pour type =" << QString::fromStdString(type)<<" et level = "<<level;
     }
 
     close();

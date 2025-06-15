@@ -8,6 +8,7 @@ Extractor::Extractor(Game* game, int buildX, int buildY)
     h = info.height;
     delay = 1;
     defaultDelay = 1;
+    buildingCost = info.building_cost;
     matterProd = info.matter_prod;
     energyConsumption = info.energy_consumption;
     hp = info.hp;
@@ -33,7 +34,8 @@ void Extractor::update(double dt) {
         return;
     }
     delay -= dt;
-    if (delay <= 0) {
+    if (delay <= 0)
+    {
         delay += defaultDelay;
         matterStock += matterProd;
     }
@@ -47,7 +49,8 @@ void Extractor::update(double dt) {
  * @return Un booléen indiquant si l'amélioration a bien eu lieu
  */
 bool Extractor::upgrade() {
-    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4)
+    {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("extractor", level+1);
         path = info.path;
         matterProd = info.matter_prod;

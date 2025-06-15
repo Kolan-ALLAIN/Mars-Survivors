@@ -5,7 +5,7 @@
 
 class Stun : public Effect {
     public:
-        Stun(int level, double time);
+        Stun(Game* game, int level);
         ~Stun();
         void update(double dt) override;
 };

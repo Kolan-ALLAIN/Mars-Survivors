@@ -94,7 +94,7 @@ void Flamethrower::shoot()
             if (!alreadyBurning)
             {
                 // Pensée à changer le temp (5)
-                Burn* newBurnEffect = new Burn(this->level, 5.0);
+                Burn* newBurnEffect = new Burn(getGame(),this->level);
                 enemy->addEffect(newBurnEffect);
             }
 

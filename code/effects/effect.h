@@ -1,13 +1,16 @@
 #ifndef EFFECT_H
 #define EFFECT_H
 
+class Game;
+
 class Effect {
     protected:
         double duration;
         int lvl;
+        Game* game;
 
     public:
-        Effect(int aLevel, double aDuration);
+        Effect(Game* g,int aLevel);
         virtual ~Effect() {}
         bool isDurationOver();
         int getLevel();

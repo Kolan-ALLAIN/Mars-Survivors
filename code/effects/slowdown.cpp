@@ -1,8 +1,15 @@
 #include "slowdown.h"
+#include "database/database.h"
+#include "game.h"
 
-SlowDown::SlowDown(int level, double time)
-: Effect(level, time)
-{}
+SlowDown::SlowDown(Game* game, int level)
+: Effect(game, level)
+{
+    EffectInfo info = game->getDb()->getEffectInfo("burn", level);
+
+    duration = info.default_duration;
+    speedModifier = info.modifier;
+}
 
 SlowDown::~SlowDown() {}
 
