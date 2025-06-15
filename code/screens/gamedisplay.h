@@ -114,6 +114,8 @@ class GameDisplay: public QWidget {
 
     signals:
         void requestGoToHome();
+
+        void newChunkExplored(int chunkX, int chunkY);
 };
 
 
