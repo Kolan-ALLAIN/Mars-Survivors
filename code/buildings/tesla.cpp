@@ -75,10 +75,10 @@ void Tesla::shoot() {
     default_random_engine eng(rd());
     uniform_int_distribution<int> distr(1, 10);
 
-    SlowDown* newSlowDown = new SlowDown(5,this->level);
+    SlowDown* newSlowDown = new SlowDown(gameRef, level);
     targetEnemy->addEffect(newSlowDown);
     if (distr(eng) == 7) {
-        Stun* newStun = new Stun(2,this->level);
+        Stun* newStun = new Stun(gameRef, level);
         targetEnemy->addEffect(newStun);
     }
 
