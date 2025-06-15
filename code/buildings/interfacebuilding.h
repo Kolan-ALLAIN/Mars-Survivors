@@ -15,6 +15,8 @@ public:
     QRect getButtonRepairRect() const;
     QRect getButtonSwitchStatusRect() const;
     QRect getButtonUpgradeRect() const;
+    QRect getButtonLauncheRect() const;
+    void setButtonLauncheRect(const QRect& rect);
     void setButtonDestroyRect(const QRect& rect);
     void setButtonRepairRect(const QRect& rect);
     void setButtonSwitchStatusRect(const QRect& rect);
@@ -23,6 +25,7 @@ public:
     int getMousePointRect();
     void setMousePointRect(int aRect);
 
+
 private:
     void setTarget(Building* newTaget);
     Building* getTarget();
@@ -30,6 +33,7 @@ private:
     QRect buttonRepairRect;
     QRect buttonSwitchStatusRect;
     QRect buttonUpgradeRect;
+    QRect buttonLauncheRect;
     std::vector<QString> text;
     int mousePointRect = -1;
 };

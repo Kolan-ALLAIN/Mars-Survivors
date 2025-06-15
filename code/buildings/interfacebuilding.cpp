@@ -68,3 +68,14 @@ void interfaceBuilding::setButtonSwitchStatusRect(const QRect& rect) {
 void interfaceBuilding::setButtonUpgradeRect(const QRect& rect) {
     buttonUpgradeRect = rect;
 }
+
+
+void interfaceBuilding::setButtonLauncheRect(const QRect& rect)
+{
+    buttonLauncheRect = rect;
+}
+
+QRect interfaceBuilding::getButtonLauncheRect() const
+{
+    return buttonLauncheRect;
+}

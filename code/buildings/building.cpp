@@ -105,3 +105,5 @@ QString Building::getName()
     default:                        return "???";                           break;
     }
 }
+
+
