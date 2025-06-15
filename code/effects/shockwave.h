@@ -9,7 +9,7 @@ class Shockwave: public Effect {
         int ySpeed;
 
     public:
-        Shockwave(int level, double time, int x, int y);
+        Shockwave(Game* game, int level, double time, int x, int y);
         ~Shockwave();
         int getSpeedX();
         int getSpeedY();

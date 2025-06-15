@@ -75,7 +75,7 @@ void ShockwaveGrenade::update(double dt)
                     pushX = (dxPush / distanceToEnemyCenter) * shockwaveForce;
                     pushY = (dyPush / distanceToEnemyCenter) * shockwaveForce;
                 }
-                Shockwave* newShockwaveEffect = new Shockwave(this->level, shockwaveDuration, pushX, pushY);
+                Shockwave* newShockwaveEffect = new Shockwave(getGame(),this->level, shockwaveDuration, pushX, pushY);
                 enemy->addEffect(newShockwaveEffect);
             }
         }

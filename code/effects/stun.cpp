@@ -1,8 +1,13 @@
 #include "stun.h"
+#include "database/database.h"
+#include "game.h"
 
-Stun::Stun(int level, double time)
-: Effect(level, time)
-{}
+Stun::Stun(Game* game, int level)
+: Effect(game, level)
+{
+    EffectInfo info = game->getDb()->getEffectInfo("burn", level);
+    duration = info.default_duration;
+}
 
 Stun::~Stun() {}
 
