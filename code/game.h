@@ -145,7 +145,7 @@ class Game: public QObject {
         QString getLastError();
         void lauchRocket();
         QSet<QPoint> exploredChunks;
-        const int CHUNK_SIZE = 200;
+        const int CHUNK_SIZE = 300;
 
 
     signals:

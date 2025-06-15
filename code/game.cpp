@@ -201,12 +201,6 @@ void Game::gameLoop() {
     if (wave.getWaveNumber() >= WAVE_MAX) {
         gameFinished = true;
         emit playerWon();
-        // if (isWaveComplete()) {
-        //     emit playerWon();
-        // }
-        // else {
-        //     emit playerLost();
-        // }
         return;
     }
     else if (waveCountdown <= 0 && !lastWave) {
@@ -266,6 +260,10 @@ void Game::startGame() {
     gameChrono.start();
     timer->start();
     paused = false;
+
+    exploredChunks.clear();
+    generateObstaclesInChunk(0, 0);
+
     emit gameStarted();
 }
 
