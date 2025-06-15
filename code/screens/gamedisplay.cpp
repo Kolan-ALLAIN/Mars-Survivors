@@ -1234,7 +1234,8 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
     {
         Building* targetBuilding = dynamic_cast<Building*>(ib->target);
         if (!targetBuilding) return;
-
+        if(targetBuilding->getType() != ROCKET)
+        {
         switch (event->key()) {
         case Qt::Key_1:
         case Qt::Key_Ampersand:
@@ -1257,6 +1258,24 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
             break;
         default:
             break;
+        }
+        }
+        else
+        {
+            switch (event->key()) {
+            case Qt::Key_2:
+            case Qt::Key_Eacute:
+                targetBuilding->repair();
+                break;
+            case Qt::Key_4 :
+            case Qt::Key_Apostrophe:
+                if (targetBuilding->getUpgradeCost() < game->getCurrentMatter()) {
+                    targetBuilding->upgrade();
+                }
+                break;
+            default:
+                break;
+            }
         }
     }
 
@@ -1685,38 +1704,53 @@ void GameDisplay::drawEnemies(QPainter *painter)
 
     painter->setPen(Qt::darkRed);
     painter->setBrush(Qt::red);
-    QString path;
-    for (Enemy* enemy: *enemies)
+
+    for (Enemy* enemy : *enemies)
     {
         if (!enemy->isDead())
         {
-            if(!enemy->isAttacking())
+            if (!enemy->isAttacking())
             {
                 QString path = enemy->getPath();
                 QPixmap enemyImg = getCachedPixmap(path);
                 if (enemyImg.isNull()) {
                     enemyImg = getCachedPixmap(":/images/batiments/texturebug.png");
                 }
-                // qDebug()<<"path"<<path;
 
+                int enemyX = co.gameToScreenX(enemy->getX());
+                int enemyY = co.gameToScreenY(enemy->getY());
+                int enemyW = co.gameToScreenLength(enemy->getWidth());
+                int enemyH = co.gameToScreenLength(enemy->getHeight());
 
-                QPixmap scaled = enemyImg.scaled(co.gameToScreenLength(enemy->getWidth()), co.gameToScreenLength(enemy->getHeight()), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-                painter->drawPixmap(co.gameToScreenX(enemy->getX()), co.gameToScreenY(enemy->getY()), scaled);
+                QPixmap scaled = enemyImg.scaled(enemyW, enemyH, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+
+                // Calcul de l'angle de rotation vers la cible
+                double angle = 0.0;
+                Building* target = enemy->getTargetBuilding();
+                if (target)
+                {
+                    double dx = (target->getX() + target->getWidth() / 2.0) - (enemy->getX() + enemy->getWidth() / 2.0);
+                    double dy = (target->getY() + target->getHeight() / 2.0) - (enemy->getY() + enemy->getHeight() / 2.0);
+                    angle = std::atan2(dy, dx) * 180.0 / M_PI + 95.0;
+                }
+
+                // Appliquer la rotation et dessiner l'image
+                painter->save();
+                painter->translate(enemyX + enemyW / 2.0, enemyY + enemyH / 2.0);
+                painter->rotate(angle);
+                painter->drawPixmap(-enemyW / 2, -enemyH / 2, scaled);
+                painter->restore();
             }
-            else if(enemy->getTargetBuilding() != nullptr)
+            else if (enemy->getTargetBuilding() != nullptr)
             {
-                // animation enemy qui tape
                 painter->setBrush(QColor(255, 0, 0, 127));
-                painter->drawRect(co.gameToScreenX(enemy->getTargetBuilding()->getX()), co.gameToScreenY(enemy->getTargetBuilding()->getY()),
-                                  co.gameToScreenLength(enemy->getTargetBuilding()->getWidth()), co.gameToScreenLength(enemy->getTargetBuilding()->getHeight()));
-
+                painter->drawRect(co.gameToScreenX(enemy->getTargetBuilding()->getX()),
+                                  co.gameToScreenY(enemy->getTargetBuilding()->getY()),
+                                  co.gameToScreenLength(enemy->getTargetBuilding()->getWidth()),
+                                  co.gameToScreenLength(enemy->getTargetBuilding()->getHeight()));
             }
 
-            double enemyCenterX = co.gameToScreenX(enemy->getX() + enemy->getWidth() / 2.0);
-            double enemyCenterY = co.gameToScreenY(enemy->getY() + enemy->getHeight() / 2.0);
-
-
-            // DEBUIT CERCLE DE SOIN
+            // Cercle de soin (si General)
             General* general = dynamic_cast<General*>(enemy);
             if (general)
             {
@@ -1728,10 +1762,10 @@ void GameDisplay::drawEnemies(QPainter *painter)
                 painter->drawEllipse(QPointF(centerX, centerY), radius, radius);
             }
 
-            // Fin du cercle de soin
+            // Affichage de la barre de vie si la souris est proche
+            double enemyCenterX = co.gameToScreenX(enemy->getX() + enemy->getWidth() / 2.0);
+            double enemyCenterY = co.gameToScreenY(enemy->getY() + enemy->getHeight() / 2.0);
 
-
-            // Calcul de la distance avec la souris
             double dx = currentMousePos.x() - enemyCenterX;
             double dy = currentMousePos.y() - enemyCenterY;
             double distance = std::sqrt(dx * dx + dy * dy);
@@ -1739,7 +1773,8 @@ void GameDisplay::drawEnemies(QPainter *painter)
             if (distance < 50.0)
             {
                 double ratio = enemy->getPercentHp();
-                if (ratio <= 0) return;
+                if (ratio <= 0) continue;
+
                 int enemyX = co.gameToScreenX(enemy->getX());
                 int enemyY = co.gameToScreenY(enemy->getY());
                 int enemyW = co.gameToScreenLength(enemy->getWidth());
@@ -1751,29 +1786,23 @@ void GameDisplay::drawEnemies(QPainter *painter)
 
                 const int barWidth = 50;
                 const int barHeight = 3;
-                int barX = enemyX + (enemyW - barWidth) / 2 ;
+                int barX = enemyX + (enemyW - barWidth) / 2;
                 int barY = enemyY - 3;
 
                 int greenWidth = static_cast<int>(ratio * barWidth);
-                int redWidth = barWidth - greenWidth ;
-
-                // Barre verte (vie restante)
+                int redWidth = barWidth - greenWidth;
 
                 painter->setPen(Qt::NoPen);
                 painter->setBrush(Qt::green);
                 painter->drawRect(barX, barY, greenWidth, barHeight);
 
-
-                // Barre rouge (vie perdue)
-
-                painter->setPen(Qt::NoPen);
                 painter->setBrush(Qt::red);
                 painter->drawRect(barX + greenWidth, barY, redWidth, barHeight);
-
             }
         }
     }
 }
+
 
 /**
  * @brief GameDisplay::getInterfaceBuilding
