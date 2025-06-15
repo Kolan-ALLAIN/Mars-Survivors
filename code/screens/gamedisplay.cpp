@@ -274,7 +274,8 @@ double CoordinateSystem::screenSnapToGridY(double y) {
  *
  * @param parent Pointer to the parent QWidget.
  */
-GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
+GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay)
+{
     ui->setupUi(this);
     game = new Game();
     theInterfaceBuilding = new interfaceBuilding;
@@ -289,7 +290,10 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     connect(game, SIGNAL(gameStarted()), this, SLOT(init()));
     connect(this, SIGNAL(requestGoToHome()),parent, SLOT(goToHome()));
 
-    setMouseTracking(true); // IMPORTANT: allows mouseMoveEvent even without clicks
+    connect(this, &GameDisplay::newChunkExplored,
+            game, &Game::generateObstaclesInChunk);
+
+    setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
 }
 
 /**
@@ -530,9 +534,58 @@ void GameDisplay::setMsg(QString m) {
  * Requests a repaint of the display.
  * Also updates numerical interface values displayed on the top-left of the screen.
  */
-void GameDisplay::draw() {
+void GameDisplay::draw()
+{
     update();
     updateInterfaceText();
+
+    // ====================================================================
+    // LOGIQUE DE DÉTECTION ET DE GÉNÉRATION DE CHUNK
+    // ====================================================================
+
+    // Récupérer la zone visible de l'écran en coordonnées de jeu
+    double screenLeft = 0;
+    double screenTop = 0;
+    double screenRight = width();
+    double screenBottom = height();
+
+    double gameLeft = co.screenToGameX(screenLeft);
+    double gameTop = co.screenToGameY(screenTop);
+    double gameRight = co.screenToGameX(screenRight);
+    double gameBottom = co.screenToGameY(screenBottom);
+
+    // Vérifier si l'instance de Game est valide
+    if (game) {
+        // Accéder à CHUNK_SIZE depuis l'instance de Game
+        // Assurez-vous que CHUNK_SIZE est public ou que vous avez un getter dans Game.
+        // Sinon, ajoutez `int Game::getChunkSize() const { return CHUNK_SIZE; }` à Game.
+        const int CHUNK_SIZE = game->CHUNK_SIZE; // ou game->getChunkSize();
+
+        // Calculer les coordonnées des chunks pour la zone visible
+        int minChunkX = qFloor(gameLeft / CHUNK_SIZE);
+        int maxChunkX = qCeil(gameRight / CHUNK_SIZE);
+        int minChunkY = qFloor(gameTop / CHUNK_SIZE);
+        int maxChunkY = qCeil(gameBottom / CHUNK_SIZE);
+
+        // Élargir la zone de détection pour générer un peu en avance (optionnel mais recommandé)
+        // Cela évite le "popping" d'obstacles quand on dézoome ou se déplace vite.
+        minChunkX -= 1; // Générer un chunk de plus à gauche/haut
+        maxChunkX += 1; // Générer un chunk de plus à droite/bas
+        minChunkY -= 1;
+        maxChunkY += 1;
+
+
+        // Parcourir tous les chunks dans la zone visible (élargie) et émettre le signal
+        for (int x = minChunkX; x <= maxChunkX; ++x) {
+            for (int y = minChunkY; y <= maxChunkY; ++y) {
+                // Émettre le signal. Le slot Game::generateObstaclesInChunk écoutera.
+                emit newChunkExplored(x, y);
+            }
+        }
+    }
+    // ====================================================================
+    // FIN LOGIQUE DE DÉTECTION ET DE GÉNÉRATION DE CHUNK
+    // ====================================================================
 }
 
 /**
@@ -1334,6 +1387,23 @@ void GameDisplay::drawBuildings(QPainter *painter) {
     std::vector<Obstacle*> *obstacles = game->getObstacles();
     for (Obstacle* obstacle : *obstacles) {
         if (!obstacle) continue; // Sécurité
+        if (Rock* rock_ptr = dynamic_cast<Rock*>(obstacle)) {
+            int scrX = co.gameToScreenX(rock_ptr->getX());
+            int scrY = co.gameToScreenY(rock_ptr->getY());
+            int scrW = co.gameToScreenLength(rock_ptr->getWidth());
+            int scrH = co.gameToScreenLength(rock_ptr->getHeight());
+            painter->save();
+            QString path = rock_ptr->getPath();
+            QPixmap rockImg = getCachedPixmap(path);
+            if (rockImg.isNull()) {
+                rockImg = getCachedPixmap(":/images/batiments/TextureBug.png");
+            }
+            QPixmap scaledRock = rockImg.scaled(scrW, scrH, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+            painter->drawPixmap(scrX, scrY, scaledRock);
+            painter->restore();
+            continue;
+        }
+
         if (dynamic_cast<Building*>(obstacle)->isBroken()) continue;
 
         Building *building_ptr = dynamic_cast<Building*>(obstacle);

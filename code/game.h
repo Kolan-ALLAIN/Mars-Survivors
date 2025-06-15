@@ -28,6 +28,7 @@
 #include "buildings/tesla.h"
 #include "buildings/flamethrower.h"
 #include "effects/shockwave.h"
+#include "buildings/rock.h"
 #include "database/database.h"
 
 
@@ -94,6 +95,10 @@ class Game: public QObject {
         bool lastWave=false;
         bool rocketLauch = false;
 
+
+    public slots:
+        void generateObstaclesInChunk(int chunkX, int chunkY);
+
     private slots:
         void gameLoop();
 
@@ -139,6 +144,8 @@ class Game: public QObject {
         void setPause(bool value);
         QString getLastError();
         void lauchRocket();
+        QSet<QPoint> exploredChunks;
+        const int CHUNK_SIZE = 200;
 
 
     signals:

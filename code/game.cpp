@@ -31,6 +31,8 @@ Game::Game(QObject *parent): QObject{parent} {
     projectiles = new std::vector<Projectile *>;
 
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
+
+    exploredChunks.insert(QPoint(0 / CHUNK_SIZE, 0 / CHUNK_SIZE));
 }
 
 /**
@@ -430,8 +432,12 @@ std::vector<Obstacle *> *Game::getObstacles() {
  */
 bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientation) {
     Building *newBuilding = nullptr;
+    Rock* newRock = nullptr;
 
     switch (type) {
+    case ROCK:
+        newRock = new Rock(this,ROCK,buildX, buildY);
+        break;
     case CANNON:
         newBuilding = new Cannon(this, buildX, buildY,orientation);
         break;
@@ -498,6 +504,15 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
     else {
         lastError = "Il y a un bâtiment en dessous et vous n'avez pas assez de matière !";
     }
+    if (newRock)
+    {
+        obstacles->push_back(newRock);
+        for (int i = buildX; i < buildX + newRock->getWidth(); i++) {
+            for (int j = buildY; j < buildY + newRock->getHeight(); j++) {
+                cases.insert({{i, j}, newRock});
+            }
+        }
+    }
     delete newBuilding;
     return false;
 }
@@ -515,9 +530,15 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
 bool Game::isLocationAvailable(int x, int y, int width, int height) {
     for (int i = x; i < x+width; i++) {
         for (int j = y; j < y+height; j++) {
-            if (cases.count({i, j})) {
-                Building *b = dynamic_cast<Building *>(cases.at({i, j}));
+            if (cases.count({i, j}))
+            {
+                Obstacle *obs = cases.at({i, j});
+                Building *b = dynamic_cast<Building *>(obs);
                 if (b != nullptr && !b->isBroken()) {
+                    return false;
+                }
+                Rock *r = dynamic_cast<Rock *>(obs);
+                if (r != nullptr) {
                     return false;
                 }
             }
@@ -858,3 +879,46 @@ void Game::addLaser(QRect rect, double duration) {
 std::vector<Laser*>& Game::getLasers() {
     return lasers;
 }
+
+/**
+* @brief Game ::generateObstaclesInChunk
+*
+* Randomly generates obstacles in a given chunk if that chunk has not yet been explored.
+*
+* @param chunkX X coordinate of the chunk.
+* @param chunkY Y coordinate of the chunk.
+*/
+void Game::generateObstaclesInChunk(int chunkX, int chunkY) {
+    QPoint chunkCoords(chunkX, chunkY);
+    if (exploredChunks.contains(chunkCoords)) {
+        return;
+    }
+    qDebug() << "Génération d'obstacles pour le chunk : " << chunkX << ", " << chunkY;
+
+    exploredChunks.insert(chunkCoords);
+
+    int startX = chunkX * CHUNK_SIZE;
+    int startY = chunkY * CHUNK_SIZE;
+    int endX = startX + CHUNK_SIZE;
+    int endY = startY + CHUNK_SIZE;
+
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> disObstacleCount(1, 3);
+    std::uniform_int_distribution<> disX(startX, endX - 1);
+    std::uniform_int_distribution<> disY(startY, endY - 1);
+
+    int numberOfObstacles = disObstacleCount(gen);
+
+    for (int i = 0; i < numberOfObstacles; ++i) {
+        int obstacleX = disX(gen);
+        int obstacleY = disY(gen);
+
+        if (isLocationAvailable(obstacleX, obstacleY, 1, 1)) {
+            build(ROCK, obstacleX, obstacleY);
+        } else {
+
+        }
+    }
+}
+
