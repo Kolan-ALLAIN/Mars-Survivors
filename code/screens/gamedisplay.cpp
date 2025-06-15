@@ -317,15 +317,79 @@ GameDisplay::~GameDisplay() {
 void GameDisplay::init() {
     theInterfaceBuilding->target = nullptr;
     game->build(ROCKET, 400, 400);
-    game->spawnEnemies(SOLDIER, 2);
+    //game->spawnEnemies(SOLDIER, 2);
 
     // =====================================================================
     // TEST PROGRAM !!!
     // =====================================================================
+    game->addMatter(999999999);
+    game->build(CANNON, 300, 300);
+    game->build(MINIGUN, 400, 300);
+    game->build(TESLA, 500, 300);
+    game->build(ROCKETLAUNCHER, 600, 300);
+    game->build(SHOCKWAVEGRENADELAUNCHER, 700, 300);
+    game->build(GIGALASER, 800, 300);
+    game->build(FLAMETHROWER, 900, 300);
+    game->build(SOLAR, 1000, 300);
+    game->build(EXTRACTOR, 1100, 300);
+    game->build(SPADEFLOOR, 1200, 300);
 
-
-
-
+    game->build(SOLAR, 1000, 30000);
+    game->build(SOLAR, 1100, 30000);
+    game->build(SOLAR, 1200, 30000);
+    game->build(SOLAR, 1300, 30000);
+    game->build(SOLAR, 1400, 30000);
+    game->build(SOLAR, 1500, 30000);
+    game->build(SOLAR, 1600, 30000);
+    game->build(SOLAR, 1700, 30000);
+    game->build(SOLAR, 1800, 30000);
+    game->build(SOLAR, 2000, 30000);
+    game->build(SOLAR, 2100, 30000);
+    game->build(SOLAR, 2200, 30000);
+    game->build(SOLAR, 2300, 30000);
+    game->build(SOLAR, 2400, 30000);
+    game->build(SOLAR, 2500, 30000);
+    game->build(SOLAR, 2600, 30000);
+    game->build(SOLAR, 2700, 30000);
+    game->build(SOLAR, 2800, 30000);
+    game->build(SOLAR, 3000, 30000);
+    game->build(SOLAR, 3100, 30000);
+    game->build(SOLAR, 3200, 30000);
+    game->build(SOLAR, 3300, 30000);
+    game->build(SOLAR, 3400, 30000);
+    game->build(SOLAR, 3500, 30000);
+    game->build(SOLAR, 3600, 30000);
+    game->build(SOLAR, 3700, 30000);
+    game->build(SOLAR, 3800, 30000);
+    game->build(SOLAR, 4000, 30000);
+    game->build(SOLAR, 4100, 30000);
+    game->build(SOLAR, 4200, 30000);
+    game->build(SOLAR, 4300, 30000);
+    game->build(SOLAR, 4400, 30000);
+    game->build(SOLAR, 4500, 30000);
+    game->build(SOLAR, 4600, 30000);
+    game->build(SOLAR, 4700, 30000);
+    game->build(SOLAR, 4800, 30000);
+    game->build(SOLAR, 4900, 30000);
+    game->build(SOLAR, 5000, 30000);
+    game->build(SOLAR, 5100, 30000);
+    game->build(SOLAR, 5200, 30000);
+    game->build(SOLAR, 5300, 30000);
+    game->build(SOLAR, 5400, 30000);
+    game->build(SOLAR, 5500, 30000);
+    game->build(SOLAR, 5600, 30000);
+    game->build(SOLAR, 5700, 30000);
+    game->build(SOLAR, 5800, 30000);
+    game->build(SOLAR, 5900, 30000);
+    game->build(SOLAR, 6100, 30000);
+    game->build(SOLAR, 6200, 30000);
+    game->build(SOLAR, 6300, 30000);
+    game->build(SOLAR, 6400, 30000);
+    game->build(SOLAR, 6500, 30000);
+    game->build(SOLAR, 6600, 30000);
+    game->build(SOLAR, 6700, 30000);
+    game->build(SOLAR, 6800, 30000);
+    game->build(SOLAR, 6900, 30000);
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
@@ -1223,10 +1287,10 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
     case Qt::Key_S:
         co.modifyScrollY(20);
         break;
-/*
+
     case Qt::Key_F10:
         game->addMatter(100000000);
-*/
+
     default:
         break;
     }
