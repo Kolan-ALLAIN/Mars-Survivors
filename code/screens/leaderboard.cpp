@@ -57,26 +57,46 @@ Leaderboard::Leaderboard(QWidget *parent): QDialog(parent), ui(new Ui::Leaderboa
 
 Leaderboard::~Leaderboard() {
     delete ui;
-    delete d;  // N'oubliez pas de supprimer la base de données
+    delete d;
 }
 
+/**
+ * @brief Leaderboard::refreshData
+ *
+ * Rafraîchit les valeurs des deux tables et récupère les données enregistrées.
+ */
 void Leaderboard::refreshData() {
     if (d->open()) {
-        QSqlQueryModel *ModelScore = d->getQueryModelScore();
-        QSqlQueryModel *ModelTime = d->getQueryModelTime();
+        QSqlQueryModel *modelScore = d->getQueryModelScore();
+        QSqlQueryModel *modelTime = d->getQueryModelTime();
 
-        ui->tableScore->setModel(ModelScore);
-        ui->tableTime->setModel(ModelTime);
+        ui->tableScore->setModel(modelScore);
+        ui->tableTime->setModel(modelTime);
 
         d->close();
     }
 }
 
+/**
+ * @brief Leaderboard::showEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ *
+ *
+ * @param event
+ */
 void Leaderboard::showEvent(QShowEvent *event) {
     QDialog::showEvent(event);
     refreshData();
 }
 
+/**
+ * @brief Leaderboard::adjustTableColumns
+ *
+ * Ajuste la taille des colonnes d'une table donnée afin d'utiliser tout l'espace disponible.
+ *
+ * @param table La table à ajuster
+ */
 void Leaderboard::adjustTableColumns(QTableView* table) {
     if (!table || !table->model()) return;
 
@@ -92,6 +112,14 @@ void Leaderboard::adjustTableColumns(QTableView* table) {
     vHeader->setDefaultSectionSize(30);
 }
 
+/**
+ * @brief Leaderboard::resizeEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * Redimensionne automatiquement les tables affichées.
+ *
+ * @param event
+ */
 void Leaderboard::resizeEvent(QResizeEvent *event) {
     QDialog::resizeEvent(event);
 
@@ -99,13 +127,14 @@ void Leaderboard::resizeEvent(QResizeEvent *event) {
     adjustTableColumns(ui->tableTime);
 }
 
-
-void Leaderboard::deleteLeaderboard()
-{
-    if(d->open())
-    {
+/**
+ * @brief Leaderboard::deleteLeaderboard
+ *
+ * Supprime entièrement les classements du score et du temps enregistrés.
+ */
+void Leaderboard::deleteLeaderboard() {
+    if (d->open()) {
         d->deleteScoreandTime();
         refreshData();
     }
-
 }

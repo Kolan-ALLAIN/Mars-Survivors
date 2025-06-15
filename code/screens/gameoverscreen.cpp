@@ -6,8 +6,6 @@ GameOverScreen::GameOverScreen(QWidget *parent): QWidget(parent), ui(new Ui::Gam
     ui->setupUi(this);
     score = 0;
     time = 0.0;
-    alreadyAdded = false;
-    d = new Database();  // Créer une seule fois
 
     QPalette lcdPalette;
     lcdPalette.setColor(QPalette::Window, Qt::black);         // Fond noir
@@ -56,21 +54,34 @@ GameOverScreen::GameOverScreen(QWidget *parent): QWidget(parent), ui(new Ui::Gam
     connect(ui->btnHome, SIGNAL(clicked(bool)), parent, SLOT(goToHome()));
 }
 
-GameOverScreen::~GameOverScreen()
-{
+GameOverScreen::~GameOverScreen() {
     delete ui;
-    delete d;  // Nettoyer la base de données
 }
 
+/**
+ * @brief GameOverScreen::setValues
+ *
+ * Fixe le score et le temps du joueur une fois que la partie terminée.
+ * Ces valeurs seront affichées sur l'écran.
+ *
+ * @param newScore Le score réalisé par le joueur
+ * @param newTime Le temps que le joueur a pris pour terminer le jeu
+ */
 void GameOverScreen::setValues(int newScore, double newTime) {
     score = newScore;
     ui->lcdScore->display(newScore);
     time = newTime;
     ui->lcdTime->display(newTime);
-    alreadyAdded = false;
-
 }
 
+/**
+ * @brief GameOverScreen::paintEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * Affiche l'arrière-plan.
+ *
+ * @param event
+ */
 void GameOverScreen::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
     QPixmap background(":/images/backgroundDefaite.png");

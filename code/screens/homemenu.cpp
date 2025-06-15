@@ -47,6 +47,14 @@ HomeMenu::~HomeMenu() {
     delete ui;
 }
 
+/**
+ * @brief HomeMenu::paintEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * Affiche l'arrière-plan.
+ *
+ * @param event
+ */
 void HomeMenu::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
     QPixmap background(":/images/PlaneteMars.png");
