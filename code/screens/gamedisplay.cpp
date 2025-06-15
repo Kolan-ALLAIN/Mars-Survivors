@@ -1234,7 +1234,8 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
     {
         Building* targetBuilding = dynamic_cast<Building*>(ib->target);
         if (!targetBuilding) return;
-
+        if(targetBuilding->getType() != ROCKET)
+        {
         switch (event->key()) {
         case Qt::Key_1:
         case Qt::Key_Ampersand:
@@ -1257,6 +1258,24 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
             break;
         default:
             break;
+        }
+        }
+        else
+        {
+            switch (event->key()) {
+            case Qt::Key_2:
+            case Qt::Key_Eacute:
+                targetBuilding->repair();
+                break;
+            case Qt::Key_4 :
+            case Qt::Key_Apostrophe:
+                if (targetBuilding->getUpgradeCost() < game->getCurrentMatter()) {
+                    targetBuilding->upgrade();
+                }
+                break;
+            default:
+                break;
+            }
         }
     }
 
