@@ -5,8 +5,6 @@
 #include <QFile>
 #include <QDebug>
 
-
-
 /**
  * @brief Constructeur de la classe Database.
  * Initialise une connexion unique à une base SQLite.
@@ -19,7 +17,7 @@ Database::Database() {
     db = QSqlDatabase::addDatabase("QSQLITE", connectionName);
     modelScore = nullptr;
     modelTime = nullptr;
-    QString path = QCoreApplication::applicationDirPath() + "/../../../database/database_of_all.db";
+    QString path = "database/database_of_all.db";
     db.setDatabaseName(path);
 }
 
