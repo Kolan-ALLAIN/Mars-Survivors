@@ -13,6 +13,7 @@ public:
 private:
     int level;
     int range;
+    double force;
 };
 
 #endif // SHOCKWAVEGRENADE_H
