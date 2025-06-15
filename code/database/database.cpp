@@ -3,11 +3,11 @@
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QFile>
-#include <QDebug>
+#include <qDebug>
 
 /**
- * @brief Constructeur de la classe Database.
- * Initialise une connexion unique à une base SQLite.
+ * @brief Constructor of the Database class.
+ * Initializes a single connection to an SQLite database.
  */
 Database::Database() {
     // Créer une connexion unique avec un nom spécifique
@@ -17,13 +17,13 @@ Database::Database() {
     db = QSqlDatabase::addDatabase("QSQLITE", connectionName);
     modelScore = nullptr;
     modelTime = nullptr;
-    QString path = "database/database_of_all.db";
+    QString path = QCoreApplication::applicationDirPath() + "/../../../database/database_of_all.db";
     db.setDatabaseName(path);
 }
 
 /**
- * @brief Destructeur de la classe Database.
- * Ferme et supprime la connexion à la base.
+ * @brief Destructor of the Database class.
+ * Closes and deletes the connection to the base.
  */
 Database::~Database() {
     delete modelScore;
@@ -38,8 +38,8 @@ Database::~Database() {
 }
 
 /**
- * @brief Ouvre la base de données si elle est disponible.
- * @return true si la connexion est réussie, false sinon.
+ * @brief Opens the database if available.
+ * @return true if connection is successful, false otherwise.
  */
 bool Database::open() {
     // Vérifier si SQLite est disponible
@@ -65,7 +65,7 @@ bool Database::open() {
 }
 
 /**
- * @brief Ferme la base de données si elle est ouverte.
+ * @brief Close the database if it is open.
  */
 void Database::close() {
     if (db.isOpen()) {
@@ -75,16 +75,16 @@ void Database::close() {
 }
 
 /**
- * @brief Récupère le dernier message d'erreur SQL.
- * @return Une chaîne contenant l'erreur.
+ * @brief Retrieves the last SQL error message.
+ * @return A string containing the error.
  */
 QString Database::lastError() const {
     return db.lastError().text();
 }
 
 /**
- * @brief Récupère le modèle de données trié par score décroissant.
- * @return Un pointeur vers QSqlQueryModel.
+ * @brief Retrieves the data model sorted by descending score.
+ * @return A pointer to QSqlQueryModel.
  */
 QSqlQueryModel* Database::getQueryModelScore() {
     if (!open()) {
@@ -104,8 +104,8 @@ QSqlQueryModel* Database::getQueryModelScore() {
 }
 
 /**
- * @brief Récupère le modèle de données trié par temps croissant.
- * @return Un pointeur vers QSqlQueryModel.
+ * @brief Retrieves the data model sorted by increasing time.
+ * @return A pointer to QSqlQueryModel.
  */
 QSqlQueryModel* Database::getQueryModelTime() {
     if (!open()) {
@@ -125,10 +125,10 @@ QSqlQueryModel* Database::getQueryModelTime() {
 }
 
 /**
- * @brief Insère un score et un temps pour un joueur dans les deux tableaux LeaderBoard.
- * @param player Le nom du joueur.
- * @param score Le score obtenu.
- * @param time Le temps mis.
+ * @brief Inserts a score and time for a player in the two LeaderBoard tables.
+ * @param player The player’s name.
+ * @param score The score obtained.
+ * @param time The time taken.
  */
 void Database::insertScoreandTime(QString player, int score, float time) {
     if (!open())
@@ -169,7 +169,7 @@ void Database::insertScoreandTime(QString player, int score, float time) {
 }
 
 /**
- * @brief Supprime tous les scores et temps des tableaux puis insère des entrées par défaut.
+ * @brief Deletes all scores and times from the tables then inserts default entries.
  */
 void Database::deleteScoreandTime()
 {
@@ -199,10 +199,10 @@ void Database::deleteScoreandTime()
 }
 
 /**
- * @brief Récupère les informations d'un bâtiment selon son type et son niveau.
- * @param type Le type du bâtiment.
- * @param level Le niveau du bâtiment.
- * @return Une structure BuildingInfo remplie avec les données SQL.
+ * @brief Retrieve information about a building according to its type and level.
+ * @param type The type of the building.
+ * @param level The building level.
+ * @return A BuildingInfo structure filled with SQL data.
  */
 BuildingInfo Database::getBuildingInfo(string type, int level)
 {
@@ -309,9 +309,9 @@ BuildingInfo Database::getBuildingInfo(string type, int level)
 }
 
 /**
- * @brief Récupère les informations d’un ennemi selon son type.
- * @param type Le type de l’ennemi.
- * @return Une structure EnemyInfo remplie.
+ * @brief Fetch an enemy’s information according to its type.
+ * @param type The enemy’s type.
+ * @return A filled EnemyInfo structure.
  */
 EnemyInfo Database::getEnemyInfo(string type)
 {
@@ -407,10 +407,10 @@ EnemyInfo Database::getEnemyInfo(string type)
 }
 
 /**
- * @brief Récupère les informations d’un effet (buff, debuff) selon son type et niveau.
- * @param type Le type de l’effet.
- * @param level Le niveau de l’effet.
- * @return Une structure EffectInfo remplie.
+ * @brief Retrieve the information of an effect (buff, debuff) according to its type and level.
+ * @param type The type of effect.
+ * @param level The effect level.
+ * @return One filled EffectInfo structure.
  */
 EffectInfo Database::getEffectInfo(string type,int level)
 {

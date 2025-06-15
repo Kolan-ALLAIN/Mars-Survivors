@@ -28,6 +28,7 @@
 #include "buildings/tesla.h"
 #include "buildings/flamethrower.h"
 #include "effects/shockwave.h"
+#include "buildings/rock.h"
 #include "database/database.h"
 
 
@@ -92,6 +93,11 @@ class Game: public QObject {
         std::vector<Laser*> lasers;
         static bool gameFinished;
         bool lastWave=false;
+        bool rocketLauch = false;
+
+
+    public slots:
+        void generateObstaclesInChunk(int chunkX, int chunkY);
 
     private slots:
         void gameLoop();
@@ -137,6 +143,9 @@ class Game: public QObject {
         bool isPaused();
         void setPause(bool value);
         QString getLastError();
+        void lauchRocket();
+        QSet<QPoint> exploredChunks;
+        const int CHUNK_SIZE = 300;
 
 
     signals:

@@ -1,6 +1,18 @@
 #include "gigalaser.h"
 #include "game.h"
 
+/**
+ * @brief Constructeur de la classe GigaLaser.
+ *
+ * Initialise un GigaLaser avec les caractéristiques du niveau 1
+ * selon les données de la base, et définit ses dimensions selon
+ * l'orientation.
+ *
+ * @param game Pointeur vers le jeu auquel appartient le bâtiment.
+ * @param buildX Position X de construction.
+ * @param buildY Position Y de construction.
+ * @param orient Orientation initiale du bâtiment.
+ */
 GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, GIGALASER, buildX, buildY, orient)
 {
@@ -24,69 +36,75 @@ GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
     path = info.path;
 }
 
+/**
+ * @brief Destructeur de la classe GigaLaser.
+ */
 GigaLaser::~GigaLaser() {}
 
 /**
- * @brief GigaLaser::isFiring
- * @return Un booléen indiquant si le bâtiment est en train de tirer
+ * @brief Indique si le GigaLaser est en train de tirer.
+ *
+ * @return true si le GigaLaser tire actuellement, false sinon.
  */
 bool GigaLaser::isFiring() {
     return fire;
 }
 
 /**
- * @brief GigaLaser::setFire
+ * @brief Définit l'état de tir du GigaLaser.
  *
- * Permet d'activer ou de désactiver le tir du bâtiment.
- *
- * @param state Un booléen indiquant si le bâtiment doit tirer ou non.
+ * @param state true pour activer le tir, false pour le désactiver.
  */
 void GigaLaser::setFire(bool state) {
     fire = state;
 }
 
 /**
- * @brief Flamethrower::update
+ * @brief Met à jour l'état du GigaLaser.
  *
- * Mets à jour le bâtiment.
+ * Cette méthode est appelée à chaque frame et gère :
+ * - la détection des ennemis dans la zone d'attaque du laser,
+ * - l'infligeance de dégâts si le laser est en état de tir,
+ * - la gestion du cooldown entre tirs,
+ * - l'activation ou désactivation du tir selon la présence d'ennemis,
+ * - la création des effets visuels du laser.
  *
- * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ * @param dt Le temps écoulé depuis la dernière mise à jour (en secondes).
  */
 void GigaLaser::update(double dt) {
-    // Return early if the building is broken or disabled
     if (broken || disabled) {
         return;
     }
 
     int laserBeamStartX = 0, laserBeamStartY = 0;
-    int beamExtentX = 0, beamExtentY = 0; // The extent of the beam from its start point
-    bool enemyInArea = false; // Indicates if at least one enemy is within the laser's range
+    int beamExtentX = 0, beamExtentY = 0; // Dimensions du faisceau laser
+    bool enemyInArea = false; // Indique si au moins un ennemi est dans la zone
 
     switch (orientation) {
-        case UP:
-            laserBeamStartX = x;
-            laserBeamStartY = y - atkRange;
-            beamExtentX = w;
-            beamExtentY = atkRange;
-            break;
-        case RIGHT:
-            laserBeamStartX = x + w;
-            laserBeamStartY = y ;
-            beamExtentX = atkRange;
-            beamExtentY = h;
-            break;
-        case DOWN:
-            laserBeamStartX = x ;
-            laserBeamStartY = y + h;
-            beamExtentX = w;
-            beamExtentY = atkRange;
-            break;
-        case LEFT:
-            laserBeamStartX = x - atkRange;
-            laserBeamStartY = y ;
-            beamExtentX = atkRange;
-            beamExtentY = h;
-            break;
+    case UP:
+        laserBeamStartX = x;
+        laserBeamStartY = y - atkRange;
+        beamExtentX = w;
+        beamExtentY = atkRange;
+        break;
+    case RIGHT:
+        laserBeamStartX = x + w;
+        laserBeamStartY = y;
+        beamExtentX = atkRange;
+        beamExtentY = h;
+        break;
+    case DOWN:
+        laserBeamStartX = x;
+        laserBeamStartY = y + h;
+        beamExtentX = w;
+        beamExtentY = atkRange;
+        break;
+    case LEFT:
+        laserBeamStartX = x - atkRange;
+        laserBeamStartY = y;
+        beamExtentX = atkRange;
+        beamExtentY = h;
+        break;
     }
 
     QRect laserDetectionRect(laserBeamStartX, laserBeamStartY, beamExtentX, beamExtentY);
@@ -101,6 +119,7 @@ void GigaLaser::update(double dt) {
             }
         }
     }
+
     if (atkDelay > 0.0) {
         atkDelay -= dt;
     }
@@ -120,11 +139,14 @@ void GigaLaser::update(double dt) {
 }
 
 /**
- * @brief GigaLaser::upgrade
+ * @brief Améliore le GigaLaser vers le niveau supérieur.
  *
- * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ * Cette méthode consomme les ressources nécessaires pour
+ * réaliser l'amélioration, met à jour les caractéristiques
+ * et les coûts, et augmente le niveau du bâtiment.
  *
- * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ * @return true si l'amélioration a été effectuée avec succès,
+ *         false sinon (manque de ressources ou niveau max atteint).
  */
 bool GigaLaser::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {

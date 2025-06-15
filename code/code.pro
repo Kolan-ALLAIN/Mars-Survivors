@@ -3,6 +3,7 @@ CONFIG += c++17
 
 
 SOURCES += \
+    buildings/rock.cpp \
     effects/effect.cpp \
     effects/burn.cpp \
     effects/shockwave.cpp \
@@ -60,6 +61,7 @@ SOURCES += \
     wave.cpp
 
 HEADERS += \
+    buildings/rock.h \
     effects/effect.h \
     effects/burn.h \
     effects/shockwave.h \

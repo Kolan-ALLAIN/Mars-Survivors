@@ -2,6 +2,14 @@
 #include "ui_optionsmenu.h"
 #include "maindisplay.h"
 
+/**
+ * @brief Constructs the OptionsMenu widget.
+ *
+ * Sets up the UI, applies the consistent orange button style,
+ * and connects the Quit button to go back to the previous screen.
+ *
+ * @param parent Pointer to the MainDisplay parent widget.
+ */
 OptionsMenu::OptionsMenu(MainDisplay *parent)
     : QWidget(parent)
     , ui(new Ui::OptionsMenu)
@@ -18,13 +26,13 @@ OptionsMenu::OptionsMenu(MainDisplay *parent)
     }
 
     QPushButton:hover {
-        background-color: white; /* fond blanc au survol */
-        color: rgb(255, 165, 0);  /* texte orange au survol */
-        border: 2px solid rgb(255, 165, 0); /* garde la bordure orange */
+        background-color: white; /* white background on hover */
+        color: rgb(255, 165, 0);  /* orange text on hover */
+        border: 2px solid rgb(255, 165, 0); /* keep orange border */
     }
 
     QPushButton:pressed {
-        background-color: rgba(255, 165, 0, 0.6); /* orange plus clair pressé */
+        background-color: rgba(255, 165, 0, 0.6); /* lighter orange when pressed */
     }
     )";
 
@@ -33,10 +41,15 @@ OptionsMenu::OptionsMenu(MainDisplay *parent)
         button->setStyleSheet(buttonStyle);
     }
 
-    // Connexion des signaux et slots
+    // Connect Quit button to go back to the previous screen
     connect(ui->pushButtonQuitte, SIGNAL(clicked(bool)), parent, SLOT(goToPrevious()));
 }
 
+/**
+ * @brief Destructor.
+ *
+ * Deletes the UI pointer.
+ */
 OptionsMenu::~OptionsMenu() {
     delete ui;
 }

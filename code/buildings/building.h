@@ -18,6 +18,7 @@ enum BuildingType {
     WALL,
     SOLAR,
     EXTRACTOR,
+    ROCK,
     NONE
 };
 

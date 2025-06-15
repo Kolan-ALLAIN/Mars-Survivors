@@ -1,14 +1,21 @@
 #include "sapper.h"
 #include "buildings/building.h"
-#include "buildings/solarpanel.h" // Assurez-vous d'inclure les en-têtes des bâtiments
-#include "buildings/extractor.h"    // de production
+#include "buildings/solarpanel.h"   // Production buildings
+#include "buildings/extractor.h"    // Production buildings
 #include "game.h"
 #include <vector>
 #include <cmath>
 #include <limits>
 
+/**
+ * @brief Constructs a Sapper enemy with stats initialized from the game database.
+ *
+ * @param game Pointer to the current game instance.
+ * @param startX Starting X position.
+ * @param startY Starting Y position.
+ */
 Sapper::Sapper(Game *game, int startX, int startY)
-    : Enemy(game, startX, startY, EnemyCategory::NORMAL) { // Adjusted stats for Sapper
+    : Enemy(game, startX, startY, EnemyCategory::NORMAL) {
     EnemyInfo info = game->getDb()->getEnemyInfo("sapper");
     path = info.path;
     maxHp = info.hp;
@@ -22,9 +29,19 @@ Sapper::Sapper(Game *game, int startX, int startY)
     h = w;
 }
 
+/**
+ * @brief Updates the Sapper enemy each frame.
+ *
+ * The Sapper prioritizes targeting production buildings (SolarPanels, Extractors),
+ * moves towards the closest valid target avoiding collisions, and attacks when in contact.
+ * Applies ongoing status effects such as stun, burn, slowdown, and shockwave.
+ *
+ * @param dt Time elapsed since last update (in seconds).
+ */
 void Sapper::update(double dt) {
     double sW = getWidth();
     double sH = getHeight();
+
     Building* newClosestProductionTarget = nullptr;
     Building* newClosestOtherTarget = nullptr;
     double minDistProductionSquared = std::numeric_limits<double>::max();
@@ -35,6 +52,7 @@ void Sapper::update(double dt) {
     if (obstacles->empty()) {
         targetBuilding = nullptr;
     } else {
+        // Find closest production building and closest other building
         for (Obstacle* obs : *obstacles) {
             Building *b = dynamic_cast<Building *>(obs);
             if (b && !b->isBroken() && b->getType() != SPADEFLOOR) {
@@ -42,16 +60,16 @@ void Sapper::update(double dt) {
                 double dy = b->getY() - y;
                 double distSquared = dx * dx + dy * dy;
 
-                // Prioritize production buildings
+                // Check if building is a production type
                 SolarPanel* sp = dynamic_cast<SolarPanel*>(b);
                 Extractor* m = dynamic_cast<Extractor*>(b);
 
-                if (sp || m) { // It's a production building
+                if (sp || m) {
                     if (distSquared < minDistProductionSquared) {
                         minDistProductionSquared = distSquared;
                         newClosestProductionTarget = b;
                     }
-                } else { // It's another type of building
+                } else {
                     if (distSquared < minDistOtherSquared) {
                         minDistOtherSquared = distSquared;
                         newClosestOtherTarget = b;
@@ -60,7 +78,7 @@ void Sapper::update(double dt) {
             }
         }
 
-        // Set targetBuilding based on priority
+        // Prioritize production buildings as target
         if (newClosestProductionTarget) {
             targetBuilding = newClosestProductionTarget;
         } else {
@@ -68,48 +86,42 @@ void Sapper::update(double dt) {
         }
     }
 
-    // LES EFFETS PS : ajout * factor dans le mouvement !
-    double factor = 1;
-    for (auto it = effects.begin(); it != effects.end(); )
-    {
+    // Apply status effects to movement and health
+    double factor = 1.0;
+    for (auto it = effects.begin(); it != effects.end(); ) {
         Effect* effect = *it;
-
         effect->update(dt);
 
-        if (effect->isDurationOver())
-        {
+        if (effect->isDurationOver()) {
             delete effect;
             it = effects.erase(it);
-        }
-        else
-        {
+        } else {
             Shockwave* shockwaveEffect = dynamic_cast<Shockwave*>(effect);
             Stun* stunEffect = dynamic_cast<Stun*>(effect);
             SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
             Burn* burnEffect = dynamic_cast<Burn*>(effect);
-            if (stunEffect)
-            {
+
+            if (stunEffect) {
+                // Stunned: stop all actions immediately
                 return;
             }
-            if (shockwaveEffect)
-            {
-
+            if (shockwaveEffect) {
                 double forceMultiplier = 1.0 + effect->getLevel();
                 this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
                 this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
             }
-            if (slowDownEffect)
-            {
-                factor = 0.5;
+            if (slowDownEffect) {
+                factor = 0.5; // Slow movement speed by half
             }
-            if (burnEffect)
-            {
-                hp -= burnEffect->getDamage();
+            if (burnEffect) {
+                hp -= burnEffect->getDamage(); // Take burn damage
             }
 
             ++it;
         }
     }
+
+    // Move towards target if valid and no collision, adjusted by effect factor
     if (targetBuilding) {
         if (targetBuilding->isBroken()) {
             targetBuilding = nullptr;
@@ -125,6 +137,7 @@ void Sapper::update(double dt) {
             double dy_move = targetY - y;
             double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
 
+            // Check if touching the building
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
             if (!touching && distance > 0.0) {
@@ -135,7 +148,7 @@ void Sapper::update(double dt) {
                 double newX = x + normalizedDx * stepDistance;
                 double newY = y + normalizedDy * stepDistance;
 
-                // Vérifie s'il y aurait collision avec un autre bâtiment (non cible)
+                // Check collisions with other buildings (excluding target)
                 bool collision = false;
                 for (Obstacle* obs : *obstacles) {
                     if (obs == targetBuilding) continue;
@@ -157,11 +170,12 @@ void Sapper::update(double dt) {
                     x = newX * factor;
                     y = newY * factor;
                 }
-                // Sinon, ne bouge pas pour éviter de traverser un bâtiment
+                // else: don't move to avoid passing through buildings
             }
         }
     }
 
+    // Attack target if in contact and cooldown expired
     if (atkDelay <= 0) {
         if (targetBuilding) {
             double bX = targetBuilding->getX();
@@ -182,8 +196,19 @@ void Sapper::update(double dt) {
         attacking = false;
     }
 }
-void Sapper::onDeath() {
 
+/**
+ * @brief Called when the Sapper enemy dies.
+ *
+ * Can be used to trigger death effects or cleanup.
+ */
+void Sapper::onDeath() {
+    // No special death behavior yet
 }
 
+/**
+ * @brief Returns the score value awarded for defeating the Sapper.
+ *
+ * @return int Score points.
+ */
 int Sapper::getScoreValue() { return 25; }

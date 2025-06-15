@@ -7,6 +7,7 @@ class Shockwave: public Effect {
     private:
         int xSpeed;
         int ySpeed;
+        double modifier;
 
     public:
         Shockwave(Game* game, int level, int x, int y);
@@ -14,6 +15,7 @@ class Shockwave: public Effect {
         int getSpeedX();
         int getSpeedY();
         void update(double dt) override;
+        double getModifier();
 };
 
 #endif // SHOCKWAVE_H

@@ -39,5 +39,8 @@
         <file>images/batiments/fuseeT3.png</file>
         <file>images/batiments/fuseeT4.png</file>
         <file>images/ennemie/robot.png</file>
+        <file>images/obstacle/obstacle1.png</file>
+        <file>images/obstacle/obstacle2.png</file>
+        <file>images/obstacle/obstacle3.png</file>
     </qresource>
 </RCC>

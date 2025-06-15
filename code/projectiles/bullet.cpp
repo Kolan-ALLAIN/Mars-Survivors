@@ -1,37 +1,56 @@
 #include "bullet.h"
 #include "game.h"
-#include <cmath> // Pour std::sqrt
-#include <limits> // Pour std::numeric_limits
+#include <cmath>       // For std::sqrt
+#include <limits>      // For std::numeric_limits
 
-Bullet::Bullet(Game* game, int damage, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel)
-    : BuildingProjectile(game,damage, buildX, buildY, width, height, itsTarget )
+/**
+ * @brief Constructor of the Bullet class, a projectile fired by a building targeting an enemy.
+ *
+ * @param game Pointer to the game instance.
+ * @param damage Damage inflicted by the bullet.
+ * @param buildX Initial X position of the bullet.
+ * @param buildY Initial Y position of the bullet.
+ * @param width Width of the projectile.
+ * @param height Height of the projectile.
+ * @param itsTarget Pointer to the targeted enemy.
+ * @param itsLevel Level of the projectile.
+ */
+Bullet::Bullet(Game* game, int damage, double buildX, double buildY, double width, double height, Enemy* itsTarget, int itsLevel)
+    : BuildingProjectile(game, damage, buildX, buildY, width, height, itsTarget)
 {
-    // Initialisation des propriétés spécifiques à la balle
-    speed = 150.0; // Vitesse de la balle en pixels/seconde
-    level=itsLevel;
+    speed = 150.0; ///< Movement speed in pixels per second.
+    level = itsLevel;
 }
 
+/**
+ * @brief Destructor of the Bullet class.
+ */
 Bullet::~Bullet() {}
 
+/**
+ * @brief Updates the projectile's position and handles collisions with the target.
+ *
+ * @param dt Time elapsed since the last update (in seconds).
+ *
+ * This method moves the bullet towards the target. If the bullet reaches or passes the target's position,
+ * it deals damage and is marked as hit to be removed.
+ * The game score is updated if the target is killed.
+ */
 void Bullet::update(double dt)
 {
-    // Sécurité : si la cible est invalide ou morte (après la recherche), marquez le projectile comme touché pour le nettoyage
     if (!target || target->isDead() || touched) {
-        touched = true; // Marquez le projectile comme touché pour qu'il soit nettoyé
+        touched = true;
         return;
     }
 
-    // Coordonnées de la cible (centre de l'ennemi pour le calcul de direction)
     double targetX = target->getX();
     double targetY = target->getY();
     double targetW = target->getWidth();
     double targetH = target->getHeight();
 
-    // Calcul du centre de la balle
     double centerBulletX = x + w / 2.0;
     double centerBulletY = y + h / 2.0;
 
-    // Calcul du centre de la cible
     double centerTargetX = targetX + targetW / 2.0;
     double centerTargetY = targetY + targetH / 2.0;
 
@@ -39,34 +58,31 @@ void Bullet::update(double dt)
     double dy = centerTargetY - centerBulletY;
     double distance = std::sqrt(dx * dx + dy * dy);
 
-    double stepDistance = speed * dt; // La distance que la balle peut parcourir en un pas de temps
+    double stepDistance = speed * dt;
 
-    // Si la balle va atteindre ou dépasser la cible dans ce pas de temps, il y a collision
-    // Utiliser une petite marge (epsilon) pour gérer les imprécisions des flottants
     if (distance <= stepDistance + std::numeric_limits<double>::epsilon())
     {
         target->receiveDamage(dmg);
         touched = true;
+
         if (target->isDead()) {
             int gained = gameRef->getGameScore();
-            gained += target->getScoreValue(); // Score spécifique à l'ennemi
+            gained += target->getScoreValue();
             gameRef->setScore(gained);
             std::cout << "Enemy killed: +" << gained << " points\n";
         }
     }
-    else // Sinon, déplacez la balle normalement vers la cible
+    else
     {
-        // Normalisation du vecteur direction (seulement si la distance n'est pas nulle pour éviter division par zéro)
-        if (distance > std::numeric_limits<double>::epsilon()) { // Éviter la division par zéro
+        if (distance > std::numeric_limits<double>::epsilon()) {
             double dirX = dx / distance;
             double dirY = dy / distance;
 
-            // Déplacez la balle
             x += dirX * stepDistance;
             y += dirY * stepDistance;
         } else {
-            // La balle est déjà sur la cible ou très très proche, marquez-la comme touchée
-            touched = true; // Si la distance est 0, c'est comme si elle avait touché
+            // Bullet is already on or extremely close to the target
+            touched = true;
         }
     }
 }
