@@ -92,6 +92,7 @@ class Game: public QObject {
         std::vector<Laser*> lasers;
         static bool gameFinished;
         bool lastWave=false;
+        bool rocketLauch = false;
 
     private slots:
         void gameLoop();
@@ -137,6 +138,7 @@ class Game: public QObject {
         bool isPaused();
         void setPause(bool value);
         QString getLastError();
+        void lauchRocket();
 
 
     signals:

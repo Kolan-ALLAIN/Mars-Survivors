@@ -152,7 +152,7 @@ void Game::gameLoop() {
         }
     }
     if (theRocket && !lastWave) {
-        if (theRocket->getLevel() == 4 && !theRocket->isDisabled()) {
+        if (rocketLauch) {
             waveCountdown = 0 ;
             lastWave = true;
             wave.increaseWave();
@@ -208,6 +208,11 @@ void Game::gameLoop() {
         gameFinished = true;
         emit playerWon();
     }
+}
+
+void Game::lauchRocket()
+{
+    rocketLauch=true;
 }
 
 void Game::startGame() {

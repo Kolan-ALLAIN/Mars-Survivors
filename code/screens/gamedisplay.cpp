@@ -1072,8 +1072,10 @@ void GameDisplay::mousePressEvent(QMouseEvent *event) {
     }
     else if (theInterfaceBuilding->getButtonLauncheRect().contains(event->pos())) {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding->getType() == ROCKET && targetBuilding->getLevel() == 4) {
-            msg = "PROUT";
+        if (targetBuilding->getType() == ROCKET && targetBuilding->getLevel() == 4)
+        {
+            game->lauchRocket();
+            msg = "Le décollage débutera quand il n’y aura plus d’ennemis.";
         }
     }
 
