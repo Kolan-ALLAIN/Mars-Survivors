@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mars-survivors:  Fichier source de code/projectiles/robotdisablingmissile.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">mars-survivors
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d1/df8/robotdisablingmissile_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">robotdisablingmissile.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../d1/df8/robotdisablingmissile_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef ROBOTDISABLINGMISSILE_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define ROBOTDISABLINGMISSILE_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="../../d1/dd0/enemyprojectile_8h.html">projectiles/enemyprojectile.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">class </span><a class="code hl_class" href="../../dd/d1f/class_game.html">Game</a>;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">class </span><a class="code hl_class" href="../../d2/dbd/class_building.html">Building</a>;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="};">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="../../d8/d82/class_robot_disabling_missile.html">   10</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d8/d82/class_robot_disabling_missile.html#a14d4f8da6a398416ab4ca97aa23e6fda">RobotDisablingMissile</a> : <span class="keyword">public</span> <a class="code hl_function" href="../../da/db2/class_enemy_projectile.html#a196c682b178650c128fef88c215a94ab">EnemyProjectile</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <a class="code hl_function" href="../../d8/d82/class_robot_disabling_missile.html#a14d4f8da6a398416ab4ca97aa23e6fda">RobotDisablingMissile</a>(<a class="code hl_class" href="../../dd/d1f/class_game.html">Game</a>* game, <span class="keywordtype">int</span> damage, <span class="keywordtype">double</span> buildX, <span class="keywordtype">double</span> buildY, <span class="keywordtype">double</span> width, <span class="keywordtype">double</span> height, <a class="code hl_class" href="../../d2/dbd/class_building.html">Building</a>* itsTarget);</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keyword">virtual</span> <a class="code hl_function" href="../../d8/d82/class_robot_disabling_missile.html#a0ef213e77d3b777aec956fcd156b097d">~RobotDisablingMissile</a>();</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d8/d82/class_robot_disabling_missile.html#afffee75f0eac3c9b3d4afa839d1f51d1">isFinished</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d8/d82/class_robot_disabling_missile.html#aa2bd8ef08936585ecf86913e6fecbbc5">update</a>(<span class="keywordtype">double</span> dt) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="../../d8/d82/class_robot_disabling_missile.html#abda7f5ebcdbec6fe2970fa99eaa48ead">   18</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="../../d8/d82/class_robot_disabling_missile.html#abda7f5ebcdbec6fe2970fa99eaa48ead">speed</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../d8/d82/class_robot_disabling_missile.html#a095c7e34f8a89466423d5be0d4af1939">   19</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="../../d8/d82/class_robot_disabling_missile.html#a095c7e34f8a89466423d5be0d4af1939">disableTimer</a> = 0.0;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../d8/d82/class_robot_disabling_missile.html#a961739f2c25c1ebfe538696fbb8dcced">   20</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../d8/d82/class_robot_disabling_missile.html#a961739f2c25c1ebfe538696fbb8dcced">triggered</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../d8/d82/class_robot_disabling_missile.html#a38290a59f237a3477c134dc86c974886">   21</a></span>    <a class="code hl_class" href="../../d2/dbd/class_building.html">Building</a>* <a class="code hl_variable" href="../../d8/d82/class_robot_disabling_missile.html#a38290a59f237a3477c134dc86c974886">disabledTarget</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../d8/d82/class_robot_disabling_missile.html#a5c0d80f2ab6aca033d8966be6a6873b7">   22</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../d8/d82/class_robot_disabling_missile.html#a5c0d80f2ab6aca033d8966be6a6873b7">finished</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>};</div>
+</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#endif </span><span class="comment">// ROBOTDISABLINGMISSILE_H</span></div>
+<div class="ttc" id="aclass_building_html"><div class="ttname"><a href="../../d2/dbd/class_building.html">Building</a></div><div class="ttdef"><b>Definition</b> building.h:25</div></div>
+<div class="ttc" id="aclass_enemy_projectile_html_a196c682b178650c128fef88c215a94ab"><div class="ttname"><a href="../../da/db2/class_enemy_projectile.html#a196c682b178650c128fef88c215a94ab">EnemyProjectile::EnemyProjectile</a></div><div class="ttdeci">EnemyProjectile(Game *game, int damage, double buildX, double buildY, double width, double height, Building *itsTarget)</div><div class="ttdoc">Constructor for the EnemyProjectile class, projectile fired by enemies targeting a building.</div><div class="ttdef"><b>Definition</b> enemyprojectile.cpp:14</div></div>
+<div class="ttc" id="aclass_game_html"><div class="ttname"><a href="../../dd/d1f/class_game.html">Game</a></div><div class="ttdef"><b>Definition</b> game.h:67</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_a095c7e34f8a89466423d5be0d4af1939"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#a095c7e34f8a89466423d5be0d4af1939">RobotDisablingMissile::disableTimer</a></div><div class="ttdeci">double disableTimer</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.h:19</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_a0ef213e77d3b777aec956fcd156b097d"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#a0ef213e77d3b777aec956fcd156b097d">RobotDisablingMissile::~RobotDisablingMissile</a></div><div class="ttdeci">virtual ~RobotDisablingMissile()</div><div class="ttdoc">Destructor for RobotDisablingMissile.</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.cpp:27</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_a14d4f8da6a398416ab4ca97aa23e6fda"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#a14d4f8da6a398416ab4ca97aa23e6fda">RobotDisablingMissile::RobotDisablingMissile</a></div><div class="ttdeci">RobotDisablingMissile(Game *game, int damage, double buildX, double buildY, double width, double height, Building *itsTarget)</div><div class="ttdoc">Constructor for RobotDisablingMissile.</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.cpp:18</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_a38290a59f237a3477c134dc86c974886"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#a38290a59f237a3477c134dc86c974886">RobotDisablingMissile::disabledTarget</a></div><div class="ttdeci">Building * disabledTarget</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.h:21</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_a5c0d80f2ab6aca033d8966be6a6873b7"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#a5c0d80f2ab6aca033d8966be6a6873b7">RobotDisablingMissile::finished</a></div><div class="ttdeci">bool finished</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.h:22</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_a961739f2c25c1ebfe538696fbb8dcced"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#a961739f2c25c1ebfe538696fbb8dcced">RobotDisablingMissile::triggered</a></div><div class="ttdeci">bool triggered</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.h:20</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_aa2bd8ef08936585ecf86913e6fecbbc5"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#aa2bd8ef08936585ecf86913e6fecbbc5">RobotDisablingMissile::update</a></div><div class="ttdeci">void update(double dt) override</div><div class="ttdoc">Updates the missile&#39;s position and handles its effect on the target.</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.cpp:33</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_abda7f5ebcdbec6fe2970fa99eaa48ead"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#abda7f5ebcdbec6fe2970fa99eaa48ead">RobotDisablingMissile::speed</a></div><div class="ttdeci">double speed</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.h:18</div></div>
+<div class="ttc" id="aclass_robot_disabling_missile_html_afffee75f0eac3c9b3d4afa839d1f51d1"><div class="ttname"><a href="../../d8/d82/class_robot_disabling_missile.html#afffee75f0eac3c9b3d4afa839d1f51d1">RobotDisablingMissile::isFinished</a></div><div class="ttdeci">bool isFinished() const override</div><div class="ttdoc">Checks if the missile&#39;s effect is finished.</div><div class="ttdef"><b>Definition</b> robotdisablingmissile.cpp:100</div></div>
+<div class="ttc" id="aenemyprojectile_8h_html"><div class="ttname"><a href="../../d1/dd0/enemyprojectile_8h.html">enemyprojectile.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="../../dir_3434e0f0a0cddb568a09e03523a1dfa1.html">projectiles</a></li><li class="navelem"><a href="../../d1/df8/robotdisablingmissile_8h.html">robotdisablingmissile.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

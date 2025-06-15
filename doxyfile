@@ -1,0 +1,32 @@
+# Doxyfile pour le projet mars-survivors
+
+PROJECT_NAME           = "mars-survivors"
+OUTPUT_DIRECTORY       = docs
+CREATE_SUBDIRS         = YES
+OUTPUT_LANGUAGE        = French
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+
+INPUT                  = code
+RECURSIVE              = YES
+EXCLUDE                = code/build
+
+FILE_PATTERNS          = *.h *.cpp *.hpp *.cxx
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+
+GENERATE_TREEVIEW      = YES
+
+HAVE_DOT               = YES
+CLASS_DIAGRAMS         = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+DOT_MULTI_TARGETS      = YES
+DOT_PATH               =
+
+QUIET                  = NO
+WARN_IF_UNDOCUMENTED   = YES

@@ -1,0 +1,137 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mars-survivors:  Fichier source de code/buildings/gigalaser.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">mars-survivors
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d9/d7a/gigalaser_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">gigalaser.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../d9/d7a/gigalaser_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef GIGALASER_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define GIGALASER_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="../../d7/d1c/weapon_8h.html">buildings/weapon.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="foldopen" id="foldopen00006" data-start="{" data-end="};">
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="../../d7/d6b/class_giga_laser.html">    6</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d7/d6b/class_giga_laser.html#aaa910d09a2527ffee9ec4a92ad427119">GigaLaser</a>: <span class="keyword">public</span> <a class="code hl_function" href="../../db/de5/class_weapon.html#a06de88ed53353ebd4acd4f710d898e80">Weapon</a> {</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="../../d7/d6b/class_giga_laser.html#aa767eca1d9bfcd8010afa766a53ba361">    8</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../d7/d6b/class_giga_laser.html#aa767eca1d9bfcd8010afa766a53ba361">fire</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>        <a class="code hl_function" href="../../d7/d6b/class_giga_laser.html#aaa910d09a2527ffee9ec4a92ad427119">GigaLaser</a>(<a class="code hl_class" href="../../dd/d1f/class_game.html">Game</a>* game, <span class="keywordtype">int</span> buildX, <span class="keywordtype">int</span> buildY, <a class="code hl_enumeration" href="../../d7/d1c/weapon_8h.html#a871118a09520247c78a71ecd7b0abd58">Orientation</a> orient);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>        <a class="code hl_function" href="../../d7/d6b/class_giga_laser.html#ad1ed70cdde7bdc30899abbf924ef9118">~GigaLaser</a>();</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d7/d6b/class_giga_laser.html#aa9e039caf7f97f95570f5ecece6de86c">isFiring</a>();</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d6b/class_giga_laser.html#a3bffd82b0f820df29ef2bf3235113565">setFire</a>(<span class="keywordtype">bool</span> state);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="../../d7/d6b/class_giga_laser.html#a1831d33ce255cac588e6467661678e42">update</a>(<span class="keywordtype">double</span> dt) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="../../d7/d6b/class_giga_laser.html#a175abc6488dd8f8db4c8adbc9d5375a4">upgrade</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>};</div>
+</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#endif </span><span class="comment">// GIGALASER_H</span></div>
+<div class="ttc" id="aclass_game_html"><div class="ttname"><a href="../../dd/d1f/class_game.html">Game</a></div><div class="ttdef"><b>Definition</b> game.h:67</div></div>
+<div class="ttc" id="aclass_giga_laser_html_a175abc6488dd8f8db4c8adbc9d5375a4"><div class="ttname"><a href="../../d7/d6b/class_giga_laser.html#a175abc6488dd8f8db4c8adbc9d5375a4">GigaLaser::upgrade</a></div><div class="ttdeci">bool upgrade() override</div><div class="ttdoc">Upgrades the GigaLaser to the next level.</div><div class="ttdef"><b>Definition</b> gigalaser.cpp:148</div></div>
+<div class="ttc" id="aclass_giga_laser_html_a1831d33ce255cac588e6467661678e42"><div class="ttname"><a href="../../d7/d6b/class_giga_laser.html#a1831d33ce255cac588e6467661678e42">GigaLaser::update</a></div><div class="ttdeci">void update(double dt) override</div><div class="ttdoc">Updates the GigaLaser state.</div><div class="ttdef"><b>Definition</b> gigalaser.cpp:73</div></div>
+<div class="ttc" id="aclass_giga_laser_html_a3bffd82b0f820df29ef2bf3235113565"><div class="ttname"><a href="../../d7/d6b/class_giga_laser.html#a3bffd82b0f820df29ef2bf3235113565">GigaLaser::setFire</a></div><div class="ttdeci">void setFire(bool state)</div><div class="ttdoc">Sets the firing state of the GigaLaser.</div><div class="ttdef"><b>Definition</b> gigalaser.cpp:57</div></div>
+<div class="ttc" id="aclass_giga_laser_html_aa767eca1d9bfcd8010afa766a53ba361"><div class="ttname"><a href="../../d7/d6b/class_giga_laser.html#aa767eca1d9bfcd8010afa766a53ba361">GigaLaser::fire</a></div><div class="ttdeci">bool fire</div><div class="ttdef"><b>Definition</b> gigalaser.h:8</div></div>
+<div class="ttc" id="aclass_giga_laser_html_aa9e039caf7f97f95570f5ecece6de86c"><div class="ttname"><a href="../../d7/d6b/class_giga_laser.html#aa9e039caf7f97f95570f5ecece6de86c">GigaLaser::isFiring</a></div><div class="ttdeci">bool isFiring()</div><div class="ttdoc">Returns whether the GigaLaser is currently firing.</div><div class="ttdef"><b>Definition</b> gigalaser.cpp:48</div></div>
+<div class="ttc" id="aclass_giga_laser_html_aaa910d09a2527ffee9ec4a92ad427119"><div class="ttname"><a href="../../d7/d6b/class_giga_laser.html#aaa910d09a2527ffee9ec4a92ad427119">GigaLaser::GigaLaser</a></div><div class="ttdeci">GigaLaser(Game *game, int buildX, int buildY, Orientation orient)</div><div class="ttdoc">Constructs a GigaLaser building.</div><div class="ttdef"><b>Definition</b> gigalaser.cpp:15</div></div>
+<div class="ttc" id="aclass_giga_laser_html_ad1ed70cdde7bdc30899abbf924ef9118"><div class="ttname"><a href="../../d7/d6b/class_giga_laser.html#ad1ed70cdde7bdc30899abbf924ef9118">GigaLaser::~GigaLaser</a></div><div class="ttdeci">~GigaLaser()</div><div class="ttdoc">Destructor.</div><div class="ttdef"><b>Definition</b> gigalaser.cpp:41</div></div>
+<div class="ttc" id="aclass_weapon_html_a06de88ed53353ebd4acd4f710d898e80"><div class="ttname"><a href="../../db/de5/class_weapon.html#a06de88ed53353ebd4acd4f710d898e80">Weapon::Weapon</a></div><div class="ttdeci">Weapon(Game *game, BuildingType type, int buildX, int buildY, Orientation orientation)</div><div class="ttdoc">Constructeur de la classe Weapon (arme).</div><div class="ttdef"><b>Definition</b> weapon.cpp:15</div></div>
+<div class="ttc" id="aweapon_8h_html"><div class="ttname"><a href="../../d7/d1c/weapon_8h.html">weapon.h</a></div></div>
+<div class="ttc" id="aweapon_8h_html_a871118a09520247c78a71ecd7b0abd58"><div class="ttname"><a href="../../d7/d1c/weapon_8h.html#a871118a09520247c78a71ecd7b0abd58">Orientation</a></div><div class="ttdeci">Orientation</div><div class="ttdef"><b>Definition</b> weapon.h:8</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="../../dir_ad2e6ad45869f95073caa3e7363ab57e.html">buildings</a></li><li class="navelem"><a href="../../d9/d7a/gigalaser_8h.html">gigalaser.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

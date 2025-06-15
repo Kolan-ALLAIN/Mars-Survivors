@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mars-survivors: Référence du fichier code/game.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">mars-survivors
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d2/dd5/game_8h.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier game.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;QObject&gt;</code><br />
+<code>#include &lt;QTimer&gt;</code><br />
+<code>#include &lt;QElapsedTimer&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;random&gt;</code><br />
+<code>#include &quot;<a class="el" href="../../dc/d61/wave_8h_source.html">wave.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d7/dfd/enemy_8h_source.html">enemies/enemy.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d3/d1a/soldier_8h_source.html">enemies/soldier.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../df/d74/rocket_8h_source.html">buildings/rocket.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../dc/d70/cannon_8h_source.html">buildings/cannon.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../da/d70/solarpanel_8h_source.html">buildings/solarpanel.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d9/dad/extractor_8h_source.html">buildings/extractor.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../de/d10/bullet_8h_source.html">projectiles/bullet.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d1/d4f/wall_8h_source.html">buildings/wall.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d7/dae/interfacebuilding_8h_source.html">buildings/interfacebuilding.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../db/dcd/minigun_8h_source.html">buildings/Minigun.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d9/d7a/gigalaser_8h_source.html">buildings/gigalaser.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d1/dac/shockwavegrenadelauncher_8h_source.html">buildings/shockwavegrenadelauncher.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../dc/dda/rocketlauncher_8h_source.html">buildings/rocketlauncher.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d6/dca/spadefloor_8h_source.html">buildings/spadefloor.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../db/d6c/tesla_8h_source.html">buildings/tesla.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d8/d4e/flamethrower_8h_source.html">buildings/flamethrower.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d2/dce/shockwave_8h_source.html">effects/shockwave.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d1/dde/rock_8h_source.html">buildings/rock.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d8/d9c/database_8h_source.html">database/database.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de game.h:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../d1/d10/game_8h__incl.png" border="0" usemap="#acode_2game_8h" loading="lazy" alt=""/></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Ce graphe montre quels fichiers incluent directement ou indirectement ce fichier :</div>
+<div class="dyncontent">
+<div class="center"><img src="../../df/dcc/game_8h__dep__incl.png" border="0" usemap="#acode_2game_8hdep" loading="lazy" alt=""/></div>
+</div>
+</div>
+<p><a href="../../d2/dd5/game_8h_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:Explosion" id="r_Explosion"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d5/d77/struct_explosion.html">Explosion</a></td></tr>
+<tr class="memitem:Zap" id="r_Zap"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d4/db4/struct_zap.html">Zap</a></td></tr>
+<tr class="memitem:Fire" id="r_Fire"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/d56/struct_fire.html">Fire</a></td></tr>
+<tr class="memitem:Laser" id="r_Laser"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../db/d8b/struct_laser.html">Laser</a></td></tr>
+<tr class="memitem:Game" id="r_Game"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../dd/d1f/class_game.html">Game</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a3dec432274bf4d870ac676b1d4259429" id="r_a3dec432274bf4d870ac676b1d4259429"><td class="memItemLeft" align="right" valign="top">const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3dec432274bf4d870ac676b1d4259429">WAVE_MAX</a> = 50</td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="a3dec432274bf4d870ac676b1d4259429" name="a3dec432274bf4d870ac676b1d4259429"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dec432274bf4d870ac676b1d4259429">&#9670;&#160;</a></span>WAVE_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int WAVE_MAX = 50</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="../../d2/dd5/game_8h.html">game.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

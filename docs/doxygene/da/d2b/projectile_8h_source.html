@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mars-survivors:  Fichier source de code/projectiles/projectile.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">mars-survivors
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('da/d2b/projectile_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">projectile.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../da/d2b/projectile_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef PROJECTILE_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define PROJECTILE_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">class </span><a class="code hl_class" href="../../dd/d1f/class_game.html">Game</a>;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="foldopen" id="foldopen00006" data-start="{" data-end="};">
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html">    6</a></span><span class="keyword">class </span><a class="code hl_function" href="../../db/dbe/class_projectile.html#a779b84dcaf7abb7d767cb344dafc0c06">Projectile</a> {</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#a14c1a8cd5279516209a948e8fbda226c">    8</a></span>        <span class="keywordtype">double</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#a14c1a8cd5279516209a948e8fbda226c">x</a> = 10;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#a656f4d7f9095d052314e11eda057e22f">    9</a></span>        <span class="keywordtype">double</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#a656f4d7f9095d052314e11eda057e22f">y</a> = 10;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#a7e996f681034cc0512f84db95a7310f8">   10</a></span>        <span class="keywordtype">double</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#a7e996f681034cc0512f84db95a7310f8">w</a> = 10;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#ae864bf8688f2cdb47eed6bfef9ca091c">   11</a></span>        <span class="keywordtype">double</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#ae864bf8688f2cdb47eed6bfef9ca091c">h</a> = 10;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#a06abf08b27f35d87aec97da041d25478">   12</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#a06abf08b27f35d87aec97da041d25478">dmg</a> = 1;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#aae1f5d683c71d152b6a12d922ec4714f">   13</a></span>        <span class="keywordtype">double</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#aae1f5d683c71d152b6a12d922ec4714f">speed</a> = 10;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#a6f1fef7aaa6d05e923b7aec0c55d622f">   14</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#a6f1fef7aaa6d05e923b7aec0c55d622f">touched</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#a8fbc0fb41bc51f03742a7dfbefb91c80">   15</a></span>        <a class="code hl_class" href="../../dd/d1f/class_game.html">Game</a>* <a class="code hl_variable" href="../../db/dbe/class_projectile.html#a8fbc0fb41bc51f03742a7dfbefb91c80">gameRef</a>; <span class="comment">// pointeur vers Game</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#a7a36b7fe721fa020d20901e506e002a8">   16</a></span>        <span class="keywordtype">bool</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#a7a36b7fe721fa020d20901e506e002a8">finished</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <a class="code hl_function" href="../../db/dbe/class_projectile.html#a779b84dcaf7abb7d767cb344dafc0c06">Projectile</a>(<a class="code hl_class" href="../../dd/d1f/class_game.html">Game</a>* game,<span class="keywordtype">int</span> damage, <span class="keywordtype">double</span> buildX, <span class="keywordtype">double</span> buildY, <span class="keywordtype">double</span> width, <span class="keywordtype">double</span> height);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#ae652fabcedb305031902efa6a6665ba1">   20</a></span>        <span class="keyword">virtual</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#ae652fabcedb305031902efa6a6665ba1">~Projectile</a>() {}</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <a class="code hl_class" href="../../dd/d1f/class_game.html">Game</a>* <a class="code hl_function" href="../../db/dbe/class_projectile.html#a4acfac16c64b4f162706f0bd359cfde0">getGame</a>();</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keywordtype">int</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#a9471728e14f843fdb51234ea7bd6da00">getX</a>();</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordtype">int</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#add2156e0a87ce866e32fa575e9cb6c6f">getY</a>();</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <span class="keywordtype">int</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#a6df9d0e203f81233ae02bade757b9b5e">getWidth</a>();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordtype">int</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#a6d120a2ca284d083e217f77c93857173">getHeight</a>();</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#a61336eac32b0dcb18ea298ff5f8022e5">hasTouched</a>();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#a609f1a3592ed7569d4f1e651218cb826">remove</a>();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#aef8491f38b8c6c2d7d12857517bb5c04">   28</a></span>        <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#aef8491f38b8c6c2d7d12857517bb5c04">update</a>(<span class="keywordtype">double</span> dt) = 0;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../db/dbe/class_projectile.html#a90f15eb9c28cb45bd8d2989595f9abc2">   29</a></span>        <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="../../db/dbe/class_projectile.html#a90f15eb9c28cb45bd8d2989595f9abc2">isFinished</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="../../db/dbe/class_projectile.html#a7a36b7fe721fa020d20901e506e002a8">finished</a>;};</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>};</div>
+</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#endif </span><span class="comment">// PROJECTILE_H</span></div>
+<div class="ttc" id="aclass_game_html"><div class="ttname"><a href="../../dd/d1f/class_game.html">Game</a></div><div class="ttdef"><b>Definition</b> game.h:67</div></div>
+<div class="ttc" id="aclass_projectile_html_a06abf08b27f35d87aec97da041d25478"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a06abf08b27f35d87aec97da041d25478">Projectile::dmg</a></div><div class="ttdeci">int dmg</div><div class="ttdef"><b>Definition</b> projectile.h:12</div></div>
+<div class="ttc" id="aclass_projectile_html_a14c1a8cd5279516209a948e8fbda226c"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a14c1a8cd5279516209a948e8fbda226c">Projectile::x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> projectile.h:8</div></div>
+<div class="ttc" id="aclass_projectile_html_a4acfac16c64b4f162706f0bd359cfde0"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a4acfac16c64b4f162706f0bd359cfde0">Projectile::getGame</a></div><div class="ttdeci">Game * getGame()</div><div class="ttdoc">Get a pointer to the game instance.</div><div class="ttdef"><b>Definition</b> projectile.cpp:27</div></div>
+<div class="ttc" id="aclass_projectile_html_a609f1a3592ed7569d4f1e651218cb826"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a609f1a3592ed7569d4f1e651218cb826">Projectile::remove</a></div><div class="ttdeci">void remove()</div><div class="ttdoc">Mark the projectile as having touched/hit something.</div><div class="ttdef"><b>Definition</b> projectile.cpp:71</div></div>
+<div class="ttc" id="aclass_projectile_html_a61336eac32b0dcb18ea298ff5f8022e5"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a61336eac32b0dcb18ea298ff5f8022e5">Projectile::hasTouched</a></div><div class="ttdeci">bool hasTouched()</div><div class="ttdoc">Check if the projectile has already touched/hit something.</div><div class="ttdef"><b>Definition</b> projectile.cpp:80</div></div>
+<div class="ttc" id="aclass_projectile_html_a656f4d7f9095d052314e11eda057e22f"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a656f4d7f9095d052314e11eda057e22f">Projectile::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> projectile.h:9</div></div>
+<div class="ttc" id="aclass_projectile_html_a6d120a2ca284d083e217f77c93857173"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a6d120a2ca284d083e217f77c93857173">Projectile::getHeight</a></div><div class="ttdeci">int getHeight()</div><div class="ttdoc">Get the height of the projectile.</div><div class="ttdef"><b>Definition</b> projectile.cpp:63</div></div>
+<div class="ttc" id="aclass_projectile_html_a6df9d0e203f81233ae02bade757b9b5e"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a6df9d0e203f81233ae02bade757b9b5e">Projectile::getWidth</a></div><div class="ttdeci">int getWidth()</div><div class="ttdoc">Get the width of the projectile.</div><div class="ttdef"><b>Definition</b> projectile.cpp:54</div></div>
+<div class="ttc" id="aclass_projectile_html_a6f1fef7aaa6d05e923b7aec0c55d622f"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a6f1fef7aaa6d05e923b7aec0c55d622f">Projectile::touched</a></div><div class="ttdeci">bool touched</div><div class="ttdef"><b>Definition</b> projectile.h:14</div></div>
+<div class="ttc" id="aclass_projectile_html_a779b84dcaf7abb7d767cb344dafc0c06"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a779b84dcaf7abb7d767cb344dafc0c06">Projectile::Projectile</a></div><div class="ttdeci">Projectile(Game *game, int damage, double buildX, double buildY, double width, double height)</div><div class="ttdoc">Constructor for the Projectile base class.</div><div class="ttdef"><b>Definition</b> projectile.cpp:13</div></div>
+<div class="ttc" id="aclass_projectile_html_a7a36b7fe721fa020d20901e506e002a8"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a7a36b7fe721fa020d20901e506e002a8">Projectile::finished</a></div><div class="ttdeci">bool finished</div><div class="ttdef"><b>Definition</b> projectile.h:16</div></div>
+<div class="ttc" id="aclass_projectile_html_a7e996f681034cc0512f84db95a7310f8"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a7e996f681034cc0512f84db95a7310f8">Projectile::w</a></div><div class="ttdeci">double w</div><div class="ttdef"><b>Definition</b> projectile.h:10</div></div>
+<div class="ttc" id="aclass_projectile_html_a8fbc0fb41bc51f03742a7dfbefb91c80"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a8fbc0fb41bc51f03742a7dfbefb91c80">Projectile::gameRef</a></div><div class="ttdeci">Game * gameRef</div><div class="ttdef"><b>Definition</b> projectile.h:15</div></div>
+<div class="ttc" id="aclass_projectile_html_a90f15eb9c28cb45bd8d2989595f9abc2"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a90f15eb9c28cb45bd8d2989595f9abc2">Projectile::isFinished</a></div><div class="ttdeci">virtual bool isFinished() const</div><div class="ttdef"><b>Definition</b> projectile.h:29</div></div>
+<div class="ttc" id="aclass_projectile_html_a9471728e14f843fdb51234ea7bd6da00"><div class="ttname"><a href="../../db/dbe/class_projectile.html#a9471728e14f843fdb51234ea7bd6da00">Projectile::getX</a></div><div class="ttdeci">int getX()</div><div class="ttdoc">Get the current X position of the projectile.</div><div class="ttdef"><b>Definition</b> projectile.cpp:36</div></div>
+<div class="ttc" id="aclass_projectile_html_aae1f5d683c71d152b6a12d922ec4714f"><div class="ttname"><a href="../../db/dbe/class_projectile.html#aae1f5d683c71d152b6a12d922ec4714f">Projectile::speed</a></div><div class="ttdeci">double speed</div><div class="ttdef"><b>Definition</b> projectile.h:13</div></div>
+<div class="ttc" id="aclass_projectile_html_add2156e0a87ce866e32fa575e9cb6c6f"><div class="ttname"><a href="../../db/dbe/class_projectile.html#add2156e0a87ce866e32fa575e9cb6c6f">Projectile::getY</a></div><div class="ttdeci">int getY()</div><div class="ttdoc">Get the current Y position of the projectile.</div><div class="ttdef"><b>Definition</b> projectile.cpp:45</div></div>
+<div class="ttc" id="aclass_projectile_html_ae652fabcedb305031902efa6a6665ba1"><div class="ttname"><a href="../../db/dbe/class_projectile.html#ae652fabcedb305031902efa6a6665ba1">Projectile::~Projectile</a></div><div class="ttdeci">virtual ~Projectile()</div><div class="ttdef"><b>Definition</b> projectile.h:20</div></div>
+<div class="ttc" id="aclass_projectile_html_ae864bf8688f2cdb47eed6bfef9ca091c"><div class="ttname"><a href="../../db/dbe/class_projectile.html#ae864bf8688f2cdb47eed6bfef9ca091c">Projectile::h</a></div><div class="ttdeci">double h</div><div class="ttdef"><b>Definition</b> projectile.h:11</div></div>
+<div class="ttc" id="aclass_projectile_html_aef8491f38b8c6c2d7d12857517bb5c04"><div class="ttname"><a href="../../db/dbe/class_projectile.html#aef8491f38b8c6c2d7d12857517bb5c04">Projectile::update</a></div><div class="ttdeci">virtual void update(double dt)=0</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="../../dir_3434e0f0a0cddb568a09e03523a1dfa1.html">projectiles</a></li><li class="navelem"><a href="../../da/d2b/projectile_8h.html">projectile.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

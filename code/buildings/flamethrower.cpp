@@ -1,6 +1,16 @@
 #include "flamethrower.h"
 #include "game.h"
 
+/**
+ * @brief Constructs a Flamethrower building.
+ *
+ * Initializes the flamethrower with parameters from the database.
+ *
+ * @param game Pointer to the game instance.
+ * @param buildX X coordinate of the building.
+ * @param buildY Y coordinate of the building.
+ * @param orient Orientation of the flamethrower.
+ */
 Flamethrower::Flamethrower(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, FLAMETHROWER, buildX, buildY, orient)
 {
@@ -26,15 +36,18 @@ Flamethrower::Flamethrower(Game* game, int buildX, int buildY, Orientation orien
     locateNearestEnemy();
 }
 
+/**
+ * @brief Destructor.
+ */
 Flamethrower::~Flamethrower() {}
 
 /**
- * @brief Met à jour le lance-flammes.
+ * @brief Updates the flamethrower.
  *
- * Cherche une cible si nécessaire, réduit le délai d'attaque,
- * et déclenche un tir si possible.
+ * Searches for a target if needed, decreases attack delay,
+ * and fires if possible.
  *
- * @param dt Temps écoulé depuis la dernière mise à jour (en secondes).
+ * @param dt Time elapsed since last update (in seconds).
  */
 void Flamethrower::update(double dt) {
     if (!broken && !disabled) {
@@ -53,13 +66,13 @@ void Flamethrower::update(double dt) {
 }
 
 /**
- * @brief Tire un jet de flammes qui inflige des dégâts et applique un effet de brûlure
- * à tous les ennemis dans un rayon donné autour de la cible.
+ * @brief Fires a stream of flames that damages and applies a burn effect
+ * to all enemies within a radius around the target.
  */
 void Flamethrower::shoot()
 {
     if (!targetEnemy || !gameRef)
-        return; // Sécurité : pas de cible ou pas de contexte de jeu
+        return; // Safety: no target or no game context
 
     double range = 25.0;
 
@@ -112,12 +125,11 @@ void Flamethrower::shoot()
 }
 
 /**
- * @brief Améliore le lance-flammes.
+ * @brief Upgrades the flamethrower.
  *
- * Met à jour les caractéristiques en fonction du nouveau niveau
- * si le joueur dispose des ressources nécessaires.
+ * Updates attributes based on the new level if the player has enough resources.
  *
- * @return true si l'amélioration a réussi, false sinon.
+ * @return true if upgrade succeeded, false otherwise.
  */
 bool Flamethrower::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
@@ -143,17 +155,17 @@ bool Flamethrower::upgrade() {
 }
 
 /**
- * @brief Indique si le lance-flammes est en train de tirer.
- * @return true si en train de tirer, false sinon.
+ * @brief Checks whether the flamethrower is currently firing.
+ * @return true if firing, false otherwise.
  */
 bool Flamethrower::isFiring() {
     return fire;
 }
 
 /**
- * @brief Définit l'état de tir du lance-flammes.
+ * @brief Sets the firing state of the flamethrower.
  *
- * @param state true pour activer le tir, false pour l'arrêter.
+ * @param state true to start firing, false to stop.
  */
 void Flamethrower::setFire(bool state) {
     fire = state;

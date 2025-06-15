@@ -1,0 +1,235 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mars-survivors: Référence du fichier code/screens/gamedisplay.cpp</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">mars-survivors
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d2/d7a/gamedisplay_8cpp.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence du fichier gamedisplay.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;QEvent&gt;</code><br />
+<code>#include &quot;<a class="el" href="../../d2/d03/gamedisplay_8h_source.html">screens/gamedisplay.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d9/d14/general_8h_source.html">enemies/general.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d1/d9c/robot_8h_source.html">enemies/robot.h</a>&quot;</code><br />
+<code>#include &quot;ui_gamedisplay.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d3/dc8/obstacle_8h_source.html">buildings/obstacle.h</a>&quot;</code><br />
+<code>#include &lt;QMessageBox&gt;</code><br />
+<code>#include &quot;<a class="el" href="../../d2/d49/global_8h_source.html">global.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d2/dd5/game_8h_source.html">game.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de gamedisplay.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="../../df/d5e/gamedisplay_8cpp__incl.png" border="0" usemap="#acode_2screens_2gamedisplay_8cpp" loading="lazy" alt=""/></div>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a856e2f3cdb9ab919a16da387c17f5cd1" id="r_a856e2f3cdb9ab919a16da387c17f5cd1"><td class="memItemLeft" align="right" valign="top">QMap&lt; <a class="el" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4">BuildingType</a>, <a class="el" href="../../d4/d22/struct_building_info.html">BuildingInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a856e2f3cdb9ab919a16da387c17f5cd1">buildingInformation</a></td></tr>
+<tr class="memitem:a83b7499b468ed27f7ed528c698d5a9da" id="r_a83b7499b468ed27f7ed528c698d5a9da"><td class="memItemLeft" align="right" valign="top">QStringList&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83b7499b468ed27f7ed528c698d5a9da">imagePaths</a></td></tr>
+<tr class="memitem:aa8cf781c811971f235168779e567b632" id="r_aa8cf781c811971f235168779e567b632"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8cf781c811971f235168779e567b632">cpt</a> = 0</td></tr>
+<tr class="memitem:ad9617bc44a0665fac24fb3a87477176d" id="r_ad9617bc44a0665fac24fb3a87477176d"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9617bc44a0665fac24fb3a87477176d">lastmsg</a> = &quot;&quot;</td></tr>
+<tr class="memitem:ab632deeb0a96de8f4cb5a09bc8712f7b" id="r_ab632deeb0a96de8f4cb5a09bc8712f7b"><td class="memItemLeft" align="right" valign="top">vector&lt; <a class="el" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4">BuildingType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab632deeb0a96de8f4cb5a09bc8712f7b">WeaponTypes</a></td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="a856e2f3cdb9ab919a16da387c17f5cd1" name="a856e2f3cdb9ab919a16da387c17f5cd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a856e2f3cdb9ab919a16da387c17f5cd1">&#9670;&#160;</a></span>buildingInformation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QMap&lt;<a class="el" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4">BuildingType</a>, <a class="el" href="../../d4/d22/struct_building_info.html">BuildingInfo</a>&gt; buildingInformation</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa8cf781c811971f235168779e567b632" name="aa8cf781c811971f235168779e567b632"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8cf781c811971f235168779e567b632">&#9670;&#160;</a></span>cpt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cpt = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a83b7499b468ed27f7ed528c698d5a9da" name="a83b7499b468ed27f7ed528c698d5a9da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83b7499b468ed27f7ed528c698d5a9da">&#9670;&#160;</a></span>imagePaths</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QStringList imagePaths</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/canon.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/panneau_solaire.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/extracteur.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/wall.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/minigun.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/rocketLauncher.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/spadeFloor.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/GigaLaser.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/chockwave.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/lance-flamme.png&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;:/images/batiments/tesla.png&quot;</span>,</div>
+<div class="line">}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad9617bc44a0665fac24fb3a87477176d" name="ad9617bc44a0665fac24fb3a87477176d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9617bc44a0665fac24fb3a87477176d">&#9670;&#160;</a></span>lastmsg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString lastmsg = &quot;&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab632deeb0a96de8f4cb5a09bc8712f7b" name="ab632deeb0a96de8f4cb5a09bc8712f7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab632deeb0a96de8f4cb5a09bc8712f7b">&#9670;&#160;</a></span>WeaponTypes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vector&lt;<a class="el" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4">BuildingType</a>&gt; WeaponTypes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    <a class="code hl_enumvalue" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4a9d0125937d86f9a12077a4f4b8e9e17d">CANNON</a>,</div>
+<div class="line">    <a class="code hl_enumvalue" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4a8c43bed0a132c627280f2adcda79b02d">SHOCKWAVEGRENADELAUNCHER</a>,</div>
+<div class="line">    <a class="code hl_enumvalue" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4acdefe196f9b9484af3799913089d1d3e">FLAMETHROWER</a>,</div>
+<div class="line">    <a class="code hl_enumvalue" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4a3792b28e6b4689c5858520c1df36e722">ROCKETLAUNCHER</a>,</div>
+<div class="line">    <a class="code hl_enumvalue" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4af43b47dc1477997fce5c2f4d0373e991">GIGALASER</a>,</div>
+<div class="line">    <a class="code hl_enumvalue" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4ab5c27d23689dcd2dd8e032b9c5c66d14">TESLA</a>,</div>
+<div class="line">    <a class="code hl_enumvalue" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4a38c340fb15bc0cfa8c1dae495f881989">MINIGUN</a>,</div>
+<div class="line">}</div>
+<div class="ttc" id="abuilding_8h_html_aba2b45f536f3c9719aea96bb472784a4a3792b28e6b4689c5858520c1df36e722"><div class="ttname"><a href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4a3792b28e6b4689c5858520c1df36e722">ROCKETLAUNCHER</a></div><div class="ttdeci">@ ROCKETLAUNCHER</div><div class="ttdef"><b>Definition</b> building.h:13</div></div>
+<div class="ttc" id="abuilding_8h_html_aba2b45f536f3c9719aea96bb472784a4a38c340fb15bc0cfa8c1dae495f881989"><div class="ttname"><a href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4a38c340fb15bc0cfa8c1dae495f881989">MINIGUN</a></div><div class="ttdeci">@ MINIGUN</div><div class="ttdef"><b>Definition</b> building.h:16</div></div>
+<div class="ttc" id="abuilding_8h_html_aba2b45f536f3c9719aea96bb472784a4a8c43bed0a132c627280f2adcda79b02d"><div class="ttname"><a href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4a8c43bed0a132c627280f2adcda79b02d">SHOCKWAVEGRENADELAUNCHER</a></div><div class="ttdeci">@ SHOCKWAVEGRENADELAUNCHER</div><div class="ttdef"><b>Definition</b> building.h:11</div></div>
+<div class="ttc" id="abuilding_8h_html_aba2b45f536f3c9719aea96bb472784a4a9d0125937d86f9a12077a4f4b8e9e17d"><div class="ttname"><a href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4a9d0125937d86f9a12077a4f4b8e9e17d">CANNON</a></div><div class="ttdeci">@ CANNON</div><div class="ttdef"><b>Definition</b> building.h:9</div></div>
+<div class="ttc" id="abuilding_8h_html_aba2b45f536f3c9719aea96bb472784a4ab5c27d23689dcd2dd8e032b9c5c66d14"><div class="ttname"><a href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4ab5c27d23689dcd2dd8e032b9c5c66d14">TESLA</a></div><div class="ttdeci">@ TESLA</div><div class="ttdef"><b>Definition</b> building.h:15</div></div>
+<div class="ttc" id="abuilding_8h_html_aba2b45f536f3c9719aea96bb472784a4acdefe196f9b9484af3799913089d1d3e"><div class="ttname"><a href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4acdefe196f9b9484af3799913089d1d3e">FLAMETHROWER</a></div><div class="ttdeci">@ FLAMETHROWER</div><div class="ttdef"><b>Definition</b> building.h:12</div></div>
+<div class="ttc" id="abuilding_8h_html_aba2b45f536f3c9719aea96bb472784a4af43b47dc1477997fce5c2f4d0373e991"><div class="ttname"><a href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4af43b47dc1477997fce5c2f4d0373e991">GIGALASER</a></div><div class="ttdeci">@ GIGALASER</div><div class="ttdef"><b>Definition</b> building.h:14</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="../../dir_e9acbe7f7bbc4c01fb5e6f7536940367.html">screens</a></li><li class="navelem"><a href="../../d2/d7a/gamedisplay_8cpp.html">gamedisplay.cpp</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

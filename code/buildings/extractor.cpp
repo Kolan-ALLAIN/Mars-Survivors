@@ -1,6 +1,15 @@
 #include "extractor.h"
 #include "game.h"
 
+/**
+ * @brief Constructs an Extractor building.
+ *
+ * Initializes the extractor with parameters fetched from the database.
+ *
+ * @param game Pointer to the game instance.
+ * @param buildX X coordinate for building placement.
+ * @param buildY Y coordinate for building placement.
+ */
 Extractor::Extractor(Game* game, int buildX, int buildY)
     : Production(game, EXTRACTOR, buildX, buildY) {
     BuildingInfo info = game->getDb()->getBuildingInfo("extractor", 1);
@@ -20,14 +29,17 @@ Extractor::Extractor(Game* game, int buildX, int buildY)
     path = info.path;
 }
 
+/**
+ * @brief Destructor.
+ */
 Extractor::~Extractor() {}
 
 /**
- * @brief Met à jour l'état de l'extracteur
+ * @brief Updates the extractor's state.
  *
- * Gère la production de matière en fonction du temps.
+ * Handles matter production over time.
  *
- * @param dt Temps écoulé depuis la dernière mise à jour (en secondes)
+ * @param dt Time elapsed since last update (in seconds).
  */
 void Extractor::update(double dt) {
     if (broken || disabled) {
@@ -41,11 +53,11 @@ void Extractor::update(double dt) {
 }
 
 /**
- * @brief Améliore l'extracteur si possible
+ * @brief Attempts to upgrade the extractor.
  *
- * Consomme la matière nécessaire et met à jour les attributs du bâtiment.
+ * Consumes matter required and updates building attributes if successful.
  *
- * @return true si l'amélioration a réussi, false sinon
+ * @return True if upgrade was successful, false otherwise.
  */
 bool Extractor::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
