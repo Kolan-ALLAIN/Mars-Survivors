@@ -253,9 +253,9 @@ void Game::lauchRocket()
 void Game::startGame() {
     emptyVectors();
     gameFinished = false;
-    waveCountdown = 20.0;
+    waveCountdown = 30.0;
     wave.resetWave();
-    currentMatter = 250;
+    currentMatter = 350;
     dtChrono.start();
     gameChrono.start();
     timer->start();

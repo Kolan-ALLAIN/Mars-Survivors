@@ -317,14 +317,14 @@ GameDisplay::~GameDisplay() {
 void GameDisplay::init() {
     theInterfaceBuilding->target = nullptr;
     game->build(ROCKET, 400, 400);
+    game->spawnEnemies(SOLDIER, 2);
 
     // =====================================================================
     // TEST PROGRAM !!!
     // =====================================================================
 
-    game->build(SOLAR, 200, 200);
-    game->build(EXTRACTOR, 200, 300);
-    game->spawnEnemies(SOLDIER, 2);
+
+
 
     /*
     std::vector<Enemy *> *g = game->getEnemies();
@@ -1223,8 +1223,10 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
     case Qt::Key_S:
         co.modifyScrollY(20);
         break;
+/*
     case Qt::Key_F10:
         game->addMatter(100000000);
+*/
     default:
         break;
     }
