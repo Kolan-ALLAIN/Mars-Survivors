@@ -929,8 +929,6 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     imagePaths[3] = ":/images/Upgrade.png";
 
     for (int i = 0; i < 4; ++i) {
-        int bx;
-        QRect buttonRect;
         if (buildingTarget->getType() != ROCKET) {
             for (int i = 0; i < 4; ++i) {
                 int bx;

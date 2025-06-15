@@ -1,6 +1,6 @@
 #include "shockwave.h"
 
-Shockwave::Shockwave(Game* game,int level, double time, int x, int y): Effect(game, level)
+Shockwave::Shockwave(Game* game,int level, int x, int y): Effect(game, level)
 {
     xSpeed = x;
     ySpeed = y;
