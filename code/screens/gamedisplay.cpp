@@ -299,22 +299,22 @@ void GameDisplay::paintEvent(QPaintEvent *event)
                     beamW = rectW, beamH = atkRange;
                 double unit = co.gameToScreenLength(GRID_SIZE);
                 switch (orientation) {
-                    case UP:
-                        beamY -= atkRange;
-                        break;
-                    case RIGHT:
-                        beamX += rectW + unit;
-                        beamY += unit;
-                        std::swap(beamW, beamH);
-                        break;
-                    case DOWN:
-                        beamY += rectH;
-                        break;
-                    case LEFT:
-                        beamX -= atkRange + unit;
-                        beamY += unit;
-                        std::swap(beamW, beamH);
-                        break;
+                case UP:
+                    beamY -= atkRange;
+                    break;
+                case RIGHT:
+                    beamX += rectW + unit;
+                    beamY += unit;
+                    std::swap(beamW, beamH);
+                    break;
+                case DOWN:
+                    beamY += rectH;
+                    break;
+                case LEFT:
+                    beamX -= atkRange + unit;
+                    beamY += unit;
+                    std::swap(beamW, beamH);
+                    break;
                 }
                 painter.setBrush(QColor(0, 0, 255, 25));
                 painter.setPen(QPen(QColor(0, 0, 255, 25), 2));
@@ -550,24 +550,24 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
             double unit = co.gameToScreenLength(GRID_SIZE);
 
             switch (weaponTarget->getOrientation()) {
-                case UP:
-                    beamY -= beamH;
-                    break;
-                case RIGHT:
-                    std::swap(beamW, beamH);
-                    beamX += targetW - unit;
-                    beamY += unit;
-                    beamH -= 2 * unit;
-                    break;
-                case DOWN:
-                    beamY += targetH;
-                    break;
-                case LEFT:
-                    std::swap(beamW, beamH);
-                    beamX -= beamW + unit;
-                    beamY += unit;
-                    beamH -= 2 * unit;
-                    break;
+            case UP:
+                beamY -= beamH;
+                break;
+            case RIGHT:
+                std::swap(beamW, beamH);
+                beamX += targetW - unit;
+                beamY += unit;
+                beamH -= 2 * unit;
+                break;
+            case DOWN:
+                beamY += targetH;
+                break;
+            case LEFT:
+                std::swap(beamW, beamH);
+                beamX -= beamW + unit;
+                beamY += unit;
+                beamH -= 2 * unit;
+                break;
             }
 
             painter->setBrush(QColor(0, 0, 255, 35)); // bleu transparent
@@ -762,31 +762,91 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     for (int i = 0; i < 4; ++i) {
         int bx;
         QRect buttonRect;
+        if (buildingTarget->getType() != ROCKET) {
+            for (int i = 0; i < 4; ++i) {
+                int bx;
+                QRect buttonRect;
+                if (i == 2) {
+                    bx = buttonsX + i * (buttonSize + buttonSpacing);
+                    buttonRect = QRect(bx, buttonsY, switchW, switchH);
+                } else {
+                    bx = buttonsX + (i > 2 ? (i - 1) * (buttonSize + buttonSpacing) + switchW + buttonSpacing : i * (buttonSize + buttonSpacing));
+                    buttonRect = QRect(bx, buttonsY, buttonSize, buttonSize);
+                }
 
-        if (i == 2) {
-            // switchStatus est un bouton rectangle
-            bx = buttonsX + i * (buttonSize + buttonSpacing);
-            buttonRect = QRect(bx, buttonsY, switchW, switchH);
+                switch (i) {
+                case 0: theInterfaceBuilding->setButtonDestroyRect(buttonRect); break;
+                case 1: theInterfaceBuilding->setButtonRepairRect(buttonRect); break;
+                case 2: theInterfaceBuilding->setButtonSwitchStatusRect(buttonRect); break;
+                case 3: theInterfaceBuilding->setButtonUpgradeRect(buttonRect); break;
+                }
+
+                QPixmap icon(imagePaths[i]);
+                if (!icon.isNull()) {
+                    QPixmap scaled = icon.scaled(buttonRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                    QPoint center = buttonRect.center() - QPoint(scaled.width() / 2, scaled.height() / 2);
+                    painter->drawPixmap(center, scaled);
+                } else {
+                    painter->setBrush(Qt::red);
+                    painter->drawRect(buttonRect);
+                }
+            }
         }
-        else {
-            bx = buttonsX + (i > 2 ? (i - 1) * (buttonSize + buttonSpacing) + switchW + buttonSpacing : i * (buttonSize + buttonSpacing));
-            buttonRect = QRect(bx, buttonsY, buttonSize, buttonSize);
-        }
-        switch (i) {
-        case 0: theInterfaceBuilding->setButtonDestroyRect(buttonRect);      break;
-        case 1: theInterfaceBuilding->setButtonRepairRect(buttonRect);       break;
-        case 2: theInterfaceBuilding->setButtonSwitchStatusRect(buttonRect); break;
-        case 3: theInterfaceBuilding->setButtonUpgradeRect(buttonRect);      break;
-        }
-        QPixmap icon(imagePaths[i]);
-        if (!icon.isNull()) {
-            QPixmap scaled = icon.scaled(buttonRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            QPoint center = buttonRect.center() - QPoint(scaled.width()/2, scaled.height()/2);
-            painter->drawPixmap(center, scaled);
-        }
-        else {
-            painter->setBrush(Qt::red);
-            painter->drawRect(buttonRect);
+        else
+        {
+            // Cas spécial pour ROCKET
+            int rocketLevel = buildingTarget->getLevel();
+            bool hasLaunchButton = (rocketLevel == 4);
+
+            // Boutons normaux : Repair et Upgrade
+            int numButtons = 2;
+            int totalWidth = numButtons * buttonSize + (numButtons - 1) * buttonSpacing;
+            int startX = interfaceX + (interfaceWidth - totalWidth) / 2;
+
+            for (int i = 0; i < numButtons; ++i) {
+                int bx = startX + i * (buttonSize + buttonSpacing);
+                QRect buttonRect(bx, buttonsY, buttonSize, buttonSize);
+
+                if (i == 0) {
+                    theInterfaceBuilding->setButtonRepairRect(buttonRect);
+                } else if (i == 1) {
+                    theInterfaceBuilding->setButtonUpgradeRect(buttonRect);
+                }
+
+                int imageIndex = (i == 0) ? 1 : 3;
+                QPixmap icon(imagePaths[imageIndex]);
+                if (!icon.isNull()) {
+                    QPixmap scaled = icon.scaled(buttonRect.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                    QPoint center = buttonRect.center() - QPoint(scaled.width() / 2, scaled.height() / 2);
+                    painter->drawPixmap(center, scaled);
+                } else {
+                    painter->setBrush(Qt::red);
+                    painter->drawRect(buttonRect);
+                }
+            }
+
+            // Bouton spécial : lancé
+            if (hasLaunchButton) {
+                int launchButtonWidth = buttonSize * 2 + buttonSpacing;  // plus large
+                int launchButtonHeight = buttonSize;
+                int launchX = interfaceX + (interfaceWidth - launchButtonWidth) / 2;
+                int launchY = buttonsY + buttonSize + 10;  // en dessous des deux autres
+
+                QRect launchRect(launchX, launchY, launchButtonWidth, launchButtonHeight);
+                theInterfaceBuilding->setButtonLauncheRect(launchRect);
+
+                // Dessiner du bouton
+                painter->setBrush(QColor(90, 90, 90, 30));
+                painter->setPen(Qt::NoPen);
+                painter->drawRect(interfaceX, interfaceY + interfaceHeight, interfaceWidth, 30);
+
+                painter->setBrush(Qt::green);
+                painter->setPen(Qt::black);
+                painter->drawRect(launchRect);
+                painter->setPen(Qt::black);
+                painter->setFont(QFont("Arial", 12, QFont::Bold));
+                painter->drawText(launchRect, Qt::AlignCenter, "Lancer");
+            }
         }
     }
 }
@@ -798,31 +858,48 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
 
 
     // --- Boutons d'interface bâtiment ---
-    if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos())) {
+    if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos()))
+    {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && !targetBuilding->isBroken()) {
+        if (targetBuilding && !targetBuilding->isBroken() and targetBuilding->getType() != ROCKET)
+        {
             game->addMatter(targetBuilding->getUserDestroyResources());
             resetInterfaceBuilding();
         }
         return;
-    } else if (aInterfaceBuilding->getButtonRepairRect().contains(event->pos())) {
+    }
+    else if (aInterfaceBuilding->getButtonRepairRect().contains(event->pos()))
+    {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && !targetBuilding->isBroken())  {
+        if (targetBuilding && !targetBuilding->isBroken())
+        {
             targetBuilding->repair();
         }
         return;
-    } else if (aInterfaceBuilding->getButtonSwitchStatusRect().contains(event->pos())) {
+    }
+    else if (aInterfaceBuilding->getButtonSwitchStatusRect().contains(event->pos()))
+    {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && !targetBuilding->isBroken()) {
+        if (targetBuilding && !targetBuilding->isBroken())
+        {
             targetBuilding->setDisabledState(!targetBuilding->isDisabled());
         }
         return;
-    } else if (aInterfaceBuilding->getButtonUpgradeRect().contains(event->pos())) {
+    }
+    else if (aInterfaceBuilding->getButtonUpgradeRect().contains(event->pos()))
+    {
         Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
-        if (targetBuilding && !targetBuilding->isBroken()) {
+        if (targetBuilding && !targetBuilding->isBroken())
+        {
             targetBuilding->upgrade();
         }
         return;
+    }
+    else if (theInterfaceBuilding->getButtonLauncheRect().contains(event->pos())) {
+        Building* targetBuilding = dynamic_cast<Building*>(aInterfaceBuilding->target);
+        if (targetBuilding->getType() == ROCKET && targetBuilding->getLevel() == 4) {
+            msg = "PROUT";
+        }
     }
 
     // --- Clic sur un bâtiment existant ---
@@ -890,7 +967,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
                 co.gameSnapToGridX(co.screenToGameX(dropPos.x() - co.gameToScreenLength(draggedPixmap.width()) / 2.0)),
                 co.gameSnapToGridY(co.screenToGameY(dropPos.y() - co.gameToScreenLength(draggedPixmap.height()) / 2.0)),
                 orientation
-            );
+                );
         }
 
         if (success) {
