@@ -1,35 +1,57 @@
 #include "missile.h"
 #include "game.h"
-#include <cmath> // Pour std::sqrt
-#include <limits> // Pour std::numeric_limits
+#include <cmath> // For std::sqrt
+#include <limits> // For std::numeric_limits
 
+/**
+ * @brief Constructor for the Missile class, projectile fired by buildings targeting enemies.
+ *
+ * @param game Pointer to the game instance.
+ * @param damage Damage dealt by the missile.
+ * @param buildX Initial X position of the missile.
+ * @param buildY Initial Y position of the missile.
+ * @param width Width of the missile.
+ * @param height Height of the missile.
+ * @param itsTarget Pointer to the targeted enemy.
+ * @param itsLevel Level of the missile.
+ */
 Missile::Missile(Game* game, int damage, double buildX, double buildY, double width, double height, Enemy* itsTarget,int itsLevel)
     : BuildingProjectile(game,damage, buildX, buildY, width, height, itsTarget )
 {
     speed = 150.0;
-    level=itsLevel;
-    range=75;
+    level = itsLevel;
+    range = 75;
 }
+
 Missile::~Missile() {}
 
+/**
+ * @brief Updates the missile's position and handles collisions and damage in an area.
+ *
+ * @param dt Time elapsed since the last update (in seconds).
+ *
+ * Moves the missile towards its target. If it reaches the target or within range,
+ * it deals damage to all enemies within the explosion radius.
+ * Updates the score if any enemy is killed.
+ */
 void Missile::update(double dt)
 {
-
     if (!target || target->isDead() || touched)
     {
         touched = true;
         return;
     }
+
     double targetX = target->getX();
     double targetY = target->getY();
     double targetW = target->getWidth();
     double targetH = target->getHeight();
 
-    // Calcul du centre de la balle
+    // Calculate the center of the missile
     double centerBulletX = x + w / 2.0;
     double centerBulletY = y + h / 2.0;
 
-    // Calcul du centre de la cible
+    // Calculate the center of the target
     double centerTargetX = targetX + targetW / 2.0;
     double centerTargetY = targetY + targetH / 2.0;
 
@@ -43,17 +65,18 @@ void Missile::update(double dt)
     {
         double impactCenterX = x + w / 2.0;
         double impactCenterY = y + h / 2.0;
+
         std::vector<Enemy*>* allEnemies = gameRef->getEnemies();
         for (Enemy* enemy : *allEnemies)
         {
             if (!enemy || enemy->isDead())
                 continue;
 
-            // Calcul du centre de l'ennemi
+            // Calculate the center of the enemy
             double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
             double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
 
-            // Distance entre impact et ennemi
+            // Distance between impact and enemy
             double dxImpact = enemyCenterX - impactCenterX;
             double dyImpact = enemyCenterY - impactCenterY;
             double distanceImpact = std::sqrt(dxImpact * dxImpact + dyImpact * dyImpact);
@@ -63,7 +86,9 @@ void Missile::update(double dt)
                 enemy->receiveDamage(dmg);
             }
         }
-        touched = true; // Marque la balle comme ayant touché
+        touched = true; // Mark the missile as having hit
+
+        // Update score for enemies killed within the explosion range
         for (Enemy* enemy : *allEnemies)
         {
             if (!enemy || enemy->isDead())
@@ -82,13 +107,15 @@ void Missile::update(double dt)
                 enemy->receiveDamage(dmg);
                 if (wasAlive && enemy->isDead()) {
                     int gained = gameRef->getGameScore();
-                    gained += enemy->getScoreValue(); // Score basé sur le type de l'ennemi
+                    gained += enemy->getScoreValue(); // Score based on enemy type
                     gameRef->setScore(gained);
                     std::cout << "Enemy killed: +" << gained << " points\n";
                 }
             }
         }
-        gameRef->addExplosion(impactCenterX,impactCenterY, range, QColor(255, 0, 0, 100) );
+
+        // Add an explosion effect at impact location with transparency
+        gameRef->addExplosion(impactCenterX, impactCenterY, range, QColor(255, 0, 0, 100));
     }
     else
     {
@@ -96,7 +123,7 @@ void Missile::update(double dt)
         {
             double dirX = dx / distance;
             double dirY = dy / distance;
-                        x += dirX * stepDistance;
+            x += dirX * stepDistance;
             y += dirY * stepDistance;
         }
         else

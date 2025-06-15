@@ -1,6 +1,15 @@
 #include "solarpanel.h"
 #include "game.h"
 
+/**
+ * @brief Constructor for the SolarPanel production building.
+ *
+ * Initializes the solar panel attributes from the building database at level 1.
+ *
+ * @param game Pointer to the current game instance.
+ * @param buildX X coordinate where the SolarPanel is built.
+ * @param buildY Y coordinate where the SolarPanel is built.
+ */
 SolarPanel::SolarPanel(Game* game, int buildX, int buildY)
     : Production(game, SOLAR, buildX, buildY)
 {
@@ -18,23 +27,26 @@ SolarPanel::SolarPanel(Game* game, int buildX, int buildY)
     path = info.path;
 }
 
+/**
+ * @brief Destructor for the SolarPanel building.
+ */
 SolarPanel::~SolarPanel() {}
 
 /**
- * @brief SolarPanel::update
+ * @brief Updates the SolarPanel building state.
  *
- * Mets à jour le bâtiment.
+ * Currently does nothing, but can be used to update energy production or other logic over time.
  *
- * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ * @param dt Time elapsed since last frame (delta time).
  */
 void SolarPanel::update(double dt) {}
 
 /**
- * @brief SolarPanel::upgrade
+ * @brief Upgrades the SolarPanel building.
  *
- * Améliore un bâtiment et récupère ses nouvelles valeurs.
+ * Updates building attributes and costs if upgrade conditions are met.
  *
- * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ * @return True if upgrade succeeded, false otherwise.
  */
 bool SolarPanel::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {

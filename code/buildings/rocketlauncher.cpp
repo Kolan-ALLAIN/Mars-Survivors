@@ -1,6 +1,16 @@
 #include "rocketlauncher.h"
 #include "game.h"
 
+/**
+ * @brief Constructor for the RocketLauncher weapon.
+ *
+ * Initializes the RocketLauncher with its attributes from the building database at level 1.
+ *
+ * @param game Pointer to the current game instance.
+ * @param buildX X coordinate where the RocketLauncher is built.
+ * @param buildY Y coordinate where the RocketLauncher is built.
+ * @param orient The orientation of the RocketLauncher.
+ */
 RocketLauncher::RocketLauncher(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, ROCKETLAUNCHER, buildX, buildY,orient)
 {
@@ -25,14 +35,17 @@ RocketLauncher::RocketLauncher(Game* game, int buildX, int buildY, Orientation o
     path = info.path;
 }
 
+/**
+ * @brief Destructor for the RocketLauncher weapon.
+ */
 RocketLauncher::~RocketLauncher() {}
 
 /**
- * @brief RocketLauncher::update
+ * @brief Updates the RocketLauncher building state.
  *
- * Mets à jour le bâtiment.
+ * Handles target acquisition, attack delay countdown, and firing logic.
  *
- * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ * @param dt The elapsed time since the last frame (delta time).
  */
 void RocketLauncher::update(double dt) {
     if (!broken && !disabled) {
@@ -52,32 +65,33 @@ void RocketLauncher::update(double dt) {
 }
 
 /**
- * @brief RocketLauncher::shoot
+ * @brief Fires a rocket at the current target enemy.
  *
- * Tire une roquette sur l'ennemi, infligeant des dégâts de zone aux ennemis autour.
+ * The rocket causes area damage around the target.
+ * Does nothing if there is no target or no game context.
  */
 void RocketLauncher::shoot()
 {
     if (!targetEnemy || !gameRef)
-        return; // Sécurité : pas de cible ou pas de contexte de jeu
+        return; // Safety check: no target or no game context
 
     int bulletW = 8;
     int bulletH = 8;
 
-    int bulletX = x + w / 2 - bulletW / 2; // Par défaut : centre horizontal
-    int bulletY = y + h / 2 - bulletH / 2; // Par défaut : centre vertical
+    int bulletX = x + w / 2 - bulletW / 2; // Default horizontal center
+    int bulletY = y + h / 2 - bulletH / 2; // Default vertical center
 
-    // Ajouter au jeu
-    Missile *missile = new Missile(gameRef,atkDmg, bulletX, bulletY, 10, 10, targetEnemy,level);
+    // Create and add the missile projectile to the game
+    Missile *missile = new Missile(gameRef, atkDmg, bulletX, bulletY, 10, 10, targetEnemy, level);
     gameRef->addProjectile(missile);
 }
 
 /**
- * @brief RocketLauncher::upgrade
+ * @brief Upgrades the RocketLauncher building to the next level.
  *
- * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ * Updates the RocketLauncher's attributes and upgrade cost if the player has enough resources.
  *
- * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ * @return True if the upgrade was successful, false otherwise.
  */
 bool RocketLauncher::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
@@ -102,12 +116,19 @@ bool RocketLauncher::upgrade() {
     return false;
 }
 
+/**
+ * @brief Locates the nearest enemy within attack range.
+ *
+ * Scans all enemies in range and sets the closest one as the target.
+ *
+ * @return True if an enemy was found, false otherwise.
+ */
 bool RocketLauncher::locateNearestEnemy() {
     Enemy *tmpEnemy = nullptr;
     float tmpDist = atkRange * atkRange;
     float centerX = x + w / 2.0, centerY = y + h / 2.0;
 
-    // Récupère les ennemis dans la portée
+    // Get enemies within attack range
     std::vector<Enemy *> *enemies = gameRef->getEnemies(centerX, centerY, atkRange);
 
     for (Enemy* enemy : *enemies) {

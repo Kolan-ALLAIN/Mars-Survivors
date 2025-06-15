@@ -2,7 +2,7 @@
 #include "game.h"
 
 Flamethrower::Flamethrower(Game* game, int buildX, int buildY, Orientation orient)
-    : Weapon(game, FLAMETHROWER, buildX, buildY,orient)
+    : Weapon(game, FLAMETHROWER, buildX, buildY, orient)
 {
     BuildingInfo info = game->getDb()->getBuildingInfo("flamethrower", 1);
     w = info.width;
@@ -29,11 +29,12 @@ Flamethrower::Flamethrower(Game* game, int buildX, int buildY, Orientation orien
 Flamethrower::~Flamethrower() {}
 
 /**
- * @brief Flamethrower::update
+ * @brief Met à jour le lance-flammes.
  *
- * Mets à jour le bâtiment.
+ * Cherche une cible si nécessaire, réduit le délai d'attaque,
+ * et déclenche un tir si possible.
  *
- * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ * @param dt Temps écoulé depuis la dernière mise à jour (en secondes).
  */
 void Flamethrower::update(double dt) {
     if (!broken && !disabled) {
@@ -45,22 +46,21 @@ void Flamethrower::update(double dt) {
                 atkDelay = defaultDelay;
                 shoot();
             }
-        }
-        else {
+        } else {
             atkDelay -= dt;
         }
     }
 }
 
 /**
- * @brief Flamethrower::shoot
- *
- * Inflige des dégâts et applique un effet de brulûre (Burn) sur les ennemis dans une zone donnée.
+ * @brief Tire un jet de flammes qui inflige des dégâts et applique un effet de brûlure
+ * à tous les ennemis dans un rayon donné autour de la cible.
  */
 void Flamethrower::shoot()
 {
     if (!targetEnemy || !gameRef)
         return; // Sécurité : pas de cible ou pas de contexte de jeu
+
     double range = 25.0;
 
     double impactCenterX = targetEnemy->getX() + targetEnemy->getWidth() / 2.0;
@@ -71,11 +71,9 @@ void Flamethrower::shoot()
         if (!enemy || enemy->isDead())
             continue;
 
-        // Calcul du centre de l'ennemi
         double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
         double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
 
-        // Distance entre impact et ennemi
         double dxImpact = enemyCenterX - impactCenterX;
         double dyImpact = enemyCenterY - impactCenterY;
         double distanceImpact = std::sqrt(dxImpact * dxImpact + dyImpact * dyImpact);
@@ -93,36 +91,37 @@ void Flamethrower::shoot()
 
             if (!alreadyBurning)
             {
-                // Pensée à changer le temp (5)
-                Burn* newBurnEffect = new Burn(getGame(),this->level);
+                Burn* newBurnEffect = new Burn(getGame(), this->level);
                 enemy->addEffect(newBurnEffect);
             }
 
             enemy->receiveDamage(atkDmg);
         }
     }
-    if (targetEnemy->isDead()){
+
+    if (targetEnemy->isDead()) {
         int temp = gameRef->getGameScore();
         temp += 10;
         gameRef->setScore(temp);
     }
+
     double originX = this->getX() + this->getWidth() / 2.0;
     double originY = this->getY() + this->getHeight() / 2.0;
     gameRef->addFire(originX, originY, impactCenterX, impactCenterY, range);
-    gameRef->addExplosion(impactCenterX,impactCenterY, range, QColor(252, 124, 10, 100) );
-
+    gameRef->addExplosion(impactCenterX, impactCenterY, range, QColor(252, 124, 10, 100));
 }
 
 /**
- * @brief Flamethrower::upgrade
+ * @brief Améliore le lance-flammes.
  *
- * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ * Met à jour les caractéristiques en fonction du nouveau niveau
+ * si le joueur dispose des ressources nécessaires.
  *
- * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ * @return true si l'amélioration a réussi, false sinon.
  */
 bool Flamethrower::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
-        BuildingInfo info = gameRef->getDb()->getBuildingInfo("flamethrower", level+1);
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("flamethrower", level + 1);
         path = info.path;
         atkDmg = info.atk_dmg;
         atkRadius = info.atk_radius;
@@ -135,7 +134,7 @@ bool Flamethrower::upgrade() {
         energyConsumption = info.energy_consumption;
         maxHp = info.hp;
         hp = info.hp;
-        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("flamethrower", level+2);
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("flamethrower", level + 2);
         upgradeCost = info2.building_cost;
         level = info.level;
         return true;
@@ -144,19 +143,17 @@ bool Flamethrower::upgrade() {
 }
 
 /**
- * @brief Flamethrower::isFiring
- * @return Un booléen indiquant si le lance-flammes est en train de tirer
+ * @brief Indique si le lance-flammes est en train de tirer.
+ * @return true si en train de tirer, false sinon.
  */
 bool Flamethrower::isFiring() {
     return fire;
 }
 
 /**
- * @brief Flamethrower::setFire
+ * @brief Définit l'état de tir du lance-flammes.
  *
- * Permet d'activer ou de désactiver le tir du bâtiment.
- *
- * @param state Un booléen indiquant si le bâtiment doit tirer ou non.
+ * @param state true pour activer le tir, false pour l'arrêter.
  */
 void Flamethrower::setFire(bool state) {
     fire = state;

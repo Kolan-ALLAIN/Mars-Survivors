@@ -8,30 +8,24 @@ Building::Building(Game* game, BuildingType buildType, int buildX, int buildY)
 }
 
 /**
- * @brief Building::getPath
- * @return Le chemin vers la texture du bâtiment
+ * @brief Retourne le chemin vers la texture du bâtiment
+ * @return Le chemin de la texture sous forme de QString
  */
 QString Building::getPath() {
     return path;
 }
 
 /**
- * @brief Building::setDisabledState
- *
- * Permet d'activer et de désactiver le bâtiment.
- *
- * @param state Un booléen indiquant le nouvel état du bâtiment
+ * @brief Active ou désactive le bâtiment
+ * @param state Nouvel état d'activation (true = désactivé, false = activé)
  */
 void Building::setDisabledState(bool state) {
     disabled = state;
 }
 
 /**
- * @brief Building::repair
- *
- * Répare le bâtiment en consommant de la matière.
- *
- * @return Un booléen indiquant si la réparation a bien eu lieu
+ * @brief Répare le bâtiment en consommant de la matière
+ * @return true si la réparation a réussi, false sinon
  */
 bool Building::repair() {
     int cost = getRepairCost();
@@ -43,11 +37,8 @@ bool Building::repair() {
 }
 
 /**
- * @brief Building::receiveDamage
- *
- * Inflige des dégâts au bâtiments.
- *
- * @param amount Quantité de dégâts à infliger
+ * @brief Inflige des dégâts au bâtiment
+ * @param amount Montant des dégâts à infliger
  */
 void Building::receiveDamage(int amount) {
     hp -= amount;
@@ -58,8 +49,8 @@ void Building::receiveDamage(int amount) {
 }
 
 /**
- * @brief Building::getUserDestroyResources
- * @return La quantité de matière que le joueur recevra s'il vend le bâtiment
+ * @brief Calcule la matière récupérée par le joueur lors de la destruction du bâtiment
+ * @return La quantité de matière récupérée
  */
 int Building::getUserDestroyResources() {
     broken = true;
@@ -70,48 +61,48 @@ int Building::getUserDestroyResources() {
 }
 
 /**
- * @brief Building::getRepairCost
- * @return La quantité de matière nécessaire pour réparer le bâtiment
+ * @brief Calcule le coût en matière pour réparer le bâtiment
+ * @return Le coût de réparation
  */
 int Building::getRepairCost() {
     return maxHp - hp;
 }
 
 /**
- * @brief Building::getHp
- * @return La vie actuelle du bâtiment
+ * @brief Obtient la santé actuelle du bâtiment
+ * @return Les points de vie actuels
  */
 int Building::getHp() {
     return hp;
 }
 
 /**
- * @brief Building::getMaxHp
- * @return La vie maximum du bâtiment
+ * @brief Obtient la santé maximale du bâtiment
+ * @return Les points de vie maximum
  */
 int Building::getMaxHp() {
     return maxHp;
 }
 
 /**
- * @brief Building::isBroken
- * @return Un booléen indiquant si le bâtiment est détruit
+ * @brief Indique si le bâtiment est détruit
+ * @return true si détruit, false sinon
  */
 bool Building::isBroken() {
     return broken;
 }
 
 /**
- * @brief Building::isDisabled
- * @return Un booléen indiquant si le bâtiment est désactivé
+ * @brief Indique si le bâtiment est désactivé
+ * @return true si désactivé, false sinon
  */
 bool Building::isDisabled() {
     return disabled;
 }
 
 /**
- * @brief Building::getEnergyConsumption
- * @return La consommation actuelle du bâtiment en énergie
+ * @brief Obtient la consommation énergétique actuelle du bâtiment
+ * @return La consommation d'énergie (0 si désactivé ou détruit)
  */
 int Building::getEnergyConsumption() {
     if (disabled || broken) {
@@ -123,40 +114,40 @@ int Building::getEnergyConsumption() {
 }
 
 /**
- * @brief Building::getBuildingCost
- * @return Le coût de construction du bâtiment
+ * @brief Obtient le coût de construction du bâtiment
+ * @return Le coût en matière
  */
 int Building::getBuildingCost() {
     return buildingCost;
 }
 
 /**
- * @brief Building::getUpgradeCost
- * @return Le coût d'amélioration du bâtiment
+ * @brief Obtient le coût de mise à niveau du bâtiment
+ * @return Le coût de l'amélioration
  */
 int Building::getUpgradeCost() {
     return upgradeCost;
 }
 
 /**
- * @brief Building::getLevel
- * @return Le niveau actuel du bâtiment
+ * @brief Obtient le niveau actuel du bâtiment
+ * @return Le niveau (int)
  */
 int Building::getLevel() {
     return level;
 }
 
 /**
- * @brief Building::getType
- * @return Le type du bâtiment
+ * @brief Obtient le type du bâtiment
+ * @return Le type sous forme d'énumération BuildingType
  */
 BuildingType Building::getType() {
     return type;
 }
 
 /**
- * @brief Building::getName
- * @return Le nom du bâtiment
+ * @brief Obtient le nom du bâtiment en fonction de son type
+ * @return Le nom du bâtiment (QString)
  */
 QString Building::getName() {
     switch (type)
@@ -176,5 +167,3 @@ QString Building::getName() {
     default:                        return "???";                           break;
     }
 }
-
-

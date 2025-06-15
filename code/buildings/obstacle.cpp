@@ -1,5 +1,12 @@
 #include "obstacle.h"
 
+/**
+ * @class Obstacle
+ * @brief Represents an obstacle in the game.
+ *
+ * An obstacle has a position (x, y) and dimensions (width, height).
+ * It is linked to the game context via a pointer to the Game class.
+ */
 Obstacle::Obstacle(Game* game , int buildX, int buildY)
     :  gameRef(game)
 {
@@ -8,51 +15,56 @@ Obstacle::Obstacle(Game* game , int buildX, int buildY)
 }
 
 /**
- * @brief Obstacle::setGame
+ * @brief Sets the game reference for the obstacle.
  *
- * Connecte l'obstacle au jeu.
+ * Allows to modify or initialize the pointer to the current game.
  *
- * @param g Un pointeur vers le jeu actuel
+ * @param g A pointer to the current game instance.
  */
 void Obstacle::setGame(Game* g) {
     gameRef = g;
 }
 
 /**
- * @brief Obstacle::getGame
- * @return Un pointeur vers le jeu auquele l'obstacle appartient
+ * @brief Gets the game pointer to which the obstacle belongs.
+ *
+ * @return A pointer to the game instance.
  */
 Game* Obstacle::getGame() {
     return gameRef;
 }
 
 /**
- * @brief Obstacle::getX
- * @return L'abscisse (x) de l'obstacle
+ * @brief Returns the x-coordinate of the obstacle.
+ *
+ * @return The horizontal position of the obstacle.
  */
 int Obstacle::getX() {
     return x;
 }
 
 /**
- * @brief Obstacle::getY
- * @return L'ordonnée (y) de l'obstacle
+ * @brief Returns the y-coordinate of the obstacle.
+ *
+ * @return The vertical position of the obstacle.
  */
 int Obstacle::getY() {
     return y;
 }
 
 /**
- * @brief Obstacle::getHeight
- * @return La hauteur de l'obstacle
+ * @brief Returns the height of the obstacle.
+ *
+ * @return The height in pixels (or game units).
  */
 int Obstacle::getHeight() {
     return h;
 }
 
 /**
- * @brief Obstacle::getWidth
- * @return La largeur de l'obstacle
+ * @brief Returns the width of the obstacle.
+ *
+ * @return The width in pixels (or game units).
  */
 int Obstacle::getWidth() {
     return w;

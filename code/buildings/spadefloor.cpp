@@ -1,32 +1,48 @@
 #include "spadefloor.h"
 #include "game.h"
 
+/**
+ * @brief Constructeur de la classe SpadeFloor.
+ *
+ * Initialise un bâtiment de type SpadeFloor avec ses caractéristiques initiales
+ * récupérées depuis la base de données du jeu.
+ *
+ * @param game Pointeur vers le jeu.
+ * @param buildX Position X du bâtiment.
+ * @param buildY Position Y du bâtiment.
+ * @param orient Orientation du bâtiment.
+ */
 SpadeFloor::SpadeFloor(Game* game, int buildX, int buildY, Orientation orient)
-    : Weapon(game, SPADEFLOOR, buildX, buildY,orient)
+    : Weapon(game, SPADEFLOOR, buildX, buildY, orient)
 {
-    BuildingInfo info = game->getDb()->getBuildingInfo("spade_floor",1);
+    BuildingInfo info = game->getDb()->getBuildingInfo("spade_floor", 1);
     w = info.width;
     h = info.height;
     atkDmg = info.atk_dmg;
     atkDelay = info.atk_delay;
-    defaultDelay=info.atk_delay;
+    defaultDelay = info.atk_delay;
     maxHp = info.hp;
     hp = info.hp;
     level = info.level;
     buildingCost = info.building_cost;
     path = info.path;
-    BuildingInfo info2 = game->getDb()->getBuildingInfo("spade_floor",2);
+
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("spade_floor", 2);
     upgradeCost = info2.building_cost;
 }
 
+/**
+ * @brief Destructeur de la classe SpadeFloor.
+ */
 SpadeFloor::~SpadeFloor() {}
 
 /**
- * @brief SpadeFloor::update
+ * @brief Mets à jour le bâtiment et inflige des dégâts aux ennemis situés dessus.
  *
- * Mets à jour le bâtiment et infige des dégâts aux ennemis situés sur lui.
+ * Vérifie périodiquement (selon atkDelay) si des ennemis se trouvent dans la zone
+ * du bâtiment et leur inflige des dégâts.
  *
- * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ * @param dt Temps écoulé depuis la dernière mise à jour (delta time).
  */
 void SpadeFloor::update(double dt) {
     if (!broken && !disabled) {
@@ -43,9 +59,10 @@ void SpadeFloor::update(double dt) {
                     double buildingW = this->getWidth();
                     double buildingH = this->getHeight();
 
-                    if (enemyCenterX >= buildingX             &&
+                    // Vérifie si l'ennemi est sur le bâtiment
+                    if (enemyCenterX >= buildingX &&
                         enemyCenterX <= buildingX + buildingW &&
-                        enemyCenterY >= buildingY             &&
+                        enemyCenterY >= buildingY &&
                         enemyCenterY <= buildingY + buildingH)
                     {
                         enemy->receiveDamage(atkDmg);
@@ -58,15 +75,16 @@ void SpadeFloor::update(double dt) {
 }
 
 /**
- * @brief SpadeFloor::upgrade
+ * @brief Améliore le bâtiment et met à jour ses caractéristiques.
  *
- * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ * Consomme les ressources nécessaires à l'amélioration et applique les nouvelles valeurs
+ * récupérées depuis la base de données.
  *
- * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ * @return true si l'amélioration a réussi, false sinon.
  */
 bool SpadeFloor::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
-        BuildingInfo info = gameRef->getDb()->getBuildingInfo("spade_floor", level+1);
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("spade_floor", level + 1);
         path = info.path;
         defaultDelay = info.atk_delay;
         atkDmg = info.atk_dmg;
@@ -75,11 +93,11 @@ bool SpadeFloor::upgrade() {
         energyConsumption = info.energy_consumption;
         maxHp = info.hp;
         hp = info.hp;
-        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("spade_floor", level+2);
+
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("spade_floor", level + 2);
         upgradeCost = info2.building_cost;
         level = info.level;
         return true;
     }
     return false;
-
 }

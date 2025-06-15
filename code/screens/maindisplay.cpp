@@ -2,6 +2,15 @@
 
 class OptionsMenu;
 
+/**
+ * @brief Constructs the MainDisplay widget.
+ *
+ * Initializes the main window, sets title and maximum size,
+ * creates and initializes the QStackedWidget with all screens,
+ * and sets up the main layout.
+ *
+ * @param parent Pointer to the parent QWidget.
+ */
 MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     setWindowTitle("Mars Survivor");
     setMaximumSize(1080, 720);
@@ -21,6 +30,12 @@ MainDisplay::MainDisplay(QWidget *parent): QWidget(parent) {
     layout->addWidget(screens);
 }
 
+/**
+ * @brief Destructor.
+ *
+ * Deletes all widgets managed by the QStackedWidget
+ * and then deletes the QStackedWidget itself.
+ */
 MainDisplay::~MainDisplay() {
     while (screens->count() > 0) {
         QWidget *w = screens->widget(0);
@@ -31,19 +46,17 @@ MainDisplay::~MainDisplay() {
 }
 
 /**
- * @brief MainDisplay::goToPrevious
+ * @brief Navigates back to the previously viewed screen.
  *
- * Ramène à l'écran précédent.
- * Seul un écran est enregistré dans l'historique. Exécuter cette méthode plusieurs fois d'affilée n'a aucun effet.
+ * Only one previous screen index is stored.
+ * Calling this repeatedly has no further effect.
  */
 void MainDisplay::goToPrevious() {
     screens->setCurrentIndex(previous);
 }
 
 /**
- * @brief MainDisplay::goToHome
- *
- * Affiche l'écran d'accueil.
+ * @brief Shows the home screen.
  */
 void MainDisplay::goToHome() {
     previous = screens->currentIndex();
@@ -51,9 +64,7 @@ void MainDisplay::goToHome() {
 }
 
 /**
- * @brief MainDisplay::goToCredits
- *
- * Affiche les crédits.
+ * @brief Shows the credits screen.
  */
 void MainDisplay::goToCredits() {
     previous = screens->currentIndex();
@@ -61,9 +72,7 @@ void MainDisplay::goToCredits() {
 }
 
 /**
- * @brief MainDisplay::goToOptions
- *
- * Affiche l'écran des options et contrôles.
+ * @brief Shows the options and controls screen.
  */
 void MainDisplay::goToOptions() {
     previous = screens->currentIndex();
@@ -71,9 +80,7 @@ void MainDisplay::goToOptions() {
 }
 
 /**
- * @brief MainDisplay::goToLeaderboard
- *
- * Affiche l'écran des classements.
+ * @brief Shows the leaderboard screen.
  */
 void MainDisplay::goToLeaderboard () {
     previous = screens->currentIndex();
@@ -81,9 +88,9 @@ void MainDisplay::goToLeaderboard () {
 }
 
 /**
- * @brief MainDisplay::goToGame
+ * @brief Shows and starts the game screen.
  *
- * Affiche et lance le jeu.
+ * Starts the game logic and drawing process.
  */
 void MainDisplay::goToGame() {
     previous = screens->currentIndex();
@@ -94,9 +101,10 @@ void MainDisplay::goToGame() {
 }
 
 /**
- * @brief MainDisplay::goToVictory
+ * @brief Shows the victory screen.
  *
- * Sélectionne le score et le temps du joueur et affiche l'écran de victoire.
+ * Ends game timers and drawing,
+ * then displays the player's score and time on the victory screen.
  */
 void MainDisplay::goToVictory() {
     previous = screens->currentIndex();
@@ -109,9 +117,10 @@ void MainDisplay::goToVictory() {
 }
 
 /**
- * @brief MainDisplay::goToGameOver
+ * @brief Shows the game over screen.
  *
- * Sélectionne le score et le temps du joueur et affiche l'écran de défaite.
+ * Ends game timers and drawing,
+ * then displays the player's score and time on the game over screen.
  */
 void MainDisplay::goToGameOver() {
     previous = screens->currentIndex();

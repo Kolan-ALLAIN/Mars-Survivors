@@ -6,6 +6,13 @@
 #include <cmath>
 #include <limits>
 
+/**
+ * @brief Constructs a Kraken boss enemy with stats scaled by the game's wave multiplier.
+ *
+ * @param game Pointer to the current game instance.
+ * @param startX Starting X position.
+ * @param startY Starting Y position.
+ */
 Kraken::Kraken(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::BOSS) {
     EnemyInfo info = game->getDb()->getEnemyInfo("kraken");
@@ -20,15 +27,23 @@ Kraken::Kraken(Game* game, int startX, int startY)
     atkRange = info.atk_range;
     w = info.size;
     h = w;
-
 }
 
+/**
+ * @brief Updates the Kraken enemy each frame.
+ *
+ * Finds the closest target building, applies status effects, moves toward the target,
+ * and attacks by launching missiles if within range and cooldown allows.
+ *
+ * @param dt Delta time since last update (seconds).
+ */
 void Kraken::update(double dt) {
     Building* bestTarget = nullptr;
     double minDistSquared = std::numeric_limits<double>::max();
 
     std::vector<Obstacle*>* obstacles = gameRef->getObstacles();
 
+    // Find closest valid building target
     for (Obstacle* obs : *obstacles) {
         Building* b = dynamic_cast<Building*>(obs);
         if (b && !b->isBroken() && b->getType() != SPADEFLOOR) {
@@ -45,7 +60,7 @@ void Kraken::update(double dt) {
 
     targetBuilding = bestTarget;
 
-    // LES EFFETS PS : ajout * factor dans le mouvement !
+    // Apply status effects and adjust movement factor
     double factor = 1;
     for (auto it = effects.begin(); it != effects.end(); )
     {
@@ -64,23 +79,27 @@ void Kraken::update(double dt) {
             Stun* stunEffect = dynamic_cast<Stun*>(effect);
             SlowDown* slowDownEffect = dynamic_cast<SlowDown*>(effect);
             Burn* burnEffect = dynamic_cast<Burn*>(effect);
+
             if (stunEffect)
             {
+                // Stunned: skip update
                 return;
             }
             if (shockwaveEffect)
             {
-
+                // Apply shockwave displacement with reduced force multiplier
                 double forceMultiplier = 0.25 * effect->getLevel();
                 this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
                 this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
             }
             if (slowDownEffect)
             {
+                // Movement slowed
                 factor = 0.5;
             }
             if (burnEffect)
             {
+                // Apply burn damage over time
                 hp -= burnEffect->getDamage();
             }
 
@@ -89,29 +108,31 @@ void Kraken::update(double dt) {
     }
 
     if (targetBuilding) {
+        // Compute direction and distance to target building center
         double dx = (targetBuilding->getX() + targetBuilding->getWidth() / 2.0) - (x + w / 2.0);
         double dy = (targetBuilding->getY() + targetBuilding->getHeight() / 2.0) - (y + h / 2.0);
         double distance = std::sqrt(dx * dx + dy * dy);
 
         if (distance > 0.0) {
             if (distance > atkRange) {
-                // Déplacement vers la cible
+                // Move towards target
                 double step = spd * dt;
                 double normDx = dx / distance;
                 double normDy = dy / distance;
                 x += normDx * step * factor;
                 y += normDy * step * factor;
             } else if (atkDelay <= 0.0) {
-                // En portée → Attaque
+                // In attack range and cooldown ready: fire missile
                 double missileX = x + w / 2.0 - 8;
                 double missileY = y + h / 2.0 - 8;
 
-                EnemyMissile* missile = new EnemyMissile(gameRef,dmg, missileX, missileY, 16, 16, targetBuilding);
+                EnemyMissile* missile = new EnemyMissile(gameRef, dmg, missileX, missileY, 16, 16, targetBuilding);
                 gameRef->addProjectile(missile);
 
                 atkDelay = defaultDelay;
                 attacking = true;
             } else {
+                // Cooldown countdown
                 atkDelay -= dt;
                 attacking = false;
             }
@@ -119,8 +140,18 @@ void Kraken::update(double dt) {
     }
 }
 
+/**
+ * @brief Called when the Kraken enemy dies.
+ *
+ * Currently empty, can be used for visual or sound effects.
+ */
 void Kraken::onDeath() {
-    // Optionnel : effets visuels de destruction
+    // Optional: add visual destruction effects here
 }
 
+/**
+ * @brief Returns the score value awarded for defeating the Kraken.
+ *
+ * @return int Score points.
+ */
 int Kraken::getScoreValue() { return 100; }

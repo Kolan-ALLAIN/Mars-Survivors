@@ -14,6 +14,13 @@
 #include <QDebug>
 #include <QMessageBox>
 
+/**
+ * @brief Constructs a new Game object.
+ *
+ * Initializes the game environment, sets up the timer, and allocates vectors for game entities.
+ *
+ * @param parent The parent QObject.
+ */
 Game::Game(QObject *parent): QObject{parent} {
     db = new Database;
     timer = new QTimer(this);
@@ -26,6 +33,11 @@ Game::Game(QObject *parent): QObject{parent} {
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
 }
 
+/**
+ * @brief Destroys the Game object.
+ *
+ * Frees dynamically allocated memory and clears all game vectors.
+ */
 Game::~Game() {
     emptyVectors();
     delete timer;
@@ -47,6 +59,9 @@ Game::~Game() {
     lasers.clear();
 }
 
+/**
+ * @brief Clears and deletes all dynamically allocated objects in enemy, obstacle, and projectile vectors.
+ */
 void Game::emptyVectors() {
     std::vector<Enemy *>::iterator it1 = enemies->begin();
     while (it1 != enemies->end()) {
@@ -66,8 +81,16 @@ void Game::emptyVectors() {
     cases.clear();
 }
 
+
+
 bool Game::gameFinished = false;
 
+/**
+ * @brief Main game loop executed at regular intervals.
+ *
+ * Handles updates for enemies, buildings, energy management, projectile cleanup,
+ * and wave progression. Emits victory or defeat signals when appropriate.
+ */
 void Game::gameLoop() {
     if (gameFinished) {
         qDebug() << "Game fini";
@@ -120,7 +143,7 @@ void Game::gameLoop() {
             ++it;
         }
     }
-    
+
     if (energyConsumption > maxEnergy) {
         int nbBuildings = 0;
         std::vector<Building *> buildings;
@@ -183,7 +206,7 @@ void Game::gameLoop() {
         //     emit playerLost();
         // }
         return;
-    } 
+    }
     else if (waveCountdown <= 0 && !lastWave) {
         wave.increaseWave();
         score += 50;
@@ -210,6 +233,11 @@ void Game::gameLoop() {
     }
 }
 
+/**
+ * @brief Starts the game.
+ *
+ * Resets game variables and timers, clears old objects, and emits a start signal.
+ */
 void Game::startGame() {
     emptyVectors();
     gameFinished = false;
@@ -223,6 +251,12 @@ void Game::startGame() {
     emit gameStarted();
 }
 
+/**
+ * @brief Starts the next enemy wave.
+ *
+ * Deletes remaining enemies, removes broken buildings, resets weapons,
+ * and clears all active projectiles.
+ */
 void Game::startNextWave() {
     std::vector<Enemy *>::iterator it1 = enemies->begin();
     while (it1 != enemies->end()) {
@@ -259,35 +293,78 @@ void Game::startNextWave() {
     }
 }
 
+/**
+ * @brief Returns a pointer to the Database object.
+ *
+ * @return Database* The game database instance.
+ */
 Database *Game::getDb() {
     return db;
 }
 
+/**
+ * @brief Gets the current matter value.
+ *
+ * @return int The current amount of matter available to the player.
+ */
 int Game::getCurrentMatter() {
     return currentMatter;
 }
 
+/**
+ * @brief Gets the maximum energy produced.
+ *
+ * @return int The total energy produced by all buildings.
+ */
 int Game::getMaxEnergy() {
     return maxEnergy;
 }
 
+/**
+ * @brief Gets the remaining available energy.
+ *
+ * @return int The difference between max energy and energy consumption.
+ */
 int Game::getAvailableEnergy() {
     return maxEnergy - energyConsumption;
 }
 
+/**
+ * @brief Gets the elapsed game time in seconds.
+ *
+ * @return double The game time in seconds.
+ */
 double Game::getGameTime() {
     return gameChrono.elapsed() / 1000.0;
 }
 
+/**
+ * @brief Gets the list of all current enemies.
+ *
+ * @return std::vector<Enemy *> * Pointer to the vector of enemies.
+ */
 std::vector<Enemy *> *Game::getEnemies() {
     return enemies;
 }
 
+/**
+ * @brief Gets the list of all current projectiles.
+ *
+ * @return std::vector<Projectile *> * Pointer to the vector of projectiles.
+ */
 std::vector<Projectile *> *Game::getProjectiles() {
     return projectiles;
 }
 
-// À tester psk chuis honnêtement pas convaincu que ça marche
+/**
+ * @brief Gets a list of enemies near a given coordinate.
+ *
+ * @param x X-coordinate of the search center.
+ * @param y Y-coordinate of the search center.
+ * @param radius Radius of the search area.
+ *
+ * @return std::vector<Enemy *> * Pointer to a vector containing nearby enemies.
+ */
 std::vector<Enemy *> *Game::getEnemies(double x, double y, int radius) {
     std::vector<Enemy *> *res = new std::vector<Enemy *>;
     for (std::vector<Enemy *>::iterator it = enemies->begin(); it != enemies->end(); ++it) {
@@ -300,6 +377,13 @@ std::vector<Enemy *> *Game::getEnemies(double x, double y, int radius) {
     return res;
 }
 
+/**
+ * @brief Returns the obstacle at the specified grid coordinates.
+ *
+ * @param x X coordinate.
+ * @param y Y coordinate.
+ * @return Obstacle* Pointer to the obstacle if present, nullptr otherwise.
+ */
 Obstacle *Game::getObstacle(int x, int y) {
     if (cases.find({x, y}) != cases.end()) {
         return cases.at({x, y});
@@ -309,10 +393,25 @@ Obstacle *Game::getObstacle(int x, int y) {
     }
 }
 
+/**
+ * @brief Returns the list of all current obstacles.
+ *
+ * @return std::vector<Obstacle*>* Pointer to the vector of obstacles.
+ */
 std::vector<Obstacle *> *Game::getObstacles() {
     return obstacles;
 }
 
+/**
+ * @brief Attempts to build a building of the given type at the specified position and orientation.
+ *
+ * @param type The type of building to construct.
+ * @param buildX The X coordinate for the building.
+ * @param buildY The Y coordinate for the building.
+ * @param orientation The orientation of the building.
+ * @return true If the building was successfully placed.
+ * @return false If construction failed (e.g., insufficient matter or position not available).
+ */
 bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientation) {
     Building *newBuilding = nullptr;
 
@@ -387,6 +486,16 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
     return false;
 }
 
+/**
+ * @brief Checks whether a specified rectangular area is available for placing an obstacle.
+ *
+ * @param x Top-left X coordinate.
+ * @param y Top-left Y coordinate.
+ * @param width Width of the area.
+ * @param height Height of the area.
+ * @return true If the area is free or contains only broken buildings.
+ * @return false Otherwise.
+ */
 bool Game::isLocationAvailable(int x, int y, int width, int height) {
     for (int i = x; i < x+width; i++) {
         for (int j = y; j < y+height; j++) {
@@ -401,18 +510,41 @@ bool Game::isLocationAvailable(int x, int y, int width, int height) {
     return true;
 }
 
+/**
+ * @brief Checks if the location for a given obstacle is available.
+ *
+ * @param obstacle Pointer to the obstacle.
+ * @return true If the location is free.
+ * @return false Otherwise.
+ */
 bool Game::isLocationAvailable(Obstacle *obstacle) {
     return isLocationAvailable(obstacle->getX(), obstacle->getY(), obstacle->getWidth(), obstacle->getHeight());
 }
 
+/**
+ * @brief Returns the current player score.
+ *
+ * @return int Player's score.
+ */
 int Game::getGameScore() {
     return score;
 }
 
+/**
+ * @brief Stops the main game timer.
+ */
 void Game::endTimers() {
     timer->stop();
 }
 
+
+/**
+ * @brief Attempts to consume a given amount of matter.
+ *
+ * @param matter The amount of matter to consume.
+ * @return true If enough matter is available and consumed.
+ * @return false Otherwise.
+ */
 bool Game::consumeMatter(int matter) {
     if (matter > currentMatter){
         return false;
@@ -420,17 +552,34 @@ bool Game::consumeMatter(int matter) {
     currentMatter -= matter;
     return true;
 }
+
+/**
+ * @brief Adds a specified amount of matter to the current pool.
+ *
+ * @param nb The amount to add.
+ */
 void Game::addMatter(int nb)
 {
     currentMatter+=nb;
 }
+
+/**
+ * @brief Adds a projectile to the game.
+ *
+ * @param projectile Pointer to the projectile to add.
+ */
 void Game::addProjectile(Projectile* projectile) {
     if (projectile) {
         projectiles->push_back(projectile);
     }
 }
 
-
+/**
+ * @brief Checks if all enemies in the current wave are dead.
+ *
+ * @return true If all enemies are dead.
+ * @return false Otherwise.
+ */
 bool Game::isWaveComplete() {
     //cherche pour chaque ennemi s'il est mort ou non et renvoie true ou false en fonction de s'il est vivant ou non
     for (Enemy *elt: *enemies) {
@@ -441,18 +590,39 @@ bool Game::isWaveComplete() {
     return true;
 }
 
+/**
+ * @brief Returns the current wave object.
+ *
+ * @return Wave The current wave.
+ */
 Wave Game::getWave() {
     return wave;
 }
 
+/**
+ * @brief Returns the remaining time before the next wave starts.
+ *
+ * @return double Time in seconds.
+ */
 double Game::getWaveCountdown() {
     return waveCountdown;
 }
 
+/**
+ * @brief Returns the default countdown duration for waves.
+ *
+ * @return double Default wave countdown in seconds.
+ */
 double Game::getDefaultWaveCountdown() {
     return defaultWaveCoutdown;
 }
 
+/**
+ * @brief Spawns enemies of the specified type and count around the edges of the screen.
+ *
+ * @param type Type of enemy to spawn.
+ * @param nb Number of enemies to spawn.
+ */
 void Game::spawnEnemies(EnemyType type, int nb)
 {
     const int SCREEN_WIDTH = 1080;
@@ -537,19 +707,46 @@ void Game::spawnEnemies(EnemyType type, int nb)
     }
 }
 
+/**
+ * @brief Sets the game score to a specific value.
+ *
+ * @param newScore New score to set.
+ */
 void Game::setScore(int newScore){
     score = newScore;
     qDebug() << "Score after update:" << score;
 }
 
+/**
+ * @brief Adds an explosion effect to the game.
+ *
+ * @param impactCenterX X coordinate of the explosion center.
+ * @param impactCenterY Y coordinate of the explosion center.
+ * @param range Radius of the explosion.
+ * @param color Color of the explosion.
+ */
 void Game::addExplosion(double impactCenterX,double impactCenterY, int range, QColor color) {
     explosions.push_back(new Explosion{impactCenterX,impactCenterY,range,0.75,color});
 }
 
+/**
+ * @brief Returns the list of ongoing explosions.
+ *
+ * @return std::vector<Explosion*>& Reference to the explosion vector.
+ */
 std::vector<Explosion*>& Game::getExplosions() {
     return explosions;
 }
 
+/**
+ * @brief Adds a zap effect (electric arc) to the game.
+ *
+ * @param startX Starting X position.
+ * @param startY Starting Y position.
+ * @param endX Ending X position.
+ * @param endY Ending Y position.
+ * @param duration Duration in seconds.
+ */
 void Game::addZap(double startX, double startY, double endX, double endY, double duration) {
     Zap* newZap = new Zap();
     newZap->startX = startX;
@@ -560,20 +757,44 @@ void Game::addZap(double startX, double startY, double endX, double endY, double
     zaps.push_back(newZap);
 }
 
+/**
+ * @brief Returns the list of ongoing zap effects.
+ *
+ * @return std::vector<Zap*>& Reference to the zap vector.
+ */
 std::vector<Zap*>& Game::getZaps() {
     return zaps;
 }
 
+/**
+ * @brief Adds a fire effect to the game.
+ *
+ * @param startX Starting X coordinate.
+ * @param startY Starting Y coordinate.
+ * @param endX Ending X coordinate.
+ * @param endY Ending Y coordinate.
+ * @param radius Radius of fire effect.
+ */
 void Game::addFire(double startX, double startY, double endX, double endY, int radius)
 {
     fires.push_back(new Fire{startX, startY, endX, endY, radius, 0.5});
 }
 
+/**
+ * @brief Returns the list of current fires.
+ *
+ * @return std::vector<Fire*>& Reference to the fire vector.
+ */
 std::vector<Fire*>& Game::getFires()
 {
     return fires;
 }
 
+/**
+ * @brief Pauses or unpauses the game.
+ *
+ * @param value True to pause, false to resume.
+ */
 void Game::setPause(bool value) {
     if (!value) {
         dtChrono.restart();
@@ -581,14 +802,31 @@ void Game::setPause(bool value) {
     paused = value;
 }
 
+/**
+ * @brief Checks whether the game is currently paused.
+ *
+ * @return true If the game is paused.
+ * @return false Otherwise.
+ */
 bool Game::isPaused() {
     return paused;
 }
 
+/**
+ * @brief Returns the last error message triggered by game logic (e.g., failed build).
+ *
+ * @return QString The last error message.
+ */
 QString Game::getLastError() {
     return lastError;
 }
 
+/**
+ * @brief Adds a laser effect to the game.
+ *
+ * @param rect Area affected by the laser.
+ * @param duration Duration of the laser effect in seconds.
+ */
 void Game::addLaser(QRect rect, double duration) {
     Laser* newLaser = new Laser();
     newLaser->rect = rect;
@@ -596,6 +834,11 @@ void Game::addLaser(QRect rect, double duration) {
     lasers.push_back(newLaser);
 }
 
+/**
+ * @brief Returns the list of active laser effects.
+ *
+ * @return std::vector<Laser*>& Reference to the laser vector.
+ */
 std::vector<Laser*>& Game::getLasers() {
     return lasers;
 }
