@@ -1,6 +1,16 @@
 #include "cannon.h"
 #include "game.h"
 
+/**
+ * @brief Constructs a Cannon building.
+ *
+ * Initializes the cannon with parameters fetched from the database.
+ *
+ * @param game Pointer to the game instance.
+ * @param buildX X coordinate for the building's placement.
+ * @param buildY Y coordinate for the building's placement.
+ * @param orient Orientation the cannon faces.
+ */
 Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, CANNON, buildX, buildY, orient)
 {
@@ -24,14 +34,17 @@ Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
     locateNearestEnemy();
 }
 
+/**
+ * @brief Destructor.
+ */
 Cannon::~Cannon() {}
 
 /**
- * @brief Met à jour l'état du canon
+ * @brief Updates the cannon's state.
  *
- * Vérifie la cible et effectue le tir si possible.
+ * Manages targeting, firing cooldown, and shooting logic.
  *
- * @param dt Le temps écoulé depuis la dernière mise à jour (en secondes)
+ * @param dt Time elapsed since last update (in seconds).
  */
 void Cannon::update(double dt) {
     if (!broken && !disabled) {
@@ -51,20 +64,19 @@ void Cannon::update(double dt) {
 }
 
 /**
- * @brief Tire un projectile vers l'ennemi ciblé
+ * @brief Shoots a projectile towards the targeted enemy.
  *
- * Crée un objet Bullet et l'ajoute au jeu.
+ * Creates a Bullet object at the correct position based on orientation,
+ * then adds it to the game’s projectile list.
  */
 void Cannon::shoot() {
     if (!targetEnemy || !gameRef)
-        return; // Pas de cible ou pas de contexte de jeu
+        return;
 
-    // Dimensions du projectile (ajustables)
     int bulletW = 5;
     int bulletH = 5;
-
-    int bulletX = x + w / 2 - bulletW / 2; // Centre horizontal par défaut
-    int bulletY = y + h / 2 - bulletH / 2; // Centre vertical par défaut
+    int bulletX = x + w / 2 - bulletW / 2;
+    int bulletY = y + h / 2 - bulletH / 2;
 
     switch (orientation) {
     case UP:
@@ -81,17 +93,16 @@ void Cannon::shoot() {
         break;
     }
 
-    // Création du projectile et ajout au jeu
-    Bullet *bullet = new Bullet(gameRef, atkDmg, bulletX, bulletY, bulletW, bulletH, targetEnemy, level);
+    Bullet* bullet = new Bullet(gameRef, atkDmg, bulletX, bulletY, bulletW, bulletH, targetEnemy, level);
     gameRef->addProjectile(bullet);
 }
 
 /**
- * @brief Améliore le canon si possible
+ * @brief Attempts to upgrade the cannon to the next level.
  *
- * Consomme la matière nécessaire et met à jour les attributs du bâtiment.
+ * Checks if the player has enough resources (matter) and upgrades the building.
  *
- * @return true si l'amélioration a réussi, false sinon
+ * @return true if upgrade succeeded, false otherwise.
  */
 bool Cannon::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {

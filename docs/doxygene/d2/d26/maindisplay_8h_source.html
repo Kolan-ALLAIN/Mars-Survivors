@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mars-survivors:  Fichier source de code/screens/maindisplay.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">mars-survivors
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d2/d26/maindisplay_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">maindisplay.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../d2/d26/maindisplay_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef MAINDISPLAY_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define MAINDISPLAY_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;QWidget&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;QVBoxLayout&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;QStackedWidget&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;QObjectList&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="../../d6/d8f/homemenu_8h.html">homemenu.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="../../df/d37/creditsmenu_8h.html">creditsmenu.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="../../d3/d50/optionsmenu_8h.html">optionsmenu.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="../../d4/dfc/leaderboard_8h.html">leaderboard.h</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="../../d2/d03/gamedisplay_8h.html">gamedisplay.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="../../d9/d55/victoryscreen_8h.html">victoryscreen.h</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="../../dc/d11/gameoverscreen_8h.html">gameoverscreen.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="../../d1/d14/class_main_display.html">   17</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d1/d14/class_main_display.html#a0b225c8d8fb0f281fb602a80ef82ef42">MainDisplay</a>: <span class="keyword">public</span> QWidget {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    Q_OBJECT</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="../../d1/d14/class_main_display.html#a5ac77be0df61036fcc58ad1d25e1f0ee">   21</a></span>        QVBoxLayout *<a class="code hl_variable" href="../../d1/d14/class_main_display.html#a5ac77be0df61036fcc58ad1d25e1f0ee">layout</a>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="../../d1/d14/class_main_display.html#a63f3c1cb1378aabfef9c8c68f15d893f">   22</a></span>        QStackedWidget *<a class="code hl_variable" href="../../d1/d14/class_main_display.html#a63f3c1cb1378aabfef9c8c68f15d893f">screens</a>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="../../d1/d14/class_main_display.html#a2ef4c3dbdc6bc0f21c2acad316253f70">   23</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d1/d14/class_main_display.html#a2ef4c3dbdc6bc0f21c2acad316253f70">previous</a>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <a class="code hl_function" href="../../d1/d14/class_main_display.html#a0b225c8d8fb0f281fb602a80ef82ef42">MainDisplay</a>(QWidget *parent = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <a class="code hl_function" href="../../d1/d14/class_main_display.html#a687a53545ecaf18458450b7cdc84e630">~MainDisplay</a>();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">public</span> slots:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordtype">void</span> <a class="code hl_slot" href="../../d1/d14/class_main_display.html#a2eab7812236d624edfaf84da0a85c11d">goToPrevious</a>();</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordtype">void</span> <a class="code hl_slot" href="../../d1/d14/class_main_display.html#aaa4634a2c00e88854807a14a7bedc5eb">goToHome</a>();</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordtype">void</span> <a class="code hl_slot" href="../../d1/d14/class_main_display.html#a8aa9be634e3ab13515ffb399da1ed74f">goToCredits</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordtype">void</span> <a class="code hl_slot" href="../../d1/d14/class_main_display.html#a99ebac6dfbabd3d84bb6d2ee39862e70">goToOptions</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordtype">void</span> <a class="code hl_slot" href="../../d1/d14/class_main_display.html#a3eb84784805dac2209c92d816bb3199a">goToLeaderboard</a>();</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordtype">void</span> <a class="code hl_slot" href="../../d1/d14/class_main_display.html#a6f909d587c39302e86807d484f3f0e54">goToGame</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordtype">void</span> <a class="code hl_slot" href="../../d1/d14/class_main_display.html#a9864ab61e31a5017737509032439fa0b">goToVictory</a>();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordtype">void</span> <a class="code hl_slot" href="../../d1/d14/class_main_display.html#a8781b8118c9235bef75223314d8572e4">goToGameOver</a>();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>};</div>
+</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#endif </span><span class="comment">// MAINDISPLAY_H</span></div>
+<div class="ttc" id="aclass_main_display_html_a0b225c8d8fb0f281fb602a80ef82ef42"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a0b225c8d8fb0f281fb602a80ef82ef42">MainDisplay::MainDisplay</a></div><div class="ttdeci">MainDisplay(QWidget *parent=nullptr)</div><div class="ttdoc">Constructs the MainDisplay widget.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:14</div></div>
+<div class="ttc" id="aclass_main_display_html_a2eab7812236d624edfaf84da0a85c11d"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a2eab7812236d624edfaf84da0a85c11d">MainDisplay::goToPrevious</a></div><div class="ttdeci">void goToPrevious()</div><div class="ttdoc">Navigates back to the previously viewed screen.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:54</div></div>
+<div class="ttc" id="aclass_main_display_html_a2ef4c3dbdc6bc0f21c2acad316253f70"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a2ef4c3dbdc6bc0f21c2acad316253f70">MainDisplay::previous</a></div><div class="ttdeci">int previous</div><div class="ttdef"><b>Definition</b> maindisplay.h:23</div></div>
+<div class="ttc" id="aclass_main_display_html_a3eb84784805dac2209c92d816bb3199a"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a3eb84784805dac2209c92d816bb3199a">MainDisplay::goToLeaderboard</a></div><div class="ttdeci">void goToLeaderboard()</div><div class="ttdoc">Shows the leaderboard screen.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:85</div></div>
+<div class="ttc" id="aclass_main_display_html_a5ac77be0df61036fcc58ad1d25e1f0ee"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a5ac77be0df61036fcc58ad1d25e1f0ee">MainDisplay::layout</a></div><div class="ttdeci">QVBoxLayout * layout</div><div class="ttdef"><b>Definition</b> maindisplay.h:21</div></div>
+<div class="ttc" id="aclass_main_display_html_a63f3c1cb1378aabfef9c8c68f15d893f"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a63f3c1cb1378aabfef9c8c68f15d893f">MainDisplay::screens</a></div><div class="ttdeci">QStackedWidget * screens</div><div class="ttdef"><b>Definition</b> maindisplay.h:22</div></div>
+<div class="ttc" id="aclass_main_display_html_a687a53545ecaf18458450b7cdc84e630"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a687a53545ecaf18458450b7cdc84e630">MainDisplay::~MainDisplay</a></div><div class="ttdeci">~MainDisplay()</div><div class="ttdoc">Destructor.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:39</div></div>
+<div class="ttc" id="aclass_main_display_html_a6f909d587c39302e86807d484f3f0e54"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a6f909d587c39302e86807d484f3f0e54">MainDisplay::goToGame</a></div><div class="ttdeci">void goToGame()</div><div class="ttdoc">Shows and starts the game screen.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:95</div></div>
+<div class="ttc" id="aclass_main_display_html_a8781b8118c9235bef75223314d8572e4"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a8781b8118c9235bef75223314d8572e4">MainDisplay::goToGameOver</a></div><div class="ttdeci">void goToGameOver()</div><div class="ttdoc">Shows the game over screen.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:125</div></div>
+<div class="ttc" id="aclass_main_display_html_a8aa9be634e3ab13515ffb399da1ed74f"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a8aa9be634e3ab13515ffb399da1ed74f">MainDisplay::goToCredits</a></div><div class="ttdeci">void goToCredits()</div><div class="ttdoc">Shows the credits screen.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:69</div></div>
+<div class="ttc" id="aclass_main_display_html_a9864ab61e31a5017737509032439fa0b"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a9864ab61e31a5017737509032439fa0b">MainDisplay::goToVictory</a></div><div class="ttdeci">void goToVictory()</div><div class="ttdoc">Shows the victory screen.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:109</div></div>
+<div class="ttc" id="aclass_main_display_html_a99ebac6dfbabd3d84bb6d2ee39862e70"><div class="ttname"><a href="../../d1/d14/class_main_display.html#a99ebac6dfbabd3d84bb6d2ee39862e70">MainDisplay::goToOptions</a></div><div class="ttdeci">void goToOptions()</div><div class="ttdoc">Shows the options and controls screen.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:77</div></div>
+<div class="ttc" id="aclass_main_display_html_aaa4634a2c00e88854807a14a7bedc5eb"><div class="ttname"><a href="../../d1/d14/class_main_display.html#aaa4634a2c00e88854807a14a7bedc5eb">MainDisplay::goToHome</a></div><div class="ttdeci">void goToHome()</div><div class="ttdoc">Shows the home screen.</div><div class="ttdef"><b>Definition</b> maindisplay.cpp:61</div></div>
+<div class="ttc" id="acreditsmenu_8h_html"><div class="ttname"><a href="../../df/d37/creditsmenu_8h.html">creditsmenu.h</a></div></div>
+<div class="ttc" id="agamedisplay_8h_html"><div class="ttname"><a href="../../d2/d03/gamedisplay_8h.html">gamedisplay.h</a></div></div>
+<div class="ttc" id="agameoverscreen_8h_html"><div class="ttname"><a href="../../dc/d11/gameoverscreen_8h.html">gameoverscreen.h</a></div></div>
+<div class="ttc" id="ahomemenu_8h_html"><div class="ttname"><a href="../../d6/d8f/homemenu_8h.html">homemenu.h</a></div></div>
+<div class="ttc" id="aleaderboard_8h_html"><div class="ttname"><a href="../../d4/dfc/leaderboard_8h.html">leaderboard.h</a></div></div>
+<div class="ttc" id="aoptionsmenu_8h_html"><div class="ttname"><a href="../../d3/d50/optionsmenu_8h.html">optionsmenu.h</a></div></div>
+<div class="ttc" id="avictoryscreen_8h_html"><div class="ttname"><a href="../../d9/d55/victoryscreen_8h.html">victoryscreen.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="../../dir_e9acbe7f7bbc4c01fb5e6f7536940367.html">screens</a></li><li class="navelem"><a href="../../d2/d26/maindisplay_8h.html">maindisplay.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

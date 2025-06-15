@@ -1,0 +1,41 @@
+digraph "Obstacle::Obstacle"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="Obstacle::Obstacle",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip=" "];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="Building::Building",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d2/dbd/class_building.html#ae4ef37588ce1c55ae8c4eac0b96a6df1",tooltip="Constructs a Building object."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="Production::Production",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d1/d7a/class_production.html#a0e82431beb5a8a325fabb3cd731da7c0",tooltip="Constructor for the Production building."];
+  Node3 -> Node4 [id="edge3_Node000003_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="Extractor::Extractor",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d4/dae/class_extractor.html#a3b3bec9c41a6f8938ad9c0ad34b15aed",tooltip="Constructs an Extractor building."];
+  Node3 -> Node5 [id="edge4_Node000003_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="SolarPanel::SolarPanel",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/dea/class_solar_panel.html#a62f6a2e2efe1732d7d45187c6f0c095f",tooltip="Constructor for the SolarPanel production building."];
+  Node2 -> Node6 [id="edge5_Node000002_Node000006",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="Rocket::Rocket",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d5d/class_rocket.html#a4cf3f10ca304d075d103f732c402b956",tooltip="Constructor for the Rocket building."];
+  Node2 -> Node7 [id="edge6_Node000002_Node000007",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="Wall::Wall",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/d2c/class_wall.html#a342655040ed8d47170d49724759de8e1",tooltip="Constructeur du bâtiment Wall (Mur)."];
+  Node2 -> Node8 [id="edge7_Node000002_Node000008",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="Weapon::Weapon",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/de5/class_weapon.html#a06de88ed53353ebd4acd4f710d898e80",tooltip="Constructeur de la classe Weapon (arme)."];
+  Node8 -> Node9 [id="edge8_Node000008_Node000009",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="Cannon::Cannon",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dc/de6/class_cannon.html#a25312a9775fdd7001f336469945d9120",tooltip="Constructs a Cannon building."];
+  Node8 -> Node10 [id="edge9_Node000008_Node000010",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node10 [id="Node000010",label="Flamethrower::Flamethrower",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/d31/class_flamethrower.html#a8846d5f9ee3f0a62d93063a6d42f9401",tooltip="Constructs a Flamethrower building."];
+  Node8 -> Node11 [id="edge10_Node000008_Node000011",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node11 [id="Node000011",label="GigaLaser::GigaLaser",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d6b/class_giga_laser.html#aaa910d09a2527ffee9ec4a92ad427119",tooltip="Constructs a GigaLaser building."];
+  Node8 -> Node12 [id="edge11_Node000008_Node000012",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node12 [id="Node000012",label="Minigun::Minigun",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/dd1/class_minigun.html#a38d91611162443c9c3a3d324d9918c01",tooltip="Constructor for the Minigun class."];
+  Node8 -> Node13 [id="edge12_Node000008_Node000013",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node13 [id="Node000013",label="RocketLauncher::RocketLauncher",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/d28/class_rocket_launcher.html#a3b6b26c087e54617655bf770fcf033ff",tooltip="Constructor for the RocketLauncher weapon."];
+  Node8 -> Node14 [id="edge13_Node000008_Node000014",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node14 [id="Node000014",label="ShockwaveGrenadeLauncher\l::ShockwaveGrenadeLauncher",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$db/dc0/class_shockwave_grenade_launcher.html#a74a7df599417fb79ea201c2154ce8ee5",tooltip="Constructor for the ShockwaveGrenadeLauncher weapon."];
+  Node8 -> Node15 [id="edge14_Node000008_Node000015",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node15 [id="Node000015",label="SpadeFloor::SpadeFloor",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$df/d5d/class_spade_floor.html#aee5f27b201b5b0b159eb402981287998",tooltip="Constructeur de la classe SpadeFloor."];
+  Node8 -> Node16 [id="edge15_Node000008_Node000016",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node16 [id="Node000016",label="Tesla::Tesla",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d7/de1/class_tesla.html#ac4521eb3b9b6d9ed2972dd812db4f455",tooltip="Constructeur de la classe Tesla."];
+  Node1 -> Node17 [id="edge16_Node000001_Node000017",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node17 [id="Node000017",label="Rock::Rock",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d2/d7c/class_rock.html#a50e1b305a2fb7e26f5b5271e777cd4a4",tooltip=" "];
+}

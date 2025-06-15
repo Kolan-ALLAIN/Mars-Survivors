@@ -2,23 +2,22 @@
 #include "game.h"
 
 /**
- * @brief Constructeur de la classe GigaLaser.
+ * @brief Constructs a GigaLaser building.
  *
- * Initialise un GigaLaser avec les caractéristiques du niveau 1
- * selon les données de la base, et définit ses dimensions selon
- * l'orientation.
+ * Initializes a GigaLaser with level 1 stats from the database,
+ * and sets its dimensions according to the orientation.
  *
- * @param game Pointeur vers le jeu auquel appartient le bâtiment.
- * @param buildX Position X de construction.
- * @param buildY Position Y de construction.
- * @param orient Orientation initiale du bâtiment.
+ * @param game Pointer to the game instance.
+ * @param buildX X coordinate of the building.
+ * @param buildY Y coordinate of the building.
+ * @param orient Initial orientation of the building.
  */
 GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, GIGALASER, buildX, buildY, orient)
 {
     BuildingInfo info = game->getDb()->getBuildingInfo("gigalaser", 1);
-    w = (orient == LEFT || orient == RIGHT) ? info.height: info.width;
-    h = (orient == LEFT || orient == RIGHT) ? info.width: info.height;
+    w = (orient == LEFT || orient == RIGHT) ? info.height : info.width;
+    h = (orient == LEFT || orient == RIGHT) ? info.width : info.height;
     atkDmg = info.atk_dmg;
     defaultDelay = info.atk_delay;
     atkDelay = info.atk_delay;
@@ -37,39 +36,39 @@ GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
 }
 
 /**
- * @brief Destructeur de la classe GigaLaser.
+ * @brief Destructor.
  */
 GigaLaser::~GigaLaser() {}
 
 /**
- * @brief Indique si le GigaLaser est en train de tirer.
+ * @brief Returns whether the GigaLaser is currently firing.
  *
- * @return true si le GigaLaser tire actuellement, false sinon.
+ * @return true if firing, false otherwise.
  */
 bool GigaLaser::isFiring() {
     return fire;
 }
 
 /**
- * @brief Définit l'état de tir du GigaLaser.
+ * @brief Sets the firing state of the GigaLaser.
  *
- * @param state true pour activer le tir, false pour le désactiver.
+ * @param state true to enable firing, false to disable.
  */
 void GigaLaser::setFire(bool state) {
     fire = state;
 }
 
 /**
- * @brief Met à jour l'état du GigaLaser.
+ * @brief Updates the GigaLaser state.
  *
- * Cette méthode est appelée à chaque frame et gère :
- * - la détection des ennemis dans la zone d'attaque du laser,
- * - l'infligeance de dégâts si le laser est en état de tir,
- * - la gestion du cooldown entre tirs,
- * - l'activation ou désactivation du tir selon la présence d'ennemis,
- * - la création des effets visuels du laser.
+ * Called each frame; this method handles:
+ * - Detecting enemies in the laser's attack zone,
+ * - Dealing damage if firing,
+ * - Managing cooldown between shots,
+ * - Activating or deactivating firing depending on enemy presence,
+ * - Creating visual effects for the laser beam.
  *
- * @param dt Le temps écoulé depuis la dernière mise à jour (en secondes).
+ * @param dt Time elapsed since last update (in seconds).
  */
 void GigaLaser::update(double dt) {
     if (broken || disabled) {
@@ -77,8 +76,8 @@ void GigaLaser::update(double dt) {
     }
 
     int laserBeamStartX = 0, laserBeamStartY = 0;
-    int beamExtentX = 0, beamExtentY = 0; // Dimensions du faisceau laser
-    bool enemyInArea = false; // Indique si au moins un ennemi est dans la zone
+    int beamExtentX = 0, beamExtentY = 0; // Laser beam dimensions
+    bool enemyInArea = false; // Whether any enemy is in the laser area
 
     switch (orientation) {
     case UP:
@@ -139,18 +138,16 @@ void GigaLaser::update(double dt) {
 }
 
 /**
- * @brief Améliore le GigaLaser vers le niveau supérieur.
+ * @brief Upgrades the GigaLaser to the next level.
  *
- * Cette méthode consomme les ressources nécessaires pour
- * réaliser l'amélioration, met à jour les caractéristiques
- * et les coûts, et augmente le niveau du bâtiment.
+ * Consumes the necessary resources, updates stats and costs,
+ * and increments the building's level.
  *
- * @return true si l'amélioration a été effectuée avec succès,
- *         false sinon (manque de ressources ou niveau max atteint).
+ * @return true if upgrade succeeded, false otherwise (insufficient resources or max level reached).
  */
 bool GigaLaser::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
-        BuildingInfo info = gameRef->getDb()->getBuildingInfo("gigalaser", level+1);
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("gigalaser", level + 1);
         path = info.path;
         atkDmg = info.atk_dmg;
         defaultDelay = info.atk_delay;
@@ -161,7 +158,7 @@ bool GigaLaser::upgrade() {
         energyConsumption = info.energy_consumption;
         maxHp = info.hp;
         hp = info.hp;
-        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("gigalaser", level+2);
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("gigalaser", level + 2);
         upgradeCost = info2.building_cost;
         level = info.level;
         return true;

@@ -1,0 +1,15 @@
+digraph "GameDisplay::getGame"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="GameDisplay::getGame",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="GameDisplay::getGame."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="MainDisplay::goToGame",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d1/d14/class_main_display.html#a6f909d587c39302e86807d484f3f0e54",tooltip="Shows and starts the game screen."];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="MainDisplay::goToGameOver",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d1/d14/class_main_display.html#a8781b8118c9235bef75223314d8572e4",tooltip="Shows the game over screen."];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="MainDisplay::goToVictory",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d1/d14/class_main_display.html#a9864ab61e31a5017737509032439fa0b",tooltip="Shows the victory screen."];
+}

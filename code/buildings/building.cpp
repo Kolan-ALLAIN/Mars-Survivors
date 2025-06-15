@@ -1,6 +1,14 @@
 #include "building.h"
 #include "game.h"
 
+/**
+ * @brief Constructs a Building object.
+ *
+ * @param game Pointer to the game instance.
+ * @param buildType Type of the building.
+ * @param buildX X coordinate of the building.
+ * @param buildY Y coordinate of the building.
+ */
 Building::Building(Game* game, BuildingType buildType, int buildX, int buildY)
     : Obstacle(game, buildX, buildY)
 {
@@ -8,24 +16,27 @@ Building::Building(Game* game, BuildingType buildType, int buildX, int buildY)
 }
 
 /**
- * @brief Retourne le chemin vers la texture du bâtiment
- * @return Le chemin de la texture sous forme de QString
+ * @brief Returns the path to the building's texture.
+ * @return The texture path as a QString.
  */
 QString Building::getPath() {
     return path;
 }
 
 /**
- * @brief Active ou désactive le bâtiment
- * @param state Nouvel état d'activation (true = désactivé, false = activé)
+ * @brief Sets the disabled state of the building.
+ * @param state True to disable the building, false to enable it.
  */
 void Building::setDisabledState(bool state) {
     disabled = state;
 }
 
 /**
- * @brief Répare le bâtiment en consommant de la matière
- * @return true si la réparation a réussi, false sinon
+ * @brief Repairs the building by consuming matter.
+ *
+ * If enough matter is available, restores hit points to max.
+ *
+ * @return True if repair was successful, false otherwise.
  */
 bool Building::repair() {
     int cost = getRepairCost();
@@ -37,8 +48,11 @@ bool Building::repair() {
 }
 
 /**
- * @brief Inflige des dégâts au bâtiment
- * @param amount Montant des dégâts à infliger
+ * @brief Applies damage to the building.
+ *
+ * Decreases hit points and marks as broken if hp reaches zero.
+ *
+ * @param amount Amount of damage to apply.
  */
 void Building::receiveDamage(int amount) {
     hp -= amount;
@@ -49,8 +63,11 @@ void Building::receiveDamage(int amount) {
 }
 
 /**
- * @brief Calcule la matière récupérée par le joueur lors de la destruction du bâtiment
- * @return La quantité de matière récupérée
+ * @brief Calculates resources recovered when building is destroyed by user.
+ *
+ * Recovery amount is proportional to remaining health.
+ *
+ * @return Amount of matter recovered.
  */
 int Building::getUserDestroyResources() {
     broken = true;
@@ -61,109 +78,110 @@ int Building::getUserDestroyResources() {
 }
 
 /**
- * @brief Calcule le coût en matière pour réparer le bâtiment
- * @return Le coût de réparation
+ * @brief Calculates the cost in matter required to repair the building.
+ * @return The repair cost.
  */
 int Building::getRepairCost() {
     return maxHp - hp;
 }
 
 /**
- * @brief Obtient la santé actuelle du bâtiment
- * @return Les points de vie actuels
+ * @brief Gets the current hit points of the building.
+ * @return Current hp value.
  */
 int Building::getHp() {
     return hp;
 }
 
 /**
- * @brief Obtient la santé maximale du bâtiment
- * @return Les points de vie maximum
+ * @brief Gets the maximum hit points of the building.
+ * @return Maximum hp value.
  */
 int Building::getMaxHp() {
     return maxHp;
 }
 
 /**
- * @brief Indique si le bâtiment est détruit
- * @return true si détruit, false sinon
+ * @brief Checks if the building is broken (destroyed).
+ * @return True if the building is broken, false otherwise.
  */
 bool Building::isBroken() {
     return broken;
 }
 
 /**
- * @brief Indique si le bâtiment est désactivé
- * @return true si désactivé, false sinon
+ * @brief Checks if the building is disabled.
+ * @return True if disabled, false otherwise.
  */
 bool Building::isDisabled() {
     return disabled;
 }
 
 /**
- * @brief Obtient la consommation énergétique actuelle du bâtiment
- * @return La consommation d'énergie (0 si désactivé ou détruit)
+ * @brief Gets the current energy consumption of the building.
+ *
+ * Returns 0 if the building is disabled or broken.
+ *
+ * @return Energy consumption value.
  */
 int Building::getEnergyConsumption() {
     if (disabled || broken) {
         return 0;
-    }
-    else {
+    } else {
         return energyConsumption;
     }
 }
 
 /**
- * @brief Obtient le coût de construction du bâtiment
- * @return Le coût en matière
+ * @brief Gets the construction cost of the building.
+ * @return Cost in matter.
  */
 int Building::getBuildingCost() {
     return buildingCost;
 }
 
 /**
- * @brief Obtient le coût de mise à niveau du bâtiment
- * @return Le coût de l'amélioration
+ * @brief Gets the upgrade cost of the building.
+ * @return Cost for upgrading.
  */
 int Building::getUpgradeCost() {
     return upgradeCost;
 }
 
 /**
- * @brief Obtient le niveau actuel du bâtiment
- * @return Le niveau (int)
+ * @brief Gets the current level of the building.
+ * @return Level as an integer.
  */
 int Building::getLevel() {
     return level;
 }
 
 /**
- * @brief Obtient le type du bâtiment
- * @return Le type sous forme d'énumération BuildingType
+ * @brief Gets the type of the building.
+ * @return The BuildingType enum value.
  */
 BuildingType Building::getType() {
     return type;
 }
 
 /**
- * @brief Obtient le nom du bâtiment en fonction de son type
- * @return Le nom du bâtiment (QString)
+ * @brief Returns the name of the building based on its type.
+ * @return Name of the building as QString.
  */
 QString Building::getName() {
-    switch (type)
-    {
-    case CANNON:                    return "Cannon";                        break;
-    case SOLAR:                     return "Solar Panel";                   break;
-    case EXTRACTOR:                 return "Extractor";                     break;
-    case ROCKET:                    return "Rocket";                        break;
-    case WALL:                      return "Wall";                          break;
-    case MINIGUN:                   return "Minigun";                       break;
-    case TESLA:                     return "Tesla";                         break;
-    case GIGALASER:                 return "Giga Laser";                    break;
-    case ROCKETLAUNCHER:            return "Rocket Launcher";               break;
-    case FLAMETHROWER:              return "Flamethrower";                  break;
-    case SHOCKWAVEGRENADELAUNCHER:  return "Shockwave Grenade Launcher";    break;
-    case SPADEFLOOR:                return "Spade Floor";                   break;
-    default:                        return "???";                           break;
+    switch (type) {
+    case CANNON:                    return "Cannon";
+    case SOLAR:                     return "Solar Panel";
+    case EXTRACTOR:                 return "Extractor";
+    case ROCKET:                    return "Rocket";
+    case WALL:                      return "Wall";
+    case MINIGUN:                   return "Minigun";
+    case TESLA:                     return "Tesla";
+    case GIGALASER:                 return "Giga Laser";
+    case ROCKETLAUNCHER:            return "Rocket Launcher";
+    case FLAMETHROWER:              return "Flamethrower";
+    case SHOCKWAVEGRENADELAUNCHER: return "Shockwave Grenade Launcher";
+    case SPADEFLOOR:                return "Spade Floor";
+    default:                       return "???";
     }
 }

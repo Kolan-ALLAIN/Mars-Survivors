@@ -2,14 +2,14 @@
 #include "game.h"
 
 /**
- * @brief Constructeur de la classe Minigun
+ * @brief Constructor for the Minigun class.
  *
- * Initialise une tourelle Minigun avec les données du niveau 1 extraites de la base de données.
+ * Initializes a Minigun turret with level 1 data from the database.
  *
- * @param game Pointeur vers le jeu
- * @param buildX Coordonnée X de construction
- * @param buildY Coordonnée Y de construction
- * @param orient Orientation de la tourelle
+ * @param game Pointer to the game instance.
+ * @param buildX X coordinate for building placement.
+ * @param buildY Y coordinate for building placement.
+ * @param orient Orientation of the turret.
  */
 Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, MINIGUN, buildX, buildY, orient)
@@ -38,16 +38,16 @@ Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
 }
 
 /**
- * @brief Destructeur de la classe Minigun
+ * @brief Destructor for the Minigun class.
  */
 Minigun::~Minigun() {}
 
 /**
- * @brief Met à jour l'état de la tourelle
+ * @brief Updates the turret state.
  *
- * Gère la recherche d’ennemis, la cadence de tir, et l’exécution du tir si les conditions sont remplies.
+ * Handles enemy searching, firing cooldown, and shooting if conditions are met.
  *
- * @param dt Temps écoulé depuis la dernière mise à jour (delta time)
+ * @param dt Time elapsed since last update (delta time).
  */
 void Minigun::update(double dt) {
     if (!broken && !disabled) {
@@ -67,9 +67,10 @@ void Minigun::update(double dt) {
 }
 
 /**
- * @brief Effectue un tir vers l’ennemi ciblé
+ * @brief Shoots a bullet toward the targeted enemy.
  *
- * Crée une instance de Bullet et l’ajoute au jeu, avec une position adaptée à l’orientation de la tourelle.
+ * Creates a Bullet instance positioned according to turret orientation,
+ * and adds it to the game projectiles.
  */
 void Minigun::shoot() {
     if (!targetEnemy || !gameRef)
@@ -101,11 +102,11 @@ void Minigun::shoot() {
 }
 
 /**
- * @brief Améliore la tourelle vers le niveau suivant
+ * @brief Upgrades the turret to the next level.
  *
- * Met à jour les statistiques du Minigun en fonction des données du nouveau niveau.
+ * Updates Minigun stats based on the next level data.
  *
- * @return true si l’amélioration a réussi, false sinon
+ * @return true if the upgrade succeeded, false otherwise.
  */
 bool Minigun::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
