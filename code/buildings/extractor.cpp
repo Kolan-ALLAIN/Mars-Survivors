@@ -21,6 +21,13 @@ Extractor::Extractor(Game* game, int buildX, int buildY)
 
 Extractor::~Extractor() {}
 
+/**
+ * @brief Cannon::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
 void Extractor::update(double dt) {
     if (broken || disabled) {
         return;
@@ -32,6 +39,13 @@ void Extractor::update(double dt) {
     }
 }
 
+/**
+ * @brief Extractor::upgrade
+ *
+ * Améliore un bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool Extractor::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("extractor", level+1);

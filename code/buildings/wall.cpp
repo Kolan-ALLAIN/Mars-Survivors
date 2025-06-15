@@ -20,10 +20,23 @@ Wall::Wall(Game* game, int buildX, int buildY)
 
 Wall::~Wall() {}
 
+/**
+ * @brief Wall::update
+ *
+ * Mets à jour le bâtiment (mais comme c'est juste un mur bah il se passe rien).
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
 void Wall::update(double dt) {}
 
-bool Wall::upgrade()
-{
+/**
+ * @brief Wall::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
+bool Wall::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("wall", level+1);
         path = info.path;

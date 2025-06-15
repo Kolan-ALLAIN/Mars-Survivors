@@ -27,6 +27,13 @@ Minigun::Minigun(Game* game, int buildX, int buildY, Orientation orient)
 
 Minigun::~Minigun() {}
 
+/**
+ * @brief Minigun::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
 void Minigun::update(double dt) {
     if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
@@ -44,8 +51,12 @@ void Minigun::update(double dt) {
     }
 }
 
-void Minigun::shoot()
-{
+/**
+ * @brief Minigun::shoot
+ *
+ * Tire un missile sur l'ennemi (si celui-ci existe).
+ */
+void Minigun::shoot() {
     if (!targetEnemy || !gameRef)
         return;
     int bulletW = 5;
@@ -74,6 +85,13 @@ void Minigun::shoot()
     gameRef->addProjectile(bullet);
 }
 
+/**
+ * @brief Minigun::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool Minigun::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("minigun", level+1);

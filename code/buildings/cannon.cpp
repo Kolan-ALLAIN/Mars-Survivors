@@ -24,9 +24,15 @@ Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
     locateNearestEnemy();
 }
 
-
 Cannon::~Cannon() {}
 
+/**
+ * @brief Cannon::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
 void Cannon::update(double dt) {
     if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
@@ -44,6 +50,11 @@ void Cannon::update(double dt) {
     }
 }
 
+/**
+ * @brief Cannon::shoot
+ *
+ * Tire un missile sur l'ennemi (si celui-ci existe).
+ */
 void Cannon::shoot() {
     if (!targetEnemy || !gameRef)
         return; // Sécurité : pas de cible ou pas de contexte de jeu
@@ -75,6 +86,13 @@ void Cannon::shoot() {
     gameRef->addProjectile(bullet);
 }
 
+/**
+ * @brief Cannon::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool Cannon::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("cannon", level+1);

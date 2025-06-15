@@ -3,37 +3,57 @@
 Obstacle::Obstacle(Game* game , int buildX, int buildY)
     :  gameRef(game)
 {
-    x=buildX;
-    y=buildY;
+    x = buildX;
+    y = buildY;
 }
 
-
-void Obstacle::setGame(Game* g)
-{
+/**
+ * @brief Obstacle::setGame
+ *
+ * Connecte l'obstacle au jeu.
+ *
+ * @param g Un pointeur vers le jeu actuel
+ */
+void Obstacle::setGame(Game* g) {
     gameRef = g;
 }
 
-Game* Obstacle::getGame()
-{
+/**
+ * @brief Obstacle::getGame
+ * @return Un pointeur vers le jeu auquele l'obstacle appartient
+ */
+Game* Obstacle::getGame() {
     return gameRef;
 }
 
-int Obstacle::getX()
-{
+/**
+ * @brief Obstacle::getX
+ * @return L'abscisse (x) de l'obstacle
+ */
+int Obstacle::getX() {
     return x;
 }
 
-int Obstacle::getY()
-{
+/**
+ * @brief Obstacle::getY
+ * @return L'ordonnée (y) de l'obstacle
+ */
+int Obstacle::getY() {
     return y;
 }
 
-int Obstacle::getHeight()
-{
+/**
+ * @brief Obstacle::getHeight
+ * @return La hauteur de l'obstacle
+ */
+int Obstacle::getHeight() {
     return h;
 }
 
-int Obstacle::getWidth()
-{
+/**
+ * @brief Obstacle::getWidth
+ * @return La largeur de l'obstacle
+ */
+int Obstacle::getWidth() {
     return w;
 }

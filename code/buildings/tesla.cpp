@@ -29,8 +29,14 @@ Tesla::Tesla(Game* game, int buildX, int buildY, Orientation orient)
 
 Tesla::~Tesla() {}
 
-void Tesla::update(double dt)
-{
+/**
+ * @brief Tesla::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
+void Tesla::update(double dt) {
     if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
             locateNearestEnemy();
@@ -47,8 +53,13 @@ void Tesla::update(double dt)
     }
 }
 
-void Tesla::shoot()
-{
+/**
+ * @brief Flamethrower::shoot
+ *
+ * Inflige des dégâts et applique un effet de ralentissement (SlowDown) sur les ennemis dans une zone donnée.
+ * Il y a une chance (1/10) pour que l'ennemi soit immobilisé (Stun) en plus.
+ */
+void Tesla::shoot() {
     if (!targetEnemy || !gameRef)
         return; // Sécurité : pas de cible ou pas de contexte de jeu
 
@@ -64,22 +75,24 @@ void Tesla::shoot()
     default_random_engine eng(rd());
     uniform_int_distribution<int> distr(1, 10);
 
-    if (distr(eng)==7)
-    {
+    SlowDown* newSlowDown = new SlowDown(5,this->level);
+    targetEnemy->addEffect(newSlowDown);
+    if (distr(eng) == 7) {
         Stun* newStun = new Stun(2,this->level);
         targetEnemy->addEffect(newStun);
-    }
-    else
-    {
-        SlowDown* newSlowDown = new SlowDown(5,this->level);
-        targetEnemy->addEffect(newSlowDown);
     }
 
     targetEnemy->receiveDamage(atkDmg);
 }
 
-bool Tesla::upgrade()
-{
+/**
+ * @brief Tesla::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
+bool Tesla::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("tesla", level+1);
         path = info.path;

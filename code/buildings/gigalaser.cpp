@@ -26,16 +26,33 @@ GigaLaser::GigaLaser(Game* game, int buildX, int buildY, Orientation orient)
 
 GigaLaser::~GigaLaser() {}
 
+/**
+ * @brief GigaLaser::isFiring
+ * @return Un booléen indiquant si le bâtiment est en train de tirer
+ */
 bool GigaLaser::isFiring() {
     return fire;
 }
 
+/**
+ * @brief GigaLaser::setFire
+ *
+ * Permet d'activer ou de désactiver le tir du bâtiment.
+ *
+ * @param state Un booléen indiquant si le bâtiment doit tirer ou non.
+ */
 void GigaLaser::setFire(bool state) {
     fire = state;
 }
 
-void GigaLaser::update(double dt)
-{
+/**
+ * @brief Flamethrower::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
+void GigaLaser::update(double dt) {
     // Return early if the building is broken or disabled
     if (broken || disabled) {
         return;
@@ -102,6 +119,13 @@ void GigaLaser::update(double dt)
     }
 }
 
+/**
+ * @brief GigaLaser::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool GigaLaser::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("gigalaser", level+1);

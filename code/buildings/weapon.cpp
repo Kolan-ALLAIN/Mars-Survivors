@@ -7,11 +7,22 @@ Weapon::Weapon(Game* game, BuildingType type, int buildX, int buildY, Orientatio
 
 Weapon::~Weapon() {}
 
+/**
+ * @brief Weapon::setTarget
+ *
+ * Définit l'ennemi à attaquer.
+ *
+ * @param enemy Un pointeur vers l'ennemi à cibler
+ */
 void Weapon::setTarget(Enemy *enemy) {
     targetEnemy = enemy;
 }
 
-// tourne le battiment dans le sens des aiguiles d'une montre
+/**
+ * @brief Weapon::rotate
+ *
+ * Tourne le bâtiment de 90° dans le sens des aiguilles d'une montre.
+ */
 void Weapon::rotate() {
     switch (orientation) {
     case UP:
@@ -29,44 +40,77 @@ void Weapon::rotate() {
         break;
     }
 }
-
+/**
+ * @brief Weapon::getAtkDmg
+ * @return Les dégâts infligés à chaque attaque
+ */
 int Weapon::getAtkDmg() const {
     return atkDmg;
 }
 
+/**
+ * @brief Weapon::getFiringCost
+ * @return Renvoie le coût en matière de chaque tir
+ */
 int Weapon::getFiringCost() const {
     return firingCost;
 }
 
+/**
+ * @brief Weapon::getAtkRange
+ * @return La distance maximale d'attaque du bâtiment
+ */
 double Weapon::getAtkRange() const {
     return atkRange;
 }
 
+/**
+ * @brief Weapon::getAtkDelay
+ * @return Le délai avant la prochaine attaque
+ */
 double Weapon::getAtkDelay() const {
     return atkDelay;
 }
 
+/**
+ * @brief Weapon::getDefaultDelay
+ * @return Le délai entre les attaques
+ */
 double Weapon::getDefaultDelay() const {
     return defaultDelay;
 }
 
+/**
+ * @brief Weapon::getAtkAngle
+ * @return L'angle d'attaque du bâtiment
+ */
 int Weapon::getAtkAngle() const {
     return atkAngle;
 }
 
+/**
+ * @brief Weapon::getTargetEnemy
+ * @return Un pointeur vers l'ennemi ciblé (nullptr si aucun ennemi ciblé)
+ */
 Enemy* Weapon::getTargetEnemy() const {
     return targetEnemy;
 }
 
+/**
+ * @brief Weapon::getOrientation
+ * @return L'orientation du bâtiment
+ */
 Orientation Weapon::getOrientation() const {
     return orientation;
 }
 
-// Temporaire, à remplacer par la BD
-void Weapon::setRange(int range) {
-    atkRange = range;
-}
-
+/**
+ * @brief Weapon::locateNearestEnemy
+ *
+ * Localise l'ennemi le plus proche qui est dans la zone d'attaque du bâtiment.
+ *
+ * @return Un booléen indiquant si un ennemi a été trouvé
+ */
 bool Weapon::locateNearestEnemy() {
     Enemy *tmpEnemy = nullptr;
     float tmpDist = atkRange * atkRange;

@@ -10,12 +10,20 @@ Production::Production(Game* game, BuildingType type, int buildX, int buildY)
 
 Production::~Production() {}
 
+/**
+ * @brief Production::getMatterStock
+ * @return La matière produite en attente d'être récupérée
+ */
 int Production::getMatterStock() {
     int temp = matterStock;
     matterStock = 0;
     return temp;
 }
 
+/**
+ * @brief Production::getEnergyProduction
+ * @return La production d'énergie du bâtiment
+ */
 int Production::getEnergyProduction() {
     if (broken || disabled) {
         return 0;
@@ -24,4 +32,3 @@ int Production::getEnergyProduction() {
         return energyProd;
     }
 }
-

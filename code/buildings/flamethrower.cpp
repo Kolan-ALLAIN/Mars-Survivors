@@ -28,6 +28,13 @@ Flamethrower::Flamethrower(Game* game, int buildX, int buildY, Orientation orien
 
 Flamethrower::~Flamethrower() {}
 
+/**
+ * @brief Flamethrower::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
 void Flamethrower::update(double dt) {
     if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
@@ -45,6 +52,11 @@ void Flamethrower::update(double dt) {
     }
 }
 
+/**
+ * @brief Flamethrower::shoot
+ *
+ * Inflige des dégâts et applique un effet de brulûre (Burn) sur les ennemis dans une zone donnée.
+ */
 void Flamethrower::shoot()
 {
     if (!targetEnemy || !gameRef)
@@ -101,6 +113,13 @@ void Flamethrower::shoot()
 
 }
 
+/**
+ * @brief Flamethrower::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool Flamethrower::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("flamethrower", level+1);
@@ -124,10 +143,21 @@ bool Flamethrower::upgrade() {
     return false;
 }
 
+/**
+ * @brief Flamethrower::isFiring
+ * @return Un booléen indiquant si le lance-flammes est en train de tirer
+ */
 bool Flamethrower::isFiring() {
     return fire;
 }
 
+/**
+ * @brief Flamethrower::setFire
+ *
+ * Permet d'activer ou de désactiver le tir du bâtiment.
+ *
+ * @param state Un booléen indiquant si le bâtiment doit tirer ou non.
+ */
 void Flamethrower::setFire(bool state) {
     fire = state;
 }

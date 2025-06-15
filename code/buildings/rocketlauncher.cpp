@@ -27,6 +27,13 @@ RocketLauncher::RocketLauncher(Game* game, int buildX, int buildY, Orientation o
 
 RocketLauncher::~RocketLauncher() {}
 
+/**
+ * @brief RocketLauncher::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
 void RocketLauncher::update(double dt) {
     if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
@@ -44,6 +51,11 @@ void RocketLauncher::update(double dt) {
     }
 }
 
+/**
+ * @brief RocketLauncher::shoot
+ *
+ * Tire une roquette sur l'ennemi, infligeant des dégâts de zone aux ennemis autour.
+ */
 void RocketLauncher::shoot()
 {
     if (!targetEnemy || !gameRef)
@@ -60,6 +72,13 @@ void RocketLauncher::shoot()
     gameRef->addProjectile(missile);
 }
 
+/**
+ * @brief RocketLauncher::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool RocketLauncher::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("rocket_launcher", level+1);

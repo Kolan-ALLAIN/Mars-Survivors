@@ -21,47 +21,49 @@ SpadeFloor::SpadeFloor(Game* game, int buildX, int buildY, Orientation orient)
 
 SpadeFloor::~SpadeFloor() {}
 
-void SpadeFloor::update(double dt)
-{
-    if (!broken && !disabled)
-    {
-        if (atkDelay - dt <= 0)
-        {
+/**
+ * @brief SpadeFloor::update
+ *
+ * Mets à jour le bâtiment et infige des dégâts aux ennemis situés sur lui.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
+void SpadeFloor::update(double dt) {
+    if (!broken && !disabled) {
+        atkDelay -= dt;
+        if (atkDelay <= 0) {
             std::vector<Enemy*>* allEnemies = gameRef->getEnemies();
-            if (!allEnemies->empty())
-            {
-                for (Enemy* enemy : *allEnemies)
-                {
-                    if (enemy && !enemy->isDead())
+            for (Enemy* enemy : *allEnemies) {
+                if (enemy && !enemy->isDead()) {
+                    double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
+                    double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
+
+                    double buildingX = this->getX();
+                    double buildingY = this->getY();
+                    double buildingW = this->getWidth();
+                    double buildingH = this->getHeight();
+
+                    if (enemyCenterX >= buildingX             &&
+                        enemyCenterX <= buildingX + buildingW &&
+                        enemyCenterY >= buildingY             &&
+                        enemyCenterY <= buildingY + buildingH)
                     {
-                        double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
-                        double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
-
-                        double buildingX = this->getX();
-                        double buildingY = this->getY();
-                        double buildingW = this->getWidth();
-                        double buildingH = this->getHeight();
-
-                        if (enemyCenterX >= buildingX             &&
-                            enemyCenterX <= buildingX + buildingW &&
-                            enemyCenterY >= buildingY             &&
-                            enemyCenterY <= buildingY + buildingH)
-                        {
-                            enemy->receiveDamage(atkDmg);
-                        }
+                        enemy->receiveDamage(atkDmg);
                     }
                 }
             }
-
-            atkDelay = defaultDelay;
-        }
-        else
-        {
-            atkDelay -= dt;
+            atkDelay += defaultDelay;
         }
     }
 }
 
+/**
+ * @brief SpadeFloor::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool SpadeFloor::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("spade_floor", level+1);

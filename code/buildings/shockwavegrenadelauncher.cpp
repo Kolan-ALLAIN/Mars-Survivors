@@ -28,6 +28,13 @@ ShockwaveGrenadeLauncher::ShockwaveGrenadeLauncher(Game* game, int buildX, int b
 
 ShockwaveGrenadeLauncher::~ShockwaveGrenadeLauncher() {}
 
+/**
+ * @brief ShockwaveGrenadeLauncher::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
 void ShockwaveGrenadeLauncher::update(double dt) {
     if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
@@ -45,6 +52,12 @@ void ShockwaveGrenadeLauncher::update(double dt) {
     }
 }
 
+/**
+ * @brief ShockwaveGrenadeLauncher::shoot
+ *
+ * Tire une roquette sur l'ennemi, infligeant des dégâts de zone aux ennemis autour.
+ * De plus, leur aplique l'effet Shockwave, qui les repousse.
+ */
 void ShockwaveGrenadeLauncher::shoot()
 {
     if (!targetEnemy || !gameRef)
@@ -61,6 +74,13 @@ void ShockwaveGrenadeLauncher::shoot()
     gameRef->addProjectile(aShockwaveGrenade);
 }
 
+/**
+ * @brief ShockwaveGrenadeLauncher::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool ShockwaveGrenadeLauncher::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("shockwave_launcher", level+1);
@@ -84,6 +104,13 @@ bool ShockwaveGrenadeLauncher::upgrade() {
     return false;
 }
 
+/**
+ * @brief ShockwaveGrenadeLauncher::locateNearestEnemy
+ *
+ * Localise l'ennemi le plus proche qui est dans la zone d'attaque.
+ *
+ * @return Un booléen indiquant si un ennemi a été trouvé
+ */
 bool ShockwaveGrenadeLauncher::locateNearestEnemy() {
     Enemy *tmpEnemy = nullptr;
     float tmpDist = atkRange * atkRange;
@@ -91,7 +118,6 @@ bool ShockwaveGrenadeLauncher::locateNearestEnemy() {
 
     // Récupère les ennemis dans la portée
     std::vector<Enemy *> *enemies = gameRef->getEnemies(centerX, centerY, atkRange);
-
     for (Enemy* enemy : *enemies) {
         if (!enemy || enemy->isDead()) continue;
 
@@ -106,13 +132,11 @@ bool ShockwaveGrenadeLauncher::locateNearestEnemy() {
             tmpEnemy = enemy;
         }
     }
-
     delete enemies;
 
     if (tmpEnemy) {
         targetEnemy = tmpEnemy;
         return true;
     }
-
     return false;
 }

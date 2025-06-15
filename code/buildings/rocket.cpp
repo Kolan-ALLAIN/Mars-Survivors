@@ -22,6 +22,13 @@ Rocket::Rocket(Game* game, int buildX, int buildY)
 
 Rocket::~Rocket() {}
 
+/**
+ * @brief Rocket::update
+ *
+ * Mets à jour le bâtiment.
+ *
+ * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ */
 void Rocket::update(double dt) {
     // Implement Rocket-specific update logic here.
     // This could involve:
@@ -37,6 +44,13 @@ void Rocket::update(double dt) {
     // }
 }
 
+/**
+ * @brief Rocket::upgrade
+ *
+ * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ *
+ * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ */
 bool Rocket::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
         BuildingInfo info = gameRef->getDb()->getBuildingInfo("rocket", level+1);
