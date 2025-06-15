@@ -11,8 +11,7 @@ class Burn: public Effect {
         bool inflictDmg = false;
 
     public:
-        Burn(int level);
-        Burn(int level, double time);
+        Burn(Game *game, int level);
         ~Burn();
         int getDamage();
         void update(double dt);

@@ -1,17 +1,18 @@
 #include "burn.h"
+#include "database/database.h"
+#include "game.h"
 
-Burn::Burn(int level): Effect(level, 3.0)
+Burn::Burn(Game* game,int level): Effect(game,level)
 {
-    // BD 5 est temps
-    dmg = 15;
-    delay = 0.5;
-    defaultDelay = 0.5;
+    EffectInfo info = game->getDb()->getEffectInfo("burn", level);
+
+    duration = info.default_duration;
+    dmg = info.dmg;
+    delay = info.delay;
+    defaultDelay = delay;
 
 }
 
-Burn::Burn(int level, double time): Effect(level, time) {
-    // BD
-}
 
 Burn::~Burn() {}
 

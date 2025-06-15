@@ -66,12 +66,12 @@ void Tesla::shoot()
 
     if (distr(eng)==7)
     {
-        Stun* newStun = new Stun(2,this->level);
+        Stun* newStun = new Stun(getGame(),this->level);
         targetEnemy->addEffect(newStun);
     }
     else
     {
-        SlowDown* newSlowDown = new SlowDown(5,this->level);
+        SlowDown* newSlowDown = new SlowDown(getGame(),this->level);
         targetEnemy->addEffect(newSlowDown);
     }
 
