@@ -5,8 +5,19 @@
 
 using namespace std;
 
+/**
+ * @brief Constructeur de la classe Tesla.
+ *
+ * Initialise un bâtiment Tesla avec ses caractéristiques issues de la base de données,
+ * et recherche immédiatement le premier ennemi à cibler.
+ *
+ * @param game Pointeur vers le contexte du jeu.
+ * @param buildX Position X du bâtiment.
+ * @param buildY Position Y du bâtiment.
+ * @param orient Orientation du bâtiment.
+ */
 Tesla::Tesla(Game* game, int buildX, int buildY, Orientation orient)
-: Weapon(game, TESLA, buildX, buildY, orient)
+    : Weapon(game, TESLA, buildX, buildY, orient)
 {
     BuildingInfo info = game->getDb()->getBuildingInfo("tesla", 1);
     path = info.path;
@@ -22,19 +33,25 @@ Tesla::Tesla(Game* game, int buildX, int buildY, Orientation orient)
     maxHp = info.hp;
     hp = info.hp;
     BuildingInfo info2 = game->getDb()->getBuildingInfo("tesla", 2);
-    upgradeCost=info2.building_cost;
+    upgradeCost = info2.building_cost;
     level = info.level;
     locateNearestEnemy();
 }
 
+/**
+ * @brief Destructeur.
+ */
 Tesla::~Tesla() {}
 
 /**
- * @brief Tesla::update
+ * @brief Mets à jour le bâtiment Tesla.
  *
- * Mets à jour le bâtiment.
+ * - Vérifie si la cible est toujours valide (existe et pas morte),
+ *   sinon localise une nouvelle cible.
+ * - Si le cooldown d'attaque est terminé, et qu'il y a suffisamment de ressources,
+ *   tire sur la cible.
  *
- * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ * @param dt Delta temps (temps écoulé depuis la dernière frame).
  */
 void Tesla::update(double dt) {
     if (!broken && !disabled) {
@@ -54,14 +71,16 @@ void Tesla::update(double dt) {
 }
 
 /**
- * @brief Flamethrower::shoot
+ * @brief Tire sur l'ennemi ciblé.
  *
- * Inflige des dégâts et applique un effet de ralentissement (SlowDown) sur les ennemis dans une zone donnée.
- * Il y a une chance (1/10) pour que l'ennemi soit immobilisé (Stun) en plus.
+ * - Crée un effet visuel de décharge électrique (zap).
+ * - Inflige des dégâts à l'ennemi.
+ * - Applique un effet de ralentissement (SlowDown).
+ * - Avec une chance de 1/10, applique aussi un effet d'immobilisation (Stun).
  */
 void Tesla::shoot() {
     if (!targetEnemy || !gameRef)
-        return; // Sécurité : pas de cible ou pas de contexte de jeu
+        return;
 
     double startX = getX() + getWidth() / 2.0;
     double startY = getY() + getHeight() / 2.0;
@@ -77,6 +96,7 @@ void Tesla::shoot() {
 
     SlowDown* newSlowDown = new SlowDown(gameRef, level);
     targetEnemy->addEffect(newSlowDown);
+
     if (distr(eng) == 7) {
         Stun* newStun = new Stun(gameRef, level);
         targetEnemy->addEffect(newStun);
@@ -86,15 +106,17 @@ void Tesla::shoot() {
 }
 
 /**
- * @brief Tesla::upgrade
+ * @brief Améliore le bâtiment Tesla.
  *
- * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ * - Vérifie si le joueur a assez de ressources pour payer l'amélioration
+ *   et le coût de réparation.
+ * - Met à jour toutes les propriétés du bâtiment selon le nouveau niveau.
  *
- * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ * @return true si l'amélioration a été effectuée, false sinon.
  */
 bool Tesla::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
-        BuildingInfo info = gameRef->getDb()->getBuildingInfo("tesla", level+1);
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("tesla", level + 1);
         path = info.path;
         atkDmg = info.atk_dmg;
         defaultDelay = info.atk_delay;
@@ -105,7 +127,7 @@ bool Tesla::upgrade() {
         energyConsumption = info.energy_consumption;
         maxHp = info.hp;
         hp = info.hp;
-        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("tesla", level+2);
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("tesla", level + 2);
         upgradeCost = info2.building_cost;
         level = info.level;
         return true;

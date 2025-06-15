@@ -3,6 +3,15 @@
 
 const int MAX_ROCKET_LEVEL = 4;
 
+/**
+ * @brief Constructor for the Rocket building.
+ *
+ * Initializes the Rocket with data from the building database at level 1.
+ *
+ * @param game Pointer to the current game instance.
+ * @param buildX X coordinate where the Rocket is built.
+ * @param buildY Y coordinate where the Rocket is built.
+ */
 Rocket::Rocket(Game* game, int buildX, int buildY)
     : Building(game, ROCKET, buildX, buildY)
 {
@@ -20,14 +29,21 @@ Rocket::Rocket(Game* game, int buildX, int buildY)
     path = info.path;
 }
 
+/**
+ * @brief Destructor for the Rocket building.
+ */
 Rocket::~Rocket() {}
 
 /**
- * @brief Rocket::update
+ * @brief Updates the Rocket building state.
  *
- * Mets à jour le bâtiment.
+ * This method should implement Rocket-specific update logic such as:
+ * - Countdown to launch
+ * - Checking launch conditions
+ * - Consuming resources over time
+ * - Handling animations
  *
- * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ * @param dt The elapsed time since the last frame (delta time).
  */
 void Rocket::update(double dt) {
     // Implement Rocket-specific update logic here.
@@ -45,11 +61,11 @@ void Rocket::update(double dt) {
 }
 
 /**
- * @brief Rocket::upgrade
+ * @brief Upgrades the Rocket building to the next level.
  *
- * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ * Updates the Rocket's attributes based on the new level if resources are available.
  *
- * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ * @return True if the upgrade succeeded, false otherwise.
  */
 bool Rocket::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {

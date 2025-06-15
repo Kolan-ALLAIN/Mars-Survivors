@@ -5,6 +5,16 @@
 #include <cmath>
 #include <limits>
 
+/**
+ * @brief Constructor for the General enemy (boss).
+ *
+ * Initializes the General's attributes based on database info and current wave multiplier.
+ * Sets healing parameters and dimensions.
+ *
+ * @param game Pointer to the main Game instance.
+ * @param startX Starting X coordinate.
+ * @param startY Starting Y coordinate.
+ */
 General::General(Game* game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::BOSS) {
     EnemyInfo info = game->getDb()->getEnemyInfo("martian_general");
@@ -19,12 +29,20 @@ General::General(Game* game, int startX, int startY)
     w = info.size;
     h = w;
 
-    healRange = 100.0; // Rayon de soin
-    healAmount = 15; // PV restaurés
-    healCooldown = 2.0; // Temps entre deux soins
+    healRange = 100.0;        ///< Healing radius for allies
+    healAmount = 15;          ///< Amount of HP restored per heal
+    healCooldown = 2.0;       ///< Time in seconds between heals
     currentHealCooldown = 0.0;
 }
 
+/**
+ * @brief Update the General's state each frame.
+ *
+ * Handles movement towards the closest valid building, attacking if in contact,
+ * and healing nearby allied normal enemies on a cooldown.
+ *
+ * @param dt Delta time (seconds) since last update call.
+ */
 void General::update(double dt) {
     double sW = getWidth();
     double sH = getHeight();
@@ -80,7 +98,7 @@ void General::update(double dt) {
         }
     }
 
-    // Attaque si en contact
+    // Attack the building if touching and attack cooldown elapsed
     if (atkDelay <= 0) {
         if (targetBuilding) {
             double bX = targetBuilding->getX();
@@ -101,7 +119,7 @@ void General::update(double dt) {
         attacking = false;
     }
 
-    // Capacité spéciale : soin des alliés proches
+    // Special ability: heal nearby allied normal enemies periodically
     currentHealCooldown -= dt;
     if (currentHealCooldown <= 0.0) {
         std::vector<Enemy*>* enemies = gameRef->getEnemies();
@@ -121,9 +139,18 @@ void General::update(double dt) {
     }
 }
 
-
+/**
+ * @brief Behavior triggered when the General dies.
+ *
+ * Override to add visual effects, sounds, or other death-related logic.
+ */
 void General::onDeath() {
-    // Comportement à la mort (effets visuels, sons, etc.)
+    // Death behavior (visual effects, sounds, etc.)
 }
 
+/**
+ * @brief Get the score value awarded for killing the General.
+ *
+ * @return Fixed score value of 50.
+ */
 int General::getScoreValue() { return 50; }

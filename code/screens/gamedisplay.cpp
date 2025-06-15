@@ -1,14 +1,5 @@
 #include <QEvent>
 #include "screens/gamedisplay.h"
-// #include "enemies/kamikaze.h"
-// #include "enemies/sapper.h"
-// #include "enemies/scout.h"
-// #include "enemies/tank.h"
-// #include "enemies/jetpack.h"
-// #include "enemies/ufo.h"
-// #include "enemies/drone.h"
-// #include "enemies/soldier.h"
-// #include "enemies/kraken.h"
 #include "enemies/general.h"
 #include "enemies/robot.h"
 #include "ui_gamedisplay.h"
@@ -22,7 +13,7 @@ QMap<BuildingType, BuildingInfo> buildingInformation;
 /**
  * @brief GameDisplay::setBuildingInformation
  *
- * Récupère les informations des bâtiments au niveau 1 et les stocke dans buildingInformation.
+ * Retrieves level 1 building information and stores it in buildingInformation.
  */
 void GameDisplay::setBuildingInformation() {
     for (int i = 0; i <= static_cast<int>(BuildingType::EXTRACTOR); ++i) {
@@ -90,7 +81,6 @@ QStringList imagePaths = {
     ":/images/batiments/tesla.png",
 };
 
-
 // CoordinateSystem
 
 CoordinateSystem::CoordinateSystem() {
@@ -101,7 +91,7 @@ CoordinateSystem::CoordinateSystem() {
 
 /**
  * @brief CoordinateSystem::getZoom
- * @return Le zoom actuel de la caméra.
+ * @return The current camera zoom level.
  */
 double CoordinateSystem::getZoom() {
     return zoom;
@@ -110,9 +100,9 @@ double CoordinateSystem::getZoom() {
 /**
  * @brief CoordinateSystem::modifyZoom
  *
- * Modifie le niveau de zoom de la caméra.
+ * Changes the camera zoom level.
  *
- * @param modifier Ajoute cette valeur (qui peut être négative) au niveau de zoom actuel
+ * @param modifier Adds this value (can be negative) to the current zoom level
  */
 void CoordinateSystem::modifyZoom(double modifier) {
     zoom += modifier;
@@ -127,9 +117,9 @@ void CoordinateSystem::modifyZoom(double modifier) {
 /**
  * @brief CoordinateSystem::modifyScrollX
  *
- * Permet de déplacer la caméra sur l'axe x (horizontalement).
+ * Moves the camera horizontally.
  *
- * @param modifier Ajoute cette valeur (qui peut être négative) au décalage horizontal de la caméra
+ * @param modifier Adds this value (can be negative) to the horizontal offset
  */
 void CoordinateSystem::modifyScrollX(int modifier) {
     offsetX += modifier * zoom;
@@ -138,10 +128,10 @@ void CoordinateSystem::modifyScrollX(int modifier) {
 /**
  * @brief CoordinateSystem::modifyScrollY
  *
- * Permet de déplacer la caméra sur l'axe y (verticalement).
- * @warning L'origine se situe en haut à gauche. Les valeurs de y augmentent donc en allant vers le bas.
+ * Moves the camera vertically.
+ * @warning The origin is at the top-left. Y values increase going downward.
  *
- * @param modifier Ajoute cette valeur (qui peut être négative) au décalage vertical de la caméra
+ * @param modifier Adds this value (can be negative) to the vertical offset
  */
 void CoordinateSystem::modifyScrollY(int modifier) {
     offsetY += modifier * zoom;
@@ -150,10 +140,10 @@ void CoordinateSystem::modifyScrollY(int modifier) {
 /**
  * @brief CoordinateSystem::screenToGameX
  *
- * Convertit une abscisse du système de coordonnées "écran" vers le système de coordonées "jeu".
+ * Converts an X coordinate from screen space to game space.
  *
- * @param x La valeur d'abscisse à convertir
- * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ * @param x The screen X value
+ * @return The corresponding game X value considering zoom and offset
  */
 double CoordinateSystem::screenToGameX(double x) {
     return (x + offsetX) / zoom;
@@ -162,10 +152,10 @@ double CoordinateSystem::screenToGameX(double x) {
 /**
  * @brief CoordinateSystem::screenToGameY
  *
- * Convertit une ordonnée du système de coordonnées "écran" vers le système de coordonées "jeu".
+ * Converts a Y coordinate from screen space to game space.
  *
- * @param y La valeur d'ordonnée à convertir
- * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ * @param y The screen Y value
+ * @return The corresponding game Y value considering zoom and offset
  */
 double CoordinateSystem::screenToGameY(double y) {
     return (y + offsetY) / zoom;
@@ -174,10 +164,10 @@ double CoordinateSystem::screenToGameY(double y) {
 /**
  * @brief CoordinateSystem::screenToGameLength
  *
- * Convertit une longueur du système de coordonnées "écran" vers le système de coordonées "jeu".
+ * Converts a length from screen space to game space.
  *
- * @param length La longueur à convertir
- * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ * @param length The screen length
+ * @return The corresponding game length
  */
 double CoordinateSystem::screenToGameLength(double length) {
     return length / zoom;
@@ -186,22 +176,22 @@ double CoordinateSystem::screenToGameLength(double length) {
 /**
  * @brief CoordinateSystem::gameToScreenX
  *
- * Convertit une abscisse du système de coordonnées "jeu" vers le système de coordonées "écran".
+ * Converts an X coordinate from game space to screen space.
  *
- * @param x La valeur d'abscisse à convertir
- * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ * @param x The game X value
+ * @return The corresponding screen X value
  */
 double CoordinateSystem::gameToScreenX(double x) {
     return x * zoom - offsetX;
 }
 
 /**
- * @brief CoordinateSystem::gameToScreenX
+ * @brief CoordinateSystem::gameToScreenY
  *
- * Convertit une ordonnée du système de coordonnées "jeu" vers le système de coordonées "écran".
+ * Converts a Y coordinate from game space to screen space.
  *
- * @param y La valeur d'ordonnée à convertir
- * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ * @param y The game Y value
+ * @return The corresponding screen Y value
  */
 double CoordinateSystem::gameToScreenY(double y) {
     return y * zoom - offsetY;
@@ -210,10 +200,10 @@ double CoordinateSystem::gameToScreenY(double y) {
 /**
  * @brief CoordinateSystem::gameToScreenLength
  *
- * Convertit une longueur du système de coordonnées "jeu" vers le système de coordonées "écran".
+ * Converts a length from game space to screen space.
  *
- * @param length La longueur à convertir
- * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ * @param length The game length
+ * @return The corresponding screen length
  */
 double CoordinateSystem::gameToScreenLength(double length) {
     return length * zoom;
@@ -222,51 +212,48 @@ double CoordinateSystem::gameToScreenLength(double length) {
 /**
  * @brief CoordinateSystem::gameSnapToGridX
  *
- * Arrondit une abscisse "jeu" Afin de correspondre à la case de grille la plus proche.
+ * Snaps a game-space X coordinate to the nearest grid cell.
  *
- * @param x La valeur d'abscisse à arrondir
- * @return La case la plus proche de la grille
+ * @param x The X value to snap
+ * @return The closest grid-aligned X position
  */
 int CoordinateSystem::gameSnapToGridX(double x) {
-    // Snap game coordinate x to the nearest GRID_SIZE multiple
     return static_cast<int>(std::round(x / GRID_SIZE) * GRID_SIZE);
 }
 
 /**
  * @brief CoordinateSystem::gameSnapToGridY
  *
- * Arrondit une ordonnée "jeu" Afin de correspondre à la case de grille la plus proche.
+ * Snaps a game-space Y coordinate to the nearest grid cell.
  *
- * @param y La valeur d'ordonnée à arrondir
- * @return La case la plus proche de la grille
+ * @param y The Y value to snap
+ * @return The closest grid-aligned Y position
  */
 int CoordinateSystem::gameSnapToGridY(double y) {
-    // Snap game coordinate y to the nearest GRID_SIZE multiple
     return static_cast<int>(std::round(y / GRID_SIZE) * GRID_SIZE);
 }
 
 /**
- * @brief CoordinateSystem::gameSnapToGridX
+ * @brief CoordinateSystem::screenSnapToGridX
  *
- * Arrondit une abscisse "écran" Afin de correspondre à la case de grille la plus proche.
+ * Snaps a screen-space X coordinate to the nearest grid cell.
  *
- * @param x La valeur d'abscisse à arrondir
- * @return La case la plus proche de la grille
+ * @param x The X value to snap
+ * @return The closest grid-aligned screen X position
  */
 double CoordinateSystem::screenSnapToGridX(double x) {
-    // Convert screen x to game, snap, then convert back to screen
     double gameX = screenToGameX(x);
     int snappedGameX = gameSnapToGridX(gameX);
     return gameToScreenX(snappedGameX);
 }
 
 /**
- * @brief CoordinateSystem::gameSnapToGridY
+ * @brief CoordinateSystem::screenSnapToGridY
  *
- * Arrondit une ordonnée "écran" Afin de correspondre à la case de grille la plus proche.
+ * Snaps a screen-space Y coordinate to the nearest grid cell.
  *
- * @param y La valeur d'ordonnée à arrondir
- * @return La case la plus proche de la grille
+ * @param y The Y value to snap
+ * @return The closest grid-aligned screen Y position
  */
 double CoordinateSystem::screenSnapToGridY(double y) {
     double gameY = screenToGameY(y);
@@ -274,15 +261,25 @@ double CoordinateSystem::screenSnapToGridY(double y) {
     return gameToScreenY(snappedGameY);
 }
 
-
 // GameDisplay
 
+/**
+ * @brief Constructor of the GameDisplay class.
+ *
+ * Initializes the UI, creates the game instance, interface building, and timer.
+ * Sets the timer interval to approximately 60 FPS.
+ * Sets up building information.
+ * Connects signals and slots for game events and timer updates.
+ * Enables mouse tracking to capture mouse movements even without clicks.
+ *
+ * @param parent Pointer to the parent QWidget.
+ */
 GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDisplay) {
     ui->setupUi(this);
     game = new Game();
     theInterfaceBuilding = new interfaceBuilding;
     timer = new QTimer(this);
-    timer->setInterval(16); // ~60fps
+    timer->setInterval(16); // ~60 FPS
 
     setBuildingInformation();
 
@@ -292,9 +289,14 @@ GameDisplay::GameDisplay(QWidget* parent): QWidget(parent), ui(new Ui::GameDispl
     connect(game, SIGNAL(gameStarted()), this, SLOT(init()));
     connect(this, SIGNAL(requestGoToHome()),parent, SLOT(goToHome()));
 
-    setMouseTracking(true); // IMPORTANT pour mouseMoveEvent même sans clic
+    setMouseTracking(true); // IMPORTANT: allows mouseMoveEvent even without clicks
 }
 
+/**
+ * @brief Destructor of the GameDisplay class.
+ *
+ * Cleans up allocated resources including UI, game instance, timer, and interface building.
+ */
 GameDisplay::~GameDisplay() {
     delete ui;
     delete game;
@@ -305,37 +307,20 @@ GameDisplay::~GameDisplay() {
 /**
  * @brief GameDisplay::init
  *
- * Initialisation de la partie.
- * Code qui s'exécute à chaque début d'une nouvelle partie.
+ * Initializes the game.
+ * Code executed at the start of every new game.
  */
 void GameDisplay::init() {
-    theInterfaceBuilding->target=nullptr;
+    theInterfaceBuilding->target = nullptr;
     game->build(ROCKET, 400, 400);
 
     // =====================================================================
-    // PROGRAMME DE TEST !!!
+    // TEST PROGRAM !!!
     // =====================================================================
 
-    // Spawn a soldier via the Game class instance
-    //game->spawnEnemies(SOLDIER, 3);
-
-    // Build the buildings (type, x, y, width, height)
     game->build(SOLAR, 200, 200);
     game->build(EXTRACTOR, 200, 300);
-
-    //game->build(CANNON, 50, 50);
-    game->spawnEnemies(SOLDIER,2);
-
-    // game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
-    // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
-    // game->spawnEnemies(SAPPER, 2); // faire glissement sur colisions
-    // game->spawnEnemies(TANK,1); // fonctionne encore
-    // game->spawnEnemies(UFO,1);  // attaque les canon si tu les pose apres
-    // game->spawnEnemies(JETPACK, 2); // fonctionne encore
-    // game->spawnEnemies(DRONE, 1); // foonctionne pour linstant
-    // game->spawnEnemies(GENERAL,1); // fonctionne  avec heal
-    // game->spawnEnemies(KRAKEN, 1);
-    // game->spawnEnemies(ROBOT,1);
+    game->spawnEnemies(SOLDIER, 2);
 
     /*
     std::vector<Enemy *> *g = game->getEnemies();
@@ -354,7 +339,7 @@ void GameDisplay::init() {
 
 /**
  * @brief GameDisplay::getGame
- * @return Un pointeur vers le jeu
+ * @return A pointer to the Game instance
  */
 Game *GameDisplay::getGame() {
     return game;
@@ -363,7 +348,7 @@ Game *GameDisplay::getGame() {
 /**
  * @brief GameDisplay::startDrawing
  *
- * Démarre l'actualisation de l'affichage du jeu toutes les 16 ms.
+ * Starts refreshing the game display every 16 ms.
  */
 void GameDisplay::startDrawing() {
     timer->start();
@@ -372,7 +357,7 @@ void GameDisplay::startDrawing() {
 /**
  * @brief GameDisplay::stopDrawing
  *
- * Met fin à l'actualisation de l'affichage du jeu.
+ * Stops refreshing the game display.
  */
 void GameDisplay::stopDrawing() {
     timer->stop();
@@ -389,15 +374,13 @@ vector<BuildingType> WeaponTypes = {
     TESLA,
     MINIGUN,
 };
-
 /**
  * @brief GameDisplay::paintEvent
  *
- * Méthode héritée de Qt Widgets.
- * Appelle les méthodes dessinant le sol, la grille, les bâtiments, les ennemis, les projectiles et l'interface.
- * Dessine elle-même l'aperçu avant construction du bâtiment, les messages du jeu et les popups d'information sur les bâtiments dans le menu de construction.
+ * Inherited Qt Widget method.
+ * Calls the methods to draw the ground, grid, buildings, enemies, projectiles, and interface elements.
  *
- * @param event
+ * @param event The paint event (unused)
  */
 void GameDisplay::paintEvent(QPaintEvent *event) {
     Q_UNUSED(event);
@@ -409,22 +392,21 @@ void GameDisplay::paintEvent(QPaintEvent *event) {
     drawProjectiles(&painter);
     drawInterfaceBuilding(&painter);
 
-    // Image qui suit la souris pendant le drag
+    // Image following the mouse during drag-and-drop
     if (isDragging && !draggedPixmap.isNull()) {
         int rectW = co.gameToScreenLength(buildingInformation[draggedType].width);
         int rectH = co.gameToScreenLength(buildingInformation[draggedType].height);
 
-        // Calcul des coordonnées pour centrer l’image
+        // Compute coordinates to center the image on the cursor
         QPoint mousePos = mapFromGlobal(QCursor::pos());
         double snapX = co.screenSnapToGridX(mousePos.x() - co.gameToScreenLength(buildingInformation[draggedType].width / 2.0));
         double snapY = co.screenSnapToGridY(mousePos.y() - co.gameToScreenLength(buildingInformation[draggedType].height / 2.0));
         double snapXcenter = snapX + rectW / 2.0;
         double snapYcenter = snapY + rectH / 2.0;
 
-        // --- Affichage de la zone de tir ---
+        // --- Display attack range area ---
         if (::find(WeaponTypes.begin(), WeaponTypes.end(), draggedType) != WeaponTypes.end()) {
             int atkRange = co.gameToScreenLength(buildingInformation[draggedType].atk_range);
-            // qDebug()<<"witdh"<<buildingInformation[draggedType].width<<"\n height"<<buildingInformation[draggedType].height<<"\n x"<<snapX<<"\n y"<<snapY;
 
             if (draggedType == GIGALASER) {
                 int beamX = snapX, beamY = snapY,
@@ -490,7 +472,7 @@ void GameDisplay::paintEvent(QPaintEvent *event) {
             }
         }
 
-        // --- Affichage du bâtiment à poser ---
+        // --- Draw building to be placed ---
         painter.save();
         painter.translate(snapXcenter, snapYcenter);
         painter.rotate(orientation * 90);
@@ -532,11 +514,11 @@ void GameDisplay::paintEvent(QPaintEvent *event) {
 }
 
 /**
- * @brief GameDisplay::setmsg
+ * @brief GameDisplay::setMsg
  *
- * Définit le message à afficher à l'utilisateur.
+ * Sets the message to be displayed to the player.
  *
- * @param m Le message à afficher
+ * @param m The message to display
  */
 void GameDisplay::setMsg(QString m) {
     msg = m;
@@ -545,8 +527,8 @@ void GameDisplay::setMsg(QString m) {
 /**
  * @brief GameDisplay::draw
  *
- * Demande une mise à jour de l'affichage.
- * Appelle également la méthode d'actualisation des valeurs numériques en haut à gauche de l'écran.
+ * Requests a repaint of the display.
+ * Also updates numerical interface values displayed on the top-left of the screen.
  */
 void GameDisplay::draw() {
     update();
@@ -556,9 +538,9 @@ void GameDisplay::draw() {
 /**
  * @brief GameDisplay::drawGround
  *
- * Dessine le sol.
+ * Draws the ground of the game field.
  *
- * @param painter Peinceau pour afficher les éléments sur l'écran
+ * @param painter The painter used to render on screen
  */
 void GameDisplay::drawGround(QPainter *painter) {
     QColor marsColor(201, 97, 42);
@@ -572,26 +554,26 @@ void GameDisplay::drawGround(QPainter *painter) {
 /**
  * @brief GameDisplay::drawGrid
  *
- * Dessine la grille.
+ * Draws the grid over the game field.
  *
- * @param painter Peinceau pour afficher les éléments sur l'écran
+ * @param painter The painter used to render on screen
  */
 void GameDisplay::drawGrid(QPainter *painter) {
-    painter->setPen(QPen(QColor(100, 100, 100, 50), 1)); // Grille grise transparente
-    
-    // Calculer les limites visibles de la grille
+    painter->setPen(QPen(QColor(100, 100, 100, 50), 1)); // Light transparent gray grid
+
+    // Compute visible grid limits
     int startX = co.gameSnapToGridX(co.screenToGameX(0));
     int endX = co.gameSnapToGridX(co.screenToGameX(width())) + GRID_SIZE;
     int startY = co.gameSnapToGridY(co.screenToGameY(0));
     int endY = co.gameSnapToGridY(co.screenToGameY(height())) + GRID_SIZE;
-    
-    // Dessiner les lignes verticales
+
+    // Draw vertical grid lines
     for (int x = startX; x <= endX; x += GRID_SIZE) {
         int screenX = co.gameToScreenX(x);
         painter->drawLine(screenX, 0, screenX, height());
     }
-    
-    // Dessiner les lignes horizontales
+
+    // Draw horizontal grid lines
     for (int y = startY; y <= endY; y += GRID_SIZE) {
         int screenY = co.gameToScreenY(y);
         painter->drawLine(0, screenY, width(), screenY);
@@ -697,10 +679,10 @@ void GameDisplay::drawInterface(QPainter *painter) {
 /**
  * @brief GameDisplay::drawInterfaceBuilding
  *
- * Dessine la popup qui affiche quand un bâtiment construit est sélectionné.
- * Dessine également la zone d'attaque quand ce bâtiment est une arme.
+ * Draws the popup interface displayed when a constructed building is selected.
+ * Also draws the attack area if the building is a weapon.
  *
- * @param painter Peinceau pour afficher les éléments sur l'écran
+ * @param painter Painter used to render elements on the screen.
  */
 void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 {
@@ -1023,10 +1005,10 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 /**
  * @brief GameDisplay::mousePressEvent
  *
- * Méthode héritée de Qt Widgets.
- * S'occupe de toutes les interactions que le joueur a avec le jeu qui se déroulent via la souris.
+ * Qt Widgets inherited method.
+ * Handles all player interactions with the game that occur via the mouse.
  *
- * @param event
+ * @param event The mouse event triggered by the user.
  */
 void GameDisplay::mousePressEvent(QMouseEvent *event) {
     std::vector<Obstacle*> *obstacles = game->getObstacles();
@@ -1166,10 +1148,10 @@ void GameDisplay::mousePressEvent(QMouseEvent *event) {
 /**
  * @brief GameDisplay::keyPressEvent
  *
- * Méthode héritée de Qt Widgets.
- * S'occupe de toutes les interactions que le joueur a avec le jeu qui se déroulent via le clavier.
+ * Qt Widgets inherited method.
+ * Handles all player interactions with the game that occur via the keyboard.
  *
- * @param event
+ * @param event The key event triggered by the user.
  */
 void GameDisplay::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
@@ -1254,12 +1236,12 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
 }
 
 /**
- * @brief GameDisplay::wheelEvent
+ * @brief Handles mouse wheel events to implement zooming on the game view.
  *
- * Méthode héritée de Qt Widgets.
- * Gère le niveau de zoom via la molette de la souris.
+ * The zoom is centered on the mouse cursor position, meaning the point
+ * under the cursor remains fixed on screen during zoom in/out.
  *
- * @param event
+ * @param event Pointer to the wheel event containing wheel rotation data.
  */
 void GameDisplay::wheelEvent(QWheelEvent *event) {
     double numDegrees = event->angleDelta().y() / 600.0;
@@ -1286,10 +1268,16 @@ void GameDisplay::wheelEvent(QWheelEvent *event) {
  * @brief GameDisplay::mouseMoveEvent
  *
  * Méthode héritée de Qt Widgets.
- * Déclenche la popup d'information si la souris survole une icône de la barre de construction.
- * Déclenche également l'affichage d'infos utiles dans l'interface de sélection des bâtiments dépendamment du bouton survolé.
  *
- * @param event
+ * Gère le déplacement de la souris dans la fenêtre de jeu.
+ *
+ * - Détecte si la souris survole une icône de la barre de construction
+ *   pour afficher une popup d'information.
+ * - Met à jour l'affichage d'informations contextuelles dans l'interface
+ *   de sélection des bâtiments selon le bouton survolé (détruire, réparer,
+ *   activer/désactiver, améliorer).
+ *
+ * @param event Pointeur vers l'événement de déplacement de la souris.
  */
 void GameDisplay::mouseMoveEvent(QMouseEvent *event) {
     currentMousePos = event->pos();
@@ -1329,10 +1317,14 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event) {
 /**
  * @brief GameDisplay::drawBuildings
  *
- * Dessine les bâtiments construits non détruits.
- * Affiche en plus un point d'exclamation sur les bâtiments désactivés.
+ * Dessine tous les bâtiments construits et non détruits.
  *
- * @param painter Peinceau pour afficher les éléments sur l'écran
+ * - Chaque bâtiment est dessiné à l'écran avec sa texture adaptée.
+ * - Les armes (sous-classe de bâtiment) sont dessinées avec une rotation selon leur orientation.
+ * - Une hitbox semi-transparente noire est dessinée sous chaque bâtiment pour visualiser la zone.
+ * - Si un bâtiment est désactivé, un point d'exclamation blanc ("!") est affiché centré dessus.
+ *
+ * @param painter Pointeur vers le QPainter utilisé pour dessiner sur l'écran.
  */
 void GameDisplay::drawBuildings(QPainter *painter) {
     if (!game || !painter) {
@@ -1395,9 +1387,15 @@ void GameDisplay::drawBuildings(QPainter *painter) {
 /**
  * @brief GameDisplay::drawProjectiles
  *
- * Dessine les projectiles qui n'ont pas encore touché leur cible.
+ * Dessine les projectiles actifs (non touchés) ainsi que plusieurs effets visuels :
+ * - Balle (Bullet) : cercle vert
+ * - Missile (Missile) : cercle rouge
+ * - Autres projectiles : cercle magenta
  *
- * @param painter Peinceau pour afficher les éléments sur l'écran
+ * Dessine aussi les effets d'explosions, éclairs (zaps), flammes (fires) et lasers,
+ * en gérant leur durée de vie et leur suppression automatique.
+ *
+ * @param painter Pointeur vers le QPainter utilisé pour dessiner à l'écran.
  */
 void GameDisplay::drawProjectiles(QPainter *painter) {
     if (!game || !painter)
@@ -1604,9 +1602,9 @@ void GameDisplay::drawProjectiles(QPainter *painter) {
 /**
  * @brief GameDisplay::drawEnemies
  *
- * Dessine tous les ennemis encore en vie.
+ * Draws all enemies that are still alive.
  *
- * @param painter Peinceau pour afficher les éléments sur l'écran
+ * @param painter Painter used to render elements on the screen
  */
 void GameDisplay::drawEnemies(QPainter *painter)
 {
@@ -1709,171 +1707,33 @@ void GameDisplay::drawEnemies(QPainter *painter)
 
 /**
  * @brief GameDisplay::getInterfaceBuilding
- * @return L'interface de sélection des bâtiments
+ * @return The building selection interface
  */
 interfaceBuilding* GameDisplay::getInterfaceBuilding() {
     return theInterfaceBuilding;
 }
-
 /**
  * @brief GameDisplay::resetInterfaceBuilding
  *
- * Déselectionne le bâtiment sélectionné (s'il y en a un).
+ * Deselects the currently selected building, if any.
  */
 void GameDisplay::resetInterfaceBuilding() {
     theInterfaceBuilding->target = nullptr;
 }
 
-// void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone)
-// {
-//     QString name;
-//     double damage;
-//     double attackDelay;
-//     int attackCost;
-//     int energyConsumption;
-//     int productionCost;
-
-//     switch (type)
-//     {
-//     case CANNON:
-//         name = "Cannon";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case MINIGUN:
-//         name = "Minigun";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case ROCKETLAUNCHER:
-//         name = "Rocket Launcher";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case SOLAR:
-//         name = "Solar Panel";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case EXTRACTOR:
-//         name = "Extractor";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case WALL:
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case SPADEFLOOR:
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case SHOCKWAVEGRENADELAUNCHER:
-//         name = "Shockwave grenade launcher";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case GIGALASER:
-//         name = "GigaLaser";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case FLAMETHROWER:
-//         name = "Lance-Flamme";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     case TESLA:
-//         name = "Tesla";
-//         damage = buildingInformation[type].atk_dmg;
-//         attackDelay = buildingInformation[type].atk_delay;
-//         attackCost = buildingInformation[type].atk_cost;
-//         energyConsumption = buildingInformation[type].energy_consumption;
-//         productionCost = buildingInformation[type].building_cost;
-//         break;
-//     default:
-//         name = "Unknown Type";
-//         damage = 0;
-//         attackDelay = 0;
-//         attackCost = 0;
-//         energyConsumption = 0;
-//         productionCost = 0;
-//         break;
-//     }
-
-//     // Augmenter la hauteur pour supporter 2 lignes de texte
-//     int infoRectWidth = 200;
-//     int infoRectHeight = 165;
-//     int infoRectX = iconZone.x() + (iconZone.width() - infoRectWidth) / 2;
-//     int infoRectY = iconZone.y() - infoRectHeight - 20;
-
-//     QRect infoRect(infoRectX, infoRectY, infoRectWidth, infoRectHeight);
-//     painter->setBrush(QColor(90, 90, 90, 90));
-//     painter->setPen(Qt::NoPen);
-//     painter->drawRect(infoRect);
-//     // Triangle en dessous du rectangle
-//     QPoint triangleTop(infoRect.center().x(), infoRect.bottom() + 10); // la pointe
-//     QPoint triangleLeft(infoRect.center().x() - 10, infoRect.bottom());
-//     QPoint triangleRight(infoRect.center().x() + 10, infoRect.bottom());
-//     QPolygon triangle;
-//     triangle << triangleTop << triangleRight << triangleLeft;
-
-//     painter->drawPolygon(triangle);
-//     painter->setPen(Qt::white);
-//     painter->setFont(QFont("Arial", 11, QFont::Bold));
-
-//     // Permet le retour à la ligne
-//     QRect nameRect(infoRect.x() + 10, infoRect.y() + 15, infoRect.width() - 20, 45);
-//     painter->drawText(nameRect, Qt::AlignLeft | Qt::TextWordWrap, name);
-
-//     painter->setFont(QFont("Arial", 10));
-
-//     // Décalage de toutes les lignes suivantes
-//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 70, infoRect.width(), 15), Qt::AlignLeft, QString("Damage: %1").arg(damage));
-//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 85, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Delay: %1").arg(attackDelay));
-//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 100, infoRect.width(), 15), Qt::AlignLeft, QString("Attack Cost: %1").arg(attackCost));
-//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 115, infoRect.width(), 15), Qt::AlignLeft, QString("Energy: %1").arg(-energyConsumption));
-//     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 130, infoRect.width(), 15), Qt::AlignLeft, QString("Building Cost: %1").arg(productionCost));
-// }
-
 /**
  * @brief GameDisplay::drawInformationsBuilding
  *
- * Dessine la popup d'information adéquate apparaissant quand une icône de la barre de construction est survolée.
+ * Dessine une popup d'information contextuelle affichée lorsqu'une icône
+ * de la barre de construction est survolée par le curseur.
  *
- * @param painter Peinceau pour afficher les éléments sur l'écran
- * @param type Le type de bâtiment correspondant à l'icône survolée par le curseur
- * @param iconZone La zone correspondant
+ * Cette popup affiche les caractéristiques principales du bâtiment correspondant,
+ * telles que les dégâts, le délai d'attaque, le coût d'attaque, la consommation
+ * d'énergie et le coût de construction.
+ *
+ * @param painter Pointeur vers le QPainter utilisé pour dessiner sur l'écran.
+ * @param type Type du bâtiment correspondant à l'icône survolée.
+ * @param iconZone Zone rectangulaire de l'icône survolée, utilisée pour positionner la popup.
  */
 void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone) {
     static const std::map<BuildingType, QString> buildingNames = {
@@ -1957,13 +1817,16 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
     painter->drawText(x + 20, baseY + lineHeight * 4, " Build Cost: " + QString::number(productionCost));
 }
 
+
 /**
  * @brief GameDisplay::getCachedPixmap
  *
- * Charge les textures une seule fois puis les renvoie, évitant ainsi d'avoir à charger plusieurs fois une même texture.
+ * Charge et met en cache les textures (images) utilisées pour le rendu afin
+ * d'éviter de recharger plusieurs fois la même image depuis le disque,
+ * ce qui améliore les performances.
  *
- * @param path Le chemin de la texture à charger
- * @return La texture correspondant au chemin donné
+ * @param path Chemin vers le fichier image à charger.
+ * @return QPixmap correspondant à l'image chargée.
  */
 QPixmap GameDisplay::getCachedPixmap(QString path) {
     if (!imageCache.contains(path)) {

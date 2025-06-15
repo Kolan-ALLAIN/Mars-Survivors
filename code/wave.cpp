@@ -2,7 +2,10 @@
 #include "game.h"
 
 using namespace std;
-
+/**
+ * @class Wave
+ * @brief Manages enemy waves, progression, scaling difficulty, and enemy types.
+ */
 Wave::Wave()
 {
     enemyMultiplicator=1;
@@ -30,11 +33,19 @@ Wave::Wave()
     enableEnemy.clear();
 }
 
+/**
+ * @brief Returns the current wave number.
+ * @return The number of the current wave.
+ */
 int Wave::getWaveNumber()
 {
     return waveNumber;
 }
 
+/**
+ * @brief Increases the wave count, adjusts difficulty and enables new enemy types.
+ * Called when a new wave is triggered in the game.
+ */
 void Wave::increaseWave()
 {
     if(waveNumber<=5)
@@ -173,6 +184,9 @@ void Wave::increaseWave()
 
 }
 
+/**
+ * @brief Resets all wave parameters and enemy counts to initial state.
+ */
 void Wave::resetWave()
 {
     enemyMultiplicator=1;
@@ -201,6 +215,12 @@ void Wave::resetWave()
 
 }
 
+/**
+ * @brief Generates a random number between min and max (inclusive).
+ * @param min Minimum value.
+ * @param max Maximum value.
+ * @return A random integer between min and max.
+ */
 int Wave::getRandomNumber(int min, int max) {
     random_device rd;
     default_random_engine eng(rd());
@@ -208,53 +228,101 @@ int Wave::getRandomNumber(int min, int max) {
     return distr(eng);
 }
 
+/**
+ * @brief Gets the number of SCOUT enemies for the current wave.
+ * @return Number of SCOUT enemies.
+ */
 int Wave::getNumberScout()
 {
     return getRandomNumber(numberScoutMin, numberScoutMax);
 }
 
+/**
+ * @brief Gets the number of SOLDIER enemies for the current wave.
+ * @return Number of SOLDIER enemies.
+ */
 int Wave::getNumberSoldier()
 {
     return getRandomNumber(numberSoldierMin, numberSoldierMax);
 }
 
+/**
+ * @brief Gets the number of SAPPER enemies for the current wave.
+ * @return Number of SAPPER enemies.
+ */
 int Wave::getNumberSapper()
 {
     return getRandomNumber(numberSapperMin, numberSapperMax);
 }
 
+/**
+ * @brief Gets the number of TANK enemies for the current wave.
+ * @return Number of TANK enemies.
+ */
 int Wave::getNumberTank() {
     return getRandomNumber(numberTankMin, numberTankMax);
 }
 
+/**
+ * @brief Gets the number of KAMIKAZE enemies for the current wave.
+ * @return Number of KAMIKAZE enemies.
+ */
 int Wave::getNumberKamikaze() {
     return getRandomNumber(numberKamikazeMin, numberKamikazeMax);
 }
 
+/**
+ * @brief Gets the number of JETPACK enemies for the current wave.
+ * @return Number of JETPACK enemies.
+ */
 int Wave::getNumberJetPack() {
     return getRandomNumber(numberJetPackMin, numberJetPackMax);
 }
 
+/**
+ * @brief Gets the number of DRONE enemies for the current wave.
+ * @return Number of DRONE enemies.
+ */
 int Wave::getNumberDrone() {
     return getRandomNumber(numberDroneMin, numberDroneMax);
 }
 
+/**
+ * @brief Gets the number of UFO enemies for the current wave.
+ * @return Number of UFO enemies.
+ */
 int Wave::getNumberUFO() {
     return getRandomNumber(numberUFOMin, numberUFOMax);
 }
 
+/**
+ * @brief Gets the number of KRAKEN enemies (boss type).
+ * @return Number of KRAKEN enemies.
+ */
 int Wave::getNumberKraken() {
     return numberKraken;
 }
 
+/**
+ * @brief Gets the number of ROBOT enemies.
+ * @return Number of ROBOT enemies.
+ */
 int Wave::getNumberRobot() {
     return numberRobot;
 }
 
+/**
+ * @brief Gets the number of GENERAL enemies (mini-boss).
+ * @return Number of GENERAL enemies.
+ */
 int Wave::getNumberGeneral() {
     return numberGeneral;
 }
 
+/**
+ * @brief Gets the current difficulty multiplier for the enemies.
+ * @return Enemy difficulty multiplier.
+ */
 double Wave::getEnemyMultiplicator()
 {
     return enemyMultiplicator;

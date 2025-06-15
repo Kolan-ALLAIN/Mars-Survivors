@@ -1,7 +1,16 @@
 #include "shockwavegrenadelauncher.h"
 #include "game.h"
 
-
+/**
+ * @brief Constructor for the ShockwaveGrenadeLauncher weapon.
+ *
+ * Initializes the ShockwaveGrenadeLauncher with its attributes from the building database at level 1.
+ *
+ * @param game Pointer to the current game instance.
+ * @param buildX X coordinate where the ShockwaveGrenadeLauncher is built.
+ * @param buildY Y coordinate where the ShockwaveGrenadeLauncher is built.
+ * @param orient The orientation of the ShockwaveGrenadeLauncher.
+ */
 ShockwaveGrenadeLauncher::ShockwaveGrenadeLauncher(Game* game, int buildX, int buildY, Orientation orient)
     : Weapon(game, SHOCKWAVEGRENADELAUNCHER, buildX, buildY,orient)
 {
@@ -26,14 +35,17 @@ ShockwaveGrenadeLauncher::ShockwaveGrenadeLauncher(Game* game, int buildX, int b
     path = info.path;
 }
 
+/**
+ * @brief Destructor for the ShockwaveGrenadeLauncher weapon.
+ */
 ShockwaveGrenadeLauncher::~ShockwaveGrenadeLauncher() {}
 
 /**
- * @brief ShockwaveGrenadeLauncher::update
+ * @brief Updates the ShockwaveGrenadeLauncher building state.
  *
- * Mets à jour le bâtiment.
+ * Handles target acquisition, attack cooldown, and firing logic.
  *
- * @param dt La différence de temps écoulée entre la dernière frame et la frame actuelle
+ * @param dt Time elapsed since last frame (delta time).
  */
 void ShockwaveGrenadeLauncher::update(double dt) {
     if (!broken && !disabled) {
@@ -53,33 +65,33 @@ void ShockwaveGrenadeLauncher::update(double dt) {
 }
 
 /**
- * @brief ShockwaveGrenadeLauncher::shoot
+ * @brief Fires a shockwave grenade at the target enemy.
  *
- * Tire une roquette sur l'ennemi, infligeant des dégâts de zone aux ennemis autour.
- * De plus, leur aplique l'effet Shockwave, qui les repousse.
+ * The grenade deals area damage and applies a shockwave effect that pushes enemies away.
+ * Does nothing if there is no target or game context.
  */
 void ShockwaveGrenadeLauncher::shoot()
 {
     if (!targetEnemy || !gameRef)
-        return; // Sécurité : pas de cible ou pas de contexte de jeu
+        return; // Safety check: no target or no game context
 
     int bulletW = 8;
     int bulletH = 8;
 
-    int bulletX = x + w / 2 - bulletW / 2; // Par défaut : centre horizontal
-    int bulletY = y + h / 2 - bulletH / 2; // Par défaut : centre vertical
+    int bulletX = x + w / 2 - bulletW / 2; // Default horizontal center
+    int bulletY = y + h / 2 - bulletH / 2; // Default vertical center
 
-    // Ajouter au jeu
-    ShockwaveGrenade * aShockwaveGrenade = new ShockwaveGrenade(gameRef,atkDmg, bulletX, bulletY, 10, 10, targetEnemy,level);
+    // Create and add the shockwave grenade projectile to the game
+    ShockwaveGrenade * aShockwaveGrenade = new ShockwaveGrenade(gameRef, atkDmg, bulletX, bulletY, 10, 10, targetEnemy, level);
     gameRef->addProjectile(aShockwaveGrenade);
 }
 
 /**
- * @brief ShockwaveGrenadeLauncher::upgrade
+ * @brief Upgrades the ShockwaveGrenadeLauncher building.
  *
- * Améliore le bâtiment et récupère ses nouvelles valeurs.
+ * Updates attributes and costs if upgrade conditions are met.
  *
- * @return Un booléen indiquant si l'amélioration a bien eu lieu
+ * @return True if upgrade succeeded, false otherwise.
  */
 bool ShockwaveGrenadeLauncher::upgrade() {
     if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
@@ -105,18 +117,18 @@ bool ShockwaveGrenadeLauncher::upgrade() {
 }
 
 /**
- * @brief ShockwaveGrenadeLauncher::locateNearestEnemy
+ * @brief Locates the nearest enemy within attack range.
  *
- * Localise l'ennemi le plus proche qui est dans la zone d'attaque.
+ * Scans all enemies in range and sets the closest one as the current target.
  *
- * @return Un booléen indiquant si un ennemi a été trouvé
+ * @return True if a target enemy was found, false otherwise.
  */
 bool ShockwaveGrenadeLauncher::locateNearestEnemy() {
     Enemy *tmpEnemy = nullptr;
     float tmpDist = atkRange * atkRange;
     float centerX = x + w / 2.0, centerY = y + h / 2.0;
 
-    // Récupère les ennemis dans la portée
+    // Get enemies within range
     std::vector<Enemy *> *enemies = gameRef->getEnemies(centerX, centerY, atkRange);
     for (Enemy* enemy : *enemies) {
         if (!enemy || enemy->isDead()) continue;

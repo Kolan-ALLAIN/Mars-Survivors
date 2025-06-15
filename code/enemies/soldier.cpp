@@ -2,7 +2,15 @@
 #include "buildings/building.h"      // For the definition of Building and its methods like getX(), getY(), isBroken(), isDisabled()
 #include "game.h"
 
-// Le constructeur du soldat appelle le constructeur de la classe de base "Enemy".
+/**
+ * @brief Constructs a Soldier enemy.
+ *
+ * Initializes the Soldier with default stats obtained from the game's enemy database.
+ *
+ * @param game Pointer to the current Game instance.
+ * @param startX Initial X position of the Soldier.
+ * @param startY Initial Y position of the Soldier.
+ */
 Soldier::Soldier(Game *game, int startX, int startY)
     : Enemy(game, startX, startY, EnemyCategory::NORMAL) { // Default stats
     EnemyInfo info = game->getDb()->getEnemyInfo("soldier");
@@ -18,6 +26,14 @@ Soldier::Soldier(Game *game, int startX, int startY)
     h = w;
 }
 
+/**
+ * @brief Updates the Soldier's state.
+ *
+ * Handles targeting the closest valid building, applying effects (such as stun, slow, burn),
+ * movement towards the target, and attacking when in contact.
+ *
+ * @param dt Delta time since the last update (in seconds).
+ */
 void Soldier::update(double dt) {
     double sW = getWidth();
     double sH = getHeight();
@@ -29,6 +45,7 @@ void Soldier::update(double dt) {
     if (obstacles->empty()) {
         targetBuilding = nullptr;
     } else {
+        // Find the closest valid building to target
         for (Obstacle* obs : *obstacles) {
             Building *b = dynamic_cast<Building *>(obs);
             if (b && !b->isBroken() && b->getType()!=SPADEFLOOR) {
@@ -45,7 +62,7 @@ void Soldier::update(double dt) {
         targetBuilding = newClosestTarget;
     }
 
-    // LES EFFETS PS : ajout * factor dans le mouvement !
+    // Apply effects and adjust movement factor accordingly
     double factor = 1;
     for (auto it = effects.begin(); it != effects.end(); )
     {
@@ -66,22 +83,22 @@ void Soldier::update(double dt) {
             Burn* burnEffect = dynamic_cast<Burn*>(effect);
             if (stunEffect)
             {
+                // If stunned, skip all other updates and movement
                 return;
             }
             if (shockwaveEffect)
             {
-
                 double forceMultiplier = 1.0 + effect->getLevel();
                 this->x += static_cast<double>(shockwaveEffect->getSpeedX()) * dt * forceMultiplier;
                 this->y += static_cast<double>(shockwaveEffect->getSpeedY()) * dt * forceMultiplier;
             }
             if (slowDownEffect)
             {
-                factor = 0.5;
+                factor = 0.5;  // Movement speed halved
             }
             if (burnEffect)
             {
-                hp -= burnEffect->getDamage();
+                hp -= burnEffect->getDamage();  // Apply burn damage over time
             }
 
             ++it;
@@ -92,22 +109,23 @@ void Soldier::update(double dt) {
         if (targetBuilding->isBroken()) {
             targetBuilding = nullptr;
         } else {
-            // Coordonnées et taille du bâtiment
+            // Get building position and size
             double bX = targetBuilding->getX();
             double bY = targetBuilding->getY();
             double bW = targetBuilding->getWidth();
             double bH = targetBuilding->getHeight();
 
-            // Calcul du vecteur vers le centre
+            // Calculate vector towards building center
             double targetX = bX + bW / 2.0;
             double targetY = bY + bH / 2.0;
             double dx_move = targetX - x;
             double dy_move = targetY - y;
             double distance = std::sqrt(dx_move * dx_move + dy_move * dy_move);
 
-            // Vérifie la collision entre le soldat et le bâtiment
+            // Check if Soldier is touching the building
             bool touching = !(x + sW < bX || x > bX + bW || y + sH < bY || y > bY + bH);
 
+            // Move towards the building if not touching it
             if (!touching && distance > 0.0) {
                 double stepDistance = spd * dt;
                 double normalizedDx = dx_move / distance;
@@ -116,14 +134,12 @@ void Soldier::update(double dt) {
                 x += normalizedDx * stepDistance * factor;
                 y += normalizedDy * stepDistance * factor;
             }
-            // sinon on est en contact, donc on ne bouge pas
         }
     }
 
-    // Attaque si en contact
+    // Attack if in contact with the target building
     if (atkDelay <= 0) {
         if (targetBuilding) {
-            // Vérifie encore la collision
             double bX = targetBuilding->getX();
             double bY = targetBuilding->getY();
             double bW = targetBuilding->getWidth();
@@ -143,10 +159,20 @@ void Soldier::update(double dt) {
     }
 }
 
+/**
+ * @brief Called when the Soldier dies.
+ *
+ * Currently empty but can be used for death animations or drops.
+ */
 void Soldier::onDeath() {
 
 }
 
+/**
+ * @brief Returns the score value granted when the Soldier is killed.
+ *
+ * @return int Score points for the Soldier.
+ */
 int Soldier::getScoreValue() {
     return 10;
 }
