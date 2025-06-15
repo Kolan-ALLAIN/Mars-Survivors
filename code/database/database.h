@@ -49,6 +49,18 @@ struct EnemyInfo
     QString path;
 };
 
+
+struct EffectInfo
+{
+    string type;
+    int level;
+    double default_duration;
+    double modifier;
+    int dmg;
+    double delay;
+};
+
+
 class Database
 {
 
@@ -62,7 +74,6 @@ public:
     ~Database();
     bool open();
     void close();
-    void selecttest();
     QString lastError() const;
     QSqlQueryModel* getQueryModelScore();
     QSqlQueryModel* getQueryModelTime();
@@ -70,7 +81,8 @@ public:
     void deleteScoreandTime();
     BuildingInfo getBuildingInfo(string type,int level);
     EnemyInfo getEnemyInfo(string type);
-
+    EffectInfo getEffectInfo(string type,int level);
 };
 
 #endif // DATABASE_H
+
