@@ -19,7 +19,7 @@ interfaceBuilding::interfaceBuilding()
  */
 QString interfaceBuilding::getText(int index)
 {
-    if (index >= 0 && index < text.size()) {
+    if (index >= 0 && index < static_cast<int>(text.size())) {
         return text[index];
     }
     return QString(); // Retourne une chaîne vide si l'index est invalide

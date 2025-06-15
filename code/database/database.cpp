@@ -5,8 +5,6 @@
 #include <QFile>
 #include <qDebug>
 
-
-
 /**
  * @brief Constructor of the Database class.
  * Initializes a single connection to an SQLite database.

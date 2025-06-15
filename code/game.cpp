@@ -700,6 +700,8 @@ void Game::spawnEnemies(EnemyType type, int nb)
             y = SCREEN_HEIGHT;
             x = distrX(eng);
             break;
+        default:
+            return;
         }
         // Créer dynamiquement le bon type d'ennemi
         switch (type) {

@@ -18,8 +18,8 @@ ShockwaveGrenade::ShockwaveGrenade(Game* game, int damage, double buildX, double
     : BuildingProjectile(game, damage, buildX, buildY, width, height, itsTarget)
 {
     speed = 150.0;
-    level=itsLevel;
-    range=50;
+    level = itsLevel;
+    range = 50;
     EffectInfo info = game->getDb()->getEffectInfo("shockwave", level);
     force = info.modifier;
 }
@@ -35,8 +35,7 @@ ShockwaveGrenade::~ShockwaveGrenade() {}
  */
 void ShockwaveGrenade::update(double dt)
 {
-    if (!target || target->isDead() || touched)
-    {
+    if (!target || target->isDead() || touched) {
         touched = true;
         return;
     }
@@ -101,14 +100,11 @@ void ShockwaveGrenade::update(double dt)
                 double pushX = 0.0;
                 double pushY = 0.0;
 
-                if (distanceToEnemyCenter > std::numeric_limits<double>::epsilon())
-                {
+                if (distanceToEnemyCenter > std::numeric_limits<double>::epsilon()) {
                     pushX = (dxPush / distanceToEnemyCenter) * shockwaveForce;
                     pushY = (dyPush / distanceToEnemyCenter) * shockwaveForce;
                 }
-
-                Shockwave* newShockwaveEffect = new Shockwave(getGame(),this->level, pushX, pushY);
-
+                Shockwave* newShockwaveEffect = new Shockwave(gameRef, level, pushX, pushY);
                 enemy->addEffect(newShockwaveEffect);
             }
         }
@@ -116,8 +112,7 @@ void ShockwaveGrenade::update(double dt)
         touched = true; // Mark grenade as having impacted
 
         // If the target is dead, add its score value to the game score
-        if (target->isDead())
-        {
+        if (target->isDead()) {
             int gained = gameRef->getGameScore();
             gained += target->getScoreValue();
             gameRef->setScore(gained);
@@ -127,18 +122,15 @@ void ShockwaveGrenade::update(double dt)
         // Add a visual explosion effect
         gameRef->addExplosion(impactCenterX, impactCenterY, range, QColor(230, 6, 240, 100));
     }
-    else
-    {
+    else {
         // Move grenade towards target
-        if (distance > std::numeric_limits<double>::epsilon())
-        {
+        if (distance > std::numeric_limits<double>::epsilon()) {
             double dirX = dx / distance;
             double dirY = dy / distance;
             x += dirX * stepDistance;
             y += dirY * stepDistance;
         }
-        else
-        {
+        else {
             touched = true;
         }
     }

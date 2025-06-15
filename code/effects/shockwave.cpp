@@ -1,6 +1,7 @@
 #include "shockwave.h"
 #include "database/database.h"
 #include "game.h"
+
 /**
  * @brief Constructor for Shockwave effect.
  * Initializes the Shockwave with given parameters.
@@ -11,9 +12,7 @@
  * @param x Initial speed on the X axis.
  * @param y Initial speed on the Y axis.
  */
-Shockwave::Shockwave(Game* game,int level, int x, int y): Effect(game, level)
-{
-
+Shockwave::Shockwave(Game* game,int level, int x, int y): Effect(game, level) {
     EffectInfo info = game->getDb()->getEffectInfo("shockwave", level);
 
     modifier = info.modifier;
@@ -21,8 +20,6 @@ Shockwave::Shockwave(Game* game,int level, int x, int y): Effect(game, level)
 
     xSpeed = x ;
     ySpeed = y ;
-
-
 }
 
 /**
