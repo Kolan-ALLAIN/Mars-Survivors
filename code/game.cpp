@@ -122,39 +122,39 @@ void Game::gameLoop() {
     }
     
     if (energyConsumption > maxEnergy) {
+        int nbBuildings = 0;
         std::vector<Building *> buildings;
         for (std::vector<Obstacle *>::iterator it = obstacles->begin(); it != obstacles->end(); ++it) {
             if (Building *b = dynamic_cast<Building *>(*it)) {
-                if (b->getEnergyConsumption() > 0) {
+                Rocket *r = dynamic_cast<Rocket *>(b);
+                if (b->getEnergyConsumption() > 0 && !r) {
                     buildings.push_back(b);
+                    nbBuildings++;
                 }
             }
         }
         std::random_device rd;
         std::default_random_engine eng(rd());
         std::uniform_int_distribution<int> distr(0, buildings.size() - 1);
-        while (energyConsumption > maxEnergy) {
+        while (energyConsumption > maxEnergy && nbBuildings > 0) {
             Building *toDisable = buildings.at(distr(eng));
             energyConsumption -= toDisable->getEnergyConsumption();
             toDisable->setDisabledState(true);
+            nbBuildings--;
         }
     }
 
     Rocket* theRocket = nullptr;
-    for (auto it = obstacles->begin(); it != obstacles->end(); ++it)
-    {
-        Rocket* isTheRocket = dynamic_cast<Rocket*>(*it);
-        if (isTheRocket) {
-            theRocket = isTheRocket;
+    for (auto it = obstacles->begin(); it != obstacles->end(); ++it) {
+        theRocket = dynamic_cast<Rocket*>(*it);
+        if (theRocket) {
             break;
         }
     }
-    if (theRocket && lastWave==false)
-    {
-        if (theRocket->getLevel()==4 && theRocket->isDisabled()==false)
-        {
+    if (theRocket && !lastWave) {
+        if (theRocket->getLevel() == 4 && !theRocket->isDisabled()) {
             waveCountdown = 0 ;
-            lastWave=true;
+            lastWave = true;
             wave.increaseWave();
             wave.increaseWave();
             wave.increaseWave();
@@ -170,8 +170,7 @@ void Game::gameLoop() {
             spawnEnemies(ROBOT, 1);
         }
     }
-    if(!lastWave)
-    {
+    if (!lastWave) {
         waveCountdown -= delta;
     }
     if (wave.getWaveNumber() >= WAVE_MAX) {
@@ -185,7 +184,7 @@ void Game::gameLoop() {
         // }
         return;
     } 
-    else if (waveCountdown <= 0 && lastWave==false) {
+    else if (waveCountdown <= 0 && !lastWave) {
         wave.increaseWave();
         score += 50;
         if (wave.getWaveNumber() != WAVE_MAX - 1) {
@@ -205,8 +204,7 @@ void Game::gameLoop() {
 
     bool allEnemiesDead = std::all_of(enemies->begin(), enemies->end(),
                                       [](Enemy* e) { return e->isDead(); });
-    if(lastWave && allEnemiesDead)
-    {
+    if (lastWave && allEnemiesDead) {
         gameFinished = true;
         emit playerWon();
     }
@@ -248,7 +246,8 @@ void Game::startNextWave() {
                 w->setTarget(nullptr);
                 ++it2;
             }
-        } else {
+        }
+        else {
             ++it2;
         }
     }
@@ -576,7 +575,7 @@ std::vector<Fire*>& Game::getFires()
 }
 
 void Game::setPause(bool value) {
-    if (value) {
+    if (!value) {
         dtChrono.restart();
     }
     paused = value;

@@ -18,8 +18,6 @@ class GameOverScreen: public QWidget {
         Ui::GameOverScreen *ui;
         int score;
         double time;
-        bool alreadyAdded;
-        Database* d;
 
     signals:
         void dataAdded();
@@ -31,7 +29,6 @@ class GameOverScreen: public QWidget {
         GameOverScreen(QWidget *parent = nullptr);
         ~GameOverScreen();
         void setValues(int newScore, double newTime);
-        void addToLeaderboard();
 };
 
 #endif // GAMEOVERSCREEN_H

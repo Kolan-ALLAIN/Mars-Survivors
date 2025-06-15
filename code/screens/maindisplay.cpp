@@ -30,30 +30,61 @@ MainDisplay::~MainDisplay() {
     delete screens;
 }
 
+/**
+ * @brief MainDisplay::goToPrevious
+ *
+ * Ramène à l'écran précédent.
+ * Seul un écran est enregistré dans l'historique. Exécuter cette méthode plusieurs fois d'affilée n'a aucun effet.
+ */
 void MainDisplay::goToPrevious() {
     screens->setCurrentIndex(previous);
 }
 
+/**
+ * @brief MainDisplay::goToHome
+ *
+ * Affiche l'écran d'accueil.
+ */
 void MainDisplay::goToHome() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(0);
 }
 
+/**
+ * @brief MainDisplay::goToCredits
+ *
+ * Affiche les crédits.
+ */
 void MainDisplay::goToCredits() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(1);
 }
 
+/**
+ * @brief MainDisplay::goToOptions
+ *
+ * Affiche l'écran des options et contrôles.
+ */
 void MainDisplay::goToOptions() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(2);
 }
 
+/**
+ * @brief MainDisplay::goToLeaderboard
+ *
+ * Affiche l'écran des classements.
+ */
 void MainDisplay::goToLeaderboard () {
     previous = screens->currentIndex();
     screens->setCurrentIndex(3);
 }
 
+/**
+ * @brief MainDisplay::goToGame
+ *
+ * Affiche et lance le jeu.
+ */
 void MainDisplay::goToGame() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(4);
@@ -62,6 +93,11 @@ void MainDisplay::goToGame() {
     gd->startDrawing();
 }
 
+/**
+ * @brief MainDisplay::goToVictory
+ *
+ * Sélectionne le score et le temps du joueur et affiche l'écran de victoire.
+ */
 void MainDisplay::goToVictory() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(5);
@@ -72,6 +108,11 @@ void MainDisplay::goToVictory() {
     vs->setValues(gd->getGame()->getGameScore(), gd->getGame()->getGameTime());
 }
 
+/**
+ * @brief MainDisplay::goToGameOver
+ *
+ * Sélectionne le score et le temps du joueur et affiche l'écran de défaite.
+ */
 void MainDisplay::goToGameOver() {
     previous = screens->currentIndex();
     screens->setCurrentIndex(6);

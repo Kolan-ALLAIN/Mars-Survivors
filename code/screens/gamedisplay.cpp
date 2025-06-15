@@ -18,8 +18,13 @@
 #include "game.h"
 
 QMap<BuildingType, BuildingInfo> buildingInformation;
-void GameDisplay::setBuildingInformation()
-{
+
+/**
+ * @brief GameDisplay::setBuildingInformation
+ *
+ * Récupère les informations des bâtiments au niveau 1 et les stocke dans buildingInformation.
+ */
+void GameDisplay::setBuildingInformation() {
     for (int i = 0; i <= static_cast<int>(BuildingType::EXTRACTOR); ++i) {
         BuildingType type = static_cast<BuildingType>(i);
         string tmptype;
@@ -71,8 +76,6 @@ void GameDisplay::setBuildingInformation()
     }
 }
 
-
-
 QStringList imagePaths = {
     ":/images/batiments/canon.png",
     ":/images/batiments/panneau_solaire.png",
@@ -96,10 +99,21 @@ CoordinateSystem::CoordinateSystem() {
     offsetY = 0;
 }
 
+/**
+ * @brief CoordinateSystem::getZoom
+ * @return Le zoom actuel de la caméra.
+ */
 double CoordinateSystem::getZoom() {
     return zoom;
 }
 
+/**
+ * @brief CoordinateSystem::modifyZoom
+ *
+ * Modifie le niveau de zoom de la caméra.
+ *
+ * @param modifier Ajoute cette valeur (qui peut être négative) au niveau de zoom actuel
+ */
 void CoordinateSystem::modifyZoom(double modifier) {
     zoom += modifier;
     if (zoom < 0.4) {
@@ -110,48 +124,135 @@ void CoordinateSystem::modifyZoom(double modifier) {
     }
 }
 
+/**
+ * @brief CoordinateSystem::modifyScrollX
+ *
+ * Permet de déplacer la caméra sur l'axe x (horizontalement).
+ *
+ * @param modifier Ajoute cette valeur (qui peut être négative) au décalage horizontal de la caméra
+ */
 void CoordinateSystem::modifyScrollX(int modifier) {
     offsetX += modifier * zoom;
 }
 
+/**
+ * @brief CoordinateSystem::modifyScrollY
+ *
+ * Permet de déplacer la caméra sur l'axe y (verticalement).
+ * @warning L'origine se situe en haut à gauche. Les valeurs de y augmentent donc en allant vers le bas.
+ *
+ * @param modifier Ajoute cette valeur (qui peut être négative) au décalage vertical de la caméra
+ */
 void CoordinateSystem::modifyScrollY(int modifier) {
     offsetY += modifier * zoom;
 }
 
+/**
+ * @brief CoordinateSystem::screenToGameX
+ *
+ * Convertit une abscisse du système de coordonnées "écran" vers le système de coordonées "jeu".
+ *
+ * @param x La valeur d'abscisse à convertir
+ * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ */
 double CoordinateSystem::screenToGameX(double x) {
     return (x + offsetX) / zoom;
 }
 
+/**
+ * @brief CoordinateSystem::screenToGameY
+ *
+ * Convertit une ordonnée du système de coordonnées "écran" vers le système de coordonées "jeu".
+ *
+ * @param y La valeur d'ordonnée à convertir
+ * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ */
 double CoordinateSystem::screenToGameY(double y) {
     return (y + offsetY) / zoom;
 }
 
+/**
+ * @brief CoordinateSystem::screenToGameLength
+ *
+ * Convertit une longueur du système de coordonnées "écran" vers le système de coordonées "jeu".
+ *
+ * @param length La longueur à convertir
+ * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ */
 double CoordinateSystem::screenToGameLength(double length) {
     return length / zoom;
 }
 
+/**
+ * @brief CoordinateSystem::gameToScreenX
+ *
+ * Convertit une abscisse du système de coordonnées "jeu" vers le système de coordonées "écran".
+ *
+ * @param x La valeur d'abscisse à convertir
+ * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ */
 double CoordinateSystem::gameToScreenX(double x) {
     return x * zoom - offsetX;
 }
 
+/**
+ * @brief CoordinateSystem::gameToScreenX
+ *
+ * Convertit une ordonnée du système de coordonnées "jeu" vers le système de coordonées "écran".
+ *
+ * @param y La valeur d'ordonnée à convertir
+ * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ */
 double CoordinateSystem::gameToScreenY(double y) {
     return y * zoom - offsetY;
 }
 
+/**
+ * @brief CoordinateSystem::gameToScreenLength
+ *
+ * Convertit une longueur du système de coordonnées "jeu" vers le système de coordonées "écran".
+ *
+ * @param length La longueur à convertir
+ * @return Une nouvelle valeur dans le nouveau système prenant en compte le décalage et le niveau de zoom
+ */
 double CoordinateSystem::gameToScreenLength(double length) {
     return length * zoom;
 }
 
+/**
+ * @brief CoordinateSystem::gameSnapToGridX
+ *
+ * Arrondit une abscisse "jeu" Afin de correspondre à la case de grille la plus proche.
+ *
+ * @param x La valeur d'abscisse à arrondir
+ * @return La case la plus proche de la grille
+ */
 int CoordinateSystem::gameSnapToGridX(double x) {
     // Snap game coordinate x to the nearest GRID_SIZE multiple
     return static_cast<int>(std::round(x / GRID_SIZE) * GRID_SIZE);
 }
 
+/**
+ * @brief CoordinateSystem::gameSnapToGridY
+ *
+ * Arrondit une ordonnée "jeu" Afin de correspondre à la case de grille la plus proche.
+ *
+ * @param y La valeur d'ordonnée à arrondir
+ * @return La case la plus proche de la grille
+ */
 int CoordinateSystem::gameSnapToGridY(double y) {
     // Snap game coordinate y to the nearest GRID_SIZE multiple
     return static_cast<int>(std::round(y / GRID_SIZE) * GRID_SIZE);
 }
 
+/**
+ * @brief CoordinateSystem::gameSnapToGridX
+ *
+ * Arrondit une abscisse "écran" Afin de correspondre à la case de grille la plus proche.
+ *
+ * @param x La valeur d'abscisse à arrondir
+ * @return La case la plus proche de la grille
+ */
 double CoordinateSystem::screenSnapToGridX(double x) {
     // Convert screen x to game, snap, then convert back to screen
     double gameX = screenToGameX(x);
@@ -159,6 +260,14 @@ double CoordinateSystem::screenSnapToGridX(double x) {
     return gameToScreenX(snappedGameX);
 }
 
+/**
+ * @brief CoordinateSystem::gameSnapToGridY
+ *
+ * Arrondit une ordonnée "écran" Afin de correspondre à la case de grille la plus proche.
+ *
+ * @param y La valeur d'ordonnée à arrondir
+ * @return La case la plus proche de la grille
+ */
 double CoordinateSystem::screenSnapToGridY(double y) {
     double gameY = screenToGameY(y);
     int snappedGameY = gameSnapToGridY(gameY);
@@ -193,10 +302,16 @@ GameDisplay::~GameDisplay() {
     delete theInterfaceBuilding;
 }
 
-void GameDisplay::init()
-{
+/**
+ * @brief GameDisplay::init
+ *
+ * Initialisation de la partie.
+ * Code qui s'exécute à chaque début d'une nouvelle partie.
+ */
+void GameDisplay::init() {
     theInterfaceBuilding->target=nullptr;
     game->build(ROCKET, 400, 400);
+
     // =====================================================================
     // PROGRAMME DE TEST !!!
     // =====================================================================
@@ -210,8 +325,6 @@ void GameDisplay::init()
 
     //game->build(CANNON, 50, 50);
     game->spawnEnemies(SOLDIER,2);
-
-
 
     // game->spawnEnemies(SCOUT,2);  // fonctionne encore mais attaque plus
     // game->spawnEnemies(KAMIKAZE,3);  // rayon d'explosion a revoir
@@ -236,22 +349,37 @@ void GameDisplay::init()
     }
     weapons[0]->setRange(10000);
     weapons[0]->setTarget((*g)[0]);
-*/
+    */
 }
 
+/**
+ * @brief GameDisplay::getGame
+ * @return Un pointeur vers le jeu
+ */
 Game *GameDisplay::getGame() {
     return game;
 }
 
+/**
+ * @brief GameDisplay::startDrawing
+ *
+ * Démarre l'actualisation de l'affichage du jeu toutes les 16 ms.
+ */
 void GameDisplay::startDrawing() {
     timer->start();
 }
 
+/**
+ * @brief GameDisplay::stopDrawing
+ *
+ * Met fin à l'actualisation de l'affichage du jeu.
+ */
 void GameDisplay::stopDrawing() {
     timer->stop();
 }
 
-
+int cpt = 0;
+QString lastmsg = "";
 vector<BuildingType> WeaponTypes = {
     CANNON,
     SHOCKWAVEGRENADELAUNCHER,
@@ -262,20 +390,24 @@ vector<BuildingType> WeaponTypes = {
     MINIGUN,
 };
 
-int cpt = 0;
-QString lastmsg = "";
-void GameDisplay::paintEvent(QPaintEvent *event)
-{
+/**
+ * @brief GameDisplay::paintEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * Appelle les méthodes dessinant le sol, la grille, les bâtiments, les ennemis, les projectiles et l'interface.
+ * Dessine elle-même l'aperçu avant construction du bâtiment, les messages du jeu et les popups d'information sur les bâtiments dans le menu de construction.
+ *
+ * @param event
+ */
+void GameDisplay::paintEvent(QPaintEvent *event) {
     Q_UNUSED(event);
     QPainter painter(this);
     drawGround(&painter);
     drawGrid(&painter);
     drawBuildings(&painter);
-    drawEnemy(&painter);
+    drawEnemies(&painter);
     drawProjectiles(&painter);
     drawInterfaceBuilding(&painter);
-
-
 
     // Image qui suit la souris pendant le drag
     if (isDragging && !draggedPixmap.isNull()) {
@@ -370,11 +502,11 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     }
 
     drawInterface(&painter);
-    if(msg != lastmsg) {
+    if (msg != lastmsg) {
         cpt = 0;
         lastmsg = msg;
     }
-    if(msg != "") {
+    if (msg != "") {
         painter.setPen(Qt::white);
         painter.setFont(QFont("Arial", 12, QFont::Bold));
         QFontMetrics metrics(painter.font());
@@ -399,17 +531,36 @@ void GameDisplay::paintEvent(QPaintEvent *event)
     }
 }
 
-void GameDisplay::setmsg(QString m) {
+/**
+ * @brief GameDisplay::setmsg
+ *
+ * Définit le message à afficher à l'utilisateur.
+ *
+ * @param m Le message à afficher
+ */
+void GameDisplay::setMsg(QString m) {
     msg = m;
 }
 
+/**
+ * @brief GameDisplay::draw
+ *
+ * Demande une mise à jour de l'affichage.
+ * Appelle également la méthode d'actualisation des valeurs numériques en haut à gauche de l'écran.
+ */
 void GameDisplay::draw() {
     update();
     updateInterfaceText();
 }
 
-void GameDisplay::drawGround(QPainter *painter)
-{
+/**
+ * @brief GameDisplay::drawGround
+ *
+ * Dessine le sol.
+ *
+ * @param painter Peinceau pour afficher les éléments sur l'écran
+ */
+void GameDisplay::drawGround(QPainter *painter) {
     QColor marsColor(201, 97, 42);
     painter->setBrush(marsColor);
     painter->setPen(Qt::NoPen);
@@ -418,9 +569,14 @@ void GameDisplay::drawGround(QPainter *painter)
     painter->drawRect(0, height() - groundHeight, width(), groundHeight);
 }
 
-void GameDisplay::drawGrid(QPainter *painter)
-{
-
+/**
+ * @brief GameDisplay::drawGrid
+ *
+ * Dessine la grille.
+ *
+ * @param painter Peinceau pour afficher les éléments sur l'écran
+ */
+void GameDisplay::drawGrid(QPainter *painter) {
     painter->setPen(QPen(QColor(100, 100, 100, 50), 1)); // Grille grise transparente
     
     // Calculer les limites visibles de la grille
@@ -442,12 +598,16 @@ void GameDisplay::drawGrid(QPainter *painter)
     }
 }
 
-void GameDisplay::updateInterfaceText()
-{
+/**
+ * @brief GameDisplay::updateInterfaceText
+ *
+ * Mets à jour les valeurs du jeu affichées en haut à gauche de l'écran.
+ */
+void GameDisplay::updateInterfaceText() {
     ui->label_elec->setText(QString::number(game->getAvailableEnergy())+"/"+QString::number(game->getMaxEnergy()));
     ui->label_mat->setText(QString::number(game->getCurrentMatter()));
     QString qstring;
-    if(!game->isWaveComplete())
+    if (!game->isWaveComplete())
         qstring = "Attaque en cours!";
     else
         qstring = "L'attaque approche";
@@ -457,8 +617,12 @@ void GameDisplay::updateInterfaceText()
     ui->label_score->setText("score : "+QString::number(game->getGameScore()));
 }
 
-void GameDisplay::initializeBuildingIcons()
-{
+/**
+ * @brief GameDisplay::initializeBuildingIcons
+ *
+ * Initialise les icônes de la barre de construction en bas de l'écran.
+ */
+void GameDisplay::initializeBuildingIcons() {
     if (!buildingIcons.isEmpty()) return;
 
     std::vector<BuildingType> types = {CANNON, SOLAR, EXTRACTOR, WALL, MINIGUN, ROCKETLAUNCHER, SPADEFLOOR, GIGALASER,SHOCKWAVEGRENADELAUNCHER,FLAMETHROWER,TESLA};
@@ -472,8 +636,14 @@ void GameDisplay::initializeBuildingIcons()
     }
 }
 
-void GameDisplay::drawInterface(QPainter *painter)
-{
+/**
+ * @brief GameDisplay::drawInterface
+ *
+ * Dessine l'interface du jeu, c-à-d la barre de construction.
+ *
+ * @param painter Peinceau pour afficher les éléments sur l'écran
+ */
+void GameDisplay::drawInterface(QPainter *painter) {
     barHeight = 80;
     int marginBottom = 20;
     int iconSize = 50;
@@ -524,6 +694,14 @@ void GameDisplay::drawInterface(QPainter *painter)
     }
 }
 
+/**
+ * @brief GameDisplay::drawInterfaceBuilding
+ *
+ * Dessine la popup qui affiche quand un bâtiment construit est sélectionné.
+ * Dessine également la zone d'attaque quand ce bâtiment est une arme.
+ *
+ * @param painter Peinceau pour afficher les éléments sur l'écran
+ */
 void GameDisplay::drawInterfaceBuilding(QPainter *painter)
 {
     if (theInterfaceBuilding == nullptr || theInterfaceBuilding->target == nullptr) {
@@ -656,18 +834,10 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     QPolygonF arrow;
     arrow << arrowTop << arrowLeft << arrowRight;
 
-
     painter->setBrush(QColor(90, 90, 90, 90)); // même couleur que le fond du rectangle
     painter->setPen(Qt::NoPen);
     painter->drawPolygon(arrow);
-
-
-
-    painter->setBrush(QColor(90, 90, 90, 90)); // Gris transparent
-    painter->setPen(Qt::NoPen);
     painter->drawRect(interfaceX, interfaceY, interfaceWidth, interfaceHeight);
-
-
 
     const int textY = interfaceY + 10;
     const int barY = interfaceY + 40;
@@ -751,7 +921,6 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     const int totalButtonsWidth = 3 * buttonSize + 2 * buttonSpacing + switchW;
     const int buttonsY = barY + barHeight + 10;
     const int buttonsX = interfaceX + (interfaceWidth - totalButtonsWidth) / 2;
-
 
     QString imagePaths[4];
     imagePaths[0] = ":/images/Delete.png";
@@ -851,11 +1020,17 @@ void GameDisplay::drawInterfaceBuilding(QPainter *painter)
     }
 }
 
-void GameDisplay::mousePressEvent(QMouseEvent *event)
-{
+/**
+ * @brief GameDisplay::mousePressEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * S'occupe de toutes les interactions que le joueur a avec le jeu qui se déroulent via la souris.
+ *
+ * @param event
+ */
+void GameDisplay::mousePressEvent(QMouseEvent *event) {
     std::vector<Obstacle*> *obstacles = game->getObstacles();
     interfaceBuilding *aInterfaceBuilding = getInterfaceBuilding();
-
 
     // --- Boutons d'interface bâtiment ---
     if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos()))
@@ -976,7 +1151,7 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
         else {
             qDebug() << "Impossible de placer le bâtiment à la position ("
                      << dropPos.x() << ", " << dropPos.y() << ")";
-            setmsg(game->getLastError());
+            setMsg(game->getLastError());
         }
         return;
     }
@@ -986,6 +1161,14 @@ void GameDisplay::mousePressEvent(QMouseEvent *event)
     orientation = UP;
 }
 
+/**
+ * @brief GameDisplay::keyPressEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * S'occupe de toutes les interactions que le joueur a avec le jeu qui se déroulent via le clavier.
+ *
+ * @param event
+ */
 void GameDisplay::keyPressEvent(QKeyEvent *event) {
     switch (event->key()) {
     case Qt::Key_Space:
@@ -1068,8 +1251,15 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
     }
 }
 
-void GameDisplay::wheelEvent(QWheelEvent *event)
-{
+/**
+ * @brief GameDisplay::wheelEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * Gère le niveau de zoom via la molette de la souris.
+ *
+ * @param event
+ */
+void GameDisplay::wheelEvent(QWheelEvent *event) {
     double numDegrees = event->angleDelta().y() / 600.0;
     QPoint mousePos = mapFromGlobal(QCursor::pos());
 
@@ -1090,24 +1280,30 @@ void GameDisplay::wheelEvent(QWheelEvent *event)
     event->accept();
 }
 
-void GameDisplay::mouseMoveEvent(QMouseEvent *event)
-{
+/**
+ * @brief GameDisplay::mouseMoveEvent
+ *
+ * Méthode héritée de Qt Widgets.
+ * Déclenche la popup d'information si la souris survole une icône de la barre de construction.
+ * Déclenche également l'affichage d'infos utiles dans l'interface de sélection des bâtiments dépendamment du bouton survolé.
+ *
+ * @param event
+ */
+void GameDisplay::mouseMoveEvent(QMouseEvent *event) {
     currentMousePos = event->pos();
 
+    // Vérifier si la souris est au-dessus d'un des rectangles de l'interface de construction
     isHoveringIcon = false;
-    for (const BuildingIcon &icon : buildingIcons)
-    {
-        if (icon.zone.contains(event->pos()))
-        {
+    for (const BuildingIcon &icon : buildingIcons) {
+        if (icon.zone.contains(event->pos())) {
             hoveredBuildingType = icon.type;
             hoveredIconZone = icon.zone;
             isHoveringIcon = true;
             break;
-
         }
     }
 
-    // Vérifier si la souris est au-dessus d'un des rectangles de l'interface de construction
+    // Infos utiles dans l'affichage de l'interface de sélection des bâtiments
     interfaceBuilding *aInterfaceBuilding = getInterfaceBuilding();
     if (aInterfaceBuilding && aInterfaceBuilding->target) {
         if (aInterfaceBuilding->getButtonDestroyRect().contains(event->pos())) {
@@ -1128,6 +1324,14 @@ void GameDisplay::mouseMoveEvent(QMouseEvent *event)
     }
 }
 
+/**
+ * @brief GameDisplay::drawBuildings
+ *
+ * Dessine les bâtiments construits non détruits.
+ * Affiche en plus un point d'exclamation sur les bâtiments désactivés.
+ *
+ * @param painter Peinceau pour afficher les éléments sur l'écran
+ */
 void GameDisplay::drawBuildings(QPainter *painter) {
     if (!game || !painter) {
         return;
@@ -1186,8 +1390,14 @@ void GameDisplay::drawBuildings(QPainter *painter) {
     }
 }
 
-void GameDisplay::drawProjectiles(QPainter *painter)
-{
+/**
+ * @brief GameDisplay::drawProjectiles
+ *
+ * Dessine les projectiles qui n'ont pas encore touché leur cible.
+ *
+ * @param painter Peinceau pour afficher les éléments sur l'écran
+ */
+void GameDisplay::drawProjectiles(QPainter *painter) {
     if (!game || !painter)
         return;
 
@@ -1389,7 +1599,14 @@ void GameDisplay::drawProjectiles(QPainter *painter)
     }
 }
 
-void GameDisplay::drawEnemy(QPainter *painter)
+/**
+ * @brief GameDisplay::drawEnemies
+ *
+ * Dessine tous les ennemis encore en vie.
+ *
+ * @param painter Peinceau pour afficher les éléments sur l'écran
+ */
+void GameDisplay::drawEnemies(QPainter *painter)
 {
     if (!game || !painter)
         return;
@@ -1488,10 +1705,19 @@ void GameDisplay::drawEnemy(QPainter *painter)
     }
 }
 
+/**
+ * @brief GameDisplay::getInterfaceBuilding
+ * @return L'interface de sélection des bâtiments
+ */
 interfaceBuilding* GameDisplay::getInterfaceBuilding() {
     return theInterfaceBuilding;
 }
 
+/**
+ * @brief GameDisplay::resetInterfaceBuilding
+ *
+ * Déselectionne le bâtiment sélectionné (s'il y en a un).
+ */
 void GameDisplay::resetInterfaceBuilding() {
     theInterfaceBuilding->target = nullptr;
 }
@@ -1638,8 +1864,16 @@ void GameDisplay::resetInterfaceBuilding() {
 //     painter->drawText(QRect(infoRect.x() + 10, infoRect.y() + 130, infoRect.width(), 15), Qt::AlignLeft, QString("Building Cost: %1").arg(productionCost));
 // }
 
-void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone)
-{
+/**
+ * @brief GameDisplay::drawInformationsBuilding
+ *
+ * Dessine la popup d'information adéquate apparaissant quand une icône de la barre de construction est survolée.
+ *
+ * @param painter Peinceau pour afficher les éléments sur l'écran
+ * @param type Le type de bâtiment correspondant à l'icône survolée par le curseur
+ * @param iconZone La zone correspondant
+ */
+void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type, const QRect& iconZone) {
     static const std::map<BuildingType, QString> buildingNames = {
         {CANNON, "Cannon"},
         {MINIGUN, "Minigun"},
@@ -1714,7 +1948,6 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
     int lineHeight = 20;
     int baseY = y + 60;
 
-
     painter->drawText(x + 20, baseY + lineHeight * 0, " Damage: " + QString::number(damage, 'f', 1));
     painter->drawText(x + 20, baseY + lineHeight * 1, " Attack Delay: " + QString::number(attackDelay, 'f', 2) + "s");
     painter->drawText(x + 20, baseY + lineHeight * 2, " Attack Cost: " + QString::number(attackCost));
@@ -1722,7 +1955,14 @@ void GameDisplay::drawInformationsBuilding(QPainter *painter, BuildingType type,
     painter->drawText(x + 20, baseY + lineHeight * 4, " Build Cost: " + QString::number(productionCost));
 }
 
-
+/**
+ * @brief GameDisplay::getCachedPixmap
+ *
+ * Charge les textures une seule fois puis les renvoie, évitant ainsi d'avoir à charger plusieurs fois une même texture.
+ *
+ * @param path Le chemin de la texture à charger
+ * @return La texture correspondant au chemin donné
+ */
 QPixmap GameDisplay::getCachedPixmap(QString path) {
     if (!imageCache.contains(path)) {
         imageCache[path] = QPixmap(path);
