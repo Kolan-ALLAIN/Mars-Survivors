@@ -504,10 +504,13 @@ bool Game::build(BuildingType type, int buildX, int buildY, Orientation orientat
     }
     if (newRock)
     {
-        obstacles->push_back(newRock);
-        for (int i = buildX; i < buildX + newRock->getWidth(); i++) {
-            for (int j = buildY; j < buildY + newRock->getHeight(); j++) {
-                cases.insert({{i, j}, newRock});
+        if (isLocationAvailable(newRock))
+        {
+            obstacles->push_back(newRock);
+            for (int i = buildX; i < buildX + newRock->getWidth(); i++) {
+                for (int j = buildY; j < buildY + newRock->getHeight(); j++) {
+                    cases.insert({{i, j}, newRock});
+                }
             }
         }
     }
