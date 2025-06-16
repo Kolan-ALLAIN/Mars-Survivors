@@ -42,5 +42,8 @@
         <file>images/obstacle/obstacle1.png</file>
         <file>images/obstacle/obstacle2.png</file>
         <file>images/obstacle/obstacle3.png</file>
+        <file>images/drapeau.png</file>
+        <file>images/epee.png</file>
+        <file>images/etoile.png</file>
     </qresource>
 </RCC>
