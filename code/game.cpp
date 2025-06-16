@@ -260,7 +260,8 @@ void Game::startGame() {
     gameChrono.start();
     timer->start();
     paused = false;
-
+    lastWave = false;
+    rocketLauch = false;
     exploredChunks.clear();
     generateObstaclesInChunk(0, 0);
 
