@@ -4,18 +4,13 @@
 #include "building.h"
 
 class Rocket: public Building {
-private:
-    int upgradeEnergyCost;
-
     public:
-        Rocket(Game* game,BuildingType type, int buildX, int buildY, int width, int height);
+        Rocket(Game* game, int buildX, int buildY);
         ~Rocket() override;
         int getUpgradeEnergyCost() const;
         void setUpgradeEnergyCost(int cost);
         void update(double dt) override;
-        bool upgrade();
-        BuildingType getType() override { return type; }
-
+        bool upgrade() override;
 };
 
 #endif // ROCKET_H

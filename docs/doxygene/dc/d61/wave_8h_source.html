@@ -1,0 +1,231 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mars-survivors:  Fichier source de code/wave.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">mars-survivors
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('dc/d61/wave_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">wave.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../dc/d61/wave_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef WAVE_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define WAVE_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;random&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="};">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268e">    8</a></span><span class="keyword">enum</span> <a class="code hl_enumeration" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268e">EnemyType</a></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>{</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea99179e30a64d8f55e23d99ec83d82242">   10</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea99179e30a64d8f55e23d99ec83d82242">SCOUT</a>,</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eae4f60d4c0e7bc45d098fa5778fa18937">   11</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eae4f60d4c0e7bc45d098fa5778fa18937">SOLDIER</a>,</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eac3836cbde17213345125a14208b45813">   12</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eac3836cbde17213345125a14208b45813">SAPPER</a>,</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eac421798d7f033c92c22ec2531e41d1cb">   13</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eac421798d7f033c92c22ec2531e41d1cb">TANK</a>,</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea0cdf5daf87a76eb5e72fd82f6aa16b16">   14</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea0cdf5daf87a76eb5e72fd82f6aa16b16">JETPACK</a>,</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea22c5d86d2128a3eda1501d9dffcb49bc">   15</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea22c5d86d2128a3eda1501d9dffcb49bc">KAMIKAZE</a>,</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaab4e9ade9893f0f07d38f017ad251c2e">   16</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaab4e9ade9893f0f07d38f017ad251c2e">DRONE</a>,</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaa358ca7fa1d0ecd64ea47ec38a6986d7">   17</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaa358ca7fa1d0ecd64ea47ec38a6986d7">UFO</a>,</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea245cf9b83ecbf0bbcbf1ff236b75d518">   18</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea245cf9b83ecbf0bbcbf1ff236b75d518">KRAKEN</a>,</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaa965658e6a84d5502df1c1987b0a8466">   19</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaa965658e6a84d5502df1c1987b0a8466">GENERAL</a>,</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaabea9be20feeb2150a8ffbd68625beb4">   20</a></span>    <a class="code hl_enumvalue" href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaabea9be20feeb2150a8ffbd68625beb4">ROBOT</a></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
+</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html">   23</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d0/deb/class_wave.html#a3d8144ec0d6c0b0ede77ff59f54471aa">Wave</a></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a7c9139b94ce3c4a6e6990350834d88c0">   27</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a7c9139b94ce3c4a6e6990350834d88c0">waveNumber</a> = 0;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a119431098d6b2229cb4141f25907a1cc">   28</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a119431098d6b2229cb4141f25907a1cc">numberScoutMin</a> = 2;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#aa6699713171db3c5df05543d8a0f1fd2">   29</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#aa6699713171db3c5df05543d8a0f1fd2">numberScoutMax</a> = 4;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a7079a061cfd625396e6911d35211f840">   30</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a7079a061cfd625396e6911d35211f840">numberSoldierMin</a> = 0;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#ae2890c9e463b86511acbce327162e3e8">   31</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#ae2890c9e463b86511acbce327162e3e8">numberSoldierMax</a> = 0;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a489494ad9d2e9ce8f52bba2af6f65e37">   32</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a489494ad9d2e9ce8f52bba2af6f65e37">numberSapperMin</a> = 0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#aa3ddd44b853e1043c004856acc513df6">   33</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#aa3ddd44b853e1043c004856acc513df6">numberSapperMax</a> = 0;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a39ff26f5a83caf6311c0db130ec2c079">   34</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a39ff26f5a83caf6311c0db130ec2c079">numberTankMin</a> = 0;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#afdff596c33c3930cb0e884127b0ca0c9">   35</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#afdff596c33c3930cb0e884127b0ca0c9">numberTankMax</a> = 0;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#aea24a2d6d4b0c2c1bba5e9c90a11b632">   36</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#aea24a2d6d4b0c2c1bba5e9c90a11b632">numberKamikazeMin</a> = 0;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a09b1e7033e1a2955eb46ebbf4c64921b">   37</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a09b1e7033e1a2955eb46ebbf4c64921b">numberKamikazeMax</a> = 0;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a010d0a5053482a0b5f414f30e465ef37">   38</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a010d0a5053482a0b5f414f30e465ef37">numberJetPackMin</a> = 0;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a9f91a92f3f2866996256d4b65aadaf12">   39</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a9f91a92f3f2866996256d4b65aadaf12">numberJetPackMax</a> = 0;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#acf789507f82445ba985ec17c23648671">   40</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#acf789507f82445ba985ec17c23648671">numberDroneMin</a> = 0;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#af05ce97042e487b1f58075d9db1ada70">   41</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#af05ce97042e487b1f58075d9db1ada70">numberDroneMax</a> = 0;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#ad85f6be4db56c11c0d4659451c27102b">   42</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#ad85f6be4db56c11c0d4659451c27102b">numberUFOMin</a> = 0;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a741443b30f7a20352692465666194dc5">   43</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a741443b30f7a20352692465666194dc5">numberUFOMax</a> = 0;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a63da17a587843c1b76768485e9460c1d">   44</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a63da17a587843c1b76768485e9460c1d">numberKraken</a> = 0;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#af5032ef5299963c8eb013434213a849d">   45</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#af5032ef5299963c8eb013434213a849d">numberRobot</a> = 0;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#ad4f7457b7dd696498f895c3467ff72e5">   46</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#ad4f7457b7dd696498f895c3467ff72e5">numberGeneral</a> = 0;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a30580a5738f5adf497ef93bfef4fc488">getRandomNumber</a>(<span class="keywordtype">int</span> min, <span class="keywordtype">int</span> max);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a258ac3d980345af2d63fd87654841747">   48</a></span>    std::vector&lt;EnemyType&gt; <a class="code hl_variable" href="../../d0/deb/class_wave.html#a258ac3d980345af2d63fd87654841747">enableEnemy</a>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="../../d0/deb/class_wave.html#a6dc5a2fb21baa31e5af55c3819d7b6fe">   49</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="../../d0/deb/class_wave.html#a6dc5a2fb21baa31e5af55c3819d7b6fe">enemyMultiplicator</a> = 1.0 ;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_function" href="../../d0/deb/class_wave.html#a3d8144ec0d6c0b0ede77ff59f54471aa">Wave</a>();</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a743f6f7864d967bc3a079d139134a4c8">getWaveNumber</a>();</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#ae31fb74c346af6c104a2c0d50a95df43">getNumberScout</a>();</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#ad9918dacb770ec78bf35c662e49a3c86">getNumberSoldier</a>();</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a24229cf5c350929b5e7d880c9c725599">getNumberSapper</a>();</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a1287fe52aa5bdcb1b525a78ca9642914">getNumberTank</a>();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#ac039d078045511d5353736b0286ede9d">getNumberKamikaze</a>();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a9b239c26756f7a3420cf5518d6ae2cab">getNumberJetPack</a>();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a3bef78da283594ce97106e29da13d4b6">getNumberDrone</a>();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a3731d70888dfc8d5886dd1a85932db86">getNumberUFO</a>();</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a48ad963d6109497623730aea30b5b42f">getNumberKraken</a>();</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a4be3d09d7b3a7cd55d90e16a421bf4c9">getNumberRobot</a>();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a3b3d05fa06c4c890b6e70fa50f96591f">getNumberGeneral</a>();</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a62e26d7f0b568093118b34e6a39704c0">increaseWave</a>();</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a19753368ab0e8cd891f78554115cdea0">resetWave</a>();</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="../../d0/deb/class_wave.html#a86474494aa08204bc75e20c51ca7602d">getEnemyMultiplicator</a>();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>};</div>
+</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="preprocessor">#endif </span><span class="comment">// WAVE_H</span></div>
+<div class="ttc" id="aclass_wave_html_a010d0a5053482a0b5f414f30e465ef37"><div class="ttname"><a href="../../d0/deb/class_wave.html#a010d0a5053482a0b5f414f30e465ef37">Wave::numberJetPackMin</a></div><div class="ttdeci">int numberJetPackMin</div><div class="ttdef"><b>Definition</b> wave.h:38</div></div>
+<div class="ttc" id="aclass_wave_html_a09b1e7033e1a2955eb46ebbf4c64921b"><div class="ttname"><a href="../../d0/deb/class_wave.html#a09b1e7033e1a2955eb46ebbf4c64921b">Wave::numberKamikazeMax</a></div><div class="ttdeci">int numberKamikazeMax</div><div class="ttdef"><b>Definition</b> wave.h:37</div></div>
+<div class="ttc" id="aclass_wave_html_a119431098d6b2229cb4141f25907a1cc"><div class="ttname"><a href="../../d0/deb/class_wave.html#a119431098d6b2229cb4141f25907a1cc">Wave::numberScoutMin</a></div><div class="ttdeci">int numberScoutMin</div><div class="ttdef"><b>Definition</b> wave.h:28</div></div>
+<div class="ttc" id="aclass_wave_html_a1287fe52aa5bdcb1b525a78ca9642914"><div class="ttname"><a href="../../d0/deb/class_wave.html#a1287fe52aa5bdcb1b525a78ca9642914">Wave::getNumberTank</a></div><div class="ttdeci">int getNumberTank()</div><div class="ttdoc">Gets the number of TANK enemies for the current wave.</div><div class="ttdef"><b>Definition</b> wave.cpp:262</div></div>
+<div class="ttc" id="aclass_wave_html_a19753368ab0e8cd891f78554115cdea0"><div class="ttname"><a href="../../d0/deb/class_wave.html#a19753368ab0e8cd891f78554115cdea0">Wave::resetWave</a></div><div class="ttdeci">void resetWave()</div><div class="ttdoc">Resets all wave parameters and enemy counts to initial state.</div><div class="ttdef"><b>Definition</b> wave.cpp:190</div></div>
+<div class="ttc" id="aclass_wave_html_a24229cf5c350929b5e7d880c9c725599"><div class="ttname"><a href="../../d0/deb/class_wave.html#a24229cf5c350929b5e7d880c9c725599">Wave::getNumberSapper</a></div><div class="ttdeci">int getNumberSapper()</div><div class="ttdoc">Gets the number of SAPPER enemies for the current wave.</div><div class="ttdef"><b>Definition</b> wave.cpp:253</div></div>
+<div class="ttc" id="aclass_wave_html_a258ac3d980345af2d63fd87654841747"><div class="ttname"><a href="../../d0/deb/class_wave.html#a258ac3d980345af2d63fd87654841747">Wave::enableEnemy</a></div><div class="ttdeci">std::vector&lt; EnemyType &gt; enableEnemy</div><div class="ttdef"><b>Definition</b> wave.h:48</div></div>
+<div class="ttc" id="aclass_wave_html_a30580a5738f5adf497ef93bfef4fc488"><div class="ttname"><a href="../../d0/deb/class_wave.html#a30580a5738f5adf497ef93bfef4fc488">Wave::getRandomNumber</a></div><div class="ttdeci">int getRandomNumber(int min, int max)</div><div class="ttdoc">Generates a random number between min and max (inclusive).</div><div class="ttdef"><b>Definition</b> wave.cpp:224</div></div>
+<div class="ttc" id="aclass_wave_html_a3731d70888dfc8d5886dd1a85932db86"><div class="ttname"><a href="../../d0/deb/class_wave.html#a3731d70888dfc8d5886dd1a85932db86">Wave::getNumberUFO</a></div><div class="ttdeci">int getNumberUFO()</div><div class="ttdoc">Gets the number of UFO enemies for the current wave.</div><div class="ttdef"><b>Definition</b> wave.cpp:294</div></div>
+<div class="ttc" id="aclass_wave_html_a39ff26f5a83caf6311c0db130ec2c079"><div class="ttname"><a href="../../d0/deb/class_wave.html#a39ff26f5a83caf6311c0db130ec2c079">Wave::numberTankMin</a></div><div class="ttdeci">int numberTankMin</div><div class="ttdef"><b>Definition</b> wave.h:34</div></div>
+<div class="ttc" id="aclass_wave_html_a3b3d05fa06c4c890b6e70fa50f96591f"><div class="ttname"><a href="../../d0/deb/class_wave.html#a3b3d05fa06c4c890b6e70fa50f96591f">Wave::getNumberGeneral</a></div><div class="ttdeci">int getNumberGeneral()</div><div class="ttdoc">Gets the number of GENERAL enemies (mini-boss).</div><div class="ttdef"><b>Definition</b> wave.cpp:318</div></div>
+<div class="ttc" id="aclass_wave_html_a3bef78da283594ce97106e29da13d4b6"><div class="ttname"><a href="../../d0/deb/class_wave.html#a3bef78da283594ce97106e29da13d4b6">Wave::getNumberDrone</a></div><div class="ttdeci">int getNumberDrone()</div><div class="ttdoc">Gets the number of DRONE enemies for the current wave.</div><div class="ttdef"><b>Definition</b> wave.cpp:286</div></div>
+<div class="ttc" id="aclass_wave_html_a3d8144ec0d6c0b0ede77ff59f54471aa"><div class="ttname"><a href="../../d0/deb/class_wave.html#a3d8144ec0d6c0b0ede77ff59f54471aa">Wave::Wave</a></div><div class="ttdeci">Wave()</div><div class="ttdef"><b>Definition</b> wave.cpp:9</div></div>
+<div class="ttc" id="aclass_wave_html_a489494ad9d2e9ce8f52bba2af6f65e37"><div class="ttname"><a href="../../d0/deb/class_wave.html#a489494ad9d2e9ce8f52bba2af6f65e37">Wave::numberSapperMin</a></div><div class="ttdeci">int numberSapperMin</div><div class="ttdef"><b>Definition</b> wave.h:32</div></div>
+<div class="ttc" id="aclass_wave_html_a48ad963d6109497623730aea30b5b42f"><div class="ttname"><a href="../../d0/deb/class_wave.html#a48ad963d6109497623730aea30b5b42f">Wave::getNumberKraken</a></div><div class="ttdeci">int getNumberKraken()</div><div class="ttdoc">Gets the number of KRAKEN enemies (boss type).</div><div class="ttdef"><b>Definition</b> wave.cpp:302</div></div>
+<div class="ttc" id="aclass_wave_html_a4be3d09d7b3a7cd55d90e16a421bf4c9"><div class="ttname"><a href="../../d0/deb/class_wave.html#a4be3d09d7b3a7cd55d90e16a421bf4c9">Wave::getNumberRobot</a></div><div class="ttdeci">int getNumberRobot()</div><div class="ttdoc">Gets the number of ROBOT enemies.</div><div class="ttdef"><b>Definition</b> wave.cpp:310</div></div>
+<div class="ttc" id="aclass_wave_html_a62e26d7f0b568093118b34e6a39704c0"><div class="ttname"><a href="../../d0/deb/class_wave.html#a62e26d7f0b568093118b34e6a39704c0">Wave::increaseWave</a></div><div class="ttdeci">void increaseWave()</div><div class="ttdoc">Increases the wave count, adjusts difficulty and enables new enemy types. Called when a new wave is t...</div><div class="ttdef"><b>Definition</b> wave.cpp:49</div></div>
+<div class="ttc" id="aclass_wave_html_a63da17a587843c1b76768485e9460c1d"><div class="ttname"><a href="../../d0/deb/class_wave.html#a63da17a587843c1b76768485e9460c1d">Wave::numberKraken</a></div><div class="ttdeci">int numberKraken</div><div class="ttdef"><b>Definition</b> wave.h:44</div></div>
+<div class="ttc" id="aclass_wave_html_a6dc5a2fb21baa31e5af55c3819d7b6fe"><div class="ttname"><a href="../../d0/deb/class_wave.html#a6dc5a2fb21baa31e5af55c3819d7b6fe">Wave::enemyMultiplicator</a></div><div class="ttdeci">double enemyMultiplicator</div><div class="ttdef"><b>Definition</b> wave.h:49</div></div>
+<div class="ttc" id="aclass_wave_html_a7079a061cfd625396e6911d35211f840"><div class="ttname"><a href="../../d0/deb/class_wave.html#a7079a061cfd625396e6911d35211f840">Wave::numberSoldierMin</a></div><div class="ttdeci">int numberSoldierMin</div><div class="ttdef"><b>Definition</b> wave.h:30</div></div>
+<div class="ttc" id="aclass_wave_html_a741443b30f7a20352692465666194dc5"><div class="ttname"><a href="../../d0/deb/class_wave.html#a741443b30f7a20352692465666194dc5">Wave::numberUFOMax</a></div><div class="ttdeci">int numberUFOMax</div><div class="ttdef"><b>Definition</b> wave.h:43</div></div>
+<div class="ttc" id="aclass_wave_html_a743f6f7864d967bc3a079d139134a4c8"><div class="ttname"><a href="../../d0/deb/class_wave.html#a743f6f7864d967bc3a079d139134a4c8">Wave::getWaveNumber</a></div><div class="ttdeci">int getWaveNumber()</div><div class="ttdoc">Returns the current wave number.</div><div class="ttdef"><b>Definition</b> wave.cpp:40</div></div>
+<div class="ttc" id="aclass_wave_html_a7c9139b94ce3c4a6e6990350834d88c0"><div class="ttname"><a href="../../d0/deb/class_wave.html#a7c9139b94ce3c4a6e6990350834d88c0">Wave::waveNumber</a></div><div class="ttdeci">int waveNumber</div><div class="ttdef"><b>Definition</b> wave.h:27</div></div>
+<div class="ttc" id="aclass_wave_html_a86474494aa08204bc75e20c51ca7602d"><div class="ttname"><a href="../../d0/deb/class_wave.html#a86474494aa08204bc75e20c51ca7602d">Wave::getEnemyMultiplicator</a></div><div class="ttdeci">double getEnemyMultiplicator()</div><div class="ttdoc">Gets the current difficulty multiplier for the enemies.</div><div class="ttdef"><b>Definition</b> wave.cpp:326</div></div>
+<div class="ttc" id="aclass_wave_html_a9b239c26756f7a3420cf5518d6ae2cab"><div class="ttname"><a href="../../d0/deb/class_wave.html#a9b239c26756f7a3420cf5518d6ae2cab">Wave::getNumberJetPack</a></div><div class="ttdeci">int getNumberJetPack()</div><div class="ttdoc">Gets the number of JETPACK enemies for the current wave.</div><div class="ttdef"><b>Definition</b> wave.cpp:278</div></div>
+<div class="ttc" id="aclass_wave_html_a9f91a92f3f2866996256d4b65aadaf12"><div class="ttname"><a href="../../d0/deb/class_wave.html#a9f91a92f3f2866996256d4b65aadaf12">Wave::numberJetPackMax</a></div><div class="ttdeci">int numberJetPackMax</div><div class="ttdef"><b>Definition</b> wave.h:39</div></div>
+<div class="ttc" id="aclass_wave_html_aa3ddd44b853e1043c004856acc513df6"><div class="ttname"><a href="../../d0/deb/class_wave.html#aa3ddd44b853e1043c004856acc513df6">Wave::numberSapperMax</a></div><div class="ttdeci">int numberSapperMax</div><div class="ttdef"><b>Definition</b> wave.h:33</div></div>
+<div class="ttc" id="aclass_wave_html_aa6699713171db3c5df05543d8a0f1fd2"><div class="ttname"><a href="../../d0/deb/class_wave.html#aa6699713171db3c5df05543d8a0f1fd2">Wave::numberScoutMax</a></div><div class="ttdeci">int numberScoutMax</div><div class="ttdef"><b>Definition</b> wave.h:29</div></div>
+<div class="ttc" id="aclass_wave_html_ac039d078045511d5353736b0286ede9d"><div class="ttname"><a href="../../d0/deb/class_wave.html#ac039d078045511d5353736b0286ede9d">Wave::getNumberKamikaze</a></div><div class="ttdeci">int getNumberKamikaze()</div><div class="ttdoc">Gets the number of KAMIKAZE enemies for the current wave.</div><div class="ttdef"><b>Definition</b> wave.cpp:270</div></div>
+<div class="ttc" id="aclass_wave_html_acf789507f82445ba985ec17c23648671"><div class="ttname"><a href="../../d0/deb/class_wave.html#acf789507f82445ba985ec17c23648671">Wave::numberDroneMin</a></div><div class="ttdeci">int numberDroneMin</div><div class="ttdef"><b>Definition</b> wave.h:40</div></div>
+<div class="ttc" id="aclass_wave_html_ad4f7457b7dd696498f895c3467ff72e5"><div class="ttname"><a href="../../d0/deb/class_wave.html#ad4f7457b7dd696498f895c3467ff72e5">Wave::numberGeneral</a></div><div class="ttdeci">int numberGeneral</div><div class="ttdef"><b>Definition</b> wave.h:46</div></div>
+<div class="ttc" id="aclass_wave_html_ad85f6be4db56c11c0d4659451c27102b"><div class="ttname"><a href="../../d0/deb/class_wave.html#ad85f6be4db56c11c0d4659451c27102b">Wave::numberUFOMin</a></div><div class="ttdeci">int numberUFOMin</div><div class="ttdef"><b>Definition</b> wave.h:42</div></div>
+<div class="ttc" id="aclass_wave_html_ad9918dacb770ec78bf35c662e49a3c86"><div class="ttname"><a href="../../d0/deb/class_wave.html#ad9918dacb770ec78bf35c662e49a3c86">Wave::getNumberSoldier</a></div><div class="ttdeci">int getNumberSoldier()</div><div class="ttdoc">Gets the number of SOLDIER enemies for the current wave.</div><div class="ttdef"><b>Definition</b> wave.cpp:244</div></div>
+<div class="ttc" id="aclass_wave_html_ae2890c9e463b86511acbce327162e3e8"><div class="ttname"><a href="../../d0/deb/class_wave.html#ae2890c9e463b86511acbce327162e3e8">Wave::numberSoldierMax</a></div><div class="ttdeci">int numberSoldierMax</div><div class="ttdef"><b>Definition</b> wave.h:31</div></div>
+<div class="ttc" id="aclass_wave_html_ae31fb74c346af6c104a2c0d50a95df43"><div class="ttname"><a href="../../d0/deb/class_wave.html#ae31fb74c346af6c104a2c0d50a95df43">Wave::getNumberScout</a></div><div class="ttdeci">int getNumberScout()</div><div class="ttdoc">Gets the number of SCOUT enemies for the current wave.</div><div class="ttdef"><b>Definition</b> wave.cpp:235</div></div>
+<div class="ttc" id="aclass_wave_html_aea24a2d6d4b0c2c1bba5e9c90a11b632"><div class="ttname"><a href="../../d0/deb/class_wave.html#aea24a2d6d4b0c2c1bba5e9c90a11b632">Wave::numberKamikazeMin</a></div><div class="ttdeci">int numberKamikazeMin</div><div class="ttdef"><b>Definition</b> wave.h:36</div></div>
+<div class="ttc" id="aclass_wave_html_af05ce97042e487b1f58075d9db1ada70"><div class="ttname"><a href="../../d0/deb/class_wave.html#af05ce97042e487b1f58075d9db1ada70">Wave::numberDroneMax</a></div><div class="ttdeci">int numberDroneMax</div><div class="ttdef"><b>Definition</b> wave.h:41</div></div>
+<div class="ttc" id="aclass_wave_html_af5032ef5299963c8eb013434213a849d"><div class="ttname"><a href="../../d0/deb/class_wave.html#af5032ef5299963c8eb013434213a849d">Wave::numberRobot</a></div><div class="ttdeci">int numberRobot</div><div class="ttdef"><b>Definition</b> wave.h:45</div></div>
+<div class="ttc" id="aclass_wave_html_afdff596c33c3930cb0e884127b0ca0c9"><div class="ttname"><a href="../../d0/deb/class_wave.html#afdff596c33c3930cb0e884127b0ca0c9">Wave::numberTankMax</a></div><div class="ttdeci">int numberTankMax</div><div class="ttdef"><b>Definition</b> wave.h:35</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268e"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268e">EnemyType</a></div><div class="ttdeci">EnemyType</div><div class="ttdef"><b>Definition</b> wave.h:9</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268ea0cdf5daf87a76eb5e72fd82f6aa16b16"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea0cdf5daf87a76eb5e72fd82f6aa16b16">JETPACK</a></div><div class="ttdeci">@ JETPACK</div><div class="ttdef"><b>Definition</b> wave.h:14</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268ea22c5d86d2128a3eda1501d9dffcb49bc"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea22c5d86d2128a3eda1501d9dffcb49bc">KAMIKAZE</a></div><div class="ttdeci">@ KAMIKAZE</div><div class="ttdef"><b>Definition</b> wave.h:15</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268ea245cf9b83ecbf0bbcbf1ff236b75d518"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea245cf9b83ecbf0bbcbf1ff236b75d518">KRAKEN</a></div><div class="ttdeci">@ KRAKEN</div><div class="ttdef"><b>Definition</b> wave.h:18</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268ea99179e30a64d8f55e23d99ec83d82242"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268ea99179e30a64d8f55e23d99ec83d82242">SCOUT</a></div><div class="ttdeci">@ SCOUT</div><div class="ttdef"><b>Definition</b> wave.h:10</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268eaa358ca7fa1d0ecd64ea47ec38a6986d7"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaa358ca7fa1d0ecd64ea47ec38a6986d7">UFO</a></div><div class="ttdeci">@ UFO</div><div class="ttdef"><b>Definition</b> wave.h:17</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268eaa965658e6a84d5502df1c1987b0a8466"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaa965658e6a84d5502df1c1987b0a8466">GENERAL</a></div><div class="ttdeci">@ GENERAL</div><div class="ttdef"><b>Definition</b> wave.h:19</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268eaab4e9ade9893f0f07d38f017ad251c2e"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaab4e9ade9893f0f07d38f017ad251c2e">DRONE</a></div><div class="ttdeci">@ DRONE</div><div class="ttdef"><b>Definition</b> wave.h:16</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268eaabea9be20feeb2150a8ffbd68625beb4"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eaabea9be20feeb2150a8ffbd68625beb4">ROBOT</a></div><div class="ttdeci">@ ROBOT</div><div class="ttdef"><b>Definition</b> wave.h:20</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268eac3836cbde17213345125a14208b45813"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eac3836cbde17213345125a14208b45813">SAPPER</a></div><div class="ttdeci">@ SAPPER</div><div class="ttdef"><b>Definition</b> wave.h:12</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268eac421798d7f033c92c22ec2531e41d1cb"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eac421798d7f033c92c22ec2531e41d1cb">TANK</a></div><div class="ttdeci">@ TANK</div><div class="ttdef"><b>Definition</b> wave.h:13</div></div>
+<div class="ttc" id="awave_8h_html_ac3e413a86119db4b031458c7259e268eae4f60d4c0e7bc45d098fa5778fa18937"><div class="ttname"><a href="../../dc/d61/wave_8h.html#ac3e413a86119db4b031458c7259e268eae4f60d4c0e7bc45d098fa5778fa18937">SOLDIER</a></div><div class="ttdeci">@ SOLDIER</div><div class="ttdef"><b>Definition</b> wave.h:11</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="../../dc/d61/wave_8h.html">wave.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

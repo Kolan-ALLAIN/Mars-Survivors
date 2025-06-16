@@ -1,28 +1,36 @@
 #include "victoryscreen.h"
 #include "ui_victoryscreen.h"
 
+/**
+ * @brief Constructor of VictoryScreen.
+ *
+ * Initializes the UI, sets default values for score and time,
+ * configures LCD display styles, button styles, and connects signals.
+ *
+ * @param parent Parent widget pointer.
+ */
 VictoryScreen::VictoryScreen(QWidget *parent): QWidget(parent), ui(new Ui::VictoryScreen) {
     ui->setupUi(this);
     score = 0;
     time = 0.0;
     alreadyAdded = false;
 
-    //basse de donnée
+    // Database instance for leaderboard management
     d = new Database();
 
     QPalette lcdPalette;
-    lcdPalette.setColor(QPalette::Window, Qt::black);         // Fond noir
-    lcdPalette.setColor(QPalette::WindowText, Qt::white);     // Chiffres verts
+    lcdPalette.setColor(QPalette::Window, Qt::black);         // Black background
+    lcdPalette.setColor(QPalette::WindowText, Qt::white);     // White text for LCD
 
     for (QLCDNumber* lcd : {ui->lcdScore, ui->lcdTime}) {
-        lcd->setAutoFillBackground(true);                     // Appliquer la palette
+        lcd->setAutoFillBackground(true);                     // Apply palette
         lcd->setPalette(lcdPalette);
-        lcd->setSegmentStyle(QLCDNumber::Flat);               // Style plat (lisible, moderne)
-        lcd->setFrameStyle(QFrame::Box | QFrame::Plain);      // Cadre noir
-        lcd->setLineWidth(2);                                 // Épaisseur du cadre
+        lcd->setSegmentStyle(QLCDNumber::Flat);               // Flat segment style
+        lcd->setFrameStyle(QFrame::Box | QFrame::Plain);      // Black box frame
+        lcd->setLineWidth(2);                                  // Frame thickness
     }
 
-    // Style des boutons
+    // Button style sheet with orange theme
     QString buttonStyle = R"(
     QPushButton {
         border: 2px solid orange;
@@ -33,13 +41,13 @@ VictoryScreen::VictoryScreen(QWidget *parent): QWidget(parent), ui(new Ui::Victo
     }
 
     QPushButton:hover {
-        background-color: white; /* fond blanc au survol */
-        color: rgb(255, 165, 0);  /* texte orange au survol */
-        border: 2px solid rgb(255, 165, 0); /* garde la bordure orange */
+        background-color: white; /* white background on hover */
+        color: rgb(255, 165, 0);  /* orange text on hover */
+        border: 2px solid rgb(255, 165, 0); /* keep orange border */
     }
 
     QPushButton:pressed {
-        background-color: rgba(255, 165, 0, 0.6); /* orange plus clair pressé */
+        background-color: rgba(255, 165, 0, 0.6); /* lighter orange pressed */
     }
     )";
 
@@ -50,19 +58,34 @@ VictoryScreen::VictoryScreen(QWidget *parent): QWidget(parent), ui(new Ui::Victo
 
     QList<QLabel*> labels = this->findChildren<QLabel*>();
     for (QLabel* label : labels) {
-        label->setStyleSheet("background-color: rgba(255, 255, 255, 0);"); // fond transparent
+        label->setStyleSheet("background-color: rgba(255, 255, 255, 0);"); // transparent background
     }
 
-    // connect(ui->btnAddLeaderboard, SIGNAL(clicked(bool)), this, SLOT(addToLeaderboard()));
+    // Connect buttons to corresponding slots
+    // connect(ui->btnAddLeaderboard, SIGNAL(clicked(bool)), this, SLOT(addToLeaderboard())); // alternative syntax
     connect(ui->btnSeeLeaderboard, SIGNAL(clicked(bool)), parent, SLOT(goToLeaderboard()));
     connect(ui->btnHome, SIGNAL(clicked(bool)), parent, SLOT(goToHome()));
     connect(ui->btnAddLeaderboard, &QPushButton::clicked, this, &VictoryScreen::addToLeaderboard);
 }
 
+/**
+ * @brief Destructor.
+ *
+ * Cleans up the UI pointer.
+ */
 VictoryScreen::~VictoryScreen() {
     delete ui;
 }
 
+/**
+ * @brief Set the score and time values to display.
+ *
+ * Updates the LCD displays with the final score and elapsed time.
+ * Resets the flag to allow leaderboard addition.
+ *
+ * @param newScore Final player score.
+ * @param newTime Time taken to complete the game.
+ */
 void VictoryScreen::setValues(int newScore, double newTime) {
     score = newScore;
     ui->lcdScore->display(score);
@@ -70,11 +93,19 @@ void VictoryScreen::setValues(int newScore, double newTime) {
     ui->lcdTime->display(time);
     alreadyAdded = false;
 }
+
+/**
+ * @brief Paint the widget background.
+ *
+ * Overrides QWidget paintEvent to draw a custom background image,
+ * scaled to fill the widget area while preserving aspect ratio.
+ *
+ * @param event Paint event.
+ */
 void VictoryScreen::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
     QPixmap background(":/images/backgroundVictoire.png");
 
-    // Dessiner l'image à la taille du widget (scalée proprement)
     if (!background.isNull()) {
         QPixmap scaled = background.scaled(size(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
         painter.drawPixmap(0, 0, scaled);
@@ -83,20 +114,29 @@ void VictoryScreen::paintEvent(QPaintEvent *event) {
     QWidget::paintEvent(event);
 }
 
+/**
+ * @brief Add the current score and time to the leaderboard database.
+ *
+ * Inserts the player's name, score, and time into the leaderboard
+ * if not already added and if the player name is not empty.
+ * Provides UI feedback by disabling the button and changing its text.
+ */
 void VictoryScreen::addToLeaderboard() {
     if (!alreadyAdded && !ui->inputName->text().isEmpty()) {
         d->insertScoreandTime(ui->inputName->text(), score, time);
         alreadyAdded = true;
 
-        // Feedback visuel pour cette partie seulement
+        // Visual feedback
         ui->btnAddLeaderboard->setEnabled(false);
-        ui->btnAddLeaderboard->setText("Ajouté !");
+        ui->btnAddLeaderboard->setText("Added!");
 
-        qDebug() << "Score ajouté pour:" << ui->inputName->text();
-    } else if (ui->inputName->text().isEmpty()) {
-        qDebug() << "Nom vide, impossible d'ajouter au classement";
-        // Optionnel : afficher un message à l'utilisateur
-    } else {
-        qDebug() << "Déjà ajouté pour cette partie";
+        qDebug() << "Score added for:" << ui->inputName->text();
+    }
+    else if (ui->inputName->text().isEmpty()) {
+        qDebug() << "Empty name, cannot add to leaderboard";
+        // Optional: display user message
+    }
+    else {
+        qDebug() << "Already added for this game";
     }
 }

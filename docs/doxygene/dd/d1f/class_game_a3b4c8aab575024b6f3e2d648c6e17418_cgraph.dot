@@ -1,0 +1,23 @@
+digraph "Game::Game"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="LR";
+  Node1 [id="Node000001",label="Game::Game",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Constructs a new Game object."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="Game::gameLoop",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d1f/class_game.html#aede5f46c8c7bbbaf8459eeec397a11e7",tooltip="Main game loop executed at regular intervals."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="Game::endTimers",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d1f/class_game.html#acafb0c39faf3f890ae992e8420bf8cc2",tooltip="Stops the main game timer."];
+  Node2 -> Node4 [id="edge3_Node000002_Node000004",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="Building::getEnergyConsumption",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d2/dbd/class_building.html#aba5bff7431a04bc69f70972d683debfe",tooltip="Gets the current energy consumption of the building."];
+  Node2 -> Node5 [id="edge4_Node000002_Node000005",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="Game::playerLost",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d1f/class_game.html#aa3e093201bd0d5b5327e28dc3ff42b6c",tooltip=" "];
+  Node2 -> Node6 [id="edge5_Node000002_Node000006",color="steelblue1",style="solid",tooltip=" "];
+  Node6 [id="Node000006",label="Game::playerWon",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d1f/class_game.html#a01d260a1ce24e82095e29d7fb3a38943",tooltip=" "];
+  Node2 -> Node7 [id="edge6_Node000002_Node000007",color="steelblue1",style="solid",tooltip=" "];
+  Node7 [id="Node000007",label="Building::setDisabledState",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d2/dbd/class_building.html#a923f697aef2bffcf9974713abbbdb872",tooltip="Sets the disabled state of the building."];
+  Node2 -> Node8 [id="edge7_Node000002_Node000008",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="Game::spawnEnemies",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d1f/class_game.html#aa70e6e86ee23ee50be8077262627053f",tooltip="Spawns enemies of the specified type and count around the edges of the screen."];
+}

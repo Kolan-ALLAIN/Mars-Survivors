@@ -13,9 +13,10 @@ class Projectile {
         double speed = 10;
         bool touched = false;
         Game* gameRef; // pointeur vers Game
+        bool finished = false;
 
     public:
-        Projectile(Game* game, double buildX, double buildY, double width, double height);
+        Projectile(Game* game,int damage, double buildX, double buildY, double width, double height);
         virtual ~Projectile() {}
         Game* getGame();
         int getX();
@@ -25,6 +26,7 @@ class Projectile {
         bool hasTouched();
         void remove();
         virtual void update(double dt) = 0;
+        virtual bool isFinished() const { return finished;};
 };
 
 #endif // PROJECTILE_H

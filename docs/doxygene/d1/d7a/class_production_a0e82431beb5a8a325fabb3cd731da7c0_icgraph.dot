@@ -1,0 +1,13 @@
+digraph "Production::Production"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="Production::Production",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Constructor for the Production building."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="Extractor::Extractor",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d4/dae/class_extractor.html#a3b3bec9c41a6f8938ad9c0ad34b15aed",tooltip="Constructs an Extractor building."];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="SolarPanel::SolarPanel",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$de/dea/class_solar_panel.html#a62f6a2e2efe1732d7d45187c6f0c095f",tooltip="Constructor for the SolarPanel production building."];
+}

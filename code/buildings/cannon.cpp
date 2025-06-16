@@ -1,109 +1,57 @@
 #include "cannon.h"
 #include "game.h"
 
-Cannon::Cannon(Game* game,BuildingType type, int buildX, int buildY, int width, int height )
-    : Weapon(game,type, buildX, buildY, width, height)
+/**
+ * @brief Constructs a Cannon building.
+ *
+ * Initializes the cannon with parameters fetched from the database.
+ *
+ * @param game Pointer to the game instance.
+ * @param buildX X coordinate for the building's placement.
+ * @param buildY Y coordinate for the building's placement.
+ * @param orient Orientation the cannon faces.
+ */
+Cannon::Cannon(Game* game, int buildX, int buildY, Orientation orient)
+    : Weapon(game, CANNON, buildX, buildY, orient)
 {
-    // choper les infos de la BD !!!
-    defaultDelay = 0.8;
-    atkDelay = 0.8;
-    atkRange = 150;
-    firingCost = 1;
-    buildingCost = 50;
-    energyConsumption = 3;
-    maxHp = 80;
-    hp = 80;
-
-    double cannonCenterX = x + w / 2.0;
-    double cannonCenterY = y + h / 2.0;
-    Enemy* closestEnemy = nullptr;
-    double minDistance = std::numeric_limits<double>::max();
-    for (Enemy* e : *(getGame()->getEnemies()))
-    {
-        if (!e->isDead())
-        {
-            // Coordonnées du centre de l'ennemi
-            double enemyCenterX = e->getX() + e->getW() / 2.0;
-            double enemyCenterY = e->getY() + e->getH() / 2.0;
-
-            // Calcul de la distance
-            double distance = std::sqrt(std::pow(enemyCenterX - cannonCenterX, 2) + std::pow(enemyCenterY - cannonCenterY, 2));
-            if (distance < minDistance && distance < atkRange && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY)) {
-                minDistance = distance;       // Met à jour la distance minimale
-                closestEnemy = e;             // Met à jour l'ennemi le plus proche
-            }
-        }
-    }
-    targetEnemy = closestEnemy;
+    BuildingInfo info = game->getDb()->getBuildingInfo("cannon", 1);
+    path = info.path;
+    w = info.width;
+    h = info.height;
+    atkDmg = info.atk_dmg;
+    defaultDelay = info.atk_delay;
+    atkDelay = info.atk_delay;
+    atkAngle = info.atk_angle;
+    atkRange = info.atk_range;
+    firingCost = info.atk_cost;
+    buildingCost = info.building_cost;
+    energyConsumption = info.energy_consumption;
+    maxHp = info.hp;
+    hp = info.hp;
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("cannon", 2);
+    upgradeCost = info2.building_cost;
+    level = info.level;
+    locateNearestEnemy();
 }
 
+/**
+ * @brief Destructor.
+ */
 Cannon::~Cannon() {}
 
-bool Cannon::isEnemyInDirection(double enemyX, double enemyY, double cannonX, double cannonY)
-{
-    // Calcul des vecteurs relatifs (ennemi par rapport au canon)
-    double deltaX = enemyX - cannonX;
-    double deltaY = enemyY - cannonY;
-
-    // Déterminez si l'ennemi est dans la "tranche" angulaire de l'orientation du canon
-    // On peut utiliser des seuils ou des vérifications de signes
-
-    // AFAC CAR POUR TESTER !!!
-    return true;
-
-    switch (orientation)
-    {
-    case UP:
-        // L'ennemi doit être au-dessus du canon (deltaY négatif, car Y augmente vers le bas)
-        // On peut ajouter une petite marge (ex: abs(deltaX) < some_threshold) pour un cône
-        return deltaY < 0;
-    case DOWN:
-        // L'ennemi doit être en-dessous du canon
-        return deltaY > 0;
-    case LEFT:
-        // L'ennemi doit être à gauche du canon
-        return deltaX < 0;
-    case RIGHT:
-        // L'ennemi doit être à droite du canon
-        return deltaX > 0;
-    default:
-        return false; // Cas non géré ou orientation invalide
-    }
-}
-
+/**
+ * @brief Updates the cannon's state.
+ *
+ * Manages targeting, firing cooldown, and shooting logic.
+ *
+ * @param dt Time elapsed since last update (in seconds).
+ */
 void Cannon::update(double dt) {
-    if (!broken && !disabled)
-    {
-        // Coordonnées du centre du canon
-        double cannonCenterX = x + w / 2.0;
-        double cannonCenterY = y + h / 2.0;
-
+    if (!broken && !disabled) {
         if (targetEnemy == nullptr || targetEnemy->isDead()) {
-            Enemy* closestEnemy = nullptr;
-            double minDistance = std::numeric_limits<double>::max();
-            for (Enemy* e : *(getGame()->getEnemies()))
-            {
-                if (!e->isDead())
-                {
-                    // Coordonnées du centre de l'ennemi
-                    double enemyCenterX = e->getX() + e->getW() / 2.0;
-                    double enemyCenterY = e->getY() + e->getH() / 2.0;
-
-                    // Calcul de la distance
-                    double distance = std::sqrt(std::pow(enemyCenterX - cannonCenterX, 2) + std::pow(enemyCenterY - cannonCenterY, 2));
-                    if (distance < minDistance && isEnemyInDirection(enemyCenterX, enemyCenterY, cannonCenterX, cannonCenterY) && distance < atkRange  )
-                    {
-
-                        minDistance = distance;
-                        closestEnemy = e;
-
-                    }
-                }
-            }
-            targetEnemy = closestEnemy;
+            locateNearestEnemy();
         }
-        // C'est moche mais sa empêche de crash donc pas touche !
-        if (atkDelay - dt <= 0 ) {
+        if (atkDelay - dt <= 0) {
             if (targetEnemy != nullptr && !targetEnemy->isDead() && gameRef->consumeMatter(firingCost)) {
                 atkDelay = defaultDelay;
                 shoot();
@@ -115,19 +63,20 @@ void Cannon::update(double dt) {
     }
 }
 
-void Cannon::shoot()
-{
-    Game* theGame=getGame();
-    if (!targetEnemy || !getGame())
-        return; // Sécurité : pas de cible ou pas de contexte de jeu
+/**
+ * @brief Shoots a projectile towards the targeted enemy.
+ *
+ * Creates a Bullet object at the correct position based on orientation,
+ * then adds it to the game’s projectile list.
+ */
+void Cannon::shoot() {
+    if (!targetEnemy || !gameRef)
+        return;
 
-
-    // !!! J'ai mis 10 mais c'est ajustable !!!
     int bulletW = 5;
     int bulletH = 5;
-
-    int bulletX = x + w / 2 - bulletW / 2; // Par défaut : centre horizontal
-    int bulletY = y + h / 2 - bulletH / 2; // Par défaut : centre vertical
+    int bulletX = x + w / 2 - bulletW / 2;
+    int bulletY = y + h / 2 - bulletH / 2;
 
     switch (orientation) {
     case UP:
@@ -144,24 +93,35 @@ void Cannon::shoot()
         break;
     }
 
-    Bullet* bullet = new Bullet(theGame, bulletX, bulletY, 10, 10, targetEnemy);
-
-    // Ajouter au jeu
-    theGame->addProjectile(bullet);
+    Bullet* bullet = new Bullet(gameRef, atkDmg, bulletX, bulletY, bulletW, bulletH, targetEnemy, level);
+    gameRef->addProjectile(bullet);
 }
 
+/**
+ * @brief Attempts to upgrade the cannon to the next level.
+ *
+ * Checks if the player has enough resources (matter) and upgrades the building.
+ *
+ * @return true if upgrade succeeded, false otherwise.
+ */
 bool Cannon::upgrade() {
-    if (gameRef->consumeMatter(upgradeCost)) {
-        // Coefficient logarithmique décroissant
-        double factor = 1.0 + (1.75 / std::log(level + 2));  // log(2) ≈ 0.69 → factor ≈ 3.5 au niveau 1
-        atkDmg = static_cast<int>(atkDmg * factor);
-        int temp = maxHp;
-        maxHp = static_cast<int>(maxHp * factor);
-        hp += maxHp-temp;
-        level += 1;
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("cannon", level + 1);
+        path = info.path;
+        atkDmg = info.atk_dmg;
+        defaultDelay = info.atk_delay;
+        atkDelay = info.atk_delay;
+        atkAngle = info.atk_angle;
+        atkRange = info.atk_range;
+        firingCost = info.atk_cost;
+        buildingCost = info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("cannon", level + 2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
         return true;
     }
     return false;
 }
-
-

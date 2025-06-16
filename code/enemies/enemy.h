@@ -1,11 +1,15 @@
-// enemy.h
 #ifndef ENEMIES_H
 #define ENEMIES_H
 
 #include <vector>
+#include "effects/shockwave.h"
+#include "effects/stun.h"
+#include "effects/slowdown.h"
+#include "effects/burn.h"
 
 // Forward declaration for Building to avoid circular dependencies
 // The full definition of Building will be included in enemy.cpp and soldier.cpp
+#include <qDebug>
 class Building;
 class Game;
 
@@ -19,21 +23,23 @@ class Enemy {
     protected:
         double x;
         double y;
-        int width;
-        int height;
+        int w;
+        int h;
         int hp;
         int maxHp;
-        int speed; // Vitesse de déplacement
+        int spd; // Vitesse de déplacement
         double atkDelay;
-        double defaultAtkDelay;
-        int damage;           // Dégâts infligés par l'ennemi
+        double defaultDelay;
+        int dmg = 0;           // Dégâts infligés par l'ennemi
         EnemyCategory category; // Catégorie de l'ennemi
-        Building* currentTarget;
+        Building* targetBuilding;
         Game *gameRef;
-        bool isAtk=false;
+        bool attacking = false;
+        std::vector<Effect*> effects;
+        QString path = ":/images/batiments/texturebug.png";
 
     public:
-        Enemy(Game *game, int startX, int startY, int w, int h, int health, int spd, int dmg, EnemyCategory cat);
+        Enemy(Game *game, int startX, int startY, EnemyCategory cat);
         virtual ~Enemy() {}
         virtual void update(double dt) = 0;
         void receiveDamage(int amount);
@@ -42,10 +48,19 @@ class Enemy {
         int getMaxHp() const;
         double getX() const;
         double getY() const;
-        int getW() const;
-        int getH() const;
-        bool getIsAtk();
-        Building* getCurrentTarget() const;
+        int getWidth() const;
+        int getHeight() const;
+        double getPercentHp();
+        bool isAttacking();
+        Building* getTargetBuilding() const;
+        std::vector<Effect*> getEffects();
+        void addEffect(Effect * aEffect);
+        virtual void onDeath();
+        virtual void receiveHealing(double amount);
+        EnemyCategory getCategory() const;
+        Building* currentTarget;
+        virtual int getScoreValue();
+        QString getPath();
 };
 
 #endif // ENEMIES_H

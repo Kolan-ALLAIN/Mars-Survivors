@@ -1,0 +1,15 @@
+digraph "BuildingProjectile::BuildingProjectile"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="BuildingProjectile\l::BuildingProjectile",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Constructs a projectile launched by a building targeting an enemy."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="Bullet::Bullet",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d2/dbe/class_bullet.html#a37faf6b704bfb572390dad58524f29f6",tooltip="Constructor of the Bullet class, a projectile fired by a building targeting an enemy."];
+  Node1 -> Node3 [id="edge2_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="Missile::Missile",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d5/ded/class_missile.html#aa17caeaea977ded1c90cb7b65042752e",tooltip="Constructor for the Missile class, projectile fired by buildings targeting enemies."];
+  Node1 -> Node4 [id="edge3_Node000001_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="ShockwaveGrenade::Shockwave\lGrenade",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$d8/d35/class_shockwave_grenade.html#a07d5fbfc10aab3a949b4a4df0129b4d8",tooltip="Constructor for ShockwaveGrenade."];
+}

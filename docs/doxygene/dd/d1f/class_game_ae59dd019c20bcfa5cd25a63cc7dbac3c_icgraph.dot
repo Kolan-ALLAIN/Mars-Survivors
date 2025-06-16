@@ -1,0 +1,19 @@
+digraph "Game::isLocationAvailable"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  rankdir="RL";
+  Node1 [id="Node000001",label="Game::isLocationAvailable",height=0.2,width=0.4,color="gray40", fillcolor="grey60", style="filled", fontcolor="black",tooltip="Checks whether a specified rectangular area is available for placing an obstacle."];
+  Node1 -> Node2 [id="edge1_Node000001_Node000002",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node2 [id="Node000002",label="Game::build",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d1f/class_game.html#ac5557835a8ce68056b64a15da285a5bb",tooltip="Attempts to build a building of the given type at the specified position and orientation."];
+  Node2 -> Node3 [id="edge2_Node000002_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node3 [id="Node000003",label="Game::generateObstaclesIn\lChunk",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d1f/class_game.html#a4d57df808ce86556ef43176c6df10ba3",tooltip="Game generateObstaclesInChunk."];
+  Node3 -> Node4 [id="edge3_Node000003_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node4 [id="Node000004",label="GameDisplay::GameDisplay",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$da/de1/class_game_display.html#a5ca4330d721a31394fde2ea7abd218f0",tooltip="Constructor of the GameDisplay class."];
+  Node4 -> Node4 [id="edge4_Node000004_Node000004",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node3 [id="edge5_Node000001_Node000003",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node5 [id="edge6_Node000001_Node000005",dir="back",color="steelblue1",style="solid",tooltip=" "];
+  Node5 [id="Node000005",label="Game::isLocationAvailable",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$dd/d1f/class_game.html#ab92afaa63a64090b2d9b6e16c12ae266",tooltip="Checks if the location for a given obstacle is available."];
+}

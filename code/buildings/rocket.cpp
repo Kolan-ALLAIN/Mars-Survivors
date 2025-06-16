@@ -3,36 +3,49 @@
 
 const int MAX_ROCKET_LEVEL = 4;
 
-Rocket::Rocket(Game* game,BuildingType type, int buildX, int buildY, int width, int height)
-    : Building(game,type, buildX, buildY, width, height),
-    upgradeEnergyCost(75) // Initialize Rocket-specific attribute (example value)
+/**
+ * @brief Constructor for the Rocket building.
+ *
+ * Initializes the Rocket with data from the building database at level 1.
+ *
+ * @param game Pointer to the current game instance.
+ * @param buildX X coordinate where the Rocket is built.
+ * @param buildY Y coordinate where the Rocket is built.
+ */
+Rocket::Rocket(Game* game, int buildX, int buildY)
+    : Building(game, ROCKET, buildX, buildY)
 {
-    hp = 150;
-    maxHp = 150;
-    broken = false;
-    disabled = false;
-    energyConsumption = 0;
-    buildingCost = 0;
-    level = 1;
-    repairCost = 100;
+    BuildingInfo info = game->getDb()->getBuildingInfo("rocket", 1);
+    hp = info.hp;
+    maxHp = info.hp;
+    w = info.width;
+    h = info.height;
+    energyConsumption = info.energy_consumption;
+    buildingCost = info.building_cost;
+    level = info.level;
+    type = info.type;
+    BuildingInfo info2 = game->getDb()->getBuildingInfo("rocket", 2);
+    upgradeCost = info2.building_cost;
+    path = info.path;
 }
 
+/**
+ * @brief Destructor for the Rocket building.
+ */
 Rocket::~Rocket() {}
 
-int Rocket::getUpgradeEnergyCost() const {
-    return upgradeEnergyCost;
-}
-
-void Rocket::setUpgradeEnergyCost(int cost) {
-    upgradeEnergyCost = cost;
-}
-
+/**
+ * @brief Updates the Rocket building state.
+ *
+ * This method should implement Rocket-specific update logic such as:
+ * - Countdown to launch
+ * - Checking launch conditions
+ * - Consuming resources over time
+ * - Handling animations
+ *
+ * @param dt The elapsed time since the last frame (delta time).
+ */
 void Rocket::update(double dt) {
-    // Prevent updates if the rocket is disabled or broken
-    if (isBroken()) {
-        Obstacle::fuseBreak = true;
-    }
-
     // Implement Rocket-specific update logic here.
     // This could involve:
     // - Countdown to launch
@@ -47,17 +60,25 @@ void Rocket::update(double dt) {
     // }
 }
 
+/**
+ * @brief Upgrades the Rocket building to the next level.
+ *
+ * Updates the Rocket's attributes based on the new level if resources are available.
+ *
+ * @return True if the upgrade succeeded, false otherwise.
+ */
 bool Rocket::upgrade() {
-    // Example implementation for leveling up:
-    // (Assuming MAX_ROCKET_LEVEL is defined, e.g., as a global const or static member)
-    if (level < MAX_ROCKET_LEVEL
-        && gameRef->consumeMatter(upgradeCost)
-        && gameRef->getAvailableEnergy() >= getUpgradeEnergyCost())
-    {
-        energyConsumption += upgradeEnergyCost;
-        level++;
-        maxHp += 50;
-        hp = maxHp;
+    if (gameRef->consumeMatter(upgradeCost + getRepairCost()) && level < 4) {
+        BuildingInfo info = gameRef->getDb()->getBuildingInfo("rocket", level+1);
+        path = info.path;
+        buildingCost += info.building_cost;
+        energyConsumption = info.energy_consumption;
+        maxHp = info.hp;
+        hp = info.hp;
+        BuildingInfo info2 = gameRef->getDb()->getBuildingInfo("rocket", level+2);
+        upgradeCost = info2.building_cost;
+        level = info.level;
+        return true;
     }
     return false;
 }

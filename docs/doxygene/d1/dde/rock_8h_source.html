@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>mars-survivors:  Fichier source de code/buildings/rock.h</title>
+<link href="../../tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../jquery.js"></script>
+<script type="text/javascript" src="../../dynsections.js"></script>
+<script type="text/javascript" src="../../clipboard.js"></script>
+<link href="../../navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../navtreedata.js"></script>
+<script type="text/javascript" src="../../navtree.js"></script>
+<script type="text/javascript" src="../../cookie.js"></script>
+<link href="../../search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="../../search/searchdata.js"></script>
+<script type="text/javascript" src="../../search/search.js"></script>
+<link href="../../doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">mars-survivors
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "../../search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="../../menudata.js"></script>
+<script type="text/javascript" src="../../menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('../../',true,false,'search.php','Recherche',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('d1/dde/rock_8h_source.html','../../',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">rock.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="../../d1/dde/rock_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef ROCK_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define ROCK_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="../../d3/dc8/obstacle_8h.html">obstacle.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="../../d5/d95/building_8h.html">building.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="foldopen" id="foldopen00007" data-start="{" data-end="};">
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="../../d2/d7c/class_rock.html">    7</a></span><span class="keyword">class </span><a class="code hl_function" href="../../d2/d7c/class_rock.html#a50e1b305a2fb7e26f5b5271e777cd4a4">Rock</a> : <span class="keyword">public</span> <a class="code hl_function" href="../../d9/df0/class_obstacle.html#a957a5cd9189fcbbda5d5882d0b154528">Obstacle</a></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>{</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="../../d2/d7c/class_rock.html#afad7dcd2d27e3a5009ff8db5248b421a">   10</a></span>    QString <a class="code hl_variable" href="../../d2/d7c/class_rock.html#afad7dcd2d27e3a5009ff8db5248b421a">imagePath</a>;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <a class="code hl_function" href="../../d2/d7c/class_rock.html#a50e1b305a2fb7e26f5b5271e777cd4a4">Rock</a>(<a class="code hl_class" href="../../dd/d1f/class_game.html">Game</a>* game, <a class="code hl_enumeration" href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4">BuildingType</a> buildType, <span class="keywordtype">int</span> buildX, <span class="keywordtype">int</span> buildY);</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="../../d2/d7c/class_rock.html#a7038605d679138628d5e8951aa7b044e">   13</a></span>    QString <a class="code hl_function" href="../../d2/d7c/class_rock.html#a7038605d679138628d5e8951aa7b044e">getPath</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="../../d2/d7c/class_rock.html#afad7dcd2d27e3a5009ff8db5248b421a">imagePath</a>; }</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>};</div>
+</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#endif </span><span class="comment">// ROCK_H</span></div>
+<div class="ttc" id="abuilding_8h_html"><div class="ttname"><a href="../../d5/d95/building_8h.html">building.h</a></div></div>
+<div class="ttc" id="abuilding_8h_html_aba2b45f536f3c9719aea96bb472784a4"><div class="ttname"><a href="../../d5/d95/building_8h.html#aba2b45f536f3c9719aea96bb472784a4">BuildingType</a></div><div class="ttdeci">BuildingType</div><div class="ttdef"><b>Definition</b> building.h:8</div></div>
+<div class="ttc" id="aclass_game_html"><div class="ttname"><a href="../../dd/d1f/class_game.html">Game</a></div><div class="ttdef"><b>Definition</b> game.h:67</div></div>
+<div class="ttc" id="aclass_obstacle_html_a957a5cd9189fcbbda5d5882d0b154528"><div class="ttname"><a href="../../d9/df0/class_obstacle.html#a957a5cd9189fcbbda5d5882d0b154528">Obstacle::Obstacle</a></div><div class="ttdeci">Obstacle(Game *game, int buildX, int buildY)</div><div class="ttdef"><b>Definition</b> obstacle.cpp:10</div></div>
+<div class="ttc" id="aclass_rock_html_a50e1b305a2fb7e26f5b5271e777cd4a4"><div class="ttname"><a href="../../d2/d7c/class_rock.html#a50e1b305a2fb7e26f5b5271e777cd4a4">Rock::Rock</a></div><div class="ttdeci">Rock(Game *game, BuildingType buildType, int buildX, int buildY)</div><div class="ttdef"><b>Definition</b> rock.cpp:4</div></div>
+<div class="ttc" id="aclass_rock_html_a7038605d679138628d5e8951aa7b044e"><div class="ttname"><a href="../../d2/d7c/class_rock.html#a7038605d679138628d5e8951aa7b044e">Rock::getPath</a></div><div class="ttdeci">QString getPath() const</div><div class="ttdef"><b>Definition</b> rock.h:13</div></div>
+<div class="ttc" id="aclass_rock_html_afad7dcd2d27e3a5009ff8db5248b421a"><div class="ttname"><a href="../../d2/d7c/class_rock.html#afad7dcd2d27e3a5009ff8db5248b421a">Rock::imagePath</a></div><div class="ttdeci">QString imagePath</div><div class="ttdef"><b>Definition</b> rock.h:10</div></div>
+<div class="ttc" id="aobstacle_8h_html"><div class="ttname"><a href="../../d3/dc8/obstacle_8h.html">obstacle.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="../../dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="../../dir_ad2e6ad45869f95073caa3e7363ab57e.html">buildings</a></li><li class="navelem"><a href="../../d1/dde/rock_8h.html">rock.h</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="../../doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

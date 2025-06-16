@@ -17,24 +17,26 @@ enum BuildingType {
     ROCKET,
     WALL,
     SOLAR,
-    EXTRACTOR
+    EXTRACTOR,
+    ROCK,
+    NONE
 };
 
 class Building: public Obstacle {
     protected:
         BuildingType type;
-        int repairCost;
         int hp;
         int maxHp;
         bool broken = false;
         bool disabled = false;
-        int energyConsumption = 0;
+        int energyConsumption = 0;  // Par défaut, à modifier dans les classes filles
         int buildingCost;
         int upgradeCost;
-        int level;
+        int level = 1;
+        QString path = ":/images/batiments/texturebug.png";
 
     public:
-        Building(Game* game,BuildingType type,int buildX, int buildY, int width, int height);
+        Building(Game* game, BuildingType buildType, int buildX, int buildY);
         virtual ~Building() {}
         int getHp();
         int getMaxHp();
@@ -48,10 +50,12 @@ class Building: public Obstacle {
         bool repair();
         void setDisabledState(bool state);
         int getUserDestroyResources();
-        virtual BuildingType getType() = 0;
+        BuildingType getType();
         virtual bool upgrade() = 0;
         virtual void update(double dt) = 0;
         void receiveDamage(int amount);
+        QString getPath();
+        QString getName();
 };
 
 #endif // BUILDING_H
