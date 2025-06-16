@@ -76,7 +76,7 @@ class Game: public QObject {
         double waveCountdown = 90.0;
         double defaultWaveCoutdown = 20.;
         int score = 0;
-        std::vector<Enemy *> *enemies;
+
         std::vector<Obstacle *> *obstacles;
         std::vector<Projectile*> *projectiles;
         std::map<std::pair<int, int>, Obstacle *> cases;
@@ -146,6 +146,7 @@ class Game: public QObject {
         void lauchRocket();
         QSet<QPoint> exploredChunks;
         const int CHUNK_SIZE = 300;
+        std::vector<Enemy *> *enemies;
 
 
     signals:

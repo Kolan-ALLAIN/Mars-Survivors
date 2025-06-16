@@ -322,7 +322,7 @@ void GameDisplay::init() {
     // =====================================================================
     // TEST PROGRAM !!!
     // =====================================================================
-    /*
+
     game->addMatter(999999999);
     game->build(CANNON, 300, 300);
     game->build(MINIGUN, 400, 300);
@@ -333,7 +333,19 @@ void GameDisplay::init() {
     game->build(FLAMETHROWER, 900, 300);
     game->build(SOLAR, 1000, 300);
     game->build(EXTRACTOR, 1100, 300);
-    game->build(SPADEFLOOR, 1200, 300);
+    game->build(SPADEFLOOR, 1200, 260);
+    game->build(WALL, 1200, 300);
+
+    game->enemies->push_back(new Soldier(game, 300, 150));
+    game->enemies->push_back(new Soldier(game, 400, 150));
+    game->enemies->push_back(new Soldier(game, 500, 150));
+    game->enemies->push_back(new Soldier(game, 600, 150));
+    game->enemies->push_back(new Soldier(game, 700, 150));
+    game->enemies->push_back(new Soldier(game, 800, 150));
+    game->enemies->push_back(new Soldier(game, 900, 150));
+    game->enemies->push_back(new Soldier(game, 1000, 150));
+    game->enemies->push_back(new Soldier(game, 1100, 150));
+    game->enemies->push_back(new Soldier(game, 1200, 150));
 
     game->build(SOLAR, 1000, 30000);
     game->build(SOLAR, 1100, 30000);
@@ -391,7 +403,7 @@ void GameDisplay::init() {
     game->build(SOLAR, 6700, 30000);
     game->build(SOLAR, 6800, 30000);
     game->build(SOLAR, 6900, 30000);
-*/
+
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
