@@ -317,6 +317,7 @@ GameDisplay::~GameDisplay() {
 void GameDisplay::init() {
     theInterfaceBuilding->target = nullptr;
     game->build(ROCKET, 400, 400);
+    game->addMatter(100000);
 
     // =====================================================================
     // TEST PROGRAM !!!
@@ -325,19 +326,21 @@ void GameDisplay::init() {
 
 
 
-    // // Bas droite
-    // game->spawnEnemies(SAPPER, 1000, 640);
-    // game->spawnEnemies(KAMIKAZE, 1030, 670);
+     // Bas droite
+     game->spawnEnemies(SAPPER, 1000, 640);
+     game->spawnEnemies(KAMIKAZE, 1030, 670);
+     game->build(EXTRACTOR,800, 560);
+     game->build(CANNON, 920, 560);
+
 
     // // Bas gauche
-    // game->spawnEnemies(GENERAL, 50, 670);
-    // game->spawnEnemies(UFO, 80, 640);
+    game->spawnEnemies(GENERAL, 50, 670);
+    game->spawnEnemies(SOLDIER, 80, 640);
+    game->build(WALL,       150, 580); // Mur
 
     // // Haut gauche - les restants
-    // game->spawnEnemies(SCOUT, 50, 50);
-    // game->spawnEnemies(JETPACK, 80, 80);
-    // game->spawnEnemies(KRAKEN, 110, 110);
-    // game->spawnEnemies(ROBOT, 140, 140);
+    game->spawnEnemies(ROBOT, 140, 140);
+    game->build(ROCKETLAUNCHER, 200, 200);
 
 
 
@@ -345,8 +348,6 @@ void GameDisplay::init() {
     game->build(SPADEFLOOR, 940, 80); // Sol de piques
     game->build(WALL,       900, 80); // Mur
     game->build(CANNON,      800, 80); // Panneau solaire
-
-    // Haut droite - ENNEMIS
     game->spawnEnemies(UFO, 1030, 80);    // aligné
     game->spawnEnemies(SOLDIER, 1000, 80);  // aligné
     game->spawnEnemies(TANK, 1080, 80);      // aligné
