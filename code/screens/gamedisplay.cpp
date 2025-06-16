@@ -322,6 +322,7 @@ void GameDisplay::init() {
     // =====================================================================
     // TEST PROGRAM !!!
     // =====================================================================
+    /*
     game->addMatter(999999999);
     game->build(CANNON, 300, 300);
     game->build(MINIGUN, 400, 300);
@@ -390,6 +391,7 @@ void GameDisplay::init() {
     game->build(SOLAR, 6700, 30000);
     game->build(SOLAR, 6800, 30000);
     game->build(SOLAR, 6900, 30000);
+*/
     /*
     std::vector<Enemy *> *g = game->getEnemies();
     std::vector<Obstacle *> *h = game->getObstacles();
