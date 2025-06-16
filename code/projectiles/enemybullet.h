@@ -15,7 +15,6 @@ public:
 
 private:
     double speed;
-    int dmg;
     int level;
 };
 
