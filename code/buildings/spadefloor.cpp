@@ -50,7 +50,7 @@ void SpadeFloor::update(double dt) {
         if (atkDelay <= 0) {
             std::vector<Enemy*>* allEnemies = gameRef->getEnemies();
             for (Enemy* enemy : *allEnemies) {
-                if (enemy && !enemy->isDead()) {
+                if (enemy && !enemy->isDead() && enemy->getCategory()!=FLYING) {
                     double enemyCenterX = enemy->getX() + enemy->getWidth() / 2.0;
                     double enemyCenterY = enemy->getY() + enemy->getHeight() / 2.0;
 
