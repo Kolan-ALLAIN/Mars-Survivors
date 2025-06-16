@@ -130,12 +130,13 @@ void Ufo::update(double dt) {
                 // In range and ready to shoot
                 double missileX = x + w / 2.0 - 8;
                 double missileY = y + h / 2.0 - 8;
-
+                qDebug() << dmg;
                 EnemyBullet* missile = new EnemyBullet(gameRef, dmg, missileX, missileY, 16, 16, targetBuilding);
                 gameRef->addProjectile(missile);
 
                 atkDelay = defaultDelay;
                 attacking = true;
+
             } else {
                 // Waiting for attack cooldown
                 atkDelay -= dt;

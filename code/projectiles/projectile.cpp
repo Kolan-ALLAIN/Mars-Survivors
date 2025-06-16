@@ -1,4 +1,5 @@
 #include "projectile.h"
+#include <QDebug>
 
 /**
  * @brief Constructor for the Projectile base class.
@@ -17,6 +18,7 @@ Projectile::Projectile(Game* game, int damage, double buildX, double buildY, dou
     y = buildY;
     w = width;
     h = height;
+    qDebug() << damage;
     dmg = damage;
 }
 

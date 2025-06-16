@@ -6,8 +6,9 @@
 
 // Constructeur
 EnemyBullet::EnemyBullet(Game* game, int damage, double buildX, double buildY, double width, double height, Building* itsTarget)
-    : EnemyProjectile(game,damage, buildX, buildY, width, height, itsTarget)
+    : EnemyProjectile(game, damage, buildX, buildY, width, height, itsTarget)
 {
+    qDebug() << "EnemyBullet constructed with dmg = " << damage;
     speed = 150.0;
 }
 
@@ -16,16 +17,14 @@ EnemyBullet::~EnemyBullet() {}
 
 void EnemyBullet::update(double dt)
 {
-    // Si aucune cible valide ou déjà touché
     if (!target || target->isBroken() || touched) {
+        // std::cout << "No valid target or already touched." << std::endl;
         touched = true;
         return;
     }
 
-    // Coordonnées centre des objets
     double centerBulletX = x + w / 2.0;
     double centerBulletY = y + h / 2.0;
-
     double centerTargetX = target->getX() + target->getWidth() / 2.0;
     double centerTargetY = target->getY() + target->getHeight() / 2.0;
 
@@ -34,12 +33,15 @@ void EnemyBullet::update(double dt)
     double distance = std::sqrt(dx * dx + dy * dy);
     double stepDistance = speed * dt;
 
+    //std::cout << "Updating bullet: dist = " << distance << ", step = " << stepDistance << std::endl;
+
     if (distance <= stepDistance + std::numeric_limits<double>::epsilon()) {
-        // Collision : applique les dégâts
+        //std::cout << "Bullet hit target, applying " << dmg << " damage." << std::endl;
         target->receiveDamage(dmg);
         touched = true;
 
         if (target->isBroken()) {
+            //std::cout << "Target is broken!" << std::endl;
             int temp = gameRef->getGameScore();
             gameRef->setScore(temp + 10);
         }

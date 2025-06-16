@@ -126,7 +126,7 @@ class Game: public QObject {
         void endTimers();
         bool consumeMatter(int matter);
         void addProjectile(Projectile* projectile);
-        void spawnEnemies(EnemyType type, int nb);
+        void spawnEnemies(EnemyType type, int x, int y);
         bool isWaveComplete();
         Wave getWave();
         void addExplosion(double impactCenterX,double impactCenterY, int range, QColor color);

@@ -184,15 +184,15 @@ void Game::gameLoop() {
             wave.increaseWave();
             wave.increaseWave();
             waveCountdown = defaultWaveCoutdown ;
-            spawnEnemies(SCOUT, wave.getNumberScout());
-            spawnEnemies(SOLDIER, wave.getNumberSoldier());
-            spawnEnemies(SAPPER, wave.getNumberSapper());
-            spawnEnemies(TANK, wave.getNumberTank());
-            spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
-            spawnEnemies(DRONE, wave.getNumberDrone());
-            spawnEnemies(UFO, wave.getNumberUFO());
-            spawnEnemies(JETPACK, wave.getNumberJetPack());
-            spawnEnemies(ROBOT, 1);
+            // spawnEnemies(SCOUT, wave.getNumberScout());
+            // spawnEnemies(SOLDIER, wave.getNumberSoldier());
+            // spawnEnemies(SAPPER, wave.getNumberSapper());
+            // spawnEnemies(TANK, wave.getNumberTank());
+            // spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
+            // spawnEnemies(DRONE, wave.getNumberDrone());
+            // spawnEnemies(UFO, wave.getNumberUFO());
+            // spawnEnemies(JETPACK, wave.getNumberJetPack());
+            // spawnEnemies(ROBOT, 1);
         }
     }
     if (!lastWave) {
@@ -208,16 +208,16 @@ void Game::gameLoop() {
         score += 50;
         if (wave.getWaveNumber() != WAVE_MAX - 1) {
             waveCountdown = defaultWaveCoutdown ;
-            spawnEnemies(SCOUT, wave.getNumberScout());
-            spawnEnemies(SOLDIER, wave.getNumberSoldier());
-            spawnEnemies(SAPPER, wave.getNumberSapper());
-            spawnEnemies(TANK, wave.getNumberTank());
-            spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
-            spawnEnemies(DRONE, wave.getNumberDrone());
-            spawnEnemies(UFO, wave.getNumberUFO());
-            spawnEnemies(JETPACK, wave.getNumberJetPack());
-            spawnEnemies(KRAKEN, wave.getNumberKraken());
-            spawnEnemies(GENERAL, wave.getNumberGeneral());
+            // spawnEnemies(SCOUT, wave.getNumberScout());
+            // spawnEnemies(SOLDIER, wave.getNumberSoldier());
+            // spawnEnemies(SAPPER, wave.getNumberSapper());
+            // spawnEnemies(TANK, wave.getNumberTank());
+            // spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
+            // spawnEnemies(DRONE, wave.getNumberDrone());
+            // spawnEnemies(UFO, wave.getNumberUFO());
+            // spawnEnemies(JETPACK, wave.getNumberJetPack());
+            // spawnEnemies(KRAKEN, wave.getNumberKraken());
+            // spawnEnemies(GENERAL, wave.getNumberGeneral());
         }
     }
 
@@ -658,89 +658,45 @@ double Game::getDefaultWaveCountdown() {
  * @param type Type of enemy to spawn.
  * @param nb Number of enemies to spawn.
  */
-void Game::spawnEnemies(EnemyType type, int nb)
+void Game::spawnEnemies(EnemyType type, int x, int y)
 {
-    const int SCREEN_WIDTH = 1080;
-    const int SCREEN_HEIGHT = 720;
-    int x, y;
-
-    random_device rd;
-    default_random_engine eng(rd());
-    uniform_int_distribution<int> distr(0, 3);
-    uniform_int_distribution<int> distrX(0, SCREEN_WIDTH);
-    uniform_int_distribution<int> distrY(0, SCREEN_HEIGHT);
-
-    // Définir une taille de décalage pour chaque type d'ennemi
-    int offset = 16;
+    // Créer dynamiquement le bon type d'ennemi à une position fixe
     switch (type) {
-    case SOLDIER: offset = 32; break;
+    case SOLDIER:
+        enemies->push_back(new Soldier(this, x, y));
+        break;
+    case SCOUT:
+        enemies->push_back(new Scout(this, x, y));
+        break;
+    case KAMIKAZE:
+        enemies->push_back(new Kamikaze(this, x, y));
+        break;
+    case SAPPER:
+        enemies->push_back(new Sapper(this, x, y));
+        break;
     case TANK:
-    case UFO: offset = 48; break;
+        enemies->push_back(new Tank(this, x, y));
+        break;
+    case UFO:
+        enemies->push_back(new Ufo(this, x, y));
+        break;
+    case JETPACK:
+        enemies->push_back(new JetPack(this, x, y));
+        break;
+    case DRONE:
+        enemies->push_back(new Drone(this, x, y));
+        break;
     case GENERAL:
-    case ROBOT: offset = 64; break;
-    case KRAKEN: offset = 96; break;
-    default: offset = 16; break;
-    }
-
-    for (int i = 0; i < nb; i++) {
-        switch (distr(eng)) {
-        case 0: // gauche
-            x = -offset;
-            y = distrY(eng);
-            break;
-        case 1: // droite
-            x = SCREEN_WIDTH;
-            y = distrY(eng);
-            break;
-        case 2: // haut
-            y = -offset;
-            x = distrX(eng);
-            break;
-        case 3: // bas
-            y = SCREEN_HEIGHT;
-            x = distrX(eng);
-            break;
-        default:
-            return;
-        }
-        // Créer dynamiquement le bon type d'ennemi
-        switch (type) {
-        case SOLDIER:
-            enemies->push_back(new Soldier(this, x, y));
-            break;
-        case SCOUT:
-            enemies->push_back(new Scout(this, x, y));
-            break;
-        case KAMIKAZE:
-            enemies->push_back(new Kamikaze(this, x, y));
-            break;
-        case SAPPER:
-            enemies->push_back(new Sapper(this, x, y));
-            break;
-        case TANK:
-            enemies->push_back(new Tank(this, x, y));
-            break;
-        case UFO:
-            enemies->push_back(new Ufo(this, x, y));
-            break;
-        case JETPACK:
-            enemies->push_back(new JetPack(this, x, y));
-            break;
-        case DRONE:
-            enemies->push_back(new Drone(this, x, y));
-            break;
-        case GENERAL:
-            enemies->push_back(new General(this, x, y));
-            break;
-        case KRAKEN:
-            enemies->push_back(new Kraken(this, x, y));
-            break;
-        case ROBOT:
-            enemies->push_back(new Robot(this, x, y));
-            break;
-        default:
-            break;
-        }
+        enemies->push_back(new General(this, x, y));
+        break;
+    case KRAKEN:
+        enemies->push_back(new Kraken(this, x, y));
+        break;
+    case ROBOT:
+        enemies->push_back(new Robot(this, x, y));
+        break;
+    default:
+        break;
     }
 }
 

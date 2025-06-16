@@ -317,7 +317,6 @@ GameDisplay::~GameDisplay() {
 void GameDisplay::init() {
     theInterfaceBuilding->target = nullptr;
     game->build(ROCKET, 400, 400);
-    game->spawnEnemies(SOLDIER, 2);
 
     // =====================================================================
     // TEST PROGRAM !!!
@@ -325,6 +324,32 @@ void GameDisplay::init() {
 
 
 
+
+    // // Bas droite
+    // game->spawnEnemies(SAPPER, 1000, 640);
+    // game->spawnEnemies(KAMIKAZE, 1030, 670);
+
+    // // Bas gauche
+    // game->spawnEnemies(GENERAL, 50, 670);
+    // game->spawnEnemies(UFO, 80, 640);
+
+    // // Haut gauche - les restants
+    // game->spawnEnemies(SCOUT, 50, 50);
+    // game->spawnEnemies(JETPACK, 80, 80);
+    // game->spawnEnemies(KRAKEN, 110, 110);
+    // game->spawnEnemies(ROBOT, 140, 140);
+
+
+
+    // Haut droite - BUILDINGS
+    game->build(SPADEFLOOR, 940, 80); // Sol de piques
+    game->build(WALL,       900, 80); // Mur
+    game->build(CANNON,      800, 80); // Panneau solaire
+
+    // Haut droite - ENNEMIS
+    game->spawnEnemies(UFO, 1030, 80);    // aligné
+    game->spawnEnemies(SOLDIER, 1000, 80);  // aligné
+    game->spawnEnemies(TANK, 1080, 80);      // aligné
 
     /*
     std::vector<Enemy *> *g = game->getEnemies();
@@ -1731,7 +1756,7 @@ void GameDisplay::drawEnemies(QPainter *painter)
                 {
                     double dx = (target->getX() + target->getWidth() / 2.0) - (enemy->getX() + enemy->getWidth() / 2.0);
                     double dy = (target->getY() + target->getHeight() / 2.0) - (enemy->getY() + enemy->getHeight() / 2.0);
-                    angle = std::atan2(dy, dx) * 180.0 / M_PI + 95.0;
+                    angle = std::atan2(dy, dx) * 180.0 / M_PI - 95.0;
                 }
 
                 // Appliquer la rotation et dessiner l'image
