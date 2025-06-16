@@ -29,7 +29,6 @@ Game::Game(QObject *parent): QObject{parent} {
     enemies = new std::vector<Enemy *>;
     obstacles = new std::vector<Obstacle *>;
     projectiles = new std::vector<Projectile *>;
-
     connect(timer, SIGNAL(timeout()), this, SLOT(gameLoop()));
 
     exploredChunks.insert(QPoint(0 / CHUNK_SIZE, 0 / CHUNK_SIZE));
@@ -95,7 +94,7 @@ bool Game::gameFinished = false;
  */
 void Game::gameLoop() {
     if (gameFinished) {
-        qDebug() << "Game fini";
+        qDebug() << "Game fini 1";
         endTimers();
         return;
     }
@@ -198,34 +197,37 @@ void Game::gameLoop() {
     if (!lastWave) {
         waveCountdown -= delta;
     }
-    if (wave.getWaveNumber() >= WAVE_MAX) {
-        gameFinished = true;
-        emit playerWon();
-        return;
-    }
-    else if (waveCountdown <= 0 && !lastWave) {
-        wave.increaseWave();
-        score += 50;
-        if (wave.getWaveNumber() != WAVE_MAX - 1) {
-            waveCountdown = defaultWaveCoutdown ;
-            spawnEnemies(SCOUT, wave.getNumberScout());
-            spawnEnemies(SOLDIER, wave.getNumberSoldier());
-            spawnEnemies(SAPPER, wave.getNumberSapper());
-            spawnEnemies(TANK, wave.getNumberTank());
-            spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
-            spawnEnemies(DRONE, wave.getNumberDrone());
-            spawnEnemies(UFO, wave.getNumberUFO());
-            spawnEnemies(JETPACK, wave.getNumberJetPack());
-            spawnEnemies(KRAKEN, wave.getNumberKraken());
-            spawnEnemies(GENERAL, wave.getNumberGeneral());
-        }
-    }
+    // if (wave.getWaveNumber() >= WAVE_MAX) {
+    //     gameFinished = true;
+    //     emit playerWon();
+    //     return;
+    // }
+    // else if (waveCountdown <= 0 && !lastWave) {
+    //     wave.increaseWave();
+    //     score += 50;
+    //     if (wave.getWaveNumber() != WAVE_MAX - 1) {
+    //         waveCountdown = defaultWaveCoutdown ;
+    //         spawnEnemies(SCOUT, wave.getNumberScout());
+    //         spawnEnemies(SOLDIER, wave.getNumberSoldier());
+    //         spawnEnemies(SAPPER, wave.getNumberSapper());
+    //         spawnEnemies(TANK, wave.getNumberTank());
+    //         spawnEnemies(KAMIKAZE, wave.getNumberKamikaze());
+    //         spawnEnemies(DRONE, wave.getNumberDrone());
+    //         spawnEnemies(UFO, wave.getNumberUFO());
+    //         spawnEnemies(JETPACK, wave.getNumberJetPack());
+    //         spawnEnemies(KRAKEN, wave.getNumberKraken());
+    //         spawnEnemies(GENERAL, wave.getNumberGeneral());
+    //     }
+    // }
 
     bool allEnemiesDead = std::all_of(enemies->begin(), enemies->end(),
                                       [](Enemy* e) { return e->isDead(); });
     if (lastWave && allEnemiesDead) {
+        qDebug() << "Game fini";
+
         gameFinished = true;
         emit playerWon();
+        return;
     }
 }
 
@@ -260,7 +262,8 @@ void Game::startGame() {
     gameChrono.start();
     timer->start();
     paused = false;
-
+    lastWave = false;
+    rocketLauch = false;
     exploredChunks.clear();
     generateObstaclesInChunk(0, 0);
 

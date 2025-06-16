@@ -322,89 +322,30 @@ void GameDisplay::init() {
     // =====================================================================
     // TEST PROGRAM !!!
     // =====================================================================
-    /*
-    game->addMatter(999999999);
-    game->build(CANNON, 300, 300);
-    game->build(MINIGUN, 400, 300);
-    game->build(TESLA, 500, 300);
-    game->build(ROCKETLAUNCHER, 600, 300);
-    game->build(SHOCKWAVEGRENADELAUNCHER, 700, 300);
-    game->build(GIGALASER, 800, 300);
-    game->build(FLAMETHROWER, 900, 300);
-    game->build(SOLAR, 1000, 300);
-    game->build(EXTRACTOR, 1100, 300);
-    game->build(SPADEFLOOR, 1200, 300);
+    game->addMatter(99999999); // On sature les ressources pour permettre tous les builds/upgrades
 
-    game->build(SOLAR, 1000, 30000);
-    game->build(SOLAR, 1100, 30000);
-    game->build(SOLAR, 1200, 30000);
-    game->build(SOLAR, 1300, 30000);
-    game->build(SOLAR, 1400, 30000);
-    game->build(SOLAR, 1500, 30000);
-    game->build(SOLAR, 1600, 30000);
-    game->build(SOLAR, 1700, 30000);
-    game->build(SOLAR, 1800, 30000);
-    game->build(SOLAR, 2000, 30000);
-    game->build(SOLAR, 2100, 30000);
-    game->build(SOLAR, 2200, 30000);
-    game->build(SOLAR, 2300, 30000);
-    game->build(SOLAR, 2400, 30000);
-    game->build(SOLAR, 2500, 30000);
-    game->build(SOLAR, 2600, 30000);
-    game->build(SOLAR, 2700, 30000);
-    game->build(SOLAR, 2800, 30000);
-    game->build(SOLAR, 3000, 30000);
-    game->build(SOLAR, 3100, 30000);
-    game->build(SOLAR, 3200, 30000);
-    game->build(SOLAR, 3300, 30000);
-    game->build(SOLAR, 3400, 30000);
-    game->build(SOLAR, 3500, 30000);
-    game->build(SOLAR, 3600, 30000);
-    game->build(SOLAR, 3700, 30000);
-    game->build(SOLAR, 3800, 30000);
-    game->build(SOLAR, 4000, 30000);
-    game->build(SOLAR, 4100, 30000);
-    game->build(SOLAR, 4200, 30000);
-    game->build(SOLAR, 4300, 30000);
-    game->build(SOLAR, 4400, 30000);
-    game->build(SOLAR, 4500, 30000);
-    game->build(SOLAR, 4600, 30000);
-    game->build(SOLAR, 4700, 30000);
-    game->build(SOLAR, 4800, 30000);
-    game->build(SOLAR, 4900, 30000);
-    game->build(SOLAR, 5000, 30000);
-    game->build(SOLAR, 5100, 30000);
-    game->build(SOLAR, 5200, 30000);
-    game->build(SOLAR, 5300, 30000);
-    game->build(SOLAR, 5400, 30000);
-    game->build(SOLAR, 5500, 30000);
-    game->build(SOLAR, 5600, 30000);
-    game->build(SOLAR, 5700, 30000);
-    game->build(SOLAR, 5800, 30000);
-    game->build(SOLAR, 5900, 30000);
-    game->build(SOLAR, 6100, 30000);
-    game->build(SOLAR, 6200, 30000);
-    game->build(SOLAR, 6300, 30000);
-    game->build(SOLAR, 6400, 30000);
-    game->build(SOLAR, 6500, 30000);
-    game->build(SOLAR, 6600, 30000);
-    game->build(SOLAR, 6700, 30000);
-    game->build(SOLAR, 6800, 30000);
-    game->build(SOLAR, 6900, 30000);
-*/
-    /*
-    std::vector<Enemy *> *g = game->getEnemies();
-    std::vector<Obstacle *> *h = game->getObstacles();
-    std::vector<Weapon*> weapons;
+    // Construction automatique de plusieurs lance-roquettes
+    for (int i = 0; i < 10; ++i) {
+        int x = 300 + i * 100;  // Position en X espacée
+        int y = 500;            // Position en Y fixe
+        game->build(ROCKETLAUNCHER, x, y);
+        game->build(SOLAR, x, y+80);
+        game->build(SOLAR, x+40, y+80);
 
-    for (Obstacle* obs : *h) {
-        if (Weapon* w = dynamic_cast<Weapon*>(obs)) {
-            weapons.push_back(w);
+
+    }
+    for (int i = 0; i < 3; ++i) {
+        for(Obstacle* o : *game->getObstacles())
+        {
+            Building* b = dynamic_cast<Building*>(o);
+
+            if(b)
+            {
+                b->upgrade();
+            }
         }
     }
-    weapons[0]->setRange(10000);
-    weapons[0]->setTarget((*g)[0]);
-    */
+
 }
 
 /**
@@ -1302,29 +1243,29 @@ void GameDisplay::keyPressEvent(QKeyEvent *event) {
         if (!targetBuilding) return;
         if(targetBuilding->getType() != ROCKET)
         {
-        switch (event->key()) {
-        case Qt::Key_1:
-        case Qt::Key_Ampersand:
-            game->addMatter(targetBuilding->getUserDestroyResources());
-            resetInterfaceBuilding();
-            break;
-        case Qt::Key_2:
-        case Qt::Key_Eacute:
-            targetBuilding->repair();
-            break;
-        case Qt::Key_3:
-        case Qt::Key_QuoteDbl:
-            targetBuilding->setDisabledState(!targetBuilding->isDisabled());
-            break;
-        case Qt::Key_4 :
-        case Qt::Key_Apostrophe:
-            if (targetBuilding->getUpgradeCost() < game->getCurrentMatter()) {
-                targetBuilding->upgrade();
+            switch (event->key()) {
+            case Qt::Key_1:
+            case Qt::Key_Ampersand:
+                game->addMatter(targetBuilding->getUserDestroyResources());
+                resetInterfaceBuilding();
+                break;
+            case Qt::Key_2:
+            case Qt::Key_Eacute:
+                targetBuilding->repair();
+                break;
+            case Qt::Key_3:
+            case Qt::Key_QuoteDbl:
+                targetBuilding->setDisabledState(!targetBuilding->isDisabled());
+                break;
+            case Qt::Key_4 :
+            case Qt::Key_Apostrophe:
+                if (targetBuilding->getUpgradeCost() < game->getCurrentMatter()) {
+                    targetBuilding->upgrade();
+                }
+                break;
+            default:
+                break;
             }
-            break;
-        default:
-            break;
-        }
         }
         else
         {
